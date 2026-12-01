@@ -4,7 +4,7 @@
   "status": "Активен",
   "gender": "Женский",
   "role": "Лидер Ракшасов, абсолютная владычица Дакки",
-  "birthdate": "25.12.2005",
+  "birthdate": "25.12",
   "faction": "Ракшасы",
   "subfaction": "Плющ",
   "location": "Дакка",
@@ -41,5 +41,13 @@
   "avatar_web": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/A8EF8BDF-C887-4F22-99E3-F82990510B10.jpeg",
   "avatar_web_full": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/F0A6032F-944B-4DAC-A38F-2142C574E29F.jpeg",
   "tier": "legendary",
-  "exported_at": "2026-07-14T09:03:55.597Z"
+  "appearance": {
+    "height": 163,
+    "weight": 55,
+    "eye_color": "Серые",
+    "hair_color": "Платиновые",
+    "bust_size": 3,
+    "marks": ""
+  },
+  "exported_at": "2026-12-01T22:32:16.368Z"
 }
