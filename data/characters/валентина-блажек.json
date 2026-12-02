@@ -23,11 +23,11 @@
   ],
   "threat_level": 53,
   "stats": {
-    "intelligence": 5,
+    "intelligence": 4,
     "combat": 10,
     "influence": 7,
     "meta_power": 10,
-    "cruelty": 10,
+    "cruelty": 11,
     "will": 7,
     "stealth": 4,
     "unpredictability": 10
