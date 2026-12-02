@@ -41,14 +41,12 @@ button{font-family:inherit;cursor:pointer;background:none;border:none;color:inhe
 #env img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;
   transition:opacity 1200ms ease}
 #envBase{opacity:1}
-body[data-mode="dark"] #envDark,
-body[data-mode="cold"] #envCold,
-body[data-mode="heat"] #envHeat{opacity:1}
-body[data-mode="dark"] #envBase,
-body[data-mode="cold"] #envBase,
-body[data-mode="heat"] #envBase{opacity:0}
+body[data-mode="dark"] #envDark.is-ready,
+body[data-mode="cold"] #envCold.is-ready,
+body[data-mode="heat"] #envHeat.is-ready{opacity:1}
 
 #envShade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,3,8,.35) 0%,rgba(5,3,8,.55) 55%,rgba(5,3,8,.88) 100%)}
+body[data-mode="dark"] #env:has(#envDark.is-ready) #envShade{background:linear-gradient(180deg,rgba(5,3,8,.12) 0%,rgba(5,3,8,.28) 55%,rgba(5,3,8,.75) 100%)}
 
 #envSpectral{position:fixed;inset:0;z-index:1;pointer-events:none;mix-blend-mode:screen;opacity:.5;
   transition:background 1200ms ease,opacity 1200ms ease;
@@ -339,7 +337,7 @@ body[data-mode="heat"] #envAtmo{opacity:1;
       <div class="hero-meta">Ракшасы · Марево · Куньмин&nbsp;&nbsp;·&nbsp;&nbsp;Угроза&nbsp;<b>52</b></div>
       <p class="hero-lede">66-летний «решающий голос» Ракшасов и номинальный правитель Куньмина, подчиняющий себе солнечный свет — не расчётливый тиран, а заурядный, порочный человек, получивший абсолютную безнаказанность.</p>
       <div class="hero-actions">
-        <button class="sound-btn" id="soundBtn" aria-label="Звук" title="Звук">🔇</button>
+        <button class="sound-btn" id="soundBtn" aria-label="Звук" aria-pressed="false" title="Звук">🔇</button>
       </div>
     </div>
   </section>
@@ -378,9 +376,11 @@ body[data-mode="heat"] #envAtmo{opacity:1;
 
   /* ── фоновые панорамы: тихо прячем битую иконку, сплошной фон #env уже держит подложку ── */
   document.querySelectorAll('#env img').forEach(img=>{
-    const hide = ()=>{ img.style.display='none'; };
+    const ready = ()=>{ img.classList.add('is-ready'); };
+    const hide = ()=>{ img.classList.remove('is-ready'); img.style.display='none'; };
+    img.addEventListener('load', ready);
     img.addEventListener('error', hide);
-    if(img.complete && img.naturalWidth===0) hide();
+    if(img.complete) (img.naturalWidth ? ready : hide)();
   });
 
   /* ── СПЕКТРАЛЬНЫЙ РЕЖИМ: без ручного управления — фон сам переключается между
@@ -538,18 +538,32 @@ body[data-mode="heat"] #envAtmo{opacity:1;
     cold:['darian-theme-cold.mp3','darian-theme.mp3'], heat:['darian-theme-heat.mp3','darian-theme.mp3'],
     spectrum:['darian-theme.mp3']};
   let soundOn = false, tryIdx = 0, audMode = 'normal';
-  function setSrc(){
-    const list = TRACKS[audMode] || [];
-    if(tryIdx >= list.length) return;
-    theme.src = list[tryIdx];
-    if(soundOn) theme.play().catch(()=>{});
+  function showSound(playing, label = 'Звук'){
+    soundBtn.textContent = playing ? '🔊' : '🔇';
+    soundBtn.setAttribute('aria-pressed', String(playing));
+    soundBtn.setAttribute('aria-label', label);
+    soundBtn.title = label;
   }
-  theme.addEventListener('error', ()=>{ tryIdx++; setSrc(); });
+  function stopSound(label){
+    soundOn = false;
+    theme.pause();
+    showSound(false, label);
+  }
+  function setSrc(){
+    if(!soundOn) return;
+    const track = (TRACKS[audMode] || TRACKS.normal)[tryIdx];
+    if(!track){ stopSound('Саундтрек недоступен'); return; }
+    theme.src = track;
+    theme.play().catch(error=>{
+      if(soundOn && error.name === 'NotAllowedError') stopSound('Нажмите, чтобы включить звук');
+    });
+  }
+  theme.addEventListener('playing', ()=>{ if(soundOn) showSound(true); });
+  theme.addEventListener('error', ()=>{ if(soundOn){ tryIdx++; setSrc(); } });
   window.switchAudioForMode = (m)=>{ audMode = m; tryIdx = 0; if(soundOn) setSrc(); };
   soundBtn.addEventListener('click', ()=>{
-    soundOn = !soundOn;
-    if(soundOn){ soundBtn.textContent='🔊'; audMode=mode; tryIdx=0; setSrc(); }
-    else { soundBtn.textContent='🔇'; theme.pause(); }
+    if(soundOn){ stopSound(); return; }
+    soundOn = true; showSound(false, 'Загрузка саундтрека'); audMode=mode; tryIdx=0; setSrc();
   });
 })();
 </script>

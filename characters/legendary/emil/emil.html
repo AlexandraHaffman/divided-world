@@ -172,7 +172,7 @@
     .hero-name{font-size:32px;}
     .mirror-fact{max-width:88%;}
     /* здесь картинка становится вертикальной (emil-front-vertical.webp) — 16/10 срезал бы голову */
-    .bio-item-photo.front-card-photo{aspect-ratio:3/4;}
+    .front-photo.front-main-photo{aspect-ratio:3/4;}
   }
 
   /* ══════════════════════════════════════════
@@ -372,13 +372,6 @@
     </div>
 
     <div class="bio-item">
-      <div class="bio-item-photo front-card-photo img-wrap" data-label="нет сигнала · фронт">
-        <picture>
-          <source media="(max-width:600px)" srcset="emil-front-vertical.webp">
-          <img src="emil-front-magma.jpg" alt="Вскрытие разлома, линия фронта">
-        </picture>
-        <div class="crack-hover"></div>
-      </div>
       <div class="bio-item-body">
         <div class="bio-period">2061 · настоящее время</div>
         <div class="bio-title">Фронт</div>
@@ -401,8 +394,11 @@
     <div class="mirror-fact">Вскрывает разломы и поднимает магму с безопасной дистанции. Причина: ближний бой ему физически неприятен, он брезглив и не любит утруждаться.</div>
   </div>
 
-  <div class="front-photo img-wrap" data-label="нет сигнала · вскрытие разлома">
-    <img src="emil-front-magma.jpg" alt="Вскрытие разлома">
+  <div class="front-photo front-main-photo img-wrap" data-label="нет сигнала · вскрытие разлома">
+    <picture>
+      <source media="(max-width:600px)" srcset="emil-front-vertical.webp">
+      <img src="emil-front-magma.jpg" alt="Вскрытие разлома">
+    </picture>
   </div>
 
   <p class="bio-text">Отряды под командованием Асуров уходят в рейды и на убой ради очередной дозы его адреналина; потери списываются на «необходимость». Единственный, кому позволено оспаривать его планы, — Сюй Лэй: его решения слишком часто оказываются верными, чтобы ими пренебречь.</p>
