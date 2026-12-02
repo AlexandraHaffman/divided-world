@@ -261,6 +261,26 @@
 
     .harem-text, .philosophy-quote{font-size:16px;}
   }
+/* Читаемость досье на фоне раскалённого ландшафта. */
+:root{--paper:#ded4c7;--paper-dim:#c2b5a7;--dim:#a69a8b;--fact:195,200,197;}
+#pageBg::after{background:linear-gradient(180deg,rgba(11,7,5,.58) 0%,rgba(11,7,5,.72) 48%,rgba(11,7,5,.88) 100%);}
+.mirror-fact,.bio-item .mirror-fact,.philosophy-fact{font-size:14px;line-height:1.7;}
+.bio-text,.asur-text,.harem-text,.amelie-root{font-size:16px;line-height:1.75;}
+.mirror-pathos{font-size:17px;line-height:1.75;}
+.sec-eyebrow,.bio-period,.asur-eyebrow,.asur-role,.amelie-role{font-size:12px;}
+.asur-caption,.bio-note{font-size:13px;}
+.mirror-pathos::before,.mirror-fact::before,.philosophy-fact::before{font-size:11px;}
+.bio-item{background:rgba(12,7,5,.5);}
+@media(min-width:601px){
+  .bio-item:first-child,.bio-item:nth-child(2){grid-column:1/-1;}
+  .bio-item:nth-child(2){display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);align-items:start;}
+  .bio-item:nth-child(2) .bio-item-photo{grid-row:1/4;align-self:stretch;min-height:100%;}
+  .bio-item:nth-child(2) .bio-note{margin:0 18px 18px;}
+}
+@media(min-width:901px){
+  .mirror-fact{font-size:14px;flex-basis:300px;}
+  .bio-item .mirror-fact{font-size:14px;}
+}
 </style>
 </head>
 <body>
@@ -605,3 +625,4 @@ updateHeat();
 </script>
 </body>
 </html>
+
