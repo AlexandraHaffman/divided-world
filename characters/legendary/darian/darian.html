@@ -542,9 +542,8 @@ body[data-mode="heat"] #envAtmo{opacity:1;
 
   /* ── звук: общий трек, глушится по умолчанию ── */
   const theme = document.getElementById('theme'), soundBtn = document.getElementById('soundBtn');
-  const TRACKS = {normal:['darian-theme.mp3'], dark:['darian-theme-dark.mp3','darian-theme.mp3'],
-    cold:['darian-theme-cold.mp3','darian-theme.mp3'], heat:['darian-theme-heat.mp3','darian-theme.mp3'],
-    spectrum:['darian-theme.mp3']};
+  const TRACKS = {normal:['darian-theme.mp3'], dark:['darian-theme.mp3'],
+    cold:['darian-theme.mp3'], heat:['darian-theme.mp3'], spectrum:['darian-theme.mp3']};
   let soundOn = false, tryIdx = 0, audMode = 'normal';
   function showSound(playing, label = 'Звук'){
     soundBtn.textContent = playing ? '🔊' : '🔇';
@@ -568,7 +567,12 @@ body[data-mode="heat"] #envAtmo{opacity:1;
   }
   theme.addEventListener('playing', ()=>{ if(soundOn) showSound(true); });
   theme.addEventListener('error', ()=>{ if(soundOn){ tryIdx++; setSrc(); } });
-  window.switchAudioForMode = (m)=>{ audMode = m; tryIdx = 0; if(soundOn) setSrc(); };
+  window.switchAudioForMode = (m)=>{
+    const current = (TRACKS[audMode] || TRACKS.normal)[tryIdx];
+    const next = (TRACKS[m] || TRACKS.normal)[0];
+    audMode = m;
+    if(soundOn && next !== current){ tryIdx = 0; setSrc(); }
+  };
   soundBtn.addEventListener('click', ()=>{
     if(soundOn){ stopSound(); return; }
     soundOn = true; showSound(false, 'Загрузка саундтрека'); audMode=mode; tryIdx=0; setSrc();
