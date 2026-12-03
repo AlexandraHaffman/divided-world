@@ -395,10 +395,6 @@ function openDossier(idx) {
     <div class="dossier-art${mythicalSlug || legendarySlug ? ' has-special-dossier' : ''}" style="--dr:${col.rgb}">
       <div class="dossier-faction-bar" ${factionBarStyle}></div>
       <button class="dossier-close" onclick="closeDossier()">← АРХИВ</button>
-      <button class="dossier-share" type="button" aria-label="Поделиться досье" title="Поделиться досье">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-4 4 4-4 4 4"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
-      </button>
-      <span class="dossier-share-status" role="status" aria-live="polite"></span>
       ${mythicalSlug ? `<a class="legendary-link" href="mythical/${mythicalSlug}.html">▸ МИФИЧЕСКОЕ ДОСЬЕ</a>` : legendarySlug ? `<a class="legendary-link" href="legendary/${legendarySlug}.html">▸ ЛЕГЕНДАРНОЕ ДОСЬЕ</a>` : ''}
       <div class="dossier-art-bg">
         ${artUrl
@@ -415,7 +411,7 @@ function openDossier(idx) {
         </div>
       </div>` : ''}
       <div class="dossier-art-info">
-        <div class="dossier-sys">SYS.RECORD // SUBJECT #${String(idx+1).padStart(3,"0")} // CLEARANCE: ALPHA</div>
+        <div class="dossier-sys">SYS.RECORD // SUBJECT #${String(idx+1).padStart(3,"0")} // <button class="dossier-share" type="button" aria-label="Поделиться досье" title="Поделиться досье">SHARE ↗</button><span class="dossier-share-status" role="status" aria-live="polite"></span></div>
         <div class="dossier-faction-label">${c.faction || '—'}${c.subfaction && c.subfaction !== c.faction ? ` · ${c.subfaction}` : ''}</div>
         <div class="dossier-name">${c.name}</div>
         <div class="dossier-role">${c.role || ''}</div>
