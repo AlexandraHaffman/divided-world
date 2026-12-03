@@ -395,6 +395,10 @@ function openDossier(idx) {
     <div class="dossier-art" style="--dr:${col.rgb}">
       <div class="dossier-faction-bar" ${factionBarStyle}></div>
       <button class="dossier-close" onclick="closeDossier()">← АРХИВ</button>
+      <button class="dossier-share" type="button" aria-label="Поделиться досье" title="Поделиться досье">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-4 4 4-4 4 4"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+      </button>
+      <span class="dossier-share-status" role="status" aria-live="polite"></span>
       ${mythicalSlug ? `<a class="legendary-link" href="mythical/${mythicalSlug}.html">▸ МИФИЧЕСКОЕ ДОСЬЕ</a>` : legendarySlug ? `<a class="legendary-link" href="legendary/${legendarySlug}.html">▸ ЛЕГЕНДАРНОЕ ДОСЬЕ</a>` : ''}
       <div class="dossier-art-bg">
         ${artUrl
@@ -461,6 +465,8 @@ function openDossier(idx) {
       <div class="dossier-bottom"></div>
     </div>`;
 
+  document.querySelector("#dossier-inner .dossier-share").addEventListener("click", () => shareDossier(c));
+
   const overlay = document.getElementById("dossier");
   overlay.dataset.tier = tier;
   overlay.classList.add("open");
@@ -470,9 +476,37 @@ function openDossier(idx) {
   incrementViewCounter(c);
 }
 
+async function shareDossier(c) {
+  const url = new URL(window.location.href);
+  url.hash = encodeURIComponent(c._slug);
+  const link = url.href;
+  const status = document.querySelector("#dossier-inner .dossier-share-status");
+
+  if (typeof navigator.share === "function") {
+    try {
+      await navigator.share({ title: c.name + " — Разделённый мир", url: link });
+      return;
+    } catch (error) {
+      if (error && error.name === "AbortError") return;
+    }
+  }
+
+  try {
+    if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error("Clipboard unavailable");
+    await navigator.clipboard.writeText(link);
+    if (status) {
+      status.textContent = "ССЫЛКА СКОПИРОВАНА";
+      setTimeout(() => { if (status.isConnected) status.textContent = ""; }, 3000);
+    }
+  } catch (error) {
+    window.prompt("Скопируйте ссылку на досье:", link);
+  }
+}
+
 function closeDossier() {
   document.getElementById("dossier").classList.remove("open");
   document.body.style.overflow = "";
+  if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
 }
 
 // Открыть досье по ссылке вида characters/index.html#слуг-персонажа —
