@@ -392,7 +392,7 @@ function openDossier(idx) {
     : `style="background:linear-gradient(90deg,transparent,rgb(${col.rgb}),transparent)"`;
 
   document.getElementById("dossier-inner").innerHTML = `
-    <div class="dossier-art" style="--dr:${col.rgb}">
+    <div class="dossier-art${mythicalSlug || legendarySlug ? ' has-special-dossier' : ''}" style="--dr:${col.rgb}">
       <div class="dossier-faction-bar" ${factionBarStyle}></div>
       <button class="dossier-close" onclick="closeDossier()">← АРХИВ</button>
       <button class="dossier-share" type="button" aria-label="Поделиться досье" title="Поделиться досье">
@@ -482,7 +482,7 @@ async function shareDossier(c) {
   const shareId = sharePages[c._slug];
   if (shareId) {
     url.pathname = url.pathname.replace(/(?:index\.html)?$/, "") + "share/" + shareId + ".html";
-    url.search = "";
+    url.search = "?v=2";
     url.hash = "";
   } else {
     url.hash = encodeURIComponent(c._slug);

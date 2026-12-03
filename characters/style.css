@@ -532,3 +532,6 @@ body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(r
 
 /* Стрелки-навигация карусели — только для десктопа, см. desktop.css */
 .carousel-nav{display:none;}
+
+.dossier-art.has-special-dossier .dossier-share{top:54px;}
+.dossier-art.has-special-dossier .dossier-share-status{top:88px;}
