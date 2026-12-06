@@ -1,0 +1,53 @@
+{
+  "description": "Данные внешности из дампа персонажей от 07.12.2026 для персонажей, у которых пока нет отдельных файлов в data/characters. При создании досье перенести в поле appearance.",
+  "characters": [
+    {
+      "name": "Арвенна Вистнер",
+      "appearance": {
+        "height": 178,
+        "weight": 100,
+        "eye_color": "Необычный, сине-зеленый цвет",
+        "hair_color": "Чёрные",
+        "bust_size": 4
+      }
+    },
+    {
+      "name": "Рубен Лату",
+      "appearance": {
+        "height": 191,
+        "weight": 92,
+        "eye_color": "Чёрные",
+        "hair_color": "Чёрные",
+        "marks": "Длинные волосы"
+      }
+    },
+    {
+      "name": "Бима Хартоно",
+      "appearance": {
+        "height": 181,
+        "weight": 77,
+        "eye_color": "Тёмно-карие",
+        "hair_color": "Чёрные"
+      }
+    },
+    {
+      "name": "Найя Саир",
+      "appearance": {
+        "height": 169,
+        "weight": 57,
+        "eye_color": "Карие",
+        "hair_color": "Чёрные",
+        "bust_size": 3
+      }
+    }
+  ],
+  "discrepancies": [
+    {
+      "name": "Анаиса Аскирион",
+      "field": "appearance.weight",
+      "dossier_value": 82,
+      "dump_value": 83,
+      "note": "Расхождение требует сверки; действующее значение досье сохранено."
+    }
+  ]
+}
