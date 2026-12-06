@@ -1080,7 +1080,7 @@ window.META_TREE = {
     "Мастерство допроса",
     "Рукопашный бой"
    ],
-   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/786136FB-450D-4C30-BEBD-660E3EAAD280.jpeg",
+   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/lilith-blackwood-reference-2026.webp",
    "aliases": [
     "Верховный Пресекатель"
    ]
