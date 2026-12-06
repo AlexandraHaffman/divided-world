@@ -41,5 +41,10 @@
   "avatar_web": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/BE8B8969-77BD-4AC3-9DA1-A2E16034E946.jpeg",
   "avatar_web_full": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/4D6DFACD-EA81-44B5-9F60-64EDB7326A3F.jpeg",
   "tier": "legendary",
-  "exported_at": "2026-07-04T11:57:02.428Z"
+  "exported_at": "2026-07-04T11:57:02.428Z",
+  "appearance": {
+    "hair_color": "Блонд",
+    "body_build": "Спортивное телосложение, отличная физическая форма",
+    "marks": "Многочисленные чёрно-серые татуировки — личная хроника Тенебриона, службы и мета-сил. Лицо, шея, затылок, кисти и пальцы свободны от татуировок. На спине — Тенебрия; на животе — День Стеклянных Стен; правая нога — Рубеж и устройство державы; левая — Великое Обращение, церковь и Исповедь; левая рука — мета-силы, правая — операции и нейтрализация угроз. Карта татуировок — рабочий канон."
+  }
 }
