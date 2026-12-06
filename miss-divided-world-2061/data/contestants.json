@@ -2103,9 +2103,9 @@
   "appear": "Тёплая, миловидная женщина с материнской мягкостью и спокойными глазами; приятная зрелая красота без вызова, простые светлые облачения без золота. Чувственность её — из тепла и принятия, из тех, к кому идут за утешением.",
   "soul": "Великая Мать Церкви, человеческое лицо жестокой державы. В зале хищниц отказывается играть в игры и открыто сомневается в Исповеди — тихая, несокрушимая смелость. Её доброта — грязная, ежедневная, выстраданная, а не икона.",
   "img": {
-   "reference": "data/images/characters/41DB6C4C-B4FE-4C3C-84B7-FB683B41B6E9.jpeg",
-   "cinematic": "data/images/characters/B441113C-FE3C-4907-8818-A70B8A857663.jpeg",
-   "system_1x1": "data/images/characters/celeste-orsini-portrait-web.jpg",
+   "reference": "data/images/characters/celeste-orsini-reference-2026.webp",
+   "cinematic": "data/images/characters/celeste-orsini-cinematic-2026.webp",
+   "system_1x1": "data/images/characters/celeste-orsini-system-2026.webp",
    "system_1x1_expected": "data/images/characters/selesta-orsini-portrait-web.jpg",
    "final_look": null
   },

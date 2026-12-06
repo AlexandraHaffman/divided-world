@@ -773,7 +773,7 @@ window.META_TREE = {
     "Убеждение",
     "Предвидение"
    ],
-   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/41DB6C4C-B4FE-4C3C-84B7-FB683B41B6E9.jpeg",
+   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/celeste-orsini-reference-2026.webp",
    "aliases": [
     "Великая Мать"
    ]
