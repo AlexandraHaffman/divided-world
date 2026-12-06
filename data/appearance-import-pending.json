@@ -15,7 +15,7 @@
       "name": "Рубен Лату",
       "appearance": {
         "height": 191,
-        "weight": 92,
+        "weight": 101,
         "eye_color": "Чёрные",
         "hair_color": "Чёрные",
         "marks": "Длинные волосы"
@@ -41,13 +41,5 @@
       }
     }
   ],
-  "discrepancies": [
-    {
-      "name": "Анаиса Аскирион",
-      "field": "appearance.weight",
-      "dossier_value": 82,
-      "dump_value": 83,
-      "note": "Расхождение требует сверки; действующее значение досье сохранено."
-    }
-  ]
+  "discrepancies": []
 }
