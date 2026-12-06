@@ -1545,9 +1545,9 @@
   "appear": "Собранная, дисциплинированная женщина с атлетической фигурой и холодной решимостью; под сдержанной внешностью — глубокая кибернетизация, тонкие светящиеся линии имплантов. Красота собранной боевой силы — тело как совершенный инструмент.",
   "soul": "Элитный Пилигрим Аркадии, ходящий туда, откуда не возвращаются, и старшая сестра богини, отрёкшаяся от родства. Не играет на зал, держит всё под контролем; за холодом — годы боли и очень много несказанного.",
   "img": {
-   "reference": "data/images/characters/3054195D-272F-4FBB-B57A-8D17F77FDC08.jpeg",
-   "cinematic": "data/images/characters/36D7CACD-0A34-4E91-BBF0-25FD1451710A.webp",
-   "system_1x1": "data/images/characters/emily-grey-portrait-web.jpg",
+   "reference": "data/images/characters/emily-grey-reference-2026.webp",
+   "cinematic": "data/images/characters/emily-grey-cinematic-2026.webp",
+   "system_1x1": "data/images/characters/emily-grey-system-2026.webp",
    "system_1x1_expected": "data/images/characters/emili-grey-portrait-web.jpg",
    "final_look": null
   },
