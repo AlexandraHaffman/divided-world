@@ -2195,9 +2195,9 @@
   "appear": "Адмиральская выправка, статная фигура, строгое красивое лицо зрелой военной; тёмно‑синий с золотом мундир сидит идеально, ни складки не на месте. Красота дисциплины и парадной формы — притяжение безупречной выправки, а не тепла.",
   "soul": "Командующая корпусом «Солнце», перфекционистка, для которой безупречность — образ жизни. Не играет в интриги: считает их неряшливостью. За холодной планкой — цена, которую платят те, кто её не выдержал, и бессонные ночи, о которых она не говорит.",
   "img": {
-   "reference": "data/images/characters/6ABBA230-D8F1-4A02-9D6D-72D9C267418E.webp",
-   "cinematic": "data/images/characters/FDF611D7-EC46-48FA-996C-52188694514D.jpeg",
-   "system_1x1": "data/images/characters/emilia-everett-portrait-web.jpg",
+   "reference": "data/images/characters/emilia-everett-reference-2026.webp",
+   "cinematic": "data/images/characters/emilia-everett-cinematic-2026.webp",
+   "system_1x1": "data/images/characters/emilia-everett-system-2026.webp",
    "system_1x1_expected": "data/images/characters/emiliya-everett-portrait-web.jpg",
    "final_look": null
   },
