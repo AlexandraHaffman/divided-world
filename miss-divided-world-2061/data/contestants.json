@@ -3009,9 +3009,9 @@
   "appear": "Спокойная, тёплая женщина с усталыми добрыми глазами; простая, человечная красота без глянца, землистые и небесные тона, достоинство служения. К ней тянутся согреться и довериться.",
   "soul": "Совесть Белой зоны, лидер «Ковчега», кормящая всех без разбора флагов. Вторую закулисную программу конкурса даже не заметила — весь вечер кормила обслугу. Редкая подлинная доброта без наивности, которую невозможно ни купить, ни сыграть.",
   "img": {
-   "reference": "data/images/characters/AFF2994B-65BD-4466-B2C8-E068A86C7787.webp",
-   "cinematic": "data/images/characters/4822C508-5302-4099-8DB6-CAE674F0E46A.jpeg",
-   "system_1x1": "data/images/characters/maria-zhdanova-portrait-web.jpg",
+   "reference": "data/images/characters/maria-zhdanova-reference-2026.webp",
+   "cinematic": "data/images/characters/maria-zhdanova-cinematic-2026.webp",
+   "system_1x1": "data/images/characters/maria-zhdanova-system-2026.webp",
    "system_1x1_expected": "data/images/characters/mariya-zhdanova-portrait-web.jpg",
    "final_look": null
   },
