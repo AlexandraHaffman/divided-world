@@ -40,5 +40,13 @@
   "avatar_web": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/8E4DA22F-9BB4-4839-9042-9FDCCADB8E8A.jpeg",
   "avatar_web_full": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/E36CB904-01B2-4AF9-9A39-F5CB26323986.jpeg",
   "tier": "epic",
-  "exported_at": "2026-07-01T17:37:32.510Z"
+  "exported_at": "2026-07-01T17:37:32.510Z",
+  "appearance": {
+    "height": 171,
+    "weight": 58,
+    "hair_color": "Тёмные",
+    "eye_color": "Серые или серо-зелёные (оттенок уточнить)",
+    "body_build": "Подтянутое, сильное и подвижное телосложение",
+    "description": "Тёмные волосы часто собраны в хвост."
+  }
 }
