@@ -42,12 +42,12 @@
   "appearance": {
     "height": 187,
     "weight": 91,
-    "eye_color": "",
+    "eye_color": "Серо-зелёные",
     "hair_color": "Каштановые",
     "bust_size": null,
     "marks": "",
     "body_build": "Крепкое, тренированное телосложение",
-    "description": "На портрете щетина; на лице видны следы, похожие на шрамы."
+    "description": "Щетина."
   },
   "exported_at": "2026-08-22T05:47:44.620Z"
 }
