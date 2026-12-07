@@ -38,5 +38,13 @@
   "avatar_web": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/celeste-orsini-reference-2026.webp",
   "avatar_web_full": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/celeste-orsini-cinematic-2026.webp",
   "tier": "rare",
-  "exported_at": "2026-07-02T16:41:46.436Z"
+  "exported_at": "2026-07-02T16:41:46.436Z",
+  "appearance": {
+    "height": 166,
+    "weight": 65,
+    "eye_color": "Карие",
+    "hair_color": "Светлые",
+    "bust_size": 3,
+    "body_build": "Мягкая, женственная фигура"
+  }
 }
