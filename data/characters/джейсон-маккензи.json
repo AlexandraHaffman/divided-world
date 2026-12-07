@@ -38,5 +38,13 @@
   "avatar_web": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/7A2D2990-3CB0-415B-887B-A5AD072F0A62.jpeg",
   "avatar_web_full": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/75AD4569-FF61-452A-BE56-E426AF2D45EF.jpeg",
   "tier": "rare",
-  "exported_at": "2026-07-16T17:33:30.271Z"
+  "exported_at": "2026-07-16T17:33:30.271Z",
+  "appearance": {
+    "height": 185,
+    "weight": 90,
+    "eye_color": "Серые",
+    "hair_color": "Тёмные с проседью",
+    "body_build": "Крепкое, тренированное телосложение",
+    "description": "Короткие волосы."
+  }
 }
