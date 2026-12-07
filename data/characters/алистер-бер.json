@@ -36,5 +36,13 @@
   "avatar_web": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/2BF17ECA-7960-467A-85E5-6D16BA098BBC.jpeg",
   "avatar_web_full": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/5AD0ED0D-6A42-4AF9-BA86-2E27B944B58B.jpeg",
   "tier": "rare",
-  "exported_at": "2026-07-16T13:31:08.479Z"
+  "exported_at": "2026-07-16T13:31:08.479Z",
+  "appearance": {
+    "height": 188,
+    "weight": 106,
+    "eye_color": "Серо-голубые",
+    "hair_color": "Лысый",
+    "body_build": "Крупное, крепкое телосложение",
+    "marks": "Густая седая борода; вместо одной руки — механический протез."
+  }
 }
