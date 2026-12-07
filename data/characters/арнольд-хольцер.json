@@ -40,12 +40,14 @@
   "avatar_web_full": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/9523C507-A666-4749-BFEF-8B4DD3DB549E.jpeg",
   "tier": "epic",
   "appearance": {
-    "height": null,
-    "weight": null,
+    "height": 187,
+    "weight": 91,
     "eye_color": "",
-    "hair_color": "",
+    "hair_color": "Каштановые",
     "bust_size": null,
-    "marks": ""
+    "marks": "",
+    "body_build": "Крепкое, тренированное телосложение",
+    "description": "На портрете щетина; на лице видны следы, похожие на шрамы."
   },
   "exported_at": "2026-08-22T05:47:44.620Z"
 }
