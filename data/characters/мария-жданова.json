@@ -36,5 +36,14 @@
   "avatar_web": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/maria-zhdanova-reference-2026.webp",
   "avatar_web_full": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/maria-zhdanova-cinematic-2026.webp",
   "tier": "common",
-  "exported_at": "2026-06-30T07:28:27.011Z"
+  "exported_at": "2026-06-30T07:28:27.011Z",
+  "appearance": {
+    "height": 167,
+    "weight": 55,
+    "eye_color": "Ореховые, карие с зеленоватым оттенком",
+    "hair_color": "Светло-каштановые",
+    "bust_size": 2,
+    "body_build": "Худощавое телосложение",
+    "description": "Естественная внешность, слегка уставший вид."
+  }
 }
