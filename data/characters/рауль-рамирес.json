@@ -39,5 +39,13 @@
   "avatar_web": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/B994DB9A-CC4E-4C85-BE99-7A85C51746C3.jpeg",
   "avatar_web_full": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/76511299-B33C-42A8-A961-5481E8C08AD4.jpeg",
   "tier": "rare",
-  "exported_at": "2026-07-02T15:47:08.623Z"
+  "exported_at": "2026-07-02T15:47:08.623Z",
+  "appearance": {
+    "height": 210,
+    "weight": 150,
+    "eye_color": "Карие",
+    "hair_color": "Чёрные",
+    "body_build": "Очень крупное, мощное телосложение",
+    "marks": "Густая тёмная борода; татуировки у шеи и на груди."
+  }
 }
