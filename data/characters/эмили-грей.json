@@ -38,5 +38,14 @@
   "avatar_web": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/emily-grey-reference-2026.webp",
   "avatar_web_full": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/emily-grey-cinematic-2026.webp",
   "tier": "rare",
-  "exported_at": "2026-07-01T07:24:14.878Z"
+  "exported_at": "2026-07-01T07:24:14.878Z",
+  "appearance": {
+    "height": 170,
+    "weight": 60,
+    "eye_color": "Карие",
+    "hair_color": "Каштановые",
+    "bust_size": 2,
+    "body_build": "Подтянутая фигура",
+    "description": "Короткие каштановые волосы; на портрете у виска видна небольшая металлическая деталь."
+  }
 }
