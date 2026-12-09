@@ -532,3 +532,11 @@ body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(r
 .dossier-sys .dossier-share::after{content:"";position:absolute;inset:-12px -5px;}
 .dossier-sys .dossier-share:hover,.dossier-sys .dossier-share:focus-visible{color:rgb(var(--dr));text-decoration:underline;}
 .dossier-sys .dossier-share-status:not(:empty){display:inline-block;margin-left:8px;color:#fff;letter-spacing:0.04em;}
+
+/* Optional expanded dossier sections and cinematic. */
+.dossier-extra .dossier-section-title { margin-top: 0; font-weight: inherit; }
+.dossier-extra .dossier-bio p { margin: 0 0 .85em; }
+.dossier-extra .dossier-bio p:last-child { margin-bottom: 0; }
+.dossier-cinematic { margin: 0; }
+.dossier-cinematic img { display: block; width: min(100%, 560px); height: auto; margin: 0 auto; border-radius: 4px; }
+.dossier-cinematic figcaption { margin-top: .7em; text-align: center; font-size: .85em; opacity: .8; }

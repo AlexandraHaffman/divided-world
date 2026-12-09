@@ -364,6 +364,33 @@ async function loadCharacters() {
   }
 }
 
+function escapeDossierText(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
+}
+
+function dossierExtrasHTML(c) {
+  const sections = Array.isArray(c.dossier_sections) ? c.dossier_sections : [];
+  const copy = sections
+    .filter(section => section?.title && Array.isArray(section.paragraphs))
+    .map(section => `<div class="dossier-divider"></div>
+      <section class="dossier-section dossier-extra">
+        <h2 class="dossier-section-title">${escapeDossierText(section.title)}</h2>
+        <div class="dossier-bio">${section.paragraphs.map(p => `<p>${escapeDossierText(p)}</p>`).join("")}</div>
+      </section>`).join("");
+  const film = typeof c.cinematic_web === "string" &&
+    /^\.\.\/data\/images\/characters\/[a-z0-9-]+\.webp$/i.test(c.cinematic_web)
+    ? `<div class="dossier-divider"></div>
+      <section class="dossier-section dossier-extra">
+        <h2 class="dossier-section-title">Синематик</h2>
+        <figure class="dossier-cinematic">
+          <img src="${c.cinematic_web}" alt="${escapeDossierText(c.cinematic_caption || c.name)}" loading="lazy" decoding="async">
+          ${c.cinematic_caption ? `<figcaption>${escapeDossierText(c.cinematic_caption)}</figcaption>` : ""}
+        </figure>
+      </section>` : "";
+  return copy + film;
+}
+
 function openDossier(idx) {
   const c = allChars[idx];
   const col = getFactionColor(c);
@@ -457,6 +484,7 @@ function openDossier(idx) {
       ${c.card_quote ? `<div class="dossier-divider"></div><div class="dossier-section"><div class="dossier-quote">«${c.card_quote}»</div></div>` : ''}
       ${c.biography ? `<div class="dossier-divider"></div><div class="dossier-section"><div class="dossier-section-title">Биография</div><div class="dossier-bio">${c.biography.replace(/\n/g,"<br>")}</div></div>` : ''}
       ${c.current_status ? `<div class="dossier-divider"></div><div class="dossier-section"><div class="dossier-section-title">Текущий статус</div><div class="dossier-bio">${c.current_status.replace(/\n/g,"<br>")}${c._slug === 'нимфея-эленис' ? '<a class="archive-gate" href="mythical/elenis/elenis.html" aria-label="Архив" title="">⚗</a>' : ''}</div></div>` : ''}
+      ${dossierExtrasHTML(c)}
       ${c.abilities?.length ? `<div class="dossier-divider"></div><div class="dossier-section"><div class="dossier-section-title">Способности</div><div class="abilities">${c.abilities.map(a=>`<div class="chip">${a}</div>`).join("")}</div></div>` : ''}
       <div class="dossier-bottom"></div>
     </div>`;
