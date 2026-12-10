@@ -1,0 +1,40 @@
+name: Character catalog
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'data/characters/**'
+      - 'scripts/build-character-catalog.mjs'
+      - '.github/workflows/character-catalog.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: character-catalog
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Generate and publish catalog
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            rm -rf data/catalog
+            node scripts/build-character-catalog.mjs
+            git add data/catalog
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "chore: regenerate character catalog"
+            if git push origin HEAD:main; then exit 0; fi
+          done
+          exit 1
