@@ -393,6 +393,9 @@ function dossierExtrasHTML(c) {
 
 // Additional cinematic portraits; the original dossier portrait remains first.
 const DOSSIER_PORTRAIT_EXTRAS = {
+  "валентина-блажек": ["valentina-cinematic.webp"],
+  "ульяна-спасская": ["ulyana-cinematic.webp"],
+  "лилия-спасская": ["lilia-cinematic.webp"],
   "ольга-гончарова": ["olga-factory-cinematic.webp"],
   "нимфея-эленис": ["nymphea-board-cinematic.webp", "nymphea-perfume-cinematic.webp"],
   "курт-вистнер": ["kurt-arvenna-cinematic.webp"],
@@ -438,14 +441,13 @@ function openDossier(idx) {
       <div class="dossier-faction-bar" ${factionBarStyle}></div>
       <button class="dossier-close" onclick="closeDossier()">← АРХИВ</button>
       ${mythicalSlug ? `<a class="legendary-link" href="mythical/${mythicalSlug}.html">▸ МИФИЧЕСКОЕ ДОСЬЕ</a>` : legendarySlug ? `<a class="legendary-link" href="legendary/${legendarySlug}.html">▸ ЛЕГЕНДАРНОЕ ДОСЬЕ</a>` : ''}
-      <div class="dossier-art-bg">
+      <div class="dossier-art-bg" ${portraitUrls.length > 1 ? 'role="button" tabindex="0" aria-label="Сменить портрет"' : ''}>
         ${artUrl
           ? `<img src="${artUrl}" alt="${c.name}">`
           : `<div class="art-placeholder"><span class="art-placeholder-text" style="--dr:${col.rgb}">[ PORTRAIT CLASSIFIED ]</span></div>`
         }
       </div>
       <div class="dossier-art-gradient"></div>
-      ${portraitUrls.length > 1 ? `<button type="button" class="dossier-portrait-next" aria-label="Следующий портрет" title="Следующий портрет"><span>КАДР</span> <span class="dossier-portrait-count">1 / ${portraitUrls.length}</span> <span aria-hidden="true">↗</span></button>` : ''}
       ${isDead ? `
       <div class="dossier-terminated-stamp">
         <div class="stamp-inner">
@@ -505,19 +507,35 @@ function openDossier(idx) {
       <div class="dossier-bottom"></div>
     </div>`;
 
-  const portraitButton = document.querySelector("#dossier-inner .dossier-portrait-next");
-  if (portraitButton) {
+  if (portraitUrls.length > 1) {
     let portraitIndex = 0;
-    const picture = document.querySelector("#dossier-inner .dossier-art-bg img");
-    const counter = portraitButton.querySelector(".dossier-portrait-count");
+    let switching = false;
+    const art = document.querySelector("#dossier-inner .dossier-art");
+    const surface = art.querySelector(".dossier-art-bg");
+    const picture = surface.querySelector("img");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     portraitUrls.slice(1).forEach(url => { const preload = new Image(); preload.src = url; });
-    portraitButton.addEventListener("click", () => {
+    const nextPortrait = () => {
+      if (switching) return;
+      switching = true;
       portraitIndex = (portraitIndex + 1) % portraitUrls.length;
-      picture.src = portraitUrls[portraitIndex];
-      counter.textContent = `${portraitIndex + 1} / ${portraitUrls.length}`;
-      picture.classList.remove("dossier-portrait-glitch");
-      void picture.offsetWidth;
-      picture.classList.add("dossier-portrait-glitch");
+      const swap = () => {
+        picture.src = portraitUrls[portraitIndex];
+        picture.classList.remove("dossier-portrait-out");
+        if (reduceMotion.matches) { switching = false; return; }
+        picture.classList.add("dossier-portrait-in");
+        setTimeout(() => { picture.classList.remove("dossier-portrait-in"); switching = false; }, 400);
+      };
+      if (reduceMotion.matches) { swap(); return; }
+      picture.classList.add("dossier-portrait-out");
+      setTimeout(swap, 450);
+    };
+    art.addEventListener("click", event => {
+      if (event.target.closest("a, button, input, select, textarea")) return;
+      nextPortrait();
+    });
+    surface.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") { event.preventDefault(); nextPortrait(); }
     });
   }
 

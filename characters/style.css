@@ -541,9 +541,9 @@ body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(r
 .dossier-cinematic img { display: block; width: min(100%, 560px); height: auto; margin: 0 auto; border-radius: 4px; }
 .dossier-cinematic figcaption { margin-top: .7em; text-align: center; font-size: .85em; opacity: .8; }
 
-/* Cinematic portrait selector */
-.dossier-portrait-next{position:absolute;z-index:12;top:76px;right:18px;border:1px solid rgba(var(--dr),.7);background:rgba(5,8,15,.75);color:#fff;padding:10px 12px;font-family:inherit;font-weight:600;font-size:10px;line-height:1.2;letter-spacing:.12em;cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;}
-.dossier-portrait-next:focus-visible{outline:2px solid white;outline-offset:3px;}
-.dossier-portrait-glitch{animation:dossier-portrait-glitch .36s steps(2,end);}
-@keyframes dossier-portrait-glitch{0%{opacity:.55;transform:translateX(-4px);filter:contrast(1.4) hue-rotate(25deg)}35%{transform:translateX(4px);filter:contrast(1.25) hue-rotate(-20deg)}70%{transform:translateX(-2px);opacity:.85}100%{transform:none;filter:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){.dossier-portrait-glitch{animation:none}}
+/* Portraits use the same glitch transition as the gallery. */
+.dossier-art-bg[role="button"]{cursor:pointer;}
+.dossier-art-bg[role="button"]:focus-visible{outline:2px solid white;outline-offset:-4px;}
+.dossier-art-bg img.dossier-portrait-out{animation:cGlitchOut .45s forwards;}
+.dossier-art-bg img.dossier-portrait-in{animation:cGlitchIn .4s forwards;}
+@media (prefers-reduced-motion:reduce){.dossier-art-bg img.dossier-portrait-out,.dossier-art-bg img.dossier-portrait-in{animation:none}}
