@@ -396,7 +396,9 @@ const DOSSIER_PORTRAIT_EXTRAS = {
   "маркус-кросс": ["marcus-fire-cinematic.webp", "marcus-family-cinematic.webp"],
   "маро": ["maro-station-cinematic.webp", "maro-bianca-cinematic.webp"],
   "артур-остерман": ["arthur-sons-cinematic.webp", "arthur-natalie-cinematic.webp"],
-  "эмиль-грант": ["emil-mirror-cinematic.webp"]
+  "эмиль-грант": ["emil-mirror-cinematic.webp", "emil-ameli-cinematic.webp"],
+  "элиас-дорн": ["dorn-meeting-cinematic.webp"],
+  "дариан-сорель": ["darian-candles-cinematic.webp", "darian-son-cinematic.webp"]
 };
 
 function openDossier(idx) {
