@@ -980,10 +980,10 @@
   "appear": "Двадцать лет, и внешность ангела: юное лицо, идеальная кожа, точёная талия и длинные распущенные волосы; в белых летящих одеждах она — воплощение невинной красоты. Держит осанку безупречно ровно, ступает босиком, и только скучающий, пустоватый взгляд выдаёт, что этот ангельский облик собирают ей несколько часов и живёт он ровно до конца выхода.",
   "soul": "За безупречным личиком — ленивая, порочная и мелочно жестокая владычица полутора миллионов человек. Ей всё равно: людей она обращает в соляные статуи вдоль дорог по настроению и не понимает вопроса «зачем». Красивейшая пустота конкурса — и оттого самая жуткая.",
   "img": {
-   "reference": "data/images/characters/DEE788D3-08D7-458B-8ED4-3EF8226FA3E3.jpeg",
-   "cinematic": "data/images/characters/A8052DEC-8DF5-4E58-B1F7-3B237373901A.jpeg",
-   "system_1x1": "data/images/characters/asha-nair-portrait-web.jpg",
-   "system_1x1_expected": "data/images/characters/asha-nair-portrait-web.jpg",
+   "reference": "data/images/characters/asha-nair-swing-20261207.webp",
+   "cinematic": "data/images/characters/asha-nair-cinematic-20261207.webp",
+   "system_1x1": "data/images/characters/asha-nair-system-20261207.webp",
+   "system_1x1_expected": "data/images/characters/asha-nair-system-20261207.webp",
    "final_look": null
   },
   "placement": 10,

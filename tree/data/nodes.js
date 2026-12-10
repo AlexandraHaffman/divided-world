@@ -229,7 +229,7 @@ window.META_TREE = {
     "Точечное заточение в соляной столп",
     "Контактное распространение кристаллизации"
    ],
-   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/DEE788D3-08D7-458B-8ED4-3EF8226FA3E3.jpeg",
+   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/asha-nair-swing-20261207.webp",
    "aliases": [
     "Хозяйка Патны"
    ]
