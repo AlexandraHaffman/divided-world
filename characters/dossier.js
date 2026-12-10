@@ -393,6 +393,7 @@ function dossierExtrasHTML(c) {
 
 // Additional cinematic portraits; the original dossier portrait remains first.
 const DOSSIER_PORTRAIT_EXTRAS = {
+  "амели-бертран": ["ameli-decay-cinematic.webp"],
   "маркус-кросс": ["marcus-fire-cinematic.webp", "marcus-family-cinematic.webp"],
   "маро": ["maro-station-cinematic.webp", "maro-bianca-cinematic.webp"],
   "артур-остерман": ["arthur-sons-cinematic.webp", "arthur-natalie-cinematic.webp"],
