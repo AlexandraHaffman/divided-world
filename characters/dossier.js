@@ -391,6 +391,14 @@ function dossierExtrasHTML(c) {
   return copy + film;
 }
 
+// Additional cinematic portraits; the original dossier portrait remains first.
+const DOSSIER_PORTRAIT_EXTRAS = {
+  "маркус-кросс": ["marcus-fire-cinematic.webp", "marcus-family-cinematic.webp"],
+  "маро": ["maro-station-cinematic.webp", "maro-bianca-cinematic.webp"],
+  "артур-остерман": ["arthur-sons-cinematic.webp", "arthur-natalie-cinematic.webp"],
+  "эмиль-грант": ["emil-mirror-cinematic.webp"]
+};
+
 function openDossier(idx) {
   const c = allChars[idx];
   const col = getFactionColor(c);
@@ -399,6 +407,7 @@ function openDossier(idx) {
   const sc = STATUS_COLORS[c.status] || STATUS_COLORS["Неизвестно"];
   const scRgb = sc === "#5dd98a" ? "93,217,138" : sc === "#f87171" ? "248,113,113" : "100,116,139";
   const artUrl = c.avatar_web_full || c.avatar_web || "";
+  const portraitUrls = artUrl ? [artUrl, ...(DOSSIER_PORTRAIT_EXTRAS[c._slug] || []).map(file => `../data/images/characters/${file}`)] : [];
   const mythicalSlug = tier === "mythical" ? MYTHICAL_DOSSIER_SLUGS[c.name] : null;
   const legendarySlug = !mythicalSlug && isLegendaryThreat(c) ? LEGENDARY_DOSSIER_SLUGS[c.name] : null;
   const stats = c.stats || {};
@@ -430,6 +439,7 @@ function openDossier(idx) {
         }
       </div>
       <div class="dossier-art-gradient"></div>
+      ${portraitUrls.length > 1 ? `<button type="button" class="dossier-portrait-next" aria-label="Следующий портрет" title="Следующий портрет"><span>КАДР</span> <span class="dossier-portrait-count">1 / ${portraitUrls.length}</span> <span aria-hidden="true">↗</span></button>` : ''}
       ${isDead ? `
       <div class="dossier-terminated-stamp">
         <div class="stamp-inner">
@@ -488,6 +498,22 @@ function openDossier(idx) {
       ${c.abilities?.length ? `<div class="dossier-divider"></div><div class="dossier-section"><div class="dossier-section-title">Способности</div><div class="abilities">${c.abilities.map(a=>`<div class="chip">${a}</div>`).join("")}</div></div>` : ''}
       <div class="dossier-bottom"></div>
     </div>`;
+
+  const portraitButton = document.querySelector("#dossier-inner .dossier-portrait-next");
+  if (portraitButton) {
+    let portraitIndex = 0;
+    const picture = document.querySelector("#dossier-inner .dossier-art-bg img");
+    const counter = portraitButton.querySelector(".dossier-portrait-count");
+    portraitUrls.slice(1).forEach(url => { const preload = new Image(); preload.src = url; });
+    portraitButton.addEventListener("click", () => {
+      portraitIndex = (portraitIndex + 1) % portraitUrls.length;
+      picture.src = portraitUrls[portraitIndex];
+      counter.textContent = `${portraitIndex + 1} / ${portraitUrls.length}`;
+      picture.classList.remove("dossier-portrait-glitch");
+      void picture.offsetWidth;
+      picture.classList.add("dossier-portrait-glitch");
+    });
+  }
 
   document.querySelector("#dossier-inner .dossier-share").addEventListener("click", () => shareDossier(c));
 
