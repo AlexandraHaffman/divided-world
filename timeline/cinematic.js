@@ -970,6 +970,39 @@ const approved=[
         "img": "../data/images/characters/ryan-jansens-portrait-web.jpg"
       }
     ]
+  },
+  {
+    "id": "DW-0059",
+    "date": "2023-08-22",
+    "f": "america",
+    "cat": "politics",
+    "secondary": "war",
+    "rank": 5,
+    "title": "Гибель Деймона Мура",
+    "desc": "На заключительном этапе Американского кризиса группа наёмников, среди которых находятся Маро, Сергей Курчатов и Андрей Журавлёв, захватывает Белый дом. В результате нападения и сопровождающих его мета-аномалий Деймон Мур и его администрация погибают.\n\nГибель президента обезглавливает центральную власть Единой Америки. В условиях государственного кризиса ответственность за восстановление порядка принимает на себя командующий Национальной гвардией Адриан Гилберт.",
+    "place": "Вашингтон, Единая Америка",
+    "participants": [
+      {
+        "name": "Деймон Мур",
+        "href": "../characters/#%D0%B4%D0%B5%D0%B9%D0%BC%D0%BE%D0%BD-%D0%BC%D1%83%D1%80",
+        "img": "../data/images/characters/damon-moore-portrait-web.jpg"
+      },
+      {
+        "name": "Маро",
+        "href": "../characters/#%D0%BC%D0%B0%D1%80%D0%BE",
+        "img": "../data/images/characters/maro-portrait-web.jpg"
+      },
+      {
+        "name": "Сергей Курчатов",
+        "href": "../characters/#%D1%81%D0%B5%D1%80%D0%B3%D0%B5%D0%B9-%D0%BA%D1%83%D1%80%D1%87%D0%B0%D1%82%D0%BE%D0%B2",
+        "img": "../data/images/characters/sergey-kurchatov-portrait-web.jpg"
+      },
+      {
+        "name": "Андрей Журавлёв",
+        "href": "../characters/#%D0%B0%D0%BD%D0%B4%D1%80%D0%B5%D0%B9-%D0%B6%D1%83%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%B2",
+        "img": "../data/images/characters/andrey-zhuravlev-portrait-web.jpg"
+      }
+    ]
   }
 ];
 const keys=Object.keys(categories),demo=[];
