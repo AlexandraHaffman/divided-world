@@ -671,6 +671,34 @@ const approved=[
     ]
   },
   {
+    "id": "DW-0056",
+    "date": "2019-06-22",
+    "f": "tenebrion",
+    "cat": "bio",
+    "secondary": "relations",
+    "rank": 4,
+    "title": "Знакомство Натали с Эриком и Джоном",
+    "desc": "Вскоре после ухода из «Крыла нового дня» Натали Рут случайно знакомится с уличным преступником Эриком Сэндом и бывшим полицейским Джоном Гарстоном.\n\nМежду Натали и Эриком возникает взаимная симпатия, способствующая их дальнейшему сближению. Оба мужчины впоследствии становятся соратниками Натали в Американском кризисе и сыграют ключевую роль в её спасении после поражения в 2023 году.",
+    "place": "Единая Америка",
+    "participants": [
+      {
+        "name": "Натали Рут",
+        "href": "../characters/#%D1%82%D0%B5%D0%BD%D0%B5%D0%B1%D1%80%D0%B8%D0%B0",
+        "img": "../data/images/characters/tenebria-portrait-web.jpg"
+      },
+      {
+        "name": "Эрик Сэнд",
+        "href": "../characters/#%D1%8D%D1%80%D0%B8%D0%BA-%D1%81%D1%8D%D0%BD%D0%B4",
+        "img": "../data/images/characters/eric-sand-portrait-web.jpg"
+      },
+      {
+        "name": "Джон Гарстон",
+        "href": "../characters/#%D0%B4%D0%B6%D0%BE%D0%BD-%D0%B3%D0%B0%D1%80%D1%81%D1%82%D0%BE%D0%BD",
+        "img": "../data/images/characters/john-garston-portrait-web.jpg"
+      }
+    ]
+  },
+  {
     "id": "reunion-ruth",
     "date": "2019-07-21",
     "f": "tenebrion",
