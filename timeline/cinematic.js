@@ -1,10 +1,664 @@
 'use strict';
 const $=id=>document.getElementById(id);
-const abbreviations={tenebrion:'ТН',america:'ЕА',arcadia:'АР',forge:'FG',rakshasy:'РК',ekvatornaya:'ЭС',jamahiriya:'ДН',shumery:'МР',quiet_harbor:'ТГ',australia:'АП',whitezone:'БЗ',abyss:'ОБ',nusantara:'НУ'};
-const order=Object.keys(abbreviations),F=order.map(k=>{const f=(window.FACTIONS_INFO||[]).find(x=>x.key===k);return {key:k,name:f?f.name:k,c:f?f.col:'#91a4b8',short:abbreviations[k]}});
+const abbreviations={tenebrion:'ТН',america:'ЕА',arcadia:'АР',forge:'FG',rakshasy:'РК',ekvatornaya:'ЭС',jamahiriya:'ДН',shumery:'МР',quiet_harbor:'ТГ',australia:'АП',whitezone:'БЗ',abyss:'ОБ',nusantara:'НУ',independent:'НЗ'};
+const order=Object.keys(abbreviations),F=order.map(k=>{const f=(window.FACTIONS_INFO||[]).find(x=>x.key===k);return {key:k,name:f?f.name:(k==='independent'?'Независимые':k),c:f?f.col:'#91a4b8',short:abbreviations[k]}});
 const categories={politics:['Политика','M2 9L12 3l10 6M4 10h16M6 10v8M10 10v8M14 10v8M18 10v8M3 21h18'],war:['Военные события','M4 3l6 2 10 10-4 4L6 9zM3 21l7-7M20 3l-6 2-3 3M17 14l4 4M3 17l4 4'],meta:['Мета-феномены','M13 2L4 14h7l-1 8 10-13h-7z'],religion:['Религия','M12 5C8 2 4 3 2 4v15c4-2 7-1 10 1 3-2 6-3 10-1V4c-2-1-6-2-10 1zM12 5v15'],relations:['Отношения','M12 21S2 14 2 8a5 5 0 0110-1 5 5 0 0110 1c0 6-10 13-10 13z'],bio:['Биография','M12 3a4 4 0 100 8 4 4 0 000-8M4 22v-3a8 7 0 0116 0v3'],science:['Наука и технологии','M9 2h6M10 2v7L4 20q0 2 2 2h12q2 0 2-2L14 9V2M7 15h10'],economy:['Экономика','M3 6a9 3 0 1018 0 9 3 0 10-18 0M3 6v6a9 3 0 0018 0V6M3 12v6a9 3 0 0018 0v-6'],society:['Общество','M8 3a4 4 0 100 8 4 4 0 000-8M2 21v-3a6 6 0 0112 0v3M16 4a3 3 0 010 6M17 14q5 0 5 7'],culture:['Культура','M3 4l8 2-1 10q-4 5-7 0zM13 5l8-2v13q-4 5-8 0z'],disaster:['Катастрофы','M12 3L2 21h20zM12 9v5M12 17v1'],infra:['Инфраструктура','M3 22V7h8v15M11 22V2h10v20M6 10h2M6 14h2M14 6h4M14 10h4M14 14h4M14 18h4'],crime:['Преступления','M3 10a9 8 0 1118 0c0 4-2 5-4 6v5H7v-5c-2-1-4-2-4-6zM7 10h2M15 10h2M10 17v4M14 17v4'],other:['Прочее','M12 2a10 10 0 100 20 10 10 0 000-20M12 11v2']};
 const svg=p=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+p+'"/></svg>';
-const approved=[{id:'birth',date:'1999-12-12',f:'tenebrion',cat:'meta',secondary:'bio',rank:5,title:'Рождение Натали Рут',desc:'Вызванный её рождением глобальный мета-всплеск положил начало появлению мета-людей по всему миру.',place:'Бакспорт, штат Мэн, США',person:{name:'Натали Рут',img:'../data/images/characters/tenebria-portrait-web.jpg',href:'../characters/#'+encodeURIComponent('тенебриа')}}];
+const approved=[
+  {
+    "id": "DW-0032",
+    "date": "1975-02-12",
+    "f": "arcadia",
+    "cat": "bio",
+    "rank": 2,
+    "title": "Рождение Элиаса Дорна",
+    "desc": "Элиас появляется на свет в неблагополучной рабочей семье, живущей в бедном портовом квартале Гамбурга. Семья не обладает ни средствами, ни влиятельными связями.",
+    "place": "Гамбург, ФРГ",
+    "participants": [
+      {
+        "name": "Элиас Дорн",
+        "href": "../characters/#%D1%8D%D0%BB%D0%B8%D0%B0%D1%81-%D0%B4%D0%BE%D1%80%D0%BD",
+        "img": "../data/images/characters/elias-dorn-portrait-web.jpg"
+      }
+    ]
+  },
+  {
+    "id": "DW-0008",
+    "date": "1978-07-04",
+    "f": "america",
+    "cat": "bio",
+    "rank": 2,
+    "title": "Рождение Деймона Мура",
+    "desc": "Единственный ребёнок в состоятельной семье предпринимателей, чьи интересы сосредоточены в промышленности и финансах. Семейное состояние позволяет Деймону получить престижное образование.",
+    "place": "Бостон, штат Массачусетс, США",
+    "participants": [
+      {
+        "name": "Деймон Мур",
+        "href": "../characters/#%D0%B4%D0%B5%D0%B9%D0%BC%D0%BE%D0%BD-%D0%BC%D1%83%D1%80",
+        "img": "../data/images/characters/damon-moore-portrait-web.jpg"
+      }
+    ]
+  },
+  {
+    "id": "DW-0031",
+    "date": "1987-11-13",
+    "f": "arcadia",
+    "cat": "bio",
+    "rank": 2,
+    "title": "Рождение Курта Вистнера",
+    "desc": "Курт рождается в семье учёных, где интеллектуальные достижения и образование ценятся выше эмоциональной близости.",
+    "place": "Мюнхен, ФРГ",
+    "participants": [
+      {
+        "name": "Курт Вистнер",
+        "href": "../characters/#%D0%BA%D1%83%D1%80%D1%82-%D0%B2%D0%B8%D1%81%D1%82%D0%BD%D0%B5%D1%80",
+        "img": "../data/images/characters/kurt-wistner-portrait-web.jpg"
+      }
+    ]
+  },
+  {
+    "id": "DW-0052",
+    "date": "1990-01-15",
+    "f": "tenebrion",
+    "cat": "bio",
+    "rank": 2,
+    "title": "Рождение Артура Остермана",
+    "desc": "Артур рождается в благополучной семье среднего достатка, в которой большое значение придают уважению к закону и порядку.",
+    "place": "Вена, Австрия",
+    "participants": [
+      {
+        "name": "Артур Остерман",
+        "href": "../characters/#%D0%B0%D1%80%D1%82%D1%83%D1%80-%D0%BE%D1%81%D1%82%D0%B5%D1%80%D0%BC%D0%B0%D0%BD",
+        "img": "../data/images/characters/arthur-osterman-portrait-web.jpg"
+      }
+    ]
+  },
+  {
+    "id": "birth-julian",
+    "date": "1990-01-22",
+    "f": "arcadia",
+    "cat": "bio",
+    "rank": 2,
+    "title": "Рождение Юлиана Грея",
+    "desc": "Юлиан растёт в благополучной семье инженера и получает хорошее воспитание. Выбор военной службы становится его собственным решением.",
+    "place": "Портсмут, графство Хэмпшир, Великобритания",
+    "participants": [
+      {
+        "name": "Юлиан Грей",
+        "href": "../characters/#%D1%8E%D0%BB%D0%B8%D0%B0%D0%BD-%D0%B3%D1%80%D0%B5%D0%B9",
+        "img": "../data/images/characters/julian-grey-portrait-web.jpg"
+      }
+    ]
+  },
+  {
+    "id": "birth-adrian",
+    "date": "1993-07-04",
+    "f": "america",
+    "cat": "bio",
+    "rank": 2,
+    "title": "Рождение Адриана Гилберта",
+    "desc": "Адриан рождается в семье среднего достатка, принадлежащей к военной династии.",
+    "place": "Аннаполис, штат Мэриленд, США",
+    "participants": [
+      {
+        "name": "Адриан Гилберт",
+        "href": "../characters/#%D0%B0%D0%B4%D1%80%D0%B8%D0%B0%D0%BD-%D0%B3%D0%B8%D0%BB%D0%B1%D0%B5%D1%80%D1%82",
+        "img": "../data/images/characters/adrian-gilbert-portrait-web.jpg"
+      }
+    ]
+  },
+  {
+    "id": "DW-0033",
+    "date": "1994-02-09",
+    "f": "independent",
+    "cat": "bio",
+    "rank": 2,
+    "title": "Рождение Вильгельма Риверса",
+    "desc": "Вильгельм рождается в благополучной семье школьных учителей. В его воспитании важное место занимают самостоятельность мышления, чувство справедливости и уважение к человеческому достоинству.",
+    "place": "Вена, Австрия",
+    "participants": [
+      {
+        "name": "Вильгельм Риверс",
+        "href": "../characters/#%D0%B2%D0%B8%D0%BB%D1%8C%D0%B3%D0%B5%D0%BB%D1%8C%D0%BC-%D1%80%D0%B8%D0%B2%D0%B5%D1%80%D1%81",
+        "img": "../data/images/characters/vilgelm-rivers-portrait-web.jpg"
+      }
+    ]
+  },
+  {
+    "id": "DW-0043",
+    "date": "1994-03-01",
+    "f": "rakshasy",
+    "cat": "bio",
+    "rank": 2,
+    "title": "Рождение Дариана Сореля",
+    "desc": "Единственный сын состоятельной французской семьи растёт в достатке, окружённый вниманием родителей, которые потакают его желаниям.",
+    "place": "Марсель, Франция",
+    "participants": [
+      {
+        "name": "Дариан Сорель",
+        "href": "../characters/#%D0%B4%D0%B0%D1%80%D0%B8%D0%B0%D0%BD-%D1%81%D0%BE%D1%80%D0%B5%D0%BB%D1%8C",
+        "img": "../data/images/characters/darian-sorel-portrait-web.jpg"
+      }
+    ]
+  },
+  {
+    "id": "DW-0015",
+    "date": "1994-11-13",
+    "f": "whitezone",
+    "cat": "bio",
+    "rank": 2,
+    "title": "Рождение Златана Стефанова",
+    "desc": "Златан Стефанов, известный под именем Маро, рождается в семье болгарских эмигрантов. Семья живёт скромно, но стабильно.",
+    "place": "Чикаго, штат Иллинойс, США",
+    "participants": [
+      {
+        "name": "Маро",
+        "href": "../characters/#%D0%BC%D0%B0%D1%80%D0%BE",
+        "img": "../data/images/characters/maro-portrait-web.jpg"
+      }
+    ]
+  },
+  {
+    "id": "DW-0044",
+    "date": "1998-10-13",
+    "f": "rakshasy",
+    "cat": "bio",
+    "rank": 2,
+    "title": "Рождение Амели Бертран",
+    "desc": "Девочка рождается в бедной крестьянской семье. Её настоящее имя неизвестно; Амели Бертран — французский псевдоним.",
+    "place": "Бэкани, жудец Васлуй, Румыния",
+    "participants": [
+      {
+        "name": "Амели Бертран",
+        "href": "../characters/#%D0%B0%D0%BC%D0%B5%D0%BB%D0%B8-%D0%B1%D0%B5%D1%80%D1%82%D1%80%D0%B0%D0%BD",
+        "img": "../data/images/characters/amelie-bertrand-portrait-web.jpg"
+      }
+    ]
+  },
+  {
+    "id": "DW-0001",
+    "date": "1999-12-12",
+    "f": "tenebrion",
+    "cat": "meta",
+    "rank": 5,
+    "title": "Рождение Натали Рут",
+    "desc": "Рождение Натали сопровождается глобальным мета-всплеском. Само явление остаётся незамеченным современниками.",
+    "place": "Бакспорт, штат Мэн, США",
+    "secondary": "bio",
+    "participants": [
+      {
+        "name": "Натали Рут",
+        "href": "../characters/#%D1%82%D0%B5%D0%BD%D0%B5%D0%B1%D1%80%D0%B8%D0%B0",
+        "img": "../data/images/characters/tenebria-portrait-web.jpg"
+      }
+    ]
+  },
+  {
+    "id": "DW-0007",
+    "date": "2001-08-08",
+    "f": "america",
+    "cat": "bio",
+    "rank": 2,
+    "title": "Рождение Нимфеи Эленис",
+    "desc": "Нимфея рождается в скромной греческой семье. Родители любят дочь, хотя не располагают значительными средствами или влиянием.",
+    "place": "Салоники, Греция",
+    "participants": [
+      {
+        "name": "Нимфея Эленис",
+        "href": "../characters/#%D0%BD%D0%B8%D0%BC%D1%84%D0%B5%D1%8F-%D1%8D%D0%BB%D0%B5%D0%BD%D0%B8%D1%81",
+        "img": "../data/images/characters/nymphea-elenis-portrait-web.jpg"
+      }
+    ]
+  },
+  {
+    "id": "DW-0045",
+    "date": "2002-12-25",
+    "f": "rakshasy",
+    "cat": "bio",
+    "rank": 2,
+    "title": "Рождение Валентины Блажек",
+    "desc": "Валентина рождается в семье служащих среднего достатка. Её детство до проявления мета-способностей проходит без особых потрясений.",
+    "place": "Прага, Чехия",
+    "participants": [
+      {
+        "name": "Валентина Блажек",
+        "href": "../characters/#%D0%B2%D0%B0%D0%BB%D0%B5%D0%BD%D1%82%D0%B8%D0%BD%D0%B0-%D0%B1%D0%BB%D0%B0%D0%B6%D0%B5%D0%BA",
+        "img": "../data/images/characters/valentina-blazhek-portrait-web.jpg"
+      }
+    ]
+  },
+  {
+    "id": "birth-twins",
+    "date": "2004-06-12",
+    "f": "independent",
+    "cat": "bio",
+    "rank": 2,
+    "title": "Рождение сестёр Спасских",
+    "desc": "Лилия и Ульяна рождаются в обеспеченной московской семье. Их отец занимается предпринимательством, мать работает архитектором. Первые проявления мета-способностей обеих сестёр наблюдаются уже в раннем детстве.",
+    "place": "Москва, Россия",
+    "participants": [
+      {
+        "name": "Лилия Спасская",
+        "href": "../characters/#%D0%BB%D0%B8%D0%BB%D0%B8%D1%8F-%D1%81%D0%BF%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D1%8F",
+        "img": "../data/images/characters/liliya-spasskaya-portrait-web.jpg"
+      },
+      {
+        "name": "Ульяна Спасская",
+        "href": "../characters/#%D1%83%D0%BB%D1%8C%D1%8F%D0%BD%D0%B0-%D1%81%D0%BF%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D1%8F",
+        "img": "../data/images/characters/ulyana-spasskaya-portrait-web.jpg"
+      }
+    ]
+  },
+  {
+    "id": "DW-0010",
+    "date": "2007-06-01",
+    "f": "america",
+    "cat": "politics",
+    "rank": 4,
+    "title": "Создание «Крыла нового дня»",
+    "desc": "Узнав о существовании мета-людей через деловые связи семьи, Деймон Мур создаёт закрытую организацию в семейном поместье. Её деятельность сосредоточена на поиске, изучении и подготовке юных мета-людей. Проект финансируется семейным капиталом и сохраняется в тайне.",
+    "place": "Ленокс, штат Массачусетс, США",
+    "secondary": "meta",
+    "participants": [
+      {
+        "name": "Деймон Мур",
+        "href": "../characters/#%D0%B4%D0%B5%D0%B9%D0%BC%D0%BE%D0%BD-%D0%BC%D1%83%D1%80",
+        "img": "../data/images/characters/damon-moore-portrait-web.jpg"
+      }
+    ]
+  },
+  {
+    "id": "DW-0026",
+    "date": "2009-09-01",
+    "f": "america",
+    "cat": "bio",
+    "rank": 3,
+    "title": "Вступление Нимфеи в «Крыло нового дня»",
+    "desc": "Родители восьмилетней Нимфеи добровольно отправляют дочь в организацию Деймона Мура. Девочка уже начинает использовать способность воспринимать эмоции окружающих, чтобы влиять на отношения со сверстниками и наставниками.",
+    "place": "Ленокс, штат Массачусетс, США",
+    "participants": [
+      {
+        "name": "Нимфея Эленис",
+        "href": "../characters/#%D0%BD%D0%B8%D0%BC%D1%84%D0%B5%D1%8F-%D1%8D%D0%BB%D0%B5%D0%BD%D0%B8%D1%81",
+        "img": "../data/images/characters/nymphea-elenis-portrait-web.jpg"
+      }
+    ]
+  },
+  {
+    "id": "DW-0034",
+    "date": "2009-09-17",
+    "f": "arcadia",
+    "cat": "science",
+    "rank": 4,
+    "title": "Начало исследований физических аномалий Вистнером",
+    "desc": "Курт Вистнер приступает к систематическому исследованию неизвестных физических аномалий. На этом этапе природа наблюдаемых явлений ещё не установлена и их связь с мета-людьми остаётся невыясненной.",
+    "place": "Мюнхен, Германия",
+    "secondary": "meta",
+    "participants": [
+      {
+        "name": "Курт Вистнер",
+        "href": "../characters/#%D0%BA%D1%83%D1%80%D1%82-%D0%B2%D0%B8%D1%81%D1%82%D0%BD%D0%B5%D1%80",
+        "img": "../data/images/characters/kurt-wistner-portrait-web.jpg"
+      }
+    ]
+  },
+  {
+    "id": "DW-0037",
+    "date": "2012-11-19",
+    "f": "arcadia",
+    "cat": "science",
+    "rank": 4,
+    "title": "Начало сотрудничества Вистнера и Дорна",
+    "desc": "Получив от информаторов сведения о существовании людей со сверхъестественными способностями, Элиас Дорн выходит на Курта Вистнера и предлагает финансирование его исследований. Дорном движут соображения безопасности, сохранения порядка и возможность получить преимущество благодаря результатам работы учёного.",
+    "place": "Мюнхен, Германия",
+    "secondary": "politics",
+    "participants": [
+      {
+        "name": "Курт Вистнер",
+        "href": "../characters/#%D0%BA%D1%83%D1%80%D1%82-%D0%B2%D0%B8%D1%81%D1%82%D0%BD%D0%B5%D1%80",
+        "img": "../data/images/characters/kurt-wistner-portrait-web.jpg"
+      },
+      {
+        "name": "Элиас Дорн",
+        "href": "../characters/#%D1%8D%D0%BB%D0%B8%D0%B0%D1%81-%D0%B4%D0%BE%D1%80%D0%BD",
+        "img": "../data/images/characters/elias-dorn-portrait-web.jpg"
+      }
+    ]
+  },
+  {
+    "id": "DW-0038",
+    "date": "2013-06-03",
+    "f": "arcadia",
+    "cat": "science",
+    "rank": 4,
+    "title": "Открытие исследовательского комплекса Вистнера",
+    "desc": "При финансовой поддержке Элиаса Дорна Курт Вистнер открывает частный исследовательский комплекс, действующий под видом медицинского центра. Он не подчиняется государственным учреждениям. Первоначально мета-люди участвуют в исследованиях добровольно.",
+    "place": "Грац, Австрия",
+    "secondary": "meta",
+    "participants": [
+      {
+        "name": "Курт Вистнер",
+        "href": "../characters/#%D0%BA%D1%83%D1%80%D1%82-%D0%B2%D0%B8%D1%81%D1%82%D0%BD%D0%B5%D1%80",
+        "img": "../data/images/characters/kurt-wistner-portrait-web.jpg"
+      },
+      {
+        "name": "Элиас Дорн",
+        "href": "../characters/#%D1%8D%D0%BB%D0%B8%D0%B0%D1%81-%D0%B4%D0%BE%D1%80%D0%BD",
+        "img": "../data/images/characters/elias-dorn-portrait-web.jpg"
+      }
+    ]
+  },
+  {
+    "id": "DW-0046",
+    "date": "2014-07-14",
+    "f": "rakshasy",
+    "cat": "bio",
+    "rank": 2,
+    "title": "Рождение Эмиля Гранта",
+    "desc": "Эмиль рождается в обычной благополучной датской семье.",
+    "place": "Копенгаген, Дания",
+    "participants": [
+      {
+        "name": "Эмиль Грант",
+        "href": "../characters/#%D1%8D%D0%BC%D0%B8%D0%BB%D1%8C-%D0%B3%D1%80%D0%B0%D0%BD%D1%82",
+        "img": "../data/images/characters/emil-grant-portrait-web.jpg"
+      }
+    ]
+  },
+  {
+    "id": "DW-0039",
+    "date": "2015-09-18",
+    "f": "arcadia",
+    "cat": "science",
+    "rank": 4,
+    "title": "Испытание первого нейронного блокиратора",
+    "desc": "В исследовательском комплексе Вистнера успешно испытывают первый нейронный блокиратор, позволяющий подавлять мета-способности. Появление этой технологии создаёт возможность принудительного содержания мета-людей.",
+    "place": "Грац, Австрия",
+    "secondary": "meta",
+    "participants": [
+      {
+        "name": "Курт Вистнер",
+        "href": "../characters/#%D0%BA%D1%83%D1%80%D1%82-%D0%B2%D0%B8%D1%81%D1%82%D0%BD%D0%B5%D1%80",
+        "img": "../data/images/characters/kurt-wistner-portrait-web.jpg"
+      }
+    ]
+  },
+  {
+    "id": "DW-0041",
+    "date": "2015-09-22",
+    "f": "rakshasy",
+    "cat": "meta",
+    "rank": 3,
+    "title": "Задержание Валентины Блажек",
+    "desc": "После разрушения родительского дома Валентину задерживают с применением прототипа нейронного блокиратора. Она становится первой принудительно удерживаемой пациенткой комплекса Вистнера. На момент задержания её нестабильные способности представляют реальную опасность для окружающих.",
+    "place": "Прага, Чехия",
+    "participants": [
+      {
+        "name": "Валентина Блажек",
+        "href": "../characters/#%D0%B2%D0%B0%D0%BB%D0%B5%D0%BD%D1%82%D0%B8%D0%BD%D0%B0-%D0%B1%D0%BB%D0%B0%D0%B6%D0%B5%D0%BA",
+        "img": "../data/images/characters/valentina-blazhek-portrait-web.jpg"
+      },
+      {
+        "name": "Курт Вистнер",
+        "href": "../characters/#%D0%BA%D1%83%D1%80%D1%82-%D0%B2%D0%B8%D1%81%D1%82%D0%BD%D0%B5%D1%80",
+        "img": "../data/images/characters/kurt-wistner-portrait-web.jpg"
+      }
+    ]
+  },
+  {
+    "id": "maro-accident",
+    "date": "2015-10-24",
+    "f": "whitezone",
+    "cat": "bio",
+    "rank": 3,
+    "title": "Автомобильная авария Златана Стефанова",
+    "desc": "Двадцатилетний Златан получает тяжёлую черепно-мозговую травму в автомобильной аварии и впадает в кому. После возвращения к сознанию он испытывает дереализацию. Его мета-способности существовали ещё до происшествия.",
+    "place": "США",
+    "participants": [
+      {
+        "name": "Маро",
+        "href": "../characters/#%D0%BC%D0%B0%D1%80%D0%BE",
+        "img": "../data/images/characters/maro-portrait-web.jpg"
+      }
+    ]
+  },
+  {
+    "id": "DW-0050",
+    "date": "2017-04-07",
+    "f": "rakshasy",
+    "cat": "bio",
+    "rank": 3,
+    "title": "Принудительная госпитализация Амели Бертран",
+    "desc": "После семейного конфликта Амели применяет мета-способности против родственников. Её признают психически больной и направляют на принудительное лечение в психиатрическую больницу. Для подавления опасного поведения персонал использует сильнодействующие седативные препараты.",
+    "place": "Окрестности Ясс, Румыния",
+    "secondary": "meta",
+    "participants": [
+      {
+        "name": "Амели Бертран",
+        "href": "../characters/#%D0%B0%D0%BC%D0%B5%D0%BB%D0%B8-%D0%B1%D0%B5%D1%80%D1%82%D1%80%D0%B0%D0%BD",
+        "img": "../data/images/characters/amelie-bertrand-portrait-web.jpg"
+      }
+    ]
+  },
+  {
+    "id": "DW-0018",
+    "date": "2017-11-17",
+    "f": "america",
+    "cat": "disaster",
+    "rank": 4,
+    "title": "Массовое отравление воспитанников «Крыла нового дня»",
+    "desc": "Из двадцати одного воспитанника организации пятнадцать погибают. Выживают лишь Эва Найт, Нимфея Эленис, Айла Аббас, Росс Пирсон, Вероника Рин и Александра Вегас. Деймон Мур объявляет произошедшее несчастным случаем, однако возникают слухи о преднамеренном отравлении.",
+    "place": "Ленокс, штат Массачусетс, США",
+    "participants": [
+      {
+        "name": "Эва Найт",
+        "href": "../characters/#%D1%8D%D0%B2%D0%B0-%D0%BD%D0%B0%D0%B9%D1%82",
+        "img": "../data/images/characters/eva-knight-portrait-web.jpg"
+      },
+      {
+        "name": "Нимфея Эленис",
+        "href": "../characters/#%D0%BD%D0%B8%D0%BC%D1%84%D0%B5%D1%8F-%D1%8D%D0%BB%D0%B5%D0%BD%D0%B8%D1%81",
+        "img": "../data/images/characters/nymphea-elenis-portrait-web.jpg"
+      },
+      {
+        "name": "Айла Аббас",
+        "href": "../characters/#%D0%B0%D0%B9%D0%BB%D0%B0-%D0%B0%D0%B1%D0%B1%D0%B0%D1%81",
+        "img": "../data/images/characters/ayla-abbas-portrait-web.jpg"
+      },
+      {
+        "name": "Росс Пирсон",
+        "href": "../characters/#%D1%80%D0%BE%D1%81%D1%81-%D0%BF%D0%B8%D1%80%D1%81%D0%BE%D0%BD",
+        "img": "../data/images/characters/ross-pearson-portrait-web.jpg"
+      },
+      {
+        "name": "Вероника Рин",
+        "href": "../characters/#%D0%B2%D0%B5%D1%80%D0%BE%D0%BD%D0%B8%D0%BA%D0%B0-%D1%80%D0%B8%D0%BD",
+        "img": "../data/images/characters/veronika-rin-portrait-web.jpg"
+      },
+      {
+        "name": "Александра Вегас",
+        "href": "../characters/#%D0%B0%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D0%B0-%D0%B2%D0%B5%D0%B3%D0%B0%D1%81",
+        "img": "../data/images/characters/alexandra-vegas-portrait-web.jpg"
+      }
+    ]
+  },
+  {
+    "id": "DW-0019",
+    "date": "2018-01-12",
+    "f": "america",
+    "cat": "bio",
+    "rank": 3,
+    "title": "Вступление Натали в «Крыло нового дня»",
+    "desc": "Деймон Мур обещает восемнадцатилетней Натали новую семью — людей, способных понять и принять её. Натали становится седьмой и последней воспитанницей организации. В силу исключительного масштаба её мета-способностей она остаётся вне общей рейтинговой системы.",
+    "place": "Ленокс, штат Массачусетс, США",
+    "secondary": "meta",
+    "participants": [
+      {
+        "name": "Натали Рут",
+        "href": "../characters/#%D1%82%D0%B5%D0%BD%D0%B5%D0%B1%D1%80%D0%B8%D0%B0",
+        "img": "../data/images/characters/tenebria-portrait-web.jpg"
+      },
+      {
+        "name": "Деймон Мур",
+        "href": "../characters/#%D0%B4%D0%B5%D0%B9%D0%BC%D0%BE%D0%BD-%D0%BC%D1%83%D1%80",
+        "img": "../data/images/characters/damon-moore-portrait-web.jpg"
+      }
+    ]
+  },
+  {
+    "id": "united-america",
+    "date": "2018-07-04",
+    "f": "america",
+    "cat": "politics",
+    "rank": 5,
+    "title": "Провозглашение Единой Америки",
+    "desc": "В Вашингтоне Деймон Мур провозглашает создание Единой Америки, объединившей подавляющую часть Северной и Южной Америки. Образованию государства предшествуют многолетние дипломатические переговоры, межгосударственные соглашения, выборы и референдумы, сопровождающиеся политическим давлением и тайными операциями «Крыла нового дня». Основополагающими принципами новой державы объявляются континентальное единство и экономическое процветание. Интеграция оставшихся независимых территорий продолжается.",
+    "place": "Вашингтон, Единая Америка",
+    "participants": [
+      {
+        "name": "Деймон Мур",
+        "href": "../characters/#%D0%B4%D0%B5%D0%B9%D0%BC%D0%BE%D0%BD-%D0%BC%D1%83%D1%80",
+        "img": "../data/images/characters/damon-moore-portrait-web.jpg"
+      }
+    ]
+  },
+  {
+    "id": "DW-0002",
+    "date": "2019-03-01",
+    "f": "rakshasy",
+    "cat": "meta",
+    "rank": 5,
+    "title": "День Стеклянных Стен",
+    "desc": "Журналист Вильгельм Риверс освобождает около сотни мета-людей, принудительно удерживаемых в исследовательском комплексе Курта Вистнера. Часть освобождённых расправляется с сотрудниками, а сам комплекс подвергается разрушению.",
+    "place": "Грац, Австрия",
+    "secondary": "disaster",
+    "participants": [
+      {
+        "name": "Вильгельм Риверс",
+        "href": "../characters/#%D0%B2%D0%B8%D0%BB%D1%8C%D0%B3%D0%B5%D0%BB%D1%8C%D0%BC-%D1%80%D0%B8%D0%B2%D0%B5%D1%80%D1%81",
+        "img": "../data/images/characters/vilgelm-rivers-portrait-web.jpg"
+      },
+      {
+        "name": "Маркус Кросс",
+        "href": "../characters/#%D0%BC%D0%B0%D1%80%D0%BA%D1%83%D1%81-%D0%BA%D1%80%D0%BE%D1%81%D1%81",
+        "img": "../data/images/characters/marcus-cross-portrait-web.jpg"
+      },
+      {
+        "name": "Валентина Блажек",
+        "href": "../characters/#%D0%B2%D0%B0%D0%BB%D0%B5%D0%BD%D1%82%D0%B8%D0%BD%D0%B0-%D0%B1%D0%BB%D0%B0%D0%B6%D0%B5%D0%BA",
+        "img": "../data/images/characters/valentina-blazhek-portrait-web.jpg"
+      },
+      {
+        "name": "Лоренц Вейр"
+      },
+      {
+        "name": "Дариан Сорель",
+        "href": "../characters/#%D0%B4%D0%B0%D1%80%D0%B8%D0%B0%D0%BD-%D1%81%D0%BE%D1%80%D0%B5%D0%BB%D1%8C",
+        "img": "../data/images/characters/darian-sorel-portrait-web.jpg"
+      },
+      {
+        "name": "Эмиль Грант",
+        "href": "../characters/#%D1%8D%D0%BC%D0%B8%D0%BB%D1%8C-%D0%B3%D1%80%D0%B0%D0%BD%D1%82",
+        "img": "../data/images/characters/emil-grant-portrait-web.jpg"
+      }
+    ]
+  },
+  {
+    "id": "DW-0003",
+    "date": "2019-06-15",
+    "f": "america",
+    "cat": "politics",
+    "rank": 3,
+    "title": "Уход Натали из «Крыла нового дня»",
+    "desc": "Разочаровавшись в «Крыле нового дня» и осознав истинный характер намерений Деймона Мура, Натали Рут отказывается от дальнейшего участия в его политической деятельности. Она открыто объявляет о своём уходе из организации. Мур лишается контроля над наиболее могущественной из своих воспитанниц.",
+    "place": "Ленокс, штат Массачусетс, Единая Америка",
+    "secondary": "meta",
+    "participants": [
+      {
+        "name": "Натали Рут",
+        "href": "../characters/#%D1%82%D0%B5%D0%BD%D0%B5%D0%B1%D1%80%D0%B8%D0%B0",
+        "img": "../data/images/characters/tenebria-portrait-web.jpg"
+      },
+      {
+        "name": "Деймон Мур",
+        "href": "../characters/#%D0%B4%D0%B5%D0%B9%D0%BC%D0%BE%D0%BD-%D0%BC%D1%83%D1%80",
+        "img": "../data/images/characters/damon-moore-portrait-web.jpg"
+      }
+    ]
+  },
+  {
+    "id": "reunion-ruth",
+    "date": "2019-07-21",
+    "f": "tenebrion",
+    "cat": "bio",
+    "rank": 2,
+    "title": "Воссоединение сестёр Рут",
+    "desc": "После ухода Натали из «Крыла нового дня» Эмили Рут разыскивает младшую сестру, к тому времени уже познакомившуюся с Эриком Сэндом и Джоном Гарстоном. Эмили предлагает Натали пожить у неё, стремясь восстановить отношения с сестрой и помочь ей обустроить самостоятельную жизнь.",
+    "place": "Бостон, штат Массачусетс, Единая Америка",
+    "participants": [
+      {
+        "name": "Натали Рут",
+        "href": "../characters/#%D1%82%D0%B5%D0%BD%D0%B5%D0%B1%D1%80%D0%B8%D0%B0",
+        "img": "../data/images/characters/tenebria-portrait-web.jpg"
+      },
+      {
+        "name": "Эмили Рут"
+      }
+    ]
+  },
+  {
+    "id": "DW-0022",
+    "date": "2019-09-14",
+    "f": "tenebrion",
+    "cat": "bio",
+    "rank": 2,
+    "title": "Конфликт сестёр Рут",
+    "desc": "В ходе конфликта с Эмили Натали Рут уменьшает старшую сестру и заключает её в хрустальную сферу собственного пирсинга, лишая возможности самостоятельно освободиться. Эмили проводит в заточении не менее суток. Вмешательство Джона Гарстона позволяет убедить Натали освободить сестру и вернуть ей прежний облик.",
+    "place": "Бостон, штат Массачусетс, Единая Америка",
+    "secondary": "meta",
+    "participants": [
+      {
+        "name": "Натали Рут",
+        "href": "../characters/#%D1%82%D0%B5%D0%BD%D0%B5%D0%B1%D1%80%D0%B8%D0%B0",
+        "img": "../data/images/characters/tenebria-portrait-web.jpg"
+      },
+      {
+        "name": "Эмили Рут"
+      },
+      {
+        "name": "Джон Гарстон",
+        "href": "../characters/#%D0%B4%D0%B6%D0%BE%D0%BD-%D0%B3%D0%B0%D1%80%D1%81%D1%82%D0%BE%D0%BD",
+        "img": "../data/images/characters/john-garston-portrait-web.jpg"
+      }
+    ]
+  },
+  {
+    "id": "DW-0023",
+    "date": "2019-09-21",
+    "f": "tenebrion",
+    "cat": "bio",
+    "rank": 2,
+    "title": "Бегство Эмили Рут на Британские острова",
+    "desc": "Опасаясь за безопасность Эмили, Джон Гарстон тайно организует её отъезд на Британские острова, намереваясь впоследствии присоединиться к ней. Узнав о случившемся, Натали Рут необратимо подчиняет сознание Джона, лишая его возможности ослушаться её распоряжений. Эмили остаётся в Великобритании, а Гарстон вынужден остаться рядом с Натали.",
+    "place": "Бостон, штат Массачусетс, Единая Америка",
+    "secondary": "meta",
+    "participants": [
+      {
+        "name": "Эмили Рут"
+      },
+      {
+        "name": "Джон Гарстон",
+        "href": "../characters/#%D0%B4%D0%B6%D0%BE%D0%BD-%D0%B3%D0%B0%D1%80%D1%81%D1%82%D0%BE%D0%BD",
+        "img": "../data/images/characters/john-garston-portrait-web.jpg"
+      },
+      {
+        "name": "Натали Рут",
+        "href": "../characters/#%D1%82%D0%B5%D0%BD%D0%B5%D0%B1%D1%80%D0%B8%D0%B0",
+        "img": "../data/images/characters/tenebria-portrait-web.jpg"
+      }
+    ]
+  }
+];
 const keys=Object.keys(categories),demo=[];
 for(let i=0;i<140;i++){let y=2019+(i*17+Math.floor(i/7))%43,cat=keys[(i*5+3)%keys.length];demo.push({id:'demo'+i,date:y+'-'+String(1+i%12).padStart(2,'0')+'-'+String(1+i%27).padStart(2,'0'),f:order[(i*7+1)%13],cat,rank:1+i%5,title:categories[cat][0]+' — тестовая запись',desc:'Условное событие для проверки навигации и плотности шкалы. Не является частью канона.',demo:true})}
 demo.push({id:'period-a',date:'2024-01-01',f:'tenebrion',cat:'religion',rank:5,title:'Начало условного периода',desc:'Демонстрация связанного события.',pair:'period-b',demo:true},{id:'period-b',date:'2028-12-31',f:'tenebrion',cat:'religion',rank:5,title:'Завершение условного периода',desc:'Демонстрация связанного события.',pair:'period-a',demo:true});
@@ -52,7 +706,7 @@ function setDetail(){
     portrait.append(clip,frame,shade,outline,bottom);
     let dots=null;if(people.length>1){dots=node('div','dots');for(let i=0;i<people.length;i++){let dot=node('button');dot.type='button';dot.setAttribute('aria-label','Участник '+(i+1));dot.onclick=()=>showPortrait(i);dots.append(dot)}portrait.append(dots)}
     box.append(portrait);
-    function showPortrait(i){portraitIndex=(i+people.length)%people.length;const p=people[portraitIndex];img.classList.add('entering');const apply=()=>{img.src=p.img;img.alt=p.name;name.textContent=p.name;link.href=p.href;link.setAttribute('aria-label','Досье: '+p.name);dots?.querySelectorAll('button').forEach((d,j)=>d.classList.toggle('active',j===portraitIndex));requestAnimationFrame(()=>img.classList.remove('entering'))};if(img.src)setTimeout(apply,110);else apply()}
+    function showPortrait(i){portraitIndex=(i+people.length)%people.length;const p=people[portraitIndex];img.classList.add('entering');const apply=()=>{if(p.img){img.src=p.img;img.hidden=false}else{img.removeAttribute('src');img.hidden=true}img.alt=p.name;name.textContent=p.name;link.hidden=!p.href;if(p.href)link.href=p.href;else link.removeAttribute('href');link.setAttribute('aria-label','Досье: '+p.name);dots?.querySelectorAll('button').forEach((d,j)=>d.classList.toggle('active',j===portraitIndex));requestAnimationFrame(()=>img.classList.remove('entering'))};if(img.getAttribute('src'))setTimeout(apply,110);else apply()}
     portrait.addEventListener('pointerdown',ev=>{portraitStart={x:ev.clientX,y:ev.clientY}});
     portrait.addEventListener('pointerup',ev=>{if(!portraitStart)return;let dx=ev.clientX-portraitStart.x,dy=ev.clientY-portraitStart.y;portraitStart=null;if(people.length>1&&Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy))showPortrait(portraitIndex+(dx<0?1:-1))});
     showPortrait(0);
@@ -61,24 +715,24 @@ function setDetail(){
 }
 function layout(){let labels=$('labels');labels.replaceChildren(node('div','labelhead','ГОД'));for(let f of F.filter(x=>enabled.has(x.key))){let l=node('div','label');l.style.setProperty('--fc',f.c);l.title=f.name;l.append(node('span','full',f.name),node('span','short',f.short));labels.append(l)}$('status').textContent=test?'ТЕСТОВЫЕ ДАННЫЕ':'УТВЕРЖДЁННЫЕ СОБЫТИЯ';$('near').classList.toggle('active',mode==='near');$('wide').classList.toggle('active',mode==='wide');draw()}
 function span(){return Math.min(18,Math.max(4,canvas.clientWidth/70))}
-function draw(){const rect=canvas.getBoundingClientRect(),w=rect.width,h=rect.height;if(!w||!h)return;let dpr=Math.min(devicePixelRatio||1,3);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);let fs=F.filter(f=>enabled.has(f.key)),top=32,rh=(h-top)/fs.length,s=mode==='wide'?64:span(),lo=mode==='wide'?1998.5:center-s/2,hi=lo+s;const px=y=>(y-lo)/(hi-lo)*w;let es=records();hits=[];ctx.font='10px monospace';ctx.textAlign='center';ctx.textBaseline='middle';let tick=mode==='wide'?(w<500?10:5):Math.max(1,Math.ceil(s/(w/75)));for(let y=Math.max(1998,Math.ceil(lo/tick)*tick);y<=Math.min(2061,hi);y+=tick){let x=px(y);ctx.strokeStyle='#7faac029';ctx.lineWidth=.65;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();ctx.fillStyle='#8da6b9';if(x>22&&x<w-22)ctx.fillText(String(y),x,13)}
+function draw(){const rect=canvas.getBoundingClientRect(),w=rect.width,h=rect.height;if(!w||!h)return;let dpr=Math.min(devicePixelRatio||1,3);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);let fs=F.filter(f=>enabled.has(f.key)),top=32,rh=(h-top)/fs.length,s=mode==='wide'?88:span(),lo=mode==='wide'?1974.5:center-s/2,hi=lo+s;const px=y=>(y-lo)/(hi-lo)*w;let es=records();hits=[];ctx.font='10px monospace';ctx.textAlign='center';ctx.textBaseline='middle';let tick=mode==='wide'?(w<500?10:5):Math.max(1,Math.ceil(s/(w/75)));for(let y=Math.max(1975,Math.ceil(lo/tick)*tick);y<=Math.min(2061,hi);y+=tick){let x=px(y);ctx.strokeStyle='#7faac029';ctx.lineWidth=.65;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();ctx.fillStyle='#8da6b9';if(x>22&&x<w-22)ctx.fillText(String(y),x,13)}
 fs.forEach((f,i)=>{let y=top+i*rh;let gradient=ctx.createLinearGradient(0,0,w,0);gradient.addColorStop(0,f.c+'05');gradient.addColorStop(.5,f.c+'13');gradient.addColorStop(1,f.c+'02');ctx.fillStyle=gradient;ctx.fillRect(0,y,w,rh);ctx.strokeStyle=f.c+'35';ctx.lineWidth=.7;ctx.beginPath();ctx.moveTo(0,y+rh);ctx.lineTo(w,y+rh);ctx.stroke();let lane=es.filter(e=>e.f===f.key);for(let e of lane){if(!e.pair)continue;let p=lane.find(x=>x.id===e.pair);if(!p||frac(p)<=frac(e))continue;let a=Math.max(0,px(frac(e))),b=Math.min(w,px(frac(p)));if(b<=a)continue;ctx.strokeStyle=f.c;ctx.globalAlpha=.6;ctx.beginPath();ctx.moveTo(a,y+rh-2);ctx.lineTo(b,y+rh-2);ctx.stroke();ctx.globalAlpha=1}
 let buckets=[];let minGap=Math.max(13,Math.min(25,rh*.92));for(let e of lane){let x=px(frac(e));if(x<0||x>w)continue;let last=buckets[buckets.length-1];if(last&&x-last.x<minGap){last.items.push(e)}else buckets.push({x,items:[e]})}
 for(let b of buckets){let e=b.items.find(x=>x.id===selected?.id)||b.items.reduce((a,x)=>x.rank>a.rank?x:a),s=Math.max(9,Math.min(rh-3,13+e.rank*2)),x=Math.max(s/2,Math.min(w-s/2,b.x)),cy=y+rh/2,sel=b.items.some(x=>x.id===selected?.id);ctx.globalAlpha=sel?1:[.32,.52,.73,.92,1][e.rank-1];ctx.fillStyle=sel?f.c:f.c+'26';ctx.strokeStyle=f.c;ctx.lineWidth=e.rank===5?1.7:1;if(e.rank===5){ctx.shadowColor=f.c;ctx.shadowBlur=sel?9:4}ctx.beginPath();ctx.roundRect(x-s/2,cy-s/2,s,s,Math.min(4,s/4));ctx.fill();ctx.stroke();ctx.shadowBlur=0;ctx.save();ctx.translate(x-s*.34,cy-s*.34);ctx.scale(s*.68/24,s*.68/24);ctx.strokeStyle=sel?'#071019':f.c;ctx.lineWidth=1.8;ctx.lineJoin='round';ctx.lineCap='round';ctx.stroke(paths[e.cat]);ctx.restore();ctx.globalAlpha=1;if(b.items.length>1){ctx.fillStyle='#d5e6f4';ctx.font='8px monospace';ctx.fillText(String(b.items.length),x+s/2+3,cy-3)}hits.push({x,cy,r:Math.max(12,s/2+3),items:b.items})}
 });ctx.strokeStyle='#b9e8ff';ctx.globalAlpha=.8;ctx.lineWidth=1;ctx.shadowColor='#69d6ff';ctx.shadowBlur=7;ctx.beginPath();ctx.moveTo(px(center),0);ctx.lineTo(px(center),h);ctx.stroke();ctx.shadowBlur=0;ctx.globalAlpha=1}
-function sync(){let es=records();$('seek').value=Math.floor(center);$('current').value=String(Math.floor(center));$('seek').style.setProperty('--progress',((Math.floor(center)-1999)/62*100)+'%');$('prev').disabled=!es.some(e=>frac(e)<center-.00001);$('next').disabled=!es.some(e=>frac(e)>center+.00001);setDetail();draw()}
+function sync(){let es=records();$('seek').value=Math.floor(center);$('current').value=String(Math.floor(center));$('seek').style.setProperty('--progress',((Math.floor(center)-1975)/86*100)+'%');$('prev').disabled=!es.some(e=>frac(e)<center-.00001);$('next').disabled=!es.some(e=>frac(e)>center+.00001);setDetail();draw()}
 function choose(e){selected=e;center=frac(e);sync()}
-function go(y){center=Math.max(1999,Math.min(2061.999,y));let es=records(),matches=es.filter(e=>yr(e)===Math.floor(center));selected=matches.length?matches.reduce((a,b)=>Math.abs(frac(a)-center)<=Math.abs(frac(b)-center)?a:b):null;if(selected)center=frac(selected);sync()}
+function go(y){center=Math.max(1975,Math.min(2061.999,y));let es=records(),matches=es.filter(e=>yr(e)===Math.floor(center));selected=matches.length?matches.reduce((a,b)=>Math.abs(frac(a)-center)<=Math.abs(frac(b)-center)?a:b):null;if(selected)center=frac(selected);sync()}
 function adjacent(dir){let es=records();let x=dir>0?es.find(e=>frac(e)>center+.00001):es.slice().reverse().find(e=>frac(e)<center-.00001);if(x)choose(x)}
 function dialog(title){$('modalTitle').textContent=title;$('modalBody').replaceChildren();if(!$('modal').open)$('modal').showModal();return $('modalBody')}
 function group(es){if(es.length===1){choose(es[0]);return}let b=dialog('События');for(let e of es){let a=node('button','choice',dateText(e)+' · '+e.title);a.style.setProperty('--fc',color(e));a.onclick=()=>{$('modal').close();choose(e)};b.append(a)}}
 function filters(){let b=dialog('Фракции');for(let f of F){let l=node('label','filter');l.style.setProperty('--fc',f.c);let c=node('input');c.type='checkbox';c.checked=enabled.has(f.key);c.onchange=()=>{if(c.checked)enabled.add(f.key);else if(enabled.size>1)enabled.delete(f.key);else c.checked=true;if(selected&&!enabled.has(selected.f))selected=null;layout();sync()};l.append(c,node('i'),node('span','',f.name));b.append(l)}let all=node('button','choice','Показать все');all.onclick=()=>{enabled=new Set(order);layout();sync();filters()};b.append(all)}
 $('filter').onclick=filters;$('close').onclick=()=>$('modal').close();
-$('help').onclick=()=>{let b=dialog('Хронология');b.append(node('p','','Нажмите на пиктограмму, чтобы открыть событие. Перемещайте шкалу пальцем или мышью. Стрелки переключают соседние события, ползунок — год. Режим «Вся история» показывает весь диапазон.'));let l=node('label','filter'),c=node('input');c.type='checkbox';c.checked=test;c.onchange=()=>{test=c.checked;if(selected?.demo)choose(approved[0]);layout();sync()};l.append(c,node('span','','Показать условные тестовые записи'));b.append(l,node('p','','В реестре пока только согласованное событие. Тестовые записи не входят в канон.'))};
+$('help').onclick=()=>{let b=dialog('Хронология');b.append(node('p','','Нажмите на пиктограмму, чтобы открыть событие. Перемещайте шкалу пальцем или мышью. Стрелки переключают соседние события, ползунок — год. Режим «Вся история» показывает весь диапазон.'));let l=node('label','filter'),c=node('input');c.type='checkbox';c.checked=test;c.onchange=()=>{test=c.checked;if(selected?.demo)choose(approved[0]);layout();sync()};l.append(c,node('span','','Показать условные тестовые записи'));b.append(l,node('p','','В реестре 32 согласованных события. Тестовые записи не входят в канон.'))};
 $('near').onclick=()=>{mode='near';layout()};$('wide').onclick=()=>{mode='wide';layout()};$('prev').onclick=()=>adjacent(-1);$('next').onclick=()=>adjacent(1);$('seek').oninput=e=>go(+e.target.value+.5);
-function fromX(x){let w=canvas.clientWidth;return mode==='wide'?1998.5+x/w*64:center+(x/w-.5)*span()}
+function fromX(x){let w=canvas.clientWidth;return mode==='wide'?1974.5+x/w*88:center+(x/w-.5)*span()}
 canvas.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag={x:e.clientX,y:e.clientY,center,moved:false};canvas.setPointerCapture(e.pointerId)});
-canvas.addEventListener('pointermove',e=>{if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.abs(dx)<7)return;if(!drag.moved&&Math.abs(dy)>Math.abs(dx)){drag=null;return}drag.moved=true;{center=Math.max(1999,Math.min(2061.999,drag.center-dx/canvas.clientWidth*(mode==='wide'?64:span())));if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw();$('current').value=String(Math.floor(center));$('seek').value=Math.floor(center);$('seek').style.setProperty('--progress',((Math.floor(center)-1999)/62*100)+'%')})}});
+canvas.addEventListener('pointermove',e=>{if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.abs(dx)<7)return;if(!drag.moved&&Math.abs(dy)>Math.abs(dx)){drag=null;return}drag.moved=true;{center=Math.max(1975,Math.min(2061.999,drag.center-dx/canvas.clientWidth*(mode==='wide'?88:span())));if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw();$('current').value=String(Math.floor(center));$('seek').value=Math.floor(center);$('seek').style.setProperty('--progress',((Math.floor(center)-1975)/86*100)+'%')})}});
 canvas.addEventListener('pointerup',e=>{if(!drag)return;let moved=drag.moved;drag=null;let r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;if(moved){go(center);return}let h=hits.filter(a=>Math.abs(a.x-x)<=a.r&&Math.abs(a.cy-y)<=a.r).sort((a,b)=>Math.hypot(a.x-x,a.cy-y)-Math.hypot(b.x-x,b.cy-y))[0];if(h)group(h.items);else go(fromX(x))});
 canvas.addEventListener('pointercancel',()=>{if(drag?.moved)go(center);drag=null});canvas.addEventListener('wheel',e=>{if(mode!=='near')return;e.preventDefault();go(center+Math.sign(e.deltaX||e.deltaY)*.65)},{passive:false});
 let mobile=matchMedia('(max-width:700px)');mobile.addEventListener('change',setDetail);new ResizeObserver(draw).observe(canvas);document.fonts?.ready.then(draw);
