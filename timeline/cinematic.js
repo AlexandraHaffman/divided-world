@@ -852,6 +852,39 @@ const approved=[
     ]
   },
   {
+    "id": "DW-0058",
+    "date": "2021-04-12",
+    "f": "whitezone",
+    "cat": "bio",
+    "secondary": "war",
+    "rank": 4,
+    "title": "Встреча Маро с Натали Рут",
+    "desc": "В ходе Американского кризиса Златан Стефанов (Маро) действует совместно с группой наёмников и мародёров, среди которых находятся Сергей Курчатов и Андрей Журавлёв. Не являясь формальным командиром группы, Маро пользуется авторитетом благодаря своим мета-способностям и внушаемому им страху.\n\nЛичная встреча с Натали Рут и осознание масштаба её могущества оказывают глубокое влияние на мировосприятие Маро. Он становится одним из наиболее опасных участников Американского кризиса, не преследуя при этом каких-либо политических целей.",
+    "place": "Единая Америка",
+    "participants": [
+      {
+        "name": "Маро",
+        "href": "../characters/#%D0%BC%D0%B0%D1%80%D0%BE",
+        "img": "../data/images/characters/maro-portrait-web.jpg"
+      },
+      {
+        "name": "Натали Рут",
+        "href": "../characters/#%D1%82%D0%B5%D0%BD%D0%B5%D0%B1%D1%80%D0%B8%D0%B0",
+        "img": "../data/images/characters/tenebria-portrait-web.jpg"
+      },
+      {
+        "name": "Сергей Курчатов",
+        "href": "../characters/#%D1%81%D0%B5%D1%80%D0%B3%D0%B5%D0%B9-%D0%BA%D1%83%D1%80%D1%87%D0%B0%D1%82%D0%BE%D0%B2",
+        "img": "../data/images/characters/sergey-kurchatov-portrait-web.jpg"
+      },
+      {
+        "name": "Андрей Журавлёв",
+        "href": "../characters/#%D0%B0%D0%BD%D0%B4%D1%80%D0%B5%D0%B9-%D0%B6%D1%83%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%B2",
+        "img": "../data/images/characters/andrey-zhuravlev-portrait-web.jpg"
+      }
+    ]
+  },
+  {
     "id": "DW-0030",
     "date": "2021-07-01",
     "f": "jamahiriya",
