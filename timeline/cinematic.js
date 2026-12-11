@@ -910,6 +910,33 @@ const approved=[
         "img": "../data/images/characters/ulyana-spasskaya-portrait-web.jpg"
       }
     ]
+  },
+  {
+    "id": "DW-0057",
+    "date": "2023-06-15",
+    "f": "tenebrion",
+    "cat": "bio",
+    "rank": 3,
+    "title": "Остерман и Гончарова укрываются в бункере Янсенса",
+    "desc": "В течение европейского Коллапса Артур Остерман и Ольга Гончарова пытаются сохранить остатки порядка, несмотря на постепенную утрату государственными структурами контроля над ситуацией.\n\nВ середине 2023 года, скрываясь от преследования, они просят убежища у Райана Янсенса. Одиннадцатилетний Райан, проживший в бункере один более четырёх лет, впускает их. Здесь Остерман и Гончарова переживают заключительный этап распада прежнего порядка.",
+    "place": "Окрестности Винтерсвейка, Гелдерланд, Нидерланды",
+    "participants": [
+      {
+        "name": "Артур Остерман",
+        "href": "../characters/#%D0%B0%D1%80%D1%82%D1%83%D1%80-%D0%BE%D1%81%D1%82%D0%B5%D1%80%D0%BC%D0%B0%D0%BD",
+        "img": "../data/images/characters/arthur-osterman-portrait-web.jpg"
+      },
+      {
+        "name": "Ольга Гончарова",
+        "href": "../characters/#%D0%BE%D0%BB%D1%8C%D0%B3%D0%B0-%D0%B3%D0%BE%D0%BD%D1%87%D0%B0%D1%80%D0%BE%D0%B2%D0%B0",
+        "img": "../data/images/characters/olga-goncharova-portrait-web.jpg"
+      },
+      {
+        "name": "Райан Янсенс",
+        "href": "../characters/#%D1%80%D0%B0%D0%B9%D0%B0%D0%BD-%D1%8F%D0%BD%D1%81%D0%B5%D0%BD%D1%81",
+        "img": "../data/images/characters/ryan-jansens-portrait-web.jpg"
+      }
+    ]
   }
 ];
 const keys=Object.keys(categories),demo=[];
