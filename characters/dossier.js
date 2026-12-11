@@ -393,7 +393,7 @@ function dossierExtrasHTML(c) {
 
 // Additional cinematic portraits; the original dossier portrait remains first.
 const DOSSIER_PORTRAIT_EXTRAS = {
-  "тенебриа": ["tenebria-crystal-flower-cinematic.webp"],
+  "тенебриа": ["tenebria-crystal-flower-cinematic.webp", "tenebria-still-rain-cinematic.webp", "tenebria-above-city-cinematic.webp"],
   "валентина-блажек": ["valentina-cinematic.webp"],
   "ульяна-спасская": ["ulyana-cinematic.webp"],
   "лилия-спасская": ["lilia-cinematic.webp"],
