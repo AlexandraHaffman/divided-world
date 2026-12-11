@@ -1003,6 +1003,39 @@ const approved=[
         "img": "../data/images/characters/andrey-zhuravlev-portrait-web.jpg"
       }
     ]
+  },
+  {
+    "id": "DW-0060",
+    "date": "2023-08-22",
+    "f": "america",
+    "cat": "war",
+    "secondary": "meta",
+    "rank": 5,
+    "title": "Поражение Натали Рут",
+    "desc": "В ходе ожесточённого сражения в Вашингтоне подразделения Национальной гвардии под командованием Адриана Гилберта вступают в противостояние с Натали Рут и наёмниками.\n\nПри содействии Борича Диваца Александра Вегас применяет свою мета-способность против Натали, разрушая её воспоминания. Последующий выброс мета-энергии сопровождается исчезновением обеих девушек. Температурные и сейсмические аномалии начинают рассеиваться.\n\nПоражение Натали знаменует завершение активной фазы Американского кризиса.",
+    "place": "Вашингтон, Единая Америка",
+    "participants": [
+      {
+        "name": "Натали Рут",
+        "href": "../characters/#%D1%82%D0%B5%D0%BD%D0%B5%D0%B1%D1%80%D0%B8%D0%B0",
+        "img": "../data/images/characters/tenebria-portrait-web.jpg"
+      },
+      {
+        "name": "Александра Вегас",
+        "href": "../characters/#%D0%B0%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D0%B0-%D0%B2%D0%B5%D0%B3%D0%B0%D1%81",
+        "img": "../data/images/characters/alexandra-vegas-portrait-web.jpg"
+      },
+      {
+        "name": "Борич Дивац",
+        "href": "../characters/#%D0%B1%D0%BE%D1%80%D0%B8%D1%87-%D0%B4%D0%B8%D0%B2%D0%B0%D1%86",
+        "img": "../data/images/characters/boric-divac-portrait-web.jpg"
+      },
+      {
+        "name": "Адриан Гилберт",
+        "href": "../characters/#%D0%B0%D0%B4%D1%80%D0%B8%D0%B0%D0%BD-%D0%B3%D0%B8%D0%BB%D0%B1%D0%B5%D1%80%D1%82",
+        "img": "../data/images/characters/adrian-gilbert-portrait-web.jpg"
+      }
+    ]
   }
 ];
 const keys=Object.keys(categories),demo=[];
