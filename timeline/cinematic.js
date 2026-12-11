@@ -688,7 +688,7 @@ function setDetail(){
   const people=e?participants(e):[];box.classList.toggle('no-person',!people.length);
   const content=node('div','copy');box.append(content);
   if(!e){content.append(node('div','meta','ИСТОРИЧЕСКИЙ РЕЕСТР'),node('div','date',String(Math.floor(center))),node('h1','','Нет записей в выбранном периоде'),node('p','desc','Перейдите к соседнему событию или выберите другой год.'));return}
-  const m=node('div','meta');m.innerHTML=svg(categories[e.cat][1]);m.append(node('span','',categories[e.cat][0]));
+  const m=node('div','meta');m.innerHTML=svg(categories[e.cat][1]);m.setAttribute('role','img');m.setAttribute('aria-label',[categories[e.cat][0],e.secondary&&categories[e.secondary][0]].filter(Boolean).join(' · '));
   if(e.secondary){let s=node('span','secondary');s.innerHTML=svg(categories[e.secondary][1]);s.title=categories[e.secondary][0];m.append(s)}
   const year=node('div','year',String(yr(e)));
   content.append(m,node('div','date',e.date.slice(8,10)+'.'+e.date.slice(5,7)),year,node('h1','',e.title));
@@ -698,17 +698,17 @@ function setDetail(){
   if(e.demo)scroll.append(node('div','note','ДЕМОНСТРАЦИОННЫЕ ДАННЫЕ'));
   if(people.length){
     const portrait=node('div','portrait');portrait.setAttribute('aria-label','Участники события');
-    const clip=document.createElementNS('http://www.w3.org/2000/svg','svg');clip.setAttribute('width','0');clip.setAttribute('height','0');clip.setAttribute('aria-hidden','true');clip.innerHTML='<defs><clipPath id="portraitClip" clipPathUnits="objectBoundingBox"><path d="M .49 .035 C .55 .025 .64 .022 .7 .017 L .94 .002 Q 1 0 1 .045 L .98 .86 Q .98 .94 .91 .955 L .12 1 Q .01 1 .02 .94 L .12 .39 Q .17 .15 .32 .075 Q .4 .04 .49 .035 Z"/></clipPath></defs>';
+    const clip=document.createElementNS('http://www.w3.org/2000/svg','svg');clip.setAttribute('width','0');clip.setAttribute('height','0');clip.setAttribute('aria-hidden','true');clip.innerHTML='<defs><clipPath id="portraitClip" clipPathUnits="objectBoundingBox"><path d="M .49 .035 C .55 .025 .64 .022 .7 .017 L .94 .002 Q 1 0 1 .045 L .98 .86 Q .98 .94 .91 .955 L .12 1 Q .01 1 .02 .94 L .12 .39 Q .17 .15 .32 .075 Q .4 .04 .49 .035 Z"/></clipPath><filter id="portraitBlackKey" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  3 3 3 0 -0.1"/></filter></defs>';
     const frame=node('div','portrait-frame');const img=node('img','portrait-photo');img.alt='';img.draggable=false;frame.append(img);
     const shade=node('div','portrait-shade');
     const outline=document.createElementNS('http://www.w3.org/2000/svg','svg');outline.setAttribute('viewBox','0 0 300 400');outline.setAttribute('preserveAspectRatio','none');outline.setAttribute('class','portrait-outline');outline.setAttribute('aria-hidden','true');outline.innerHTML='<defs><linearGradient id="edge" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#ffb447" stop-opacity=".86"/><stop offset=".45" stop-color="#ffdc89" stop-opacity=".2"/><stop offset=".85" stop-color="#ffb84f" stop-opacity=".7"/></linearGradient></defs><path d="M147 14 C165 10 192 9 210 7 L282 1 Q300 0 300 18 L294 344 Q294 376 273 382 L36 400 Q3 400 6 376 L36 156 Q51 60 96 30 Q120 16 147 14 Z" fill="none" stroke="url(#edge)" stroke-width="1.7" vector-effect="non-scaling-stroke"/>';
-    const bottom=node('div','portrait-bottom');const name=node('span','portrait-name');const link=node('a','portrait-link');link.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';link.setAttribute('aria-label','Открыть досье');bottom.append(name,link);
-    portrait.append(clip,frame,shade,outline,bottom);
+    const bottom=node('div','portrait-bottom');const name=node('span','portrait-name');bottom.append(name);const photoLink=node('a','portrait-hit');photoLink.setAttribute('aria-label','Открыть досье персонажа');photoLink.draggable=false;photoLink.addEventListener('dragstart',ev=>ev.preventDefault());photoLink.append(frame,shade,outline,bottom);
+    portrait.append(clip,photoLink);
     let dots=null;if(people.length>1){dots=node('div','dots');for(let i=0;i<people.length;i++){let dot=node('button');dot.type='button';dot.setAttribute('aria-label','Участник '+(i+1));dot.onclick=()=>showPortrait(i);dots.append(dot)}portrait.append(dots)}
     box.append(portrait);
-    function showPortrait(i){portraitIndex=(i+people.length)%people.length;const p=people[portraitIndex];img.classList.add('entering');const apply=()=>{if(p.img){img.src=p.img;img.hidden=false}else{img.removeAttribute('src');img.hidden=true}img.alt=p.name;name.textContent=p.name;link.hidden=!p.href;if(p.href)link.href=p.href;else link.removeAttribute('href');link.setAttribute('aria-label','Досье: '+p.name);dots?.querySelectorAll('button').forEach((d,j)=>d.classList.toggle('active',j===portraitIndex));requestAnimationFrame(()=>img.classList.remove('entering'))};if(img.getAttribute('src'))setTimeout(apply,110);else apply()}
-    portrait.addEventListener('pointerdown',ev=>{portraitStart={x:ev.clientX,y:ev.clientY}});
-    portrait.addEventListener('pointerup',ev=>{if(!portraitStart)return;let dx=ev.clientX-portraitStart.x,dy=ev.clientY-portraitStart.y;portraitStart=null;if(people.length>1&&Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy))showPortrait(portraitIndex+(dx<0?1:-1))});
+    function showPortrait(i){portraitIndex=(i+people.length)%people.length;const p=people[portraitIndex];img.classList.add('entering');const apply=()=>{if(p.img){img.src=p.img;img.hidden=false}else{img.removeAttribute('src');img.hidden=true}img.alt=p.name;name.textContent=p.name;if(p.href)photoLink.href=p.href;else photoLink.removeAttribute('href');photoLink.tabIndex=p.href?0:-1;photoLink.setAttribute('aria-label','Досье: '+p.name);dots?.querySelectorAll('button').forEach((d,j)=>d.classList.toggle('active',j===portraitIndex));requestAnimationFrame(()=>img.classList.remove('entering'))};if(img.getAttribute('src'))setTimeout(apply,110);else apply()}
+    let swiped=false;photoLink.addEventListener('click',ev=>{if(swiped||!photoLink.hasAttribute('href'))ev.preventDefault();swiped=false});portrait.addEventListener('pointerdown',ev=>{portraitStart={x:ev.clientX,y:ev.clientY};swiped=false});portrait.addEventListener('pointermove',ev=>{if(!portraitStart)return;const dx=ev.clientX-portraitStart.x,dy=ev.clientY-portraitStart.y;if(Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)&&!portrait.hasPointerCapture(ev.pointerId))portrait.setPointerCapture(ev.pointerId)});
+    portrait.addEventListener('pointerup',ev=>{if(!portraitStart)return;let dx=ev.clientX-portraitStart.x,dy=ev.clientY-portraitStart.y;portraitStart=null;if(people.length>1&&Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)){swiped=true;showPortrait(portraitIndex+(dx<0?1:-1));setTimeout(()=>{swiped=false},120)}});
     showPortrait(0);
   }
   scroll.scrollTop=0;
@@ -739,3 +739,4 @@ let mobile=matchMedia('(max-width:700px)');mobile.addEventListener('change',setD
 try{if(sessionStorage.getItem('timelineAccess2061')==='yes')$('gate').hidden=true}catch{}
 $('gateForm').onsubmit=e=>{e.preventDefault();if(Number($('pass').value)===2061){$('gate').hidden=true;try{sessionStorage.setItem('timelineAccess2061','yes')}catch{}}else $('err').textContent='Неверный код'};
 layout();sync();
+
