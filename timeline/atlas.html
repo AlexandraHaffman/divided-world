@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#080c12">
   <title>Глубина истории — Разделённый мир</title>
-  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="atlas.css?v=4">
 </head>
 <body>
   <main class="app">
@@ -15,9 +15,9 @@
       <button id="openFilter" class="filter-trigger" aria-label="Фильтр фракций"><svg viewBox="0 0 24 24"><path d="M3 6h18M6 12h12M9 18h6"/></svg><span id="filterCount">13</span></button>
     </header>
     <section class="world" id="world" aria-label="Пространственная хронология">
-      <div class="world-glow"></div>
+      <div class="world-ambience" aria-hidden="true"></div><div class="period-context" id="periodContext" aria-hidden="true"></div>
       <svg class="scene" id="scene" aria-hidden="true"></svg>
-      <div class="markers" id="markers"></div>
+      <div class="markers" id="markers"></div><div class="peeks" id="peeks"></div>
       <div class="focus-line" aria-hidden="true"><span></span></div>
       <div class="scene-caption" id="sceneCaption"></div>
     </section>
@@ -35,6 +35,6 @@
   <section class="sheet year-sheet" id="yearSheet" role="dialog" aria-modal="true" aria-label="Перейти к году" hidden><div class="sheet-handle"></div><header><div><span class="eyebrow">ПЕРЕХОД ПО ВРЕМЕНИ</span><h2>Выберите год</h2></div><button class="close" data-close aria-label="Закрыть">×</button></header><form id="yearForm"><input id="yearInput" type="number" inputmode="numeric" min="1" max="9999" enterkeyhint="go" aria-label="Год"><button>Перейти</button></form></section>
   <div class="gate" id="gate"><form id="gateForm"><span class="eyebrow">РАЗДЕЛЁННЫЙ МИР</span><h1>Хронология</h1><p>Доступ к прототипу хронологии</p><input id="pass" type="password" inputmode="numeric" required aria-label="Код доступа" placeholder="Код доступа"><button>Открыть</button><p id="gateError" role="status"></p></form></div>
   <script src="../map/data/factions.js"></script>
-  <script src="atlas.js"></script>
+  <script src="atlas.js?v=4"></script>
 </body>
 </html>

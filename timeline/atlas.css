@@ -23,7 +23,7 @@
 .group-options button{min-height:48px}
 
 /* Цвет фракции и почти прозрачный рисунок категории в карточке. */
-.event-sheet{--event-color:#4fc3f7;--category-art:url('assets/card-other.svg');isolation:isolate;background:radial-gradient(ellipse at 86% 12%,color-mix(in srgb,var(--event-color) 20%,transparent),transparent 58%),linear-gradient(150deg,color-mix(in srgb,var(--event-color) 12%,#111b24),#0b1520 72%);border-color:color-mix(in srgb,var(--event-color) 65%,#557a8e);box-shadow:0 -20px 60px #000b,0 0 28px color-mix(in srgb,var(--event-color) 20%,transparent)}
+.event-sheet{--event-color:#4fc3f7;--category-art:url('assets/card-other.svg?v=4');isolation:isolate;background:radial-gradient(ellipse at 86% 12%,color-mix(in srgb,var(--event-color) 20%,transparent),transparent 58%),linear-gradient(150deg,color-mix(in srgb,var(--event-color) 12%,#111b24),#0b1520 72%);border-color:color-mix(in srgb,var(--event-color) 65%,#557a8e);box-shadow:0 -20px 60px #000b,0 0 28px color-mix(in srgb,var(--event-color) 20%,transparent)}
 .event-sheet:before{content:'';position:absolute;inset:0;pointer-events:none;background:var(--event-color);opacity:.11;-webkit-mask-image:var(--category-art);mask-image:var(--category-art);-webkit-mask-size:cover;mask-size:cover;-webkit-mask-position:center top;mask-position:center top}
 .event-sheet:after{content:'';position:absolute;top:0;left:21px;right:21px;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--event-color),transparent);box-shadow:0 0 12px var(--event-color);opacity:.65}
 .event-sheet>*{position:relative;z-index:1}
@@ -31,18 +31,42 @@
 .event-sheet .eyebrow,.event-sheet .event-place:before{color:color-mix(in srgb,var(--event-color) 70%,white)}
 .event-sheet .close{border-color:color-mix(in srgb,var(--event-color) 43%,transparent);background:color-mix(in srgb,var(--event-color) 11%,#142330)}
 .event-sheet .person img{border-color:color-mix(in srgb,var(--event-color) 47%,#394858)}
-.event-sheet[data-category="bio"]{--category-art:url('assets/card-bio.svg')}
-.event-sheet[data-category="meta"]{--category-art:url('assets/card-meta.svg')}
-.event-sheet[data-category="science"]{--category-art:url('assets/card-science.svg')}
-.event-sheet[data-category="politics"]{--category-art:url('assets/card-politics.svg')}
-.event-sheet[data-category="war"]{--category-art:url('assets/card-war.svg')}
-.event-sheet[data-category="disaster"]{--category-art:url('assets/card-disaster.svg')}
-.event-sheet[data-category="economy"]{--category-art:url('assets/card-economy.svg')}
-.event-sheet[data-category="religion"]{--category-art:url('assets/card-religion.svg')}
-.event-sheet[data-category="relations"]{--category-art:url('assets/card-relations.svg')}
-.event-sheet[data-category="society"]{--category-art:url('assets/card-society.svg')}
-.event-sheet[data-category="culture"]{--category-art:url('assets/card-culture.svg')}
-.event-sheet[data-category="infra"]{--category-art:url('assets/card-infra.svg')}
-.event-sheet[data-category="crime"]{--category-art:url('assets/card-crime.svg')}
+.event-sheet[data-category="bio"]{--category-art:url('assets/card-bio.svg?v=4')}
+.event-sheet[data-category="meta"]{--category-art:url('assets/card-meta.svg?v=4')}
+.event-sheet[data-category="science"]{--category-art:url('assets/card-science.svg?v=4')}
+.event-sheet[data-category="politics"]{--category-art:url('assets/card-politics.svg?v=4')}
+.event-sheet[data-category="war"]{--category-art:url('assets/card-war.svg?v=4')}
+.event-sheet[data-category="disaster"]{--category-art:url('assets/card-disaster.svg?v=4')}
+.event-sheet[data-category="economy"]{--category-art:url('assets/card-economy.svg?v=4')}
+.event-sheet[data-category="religion"]{--category-art:url('assets/card-religion.svg?v=4')}
+.event-sheet[data-category="relations"]{--category-art:url('assets/card-relations.svg?v=4')}
+.event-sheet[data-category="society"]{--category-art:url('assets/card-society.svg?v=4')}
+.event-sheet[data-category="culture"]{--category-art:url('assets/card-culture.svg?v=4')}
+.event-sheet[data-category="infra"]{--category-art:url('assets/card-infra.svg?v=4')}
+.event-sheet[data-category="crime"]{--category-art:url('assets/card-crime.svg?v=4')}
 .marker-label{transform:translateX(calc(-50% + var(--label-shift,0px)))}
 .scene{-webkit-mask-image:linear-gradient(180deg,transparent 0%,#0006 8%,#000 19%,#000 76%,#0009 86%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#0006 8%,#000 19%,#000 76%,#0009 86%,transparent 100%)}
+
+/* Дальняя часть дороги растворяется в тёмной дымке; свет снаружи движется медленно. */
+.app:before{background:radial-gradient(ellipse at 9% 29%,#1d57732d,transparent 42%),radial-gradient(ellipse at 92% 70%,#1a4c7730,transparent 40%),linear-gradient(180deg,#07101918,transparent 35%,#06111c1a 72%,#060b11b3),repeating-linear-gradient(0deg,#a4d5ff04 0 1px,transparent 1px 5px);animation:atmosphereDrift 32s ease-in-out infinite alternate;will-change:transform}
+@keyframes atmosphereDrift{from{transform:translate3d(-2%,0,0) scale(1.05)}to{transform:translate3d(2%,1%,0) scale(1.08)}}
+.world:before{background:linear-gradient(180deg,#03080fba 0%,#06101985 13%,#07101949 27%,transparent 41%,transparent 75%,#0b1722ab 100%)}
+.world-ambience{position:absolute;inset:0;pointer-events:none;background:url('assets/atlas-wisps.svg') center top/100% 100% no-repeat;opacity:.85;animation:wispDrift 27s ease-in-out infinite alternate;will-change:transform,opacity}
+@keyframes wispDrift{from{transform:translate3d(-4px,0,0) scale(1);opacity:.54}to{transform:translate3d(5px,-7px,0) scale(1.04);opacity:.9}}
+.scene{-webkit-mask-image:linear-gradient(180deg,transparent 0%,#0002 8%,#0008 21%,#000 37%,#000 76%,#0009 86%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,#0002 8%,#0008 21%,#000 37%,#000 76%,#0009 86%,transparent 100%)}
+.marker{transform:translate(-50%,-100%) scale(var(--marker-scale,1));transform-origin:center bottom}
+.period-context{position:absolute;right:13px;top:24%;z-index:2;min-width:94px;max-width:112px;padding:8px 0 8px 11px;border-left:1px solid #78bad04a;color:#a6c2d0;text-shadow:0 2px 9px #000;pointer-events:none;transition:opacity .28s ease,transform .28s ease}
+.period-context span{display:block;color:#7297a9;font:8px 'Share Tech Mono',monospace;letter-spacing:.13em}
+.period-context strong{display:block;font-size:17px;font-weight:400;line-height:1.15;letter-spacing:.06em;margin:4px 0 2px}
+.period-context small{font-size:10px;color:#7798a9}
+.world.close-up .period-context{opacity:0;transform:translateX(15px)}
+.peeks{position:absolute;inset:0;z-index:4;pointer-events:none}
+.event-peek{position:absolute;pointer-events:auto;width:150px;min-height:60px;border:1px solid color-mix(in srgb,var(--fc) 46%,#426077);border-radius:11px;background:linear-gradient(140deg,color-mix(in srgb,var(--fc) 11%,#0d1d29e8),#09141ef2 75%);box-shadow:0 10px 24px #0009,0 0 14px color-mix(in srgb,var(--fc) 18%,transparent);backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px);text-align:left;padding:9px 10px;animation:peekAppear .28s ease both}
+.event-peek:before{content:'';position:absolute;left:var(--peek-anchor,50%);bottom:-10px;width:1px;height:10px;background:linear-gradient(var(--fc),transparent);opacity:.7}
+.event-peek small{display:block;color:color-mix(in srgb,var(--fc) 56%,#aec8d2);font:9px 'Share Tech Mono',monospace;letter-spacing:.08em;margin-bottom:4px}
+.event-peek span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:12px;line-height:1.15;color:#dcebf0}
+@keyframes peekAppear{from{opacity:0;transform:translateY(7px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+/* Матовая многослойная поверхность вместо крупного символа категории. */
+.event-sheet{background:url('assets/atlas-card-fiber.svg') center/cover no-repeat,radial-gradient(ellipse at 92% 7%,color-mix(in srgb,var(--event-color) 11%,transparent),transparent 58%),radial-gradient(ellipse at 0% 100%,color-mix(in srgb,var(--event-color) 7%,transparent),transparent 58%),linear-gradient(145deg,color-mix(in srgb,var(--event-color) 6%,#111b24),#0b141e 68%);border-color:color-mix(in srgb,var(--event-color) 45%,#557a8e);box-shadow:0 -20px 60px #000b,0 0 22px color-mix(in srgb,var(--event-color) 12%,transparent)}
+.event-sheet:before{opacity:.08}

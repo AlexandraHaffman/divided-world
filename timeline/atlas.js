@@ -22,7 +22,7 @@ const categoryNames={politics:'Политика',war:'Военные событ�
 const independent={key:'independent',name:'Независимые',col:'#91a4b8'};
 const factions=[...window.FACTIONS_INFO,independent];
 const factionByName=new Map(factions.map(f=>[f.name,f]));
-const state={events:[],portraits:{},enabled:new Set(factions.map(f=>f.key)),center:1999.945,zoom:1,warpPoints:[],expanded:null,markers:[],frame:0,drag:null,sheet:null};
+const state={events:[],portraits:{},enabled:new Set(factions.map(f=>f.key)),center:1999.945,zoom:1,zoomAnimation:0,warpPoints:[],expanded:null,markers:[],frame:0,drag:null,sheet:null};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dateValue=s=>{const [d,m,y]=s.split('.').map(Number);return y+(Date.UTC(y,m-1,d)-Date.UTC(y,0,1))/(Date.UTC(y+1,0,1)-Date.UTC(y,0,1))};
 const dateText=e=>e.endDate||e.end?`${e.date} — ${e.endDate||e.end}`:e.date;
@@ -49,18 +49,20 @@ function shortTitle(title){return title.split(/\s+/).slice(0,3).join(' ')}
 function yFor(when,h){let delta=(warp(when)-warp(state.center))/state.zoom;return h*.76-(h*.17*delta)/(1+.16*Math.abs(delta))}
 function render(){
   const world=$('world'),w=world.clientWidth,h=world.clientHeight;if(!w||!h)return;
-  const active=factions.filter(f=>state.enabled.has(f.key)),n=active.length,far=h*.07,near=h*1.22;
+  const active=factions.filter(f=>state.enabled.has(f.key)),n=active.length,far=h*.07,near=h*1.22,vanish=-h*.20;
   world.classList.toggle('single',n===1);
+  world.classList.toggle('close-up',state.zoom<=.78);
   const pitch=(w-8)/n;
-  const spread=y=>{const t=Math.max(0,Math.min(1,(y-far)/(near-far)));return .10+1.48*Math.pow(t,.92)};
+  const cameraZoom=1+Math.max(0,1-state.zoom)*.42;
+  const spread=y=>{const t=Math.max(0,Math.min(1,(y-far)/(near-far)));return (.10+1.48*Math.pow(t,.92))*cameraZoom};
   const laneX=(i,y)=>w/2+(i-(n-1)/2)*pitch*spread(y);
   const edge=(i,y,side)=>w/2+(i-(n-1)/2+side)*pitch*spread(y);
   let svg='';
   for(let i=0;i<n;i++){
-    const f=active[i],col=f.col,ls=edge(i,near,-.46),rs=edge(i,near,.46),lf=edge(i,far,-.46),rf=edge(i,far,.46);
-    svg+=`<path d="M${lf} ${far}L${rf} ${far}L${rs} ${near}L${ls} ${near}Z" fill="${col}" fill-opacity=".085" stroke="${col}" stroke-opacity=".26" stroke-width=".75"/>`;
-    svg+=`<path d="M${laneX(i,far)} ${far}L${laneX(i,near)} ${near}" stroke="${col}" stroke-opacity=".44" stroke-width="${n===1?2.2:1.15}" fill="none"/>`;
-    if(n===1){svg+=`<path d="M${edge(i,far,-.24)} ${far}L${edge(i,near,-.24)} ${near}M${edge(i,far,.24)} ${far}L${edge(i,near,.24)} ${near}" stroke="${col}" stroke-opacity=".14" fill="none"/>`}
+    const f=active[i],col=f.col,ls=edge(i,near,-.46),rs=edge(i,near,.46),lf=edge(i,vanish,-.46),rf=edge(i,vanish,.46);
+    svg+=`<path d="M${lf} ${vanish}L${rf} ${vanish}L${rs} ${near}L${ls} ${near}Z" fill="${col}" fill-opacity=".085" stroke="${col}" stroke-opacity=".26" stroke-width=".75"/>`;
+    svg+=`<path d="M${laneX(i,vanish)} ${vanish}L${laneX(i,near)} ${near}" stroke="${col}" stroke-opacity=".44" stroke-width="${n===1?2.2:1.15}" fill="none"/>`;
+    if(n===1){svg+=`<path d="M${edge(i,vanish,-.24)} ${vanish}L${edge(i,near,-.24)} ${near}M${edge(i,vanish,.24)} ${vanish}L${edge(i,near,.24)} ${near}" stroke="${col}" stroke-opacity=".14" fill="none"/>`}
   }
   const cy=Math.floor(state.center);
   let previousTick=-1000;for(let year=cy-8;year<=cy+8;year++){
@@ -71,10 +73,10 @@ function render(){
       const left=edge(i,y,-.31),right=edge(i,y,.31);
       svg+=`<path d="M${left} ${y}L${right} ${y}" fill="none" stroke="#b9e8f4" stroke-opacity="${glow}" stroke-width="${current?1.25:.85}" stroke-linecap="round"/>`;
     }
-    const leftSide=year%2===1,outer=leftSide?edge(0,y,-.48):edge(n-1,y,.48);
-    const labelX=leftSide?Math.max(11,outer+7):Math.min(w-11,outer-7);
+    const outer=edge(0,y,-.48),outside=outer-8,detached=outside>39;
+    const labelX=detached?outside:11;
     const labelSize=(9+2*y/h).toFixed(1);
-    svg+=`<g class="year-tick"><path d="M${labelX} ${y-2}v5" stroke="#a4d9e8" stroke-opacity="${current?'.7':'.38'}" stroke-width=".9"/><text x="${labelX}" y="${y-8}" text-anchor="${leftSide?'start':'end'}" fill="${current?'#d8f6ff':'#a7bdc9'}" font-size="${labelSize}" font-family="monospace" stroke="#06131c" stroke-width="3" stroke-linejoin="round" paint-order="stroke fill">${year}</text></g>`;
+    svg+=`<g class="year-tick"><path d="M${labelX} ${y-2}v5" stroke="#a4d9e8" stroke-opacity="${current?'.7':'.38'}" stroke-width=".9"/><text x="${labelX}" y="${y-8}" text-anchor="${detached?'end':'start'}" fill="${current?'#d8f6ff':'#a7bdc9'}" font-size="${labelSize}" font-family="monospace" stroke="#06131c" stroke-width="3" stroke-linejoin="round" paint-order="stroke fill">${year}</text></g>`;
   }
   const copies=[];
   for(const e of visible()){
@@ -98,24 +100,47 @@ function render(){
   }
   $('scene').setAttribute('viewBox',`0 0 ${w} ${h}`);$('scene').innerHTML=svg;
   const labelCandidates=groups.filter(g=>g.items.length===1&&g.y>h*.37&&g.y<h*.81).sort((a,b)=>a.items[0].dist-b.items[0].dist||b.items[0].e.rank-a.items[0].e.rank);
-  const labeled=[];for(const g of labelCandidates){if(labeled.length>=2)break;if(labeled.every(q=>Math.abs(q.y-g.y)>67||Math.abs(q.x-g.x)>145))labeled.push(g)}
+  const labeled=[];if(state.zoom>.78)for(const g of labelCandidates){if(labeled.length>=2)break;if(labeled.every(q=>Math.abs(q.y-g.y)>67||Math.abs(q.x-g.x)>145))labeled.push(g)}
   $('markers').replaceChildren();state.markers=[];
   for(const g of groups){
     const c=g.items[0],e=c.e,f=c.f,m=document.createElement('div'),isGroup=g.items.length>1;
     m.className=`marker${isGroup?' group':''}${g.y<h*.38?' far':''}${c.dist<1?' is-near':''}`;
     m.style.left=g.x+'px';m.style.top=g.y+'px';m.style.setProperty('--fc',f.col);m.dataset.rank=e.rank;
-    if(g.y>h*.83)m.style.opacity=Math.max(.22,(h-g.y)/(h*.17)).toFixed(2);
+    const topVisibility=g.y<h*.42?Math.max(.08,(g.y-h*.18)/(h*.24)):1;
+    const bottomVisibility=g.y>h*.83?Math.max(.22,(h-g.y)/(h*.17)):1;
+    m.style.opacity=Math.min(topVisibility,bottomVisibility).toFixed(2);
+    m.style.setProperty('--marker-scale',(1+Math.max(0,1-state.zoom)*.38).toFixed(2));
     m.style.setProperty('--label-shift',`${Math.max(0,78-g.x)-Math.max(0,g.x-(w-78))}px`);
     const cat=isGroup?'group':(/основан|основани|учрежден/i.test(e.title)?'founding':e.type);
     m.innerHTML=`<i class="stem"></i><div class="badge">${icon(cat)}</div>${isGroup?`<span class="count">${g.items.length}</span>`:''}${labeled.includes(g)?`<span class="marker-label">${esc(shortTitle(e.title))}</span>`:''}`;
     $('markers').append(m);state.markers.push({...g,hitY:g.y-23});
   }
   if(state.expanded){const g=state.markers.find(g=>g.items.some(c=>c.e.id===state.expanded)&&g.items.length>1);if(g)showGroup(g);else state.expanded=null}
+  renderPeeks(w,h);
   $('yearLabel').textContent=String(Math.floor(state.center));
   const nearest=visible().slice().sort((a,b)=>Math.abs(a.when-state.center)-Math.abs(b.when-state.center))[0];
   $('nearest').textContent=nearest?`${nearest.date} · ${nearest.title.toUpperCase()}`:'НЕТ ВИДИМЫХ СОБЫТИЙ';
   $('sceneCaption').textContent=active.length===1?active[0].name.toUpperCase():'';
+  const decade=Math.floor(state.center/10)*10,decadeCount=visible().filter(e=>e.year>=decade&&e.year<decade+10).length;
+  $('periodContext').innerHTML=`<span>ДЕСЯТИЛЕТИЕ</span><strong>${decade}-е</strong><small>${decadeCount} ${decadeCount%10===1&&decadeCount%100!==11?'событие':decadeCount%10>=2&&decadeCount%10<=4&&(decadeCount%100<12||decadeCount%100>14)?'события':'событий'}</small>`;
   $('filterCount').textContent=active.length;
+}
+function renderPeeks(w,h){
+  const box=$('peeks');box.replaceChildren();if(state.zoom>.78)return;
+  const candidates=state.markers.filter(g=>g.y>h*.29&&g.y<h*.81&&g.x>25&&g.x<w-25).sort((a,b)=>Math.abs(a.y-h*.65)-Math.abs(b.y-h*.65));
+  const used=[];
+  for(const g of candidates){
+    if(used.length>=3)break;
+    const left=Math.max(8,Math.min(w-158,g.x-76)),top=Math.max(35,Math.min(h-95,g.y-89));
+    if(used.some(r=>left<r.left+164&&left+164>r.left&&top<r.top+73&&top+73>r.top))continue;
+    const c=g.items[0],button=document.createElement('button');button.className='event-peek';
+    button.style.left=left+'px';button.style.top=top+'px';button.style.setProperty('--fc',c.f.col);
+    button.style.setProperty('--peek-anchor',`${Math.max(12,Math.min(138,g.x-left))}px`);
+    const date=document.createElement('small');date.textContent=c.e.date;
+    const title=document.createElement('span');title.textContent=g.items.length>1?`${g.items.length} события`:shortTitle(c.e.title);
+    button.append(date,title);button.onclick=e=>{e.stopPropagation();if(g.items.length>1){state.expanded=c.e.id;showGroup(g)}else openEvent(c.e,c.f)};
+    box.append(button);used.push({left,top});
+  }
 }
 function showGroup(g){
   document.querySelector('.group-options')?.remove();const el=document.createElement('div');el.className='group-options';
@@ -143,11 +168,19 @@ function openEvent(e,fromFaction){
 function openFilter(){const list=$('factionList');list.replaceChildren();for(const f of factions){const l=document.createElement('label');l.style.setProperty('--fc',f.col);const checked=state.enabled.has(f.key);l.className=checked?'':'off';const input=document.createElement('input');input.type='checkbox';input.checked=checked;input.setAttribute('aria-label',f.name);input.onchange=()=>{if(!input.checked&&state.enabled.size===1){input.checked=true;return}if(input.checked)state.enabled.add(f.key);else state.enabled.delete(f.key);l.classList.toggle('off',!input.checked);rebuildWarp();requestRender();updateSelection()};const sw=document.createElement('i'),name=document.createElement('span'),check=document.createElement('span');name.textContent=f.name;check.className='check';check.textContent=checked?'✓':'';input.onchange=(()=>{const fn=input.onchange;return()=>{fn();check.textContent=input.checked?'✓':''}})();const solo=document.createElement('button');solo.type='button';solo.className='solo';solo.textContent='соло';solo.setAttribute('aria-label',`Только ${f.name}`);solo.onclick=ev=>{ev.preventDefault();ev.stopPropagation();state.enabled=new Set([f.key]);rebuildWarp();requestRender();openFilter()};l.append(input,sw,name,check,solo);list.append(l)}updateSelection();openSheet('filterSheet')}
 function updateSelection(){$('selectionStatus').textContent=`Выбрано ${state.enabled.size} из ${factions.length}`}
 function tapAt(x,y){const hits=state.markers.map(g=>({...g,d:Math.hypot(g.x-x,g.hitY-y)})).filter(g=>g.d<(g.items.length>1?39:30)).sort((a,b)=>a.d-b.d);if(!hits.length){closeGroup();return}const g=hits[0];if(g.items.length>1){state.expanded=g.items[0].e.id;showGroup(g)}else openEvent(g.items[0].e,g.items[0].f)}
-function attachGestures(){const world=$('world');world.addEventListener('pointerdown',e=>{if(e.target.closest('.group-options'))return;world.setPointerCapture(e.pointerId);state.drag={x:e.clientX,y:e.clientY,lastY:e.clientY,lastT:performance.now(),velocity:0,score:warp(state.center),moved:false}});
+function attachGestures(){const world=$('world');world.addEventListener('pointerdown',e=>{if(e.target.closest('.group-options,.event-peek'))return;world.setPointerCapture(e.pointerId);state.drag={x:e.clientX,y:e.clientY,lastY:e.clientY,lastT:performance.now(),velocity:0,score:warp(state.center),moved:false}});
   world.addEventListener('pointermove',e=>{const d=state.drag;if(!d)return;const dy=e.clientY-d.y;if(Math.abs(dy)>5)d.moved=true;if(!d.moved)return;const now=performance.now(),dt=Math.max(1,now-d.lastT);d.velocity=(e.clientY-d.lastY)/dt;d.lastY=e.clientY;d.lastT=now;setCenter(unwarp(d.score+dy/(112*state.zoom)))});
   world.addEventListener('pointerup',e=>{const d=state.drag;if(!d)return;state.drag=null;if(!d.moved){const r=world.getBoundingClientRect();tapAt(e.clientX-r.left,e.clientY-r.top)}else if(Math.abs(d.velocity)>.35&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let extra=Math.max(-260,Math.min(260,d.velocity*150));setCenter(unwarp(warp(state.center)+extra/(112*state.zoom)))}});
   world.addEventListener('pointercancel',()=>state.drag=null);
   world.addEventListener('wheel',e=>{e.preventDefault();setCenter(unwarp(warp(state.center)-Math.sign(e.deltaY)*.23*state.zoom))},{passive:false});
+}
+function animateZoom(factor){
+  closeGroup();cancelAnimationFrame(state.zoomAnimation);
+  const start=state.zoom,target=Math.max(.56,Math.min(2.5,start*factor));
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){state.zoom=target;requestRender();return}
+  const began=performance.now();
+  const step=now=>{const t=Math.min(1,(now-began)/360),ease=1-Math.pow(1-t,3);state.zoom=start+(target-start)*ease;render();if(t<1)state.zoomAnimation=requestAnimationFrame(step);else state.zoomAnimation=0};
+  state.zoomAnimation=requestAnimationFrame(step);
 }
 async function init(){
   const [eventResponse,portraitResponse]=await Promise.all([fetch('data/events.json'),fetch('atlas-portraits.json')]);
@@ -159,7 +192,7 @@ async function init(){
   $('openFilter').onclick=openFilter;$('selectAll').onclick=()=>{state.enabled=new Set(factions.map(f=>f.key));rebuildWarp();requestRender();openFilter()};
   $('yearButton').onclick=()=>{$('yearInput').value=Math.floor(state.center);openSheet('yearSheet');setTimeout(()=>$('yearInput').focus(),80)};
   $('yearForm').onsubmit=e=>{e.preventDefault();const year=Number($('yearInput').value);if(Number.isInteger(year)&&year>=1800&&year<=2200){setCenter(year+.5);closeSheet()}};
-  $('zoomIn').onclick=()=>{state.zoom=Math.max(.6,state.zoom/1.35);requestRender()};$('zoomOut').onclick=()=>{state.zoom=Math.min(2.5,state.zoom*1.35);requestRender()};
+  $('zoomIn').onclick=()=>animateZoom(1/1.35);$('zoomOut').onclick=()=>animateZoom(1.35);
   document.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeSheet);$('scrim').onclick=closeSheet;
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(state.sheet)closeSheet();else closeGroup()}else if(!state.sheet&&e.key==='ArrowUp')setCenter(unwarp(warp(state.center)+.5*state.zoom));else if(!state.sheet&&e.key==='ArrowDown')setCenter(unwarp(warp(state.center)-.5*state.zoom))});
   try{if(sessionStorage.getItem('timelineAccess2061')==='yes')$('gate').hidden=true}catch{}
