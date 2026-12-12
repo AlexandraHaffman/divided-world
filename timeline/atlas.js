@@ -65,8 +65,16 @@ function render(){
   const cy=Math.floor(state.center);
   let previousTick=-1000;for(let year=cy-8;year<=cy+8;year++){
     const y=yFor(year,h);if(y<h*.23||y>h*.91||Math.abs(y-previousTick)<45)continue;previousTick=y;
-    const current=year===cy,x=w-56;
-    svg+=`<g class="year-tick"><rect x="${x}" y="${y-12}" width="48" height="23" rx="8" fill="#07141d" fill-opacity=".88" stroke="${current?'#8edcf0':'#658da1'}" stroke-opacity="${current?'.7':'.35'}" stroke-width=".8"/><text x="${x+24}" y="${y+4}" text-anchor="middle" fill="${current?'#d8f6ff':'#a7c0cf'}" font-size="10" font-family="monospace">${year}</text></g>`;
+    const current=year===cy;
+    const glow=current?'.42':'.19';
+    for(let i=0;i<n;i++){
+      const left=edge(i,y,-.31),right=edge(i,y,.31);
+      svg+=`<path d="M${left} ${y}L${right} ${y}" fill="none" stroke="#b9e8f4" stroke-opacity="${glow}" stroke-width="${current?1.25:.85}" stroke-linecap="round"/>`;
+    }
+    const leftSide=year%2===1,outer=leftSide?edge(0,y,-.48):edge(n-1,y,.48);
+    const labelX=leftSide?Math.max(11,outer+7):Math.min(w-11,outer-7);
+    const labelSize=(9+2*y/h).toFixed(1);
+    svg+=`<g class="year-tick"><path d="M${labelX} ${y-2}v5" stroke="#a4d9e8" stroke-opacity="${current?'.7':'.38'}" stroke-width=".9"/><text x="${labelX}" y="${y-8}" text-anchor="${leftSide?'start':'end'}" fill="${current?'#d8f6ff':'#a7bdc9'}" font-size="${labelSize}" font-family="monospace" stroke="#06131c" stroke-width="3" stroke-linejoin="round" paint-order="stroke fill">${year}</text></g>`;
   }
   const copies=[];
   for(const e of visible()){
@@ -96,6 +104,7 @@ function render(){
     const c=g.items[0],e=c.e,f=c.f,m=document.createElement('div'),isGroup=g.items.length>1;
     m.className=`marker${isGroup?' group':''}${g.y<h*.38?' far':''}${c.dist<1?' is-near':''}`;
     m.style.left=g.x+'px';m.style.top=g.y+'px';m.style.setProperty('--fc',f.col);m.dataset.rank=e.rank;
+    if(g.y>h*.83)m.style.opacity=Math.max(.22,(h-g.y)/(h*.17)).toFixed(2);
     m.style.setProperty('--label-shift',`${Math.max(0,78-g.x)-Math.max(0,g.x-(w-78))}px`);
     const cat=isGroup?'group':(/основан|основани|учрежден/i.test(e.title)?'founding':e.type);
     m.innerHTML=`<i class="stem"></i><div class="badge">${icon(cat)}</div>${isGroup?`<span class="count">${g.items.length}</span>`:''}${labeled.includes(g)?`<span class="marker-label">${esc(shortTitle(e.title))}</span>`:''}`;
