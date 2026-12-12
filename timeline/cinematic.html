@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#080c12">
   <title>Хронология — Разделённый мир</title>
-  <link rel="stylesheet" href="atlas.css?v=4">
+  <link rel="stylesheet" href="atlas.css?v=5">
 </head>
 <body>
   <main class="app">
     <header class="topbar">
       <a href="../" aria-label="В терминал">‹ <span>ТЕРМИНАЛ</span></a>
       <div class="top-title">ХРОНОЛОГИЯ</div>
-      <button id="openFilter" class="filter-trigger" aria-label="Фильтр фракций"><svg viewBox="0 0 24 24"><path d="M3 6h18M6 12h12M9 18h6"/></svg><span id="filterCount">13</span></button>
+      <button id="openFilter" class="filter-trigger" aria-label="Фильтр фракций"><svg viewBox="0 0 24 24"><path d="M3 6h18M6 12h12M9 18h6"/></svg><span id="filterCount">5</span></button>
     </header>
     <section class="world" id="world" aria-label="Пространственная хронология">
       <div class="world-ambience" aria-hidden="true"></div><div class="period-context" id="periodContext" aria-hidden="true"></div>
@@ -31,10 +31,10 @@
   </main>
   <div class="scrim" id="scrim" hidden></div>
   <section class="sheet" id="filterSheet" role="dialog" aria-modal="true" aria-label="Фракции" hidden><div class="sheet-handle"></div><header><div><span class="eyebrow">ДОРОЖКИ ИСТОРИИ</span><h2>Фракции</h2></div><button class="close" data-close aria-label="Закрыть">×</button></header><div class="filter-actions"><button id="selectAll">Все</button><span id="selectionStatus"></span></div><div class="faction-list" id="factionList"></div></section>
-  <section class="sheet event-sheet" id="eventSheet" role="dialog" aria-modal="true" aria-label="Событие" hidden><div class="sheet-handle"></div><header><div><span class="eyebrow" id="eventMeta"></span><h2 id="eventTitle"></h2></div><button class="close" data-close aria-label="Закрыть">×</button></header><div class="event-scroll"><div class="event-place" id="eventPlace"></div><div class="people" id="eventPeople"></div><p id="eventText"></p></div></section>
+  <section class="sheet event-sheet" id="eventSheet" role="dialog" aria-modal="true" aria-label="Событие" hidden><div class="sheet-handle"></div><header><div><span class="eyebrow" id="eventMeta"></span><h2 id="eventTitle"></h2><div class="significance" id="eventSignificance"></div></div><button class="close" data-close aria-label="Закрыть">×</button></header><div class="event-scroll"><div class="event-place" id="eventPlace"></div><div class="people" id="eventPeople"></div><p id="eventText"></p></div></section>
   <section class="sheet year-sheet" id="yearSheet" role="dialog" aria-modal="true" aria-label="Перейти к году" hidden><div class="sheet-handle"></div><header><div><span class="eyebrow">ПЕРЕХОД ПО ВРЕМЕНИ</span><h2>Выберите год</h2></div><button class="close" data-close aria-label="Закрыть">×</button></header><form id="yearForm"><input id="yearInput" type="number" inputmode="numeric" min="1" max="9999" enterkeyhint="go" aria-label="Год"><button>Перейти</button></form></section>
   <div class="gate" id="gate"><form id="gateForm"><span class="eyebrow">РАЗДЕЛЁННЫЙ МИР</span><h1>Хронология</h1><p>Доступ к хронологии</p><input id="pass" type="password" inputmode="numeric" required aria-label="Код доступа" placeholder="Код доступа"><button>Открыть</button><p id="gateError" role="status"></p></form></div>
   <script src="../map/data/factions.js"></script>
-  <script src="atlas.js?v=4"></script>
+  <script src="atlas.js?v=5"></script>
 </body>
 </html>

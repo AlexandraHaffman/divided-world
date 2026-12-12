@@ -22,7 +22,8 @@ const categoryNames={politics:'Политика',war:'Военные событ�
 const independent={key:'independent',name:'Независимые',col:'#91a4b8'};
 const factions=[...window.FACTIONS_INFO,independent];
 const factionByName=new Map(factions.map(f=>[f.name,f]));
-const state={events:[],portraits:{},enabled:new Set(factions.map(f=>f.key)),center:1999.945,zoom:1,zoomAnimation:0,warpPoints:[],expanded:null,markers:[],frame:0,drag:null,sheet:null};
+const defaultFactions=['america','tenebrion','arcadia','forge','rakshasy'];
+const state={events:[],portraits:{},enabled:new Set(defaultFactions),center:1999.945,zoom:1,zoomTarget:1,panX:0,zoomAnimation:0,warpPoints:[],expanded:null,markers:[],frame:0,drag:null,sheet:null};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dateValue=s=>{const [d,m,y]=s.split('.').map(Number);return y+(Date.UTC(y,m-1,d)-Date.UTC(y,0,1))/(Date.UTC(y+1,0,1)-Date.UTC(y,0,1))};
 const dateText=e=>e.endDate||e.end?`${e.date} — ${e.endDate||e.end}`:e.date;
@@ -47,16 +48,17 @@ function requestRender(){if(!state.frame)state.frame=requestAnimationFrame(()=>{
 function icon(cat){return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[cat]||icons.other}"/></svg>`}
 function shortTitle(title){return title.split(/\s+/).slice(0,3).join(' ')}
 function yFor(when,h){let delta=(warp(when)-warp(state.center))/state.zoom;return h*.76-(h*.17*delta)/(1+.16*Math.abs(delta))}
+function cameraScale(){return 1+Math.max(0,1/state.zoom-1)*.7}
 function render(){
   const world=$('world'),w=world.clientWidth,h=world.clientHeight;if(!w||!h)return;
-  const active=factions.filter(f=>state.enabled.has(f.key)),n=active.length,far=h*.07,near=h*1.22,vanish=-h*.20;
+  const active=factions.filter(f=>state.enabled.has(f.key)),n=active.length,far=h*.22,near=h*1.22,vanish=-h*.20;
   world.classList.toggle('single',n===1);
   world.classList.toggle('close-up',state.zoom<=.78);
   const pitch=(w-8)/n;
-  const cameraZoom=1+Math.max(0,1-state.zoom)*.42;
-  const spread=y=>{const t=Math.max(0,Math.min(1,(y-far)/(near-far)));return (.10+1.48*Math.pow(t,.92))*cameraZoom};
-  const laneX=(i,y)=>w/2+(i-(n-1)/2)*pitch*spread(y);
-  const edge=(i,y,side)=>w/2+(i-(n-1)/2+side)*pitch*spread(y);
+  const cameraZoom=cameraScale();
+  const spread=y=>{if(y<far)return .10*Math.max(0,(y-vanish)/(far-vanish))*cameraZoom;const t=Math.min(1,(y-far)/(near-far));return (.10+1.64*Math.pow(t,.92))*cameraZoom};
+  const laneX=(i,y)=>w/2+state.panX+(i-(n-1)/2)*pitch*spread(y);
+  const edge=(i,y,side)=>w/2+state.panX+(i-(n-1)/2+side)*pitch*spread(y);
   let svg='';
   for(let i=0;i<n;i++){
     const f=active[i],col=f.col,ls=edge(i,near,-.46),rs=edge(i,near,.46),lf=edge(i,vanish,-.46),rf=edge(i,vanish,.46);
@@ -81,7 +83,7 @@ function render(){
   const copies=[];
   for(const e of visible()){
     const y=yFor(e.when,h);if(y<Math.max(far+14,h*.20)||y>near+30)continue;
-    for(const f of owned(e)){const i=active.findIndex(a=>a.key===f.key);if(i<0)continue;copies.push({e,f,i,x:laneX(i,y),y,dist:Math.abs(warp(e.when)-warp(state.center))})}
+    for(const f of owned(e)){const i=active.findIndex(a=>a.key===f.key);if(i<0)continue;const x=laneX(i,y);if(x<22||x>w-22)continue;copies.push({e,f,i,x,y,dist:Math.abs(warp(e.when)-warp(state.center))})}
   }
   // На одной дорожке близкие даты складываются в раскрываемый знак.
   const groups=[];
@@ -109,7 +111,7 @@ function render(){
     const topVisibility=g.y<h*.42?Math.max(.08,(g.y-h*.18)/(h*.24)):1;
     const bottomVisibility=g.y>h*.83?Math.max(.22,(h-g.y)/(h*.17)):1;
     m.style.opacity=Math.min(topVisibility,bottomVisibility).toFixed(2);
-    m.style.setProperty('--marker-scale',(1+Math.max(0,1-state.zoom)*.38).toFixed(2));
+    m.style.setProperty('--marker-scale',(1/state.zoom).toFixed(2));
     m.style.setProperty('--label-shift',`${Math.max(0,78-g.x)-Math.max(0,g.x-(w-78))}px`);
     const cat=isGroup?'group':(/основан|основани|учрежден/i.test(e.title)?'founding':e.type);
     m.innerHTML=`<i class="stem"></i><div class="badge">${icon(cat)}</div>${isGroup?`<span class="count">${g.items.length}</span>`:''}${labeled.includes(g)?`<span class="marker-label">${esc(shortTitle(e.title))}</span>`:''}`;
@@ -158,28 +160,34 @@ function openEvent(e,fromFaction){
   const card=$('eventSheet'),f=fromFaction||owned(e)[0]||independent;
   card.style.setProperty('--event-color',f.col);
   card.dataset.category=icons[e.type]?e.type:'other';
-  $('eventMeta').textContent=`${dateText(e)} · ${(categoryNames[e.type]||categoryNames.other).toUpperCase()} · УРОВЕНЬ ${e.rank}`;
+  $('eventMeta').textContent=`${dateText(e)} · ${(categoryNames[e.type]||categoryNames.other).toUpperCase()}`;
+  const importance=$('eventSignificance');importance.replaceChildren();
+  const label=document.createElement('span');label.textContent='ИСТОРИЧЕСКАЯ ЗНАЧИМОСТЬ';
+  const meter=document.createElement('div');meter.className='significance-meter';meter.setAttribute('role','img');meter.setAttribute('aria-label',`Значимость: ${e.rank} из 5`);
+  for(let i=1;i<=5;i++){const segment=document.createElement('i');if(i<=e.rank)segment.className='lit';meter.append(segment)}
+  const value=document.createElement('b');value.textContent=`${e.rank}/5`;
+  importance.append(label,meter,value);
   $('eventTitle').textContent=e.title;$('eventText').textContent=e.text||'';
   $('eventPlace').textContent=(Array.isArray(e.loc)?e.loc:[e.loc]).filter(Boolean).join(' · ');
   const people=$('eventPeople');people.replaceChildren();
   for(const p of state.portraits[e.id]||[]){if(!p.img)continue;const a=document.createElement('a');a.className='person';a.href=p.href;const im=document.createElement('img');im.src=p.img;im.alt=p.name;im.loading='lazy';const name=document.createElement('span');name.textContent=p.name;a.append(im,name);people.append(a)}
   openSheet('eventSheet');
 }
-function openFilter(){const list=$('factionList');list.replaceChildren();for(const f of factions){const l=document.createElement('label');l.style.setProperty('--fc',f.col);const checked=state.enabled.has(f.key);l.className=checked?'':'off';const input=document.createElement('input');input.type='checkbox';input.checked=checked;input.setAttribute('aria-label',f.name);input.onchange=()=>{if(!input.checked&&state.enabled.size===1){input.checked=true;return}if(input.checked)state.enabled.add(f.key);else state.enabled.delete(f.key);l.classList.toggle('off',!input.checked);rebuildWarp();requestRender();updateSelection()};const sw=document.createElement('i'),name=document.createElement('span'),check=document.createElement('span');name.textContent=f.name;check.className='check';check.textContent=checked?'✓':'';input.onchange=(()=>{const fn=input.onchange;return()=>{fn();check.textContent=input.checked?'✓':''}})();const solo=document.createElement('button');solo.type='button';solo.className='solo';solo.textContent='соло';solo.setAttribute('aria-label',`Только ${f.name}`);solo.onclick=ev=>{ev.preventDefault();ev.stopPropagation();state.enabled=new Set([f.key]);rebuildWarp();requestRender();openFilter()};l.append(input,sw,name,check,solo);list.append(l)}updateSelection();openSheet('filterSheet')}
+function openFilter(){const list=$('factionList');list.replaceChildren();for(const f of factions){const l=document.createElement('label');l.style.setProperty('--fc',f.col);const checked=state.enabled.has(f.key);l.className=checked?'':'off';const input=document.createElement('input');input.type='checkbox';input.checked=checked;input.setAttribute('aria-label',f.name);input.onchange=()=>{if(!input.checked&&state.enabled.size===1){input.checked=true;return}if(input.checked)state.enabled.add(f.key);else state.enabled.delete(f.key);l.classList.toggle('off',!input.checked);state.panX=0;rebuildWarp();requestRender();updateSelection()};const sw=document.createElement('i'),name=document.createElement('span'),check=document.createElement('span');name.textContent=f.name;check.className='check';check.textContent=checked?'✓':'';input.onchange=(()=>{const fn=input.onchange;return()=>{fn();check.textContent=input.checked?'✓':''}})();const solo=document.createElement('button');solo.type='button';solo.className='solo';solo.textContent='соло';solo.setAttribute('aria-label',`Только ${f.name}`);solo.onclick=ev=>{ev.preventDefault();ev.stopPropagation();state.enabled=new Set([f.key]);state.panX=0;rebuildWarp();requestRender();openFilter()};l.append(input,sw,name,check,solo);list.append(l)}updateSelection();openSheet('filterSheet')}
 function updateSelection(){$('selectionStatus').textContent=`Выбрано ${state.enabled.size} из ${factions.length}`}
 function tapAt(x,y){const hits=state.markers.map(g=>({...g,d:Math.hypot(g.x-x,g.hitY-y)})).filter(g=>g.d<(g.items.length>1?39:30)).sort((a,b)=>a.d-b.d);if(!hits.length){closeGroup();return}const g=hits[0];if(g.items.length>1){state.expanded=g.items[0].e.id;showGroup(g)}else openEvent(g.items[0].e,g.items[0].f)}
-function attachGestures(){const world=$('world');world.addEventListener('pointerdown',e=>{if(e.target.closest('.group-options,.event-peek'))return;world.setPointerCapture(e.pointerId);state.drag={x:e.clientX,y:e.clientY,lastY:e.clientY,lastT:performance.now(),velocity:0,score:warp(state.center),moved:false}});
-  world.addEventListener('pointermove',e=>{const d=state.drag;if(!d)return;const dy=e.clientY-d.y;if(Math.abs(dy)>5)d.moved=true;if(!d.moved)return;const now=performance.now(),dt=Math.max(1,now-d.lastT);d.velocity=(e.clientY-d.lastY)/dt;d.lastY=e.clientY;d.lastT=now;setCenter(unwarp(d.score+dy/(112*state.zoom)))});
-  world.addEventListener('pointerup',e=>{const d=state.drag;if(!d)return;state.drag=null;if(!d.moved){const r=world.getBoundingClientRect();tapAt(e.clientX-r.left,e.clientY-r.top)}else if(Math.abs(d.velocity)>.35&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let extra=Math.max(-260,Math.min(260,d.velocity*150));setCenter(unwarp(warp(state.center)+extra/(112*state.zoom)))}});
+function attachGestures(){const world=$('world');world.addEventListener('pointerdown',e=>{if(e.target.closest('.group-options,.event-peek'))return;world.setPointerCapture(e.pointerId);state.drag={x:e.clientX,y:e.clientY,lastY:e.clientY,lastT:performance.now(),velocity:0,score:warp(state.center),panX:state.panX,axis:null}});
+  world.addEventListener('pointermove',e=>{const d=state.drag;if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(!d.axis){if(Math.max(Math.abs(dx),Math.abs(dy))<7)return;d.axis=Math.abs(dx)>Math.abs(dy)*1.1?'x':'y'}if(d.axis==='x'){const limit=world.clientWidth*(cameraScale()-1)/2;state.panX=Math.max(-limit,Math.min(limit,d.panX+dx));requestRender();return}const now=performance.now(),dt=Math.max(1,now-d.lastT);d.velocity=(e.clientY-d.lastY)/dt;d.lastY=e.clientY;d.lastT=now;setCenter(unwarp(d.score+dy/(112*state.zoom)))});
+  world.addEventListener('pointerup',e=>{const d=state.drag;if(!d)return;state.drag=null;if(!d.axis){const r=world.getBoundingClientRect();tapAt(e.clientX-r.left,e.clientY-r.top)}else if(d.axis==='y'&&Math.abs(d.velocity)>.35&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let extra=Math.max(-260,Math.min(260,d.velocity*150));setCenter(unwarp(warp(state.center)+extra/(112*state.zoom)))}});
   world.addEventListener('pointercancel',()=>state.drag=null);
   world.addEventListener('wheel',e=>{e.preventDefault();setCenter(unwarp(warp(state.center)-Math.sign(e.deltaY)*.23*state.zoom))},{passive:false});
 }
 function animateZoom(factor){
-  closeGroup();cancelAnimationFrame(state.zoomAnimation);
-  const start=state.zoom,target=Math.max(.56,Math.min(2.5,start*factor));
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){state.zoom=target;requestRender();return}
+  closeGroup();const queued=Boolean(state.zoomAnimation);cancelAnimationFrame(state.zoomAnimation);
+  const start=state.zoom,target=Math.max(.56,Math.min(2.5,(queued?state.zoomTarget:start)*factor));state.zoomTarget=target;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){state.zoom=target;const limit=$('world').clientWidth*(cameraScale()-1)/2;state.panX=Math.max(-limit,Math.min(limit,state.panX));requestRender();return}
   const began=performance.now();
-  const step=now=>{const t=Math.min(1,(now-began)/360),ease=1-Math.pow(1-t,3);state.zoom=start+(target-start)*ease;render();if(t<1)state.zoomAnimation=requestAnimationFrame(step);else state.zoomAnimation=0};
+  const step=now=>{const t=Math.min(1,(now-began)/360),ease=1-Math.pow(1-t,3);state.zoom=start+(target-start)*ease;const limit=$('world').clientWidth*(cameraScale()-1)/2;state.panX=Math.max(-limit,Math.min(limit,state.panX));render();if(t<1)state.zoomAnimation=requestAnimationFrame(step);else state.zoomAnimation=0};
   state.zoomAnimation=requestAnimationFrame(step);
 }
 async function init(){
@@ -189,7 +197,7 @@ async function init(){
   state.events=raw.filter(e=>!e.hidden&&!e.spoiler&&e.visible!==false).map(e=>({...e,when:dateValue(e.date),until:e.endDate||e.end?dateValue(e.endDate||e.end):null})).sort((a,b)=>a.when-b.when||a.id.localeCompare(b.id));
   const natalie=state.events.find(e=>e.id==='DW-0001');if(natalie)state.center=natalie.when;
   rebuildWarp();render();attachGestures();new ResizeObserver(requestRender).observe($('world'));
-  $('openFilter').onclick=openFilter;$('selectAll').onclick=()=>{state.enabled=new Set(factions.map(f=>f.key));rebuildWarp();requestRender();openFilter()};
+  $('openFilter').onclick=openFilter;$('selectAll').onclick=()=>{state.enabled=new Set(factions.map(f=>f.key));state.panX=0;rebuildWarp();requestRender();openFilter()};
   $('yearButton').onclick=()=>{$('yearInput').value=Math.floor(state.center);openSheet('yearSheet');setTimeout(()=>$('yearInput').focus(),80)};
   $('yearForm').onsubmit=e=>{e.preventDefault();const year=Number($('yearInput').value);if(Number.isInteger(year)&&year>=1800&&year<=2200){setCenter(year+.5);closeSheet()}};
   $('zoomIn').onclick=()=>animateZoom(1/1.35);$('zoomOut').onclick=()=>animateZoom(1.35);
