@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 560" preserveAspectRatio="xMidYMid slice">
+ <g fill="none" stroke="white" stroke-width="1.15" opacity=".9"><path d="M-20 441C93 294 156 351 195 405 234 351 297 294 410 441 M-20 469C87 345 150 389 195 440 240 389 303 345 410 469"/><path d="M-15 520C120 485 274 493 406 519" opacity=".5"/></g>
+ <g transform="translate(202 38) scale(6.6)" fill="none" stroke="white" stroke-width=".26" stroke-linecap="round" stroke-linejoin="round" opacity=".85"><path d="M12 21S2 14 2 8a5 5 0 0110-1 5 5 0 0110 1c0 6-10 13-10 13z"/></g>
+</svg>
