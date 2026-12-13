@@ -9,17 +9,7 @@ const menu=['Введение','Персонажи','Карта','Хроноло
 const paths=['briefing/index.html','characters/index.html','map/index.html','timeline/cinematic.html'];
 const alpha=(s,f)=>s+Math.round(clamp(f,0,1)*255).toString(16).padStart(2,'0');
 function rng(){let s=4283;return ()=>((s=Math.imul(1664525,s)+1013904223>>>0)/4294967296)}
-function soften(pic,canvas) {
- const w=pic.naturalWidth||pic.width,h=pic.naturalHeight||pic.height;canvas.width=w;canvas.height=h
- const c=canvas.getContext('2d');c.drawImage(pic,0,0);
- c.globalCompositeOperation='destination-in'
- for(let k=0;k<2;k++){
- let g=c.createLinearGradient(0,0,k?0:w,k?h:0)
- g.addColorStop(0,'#0000');g.addColorStop(k?.047:.14,'#000');g.addColorStop(k?.953:.86,'#000');g.addColorStop(1,'#0000')
- c.fillStyle=g;c.fillRect(0,0,w,h)
- }return canvas
-}
-function paint(c,W,H,i,pics,sky,hot='',drift=0){
+function paint(c,W,H,i,sky,hot='',drift=0){
  const M=H>W*1.09||W<650&&H>W*.9,L=H<485&&W>=H,S=clamp(Math.min(H/870,W/1340),.7,1.65),x=W/2,y=H*(M?.397:.399),tone=tones[i],ice='#bddef5',paper='#edf5ff',muted='#91a8bb',hit={};
  const D=Math.min((M?.443:.448)*H,W*(M?.811:.387)),R=D*.5,rand=rng(),pad=M?W*.054:W*.045,sz=M?clamp(Math.min(W/398,H/690),.8,1.4):S
  function fill(a,b,w,h,col){c.fillStyle=col;c.fillRect(a,b,w,h)}
@@ -109,7 +99,7 @@ function paint(c,W,H,i,pics,sky,hot='',drift=0){
  line(dest-9*u,0,dest+9*u,0,accent,1.35)
  for(let sign of [-1,1])line(dest+3*u,sign*5.5*u,dest+9*u,0,accent,1.35)
  c.restore()
- const g=geometry(W,H),dh=g.diam*.735
+ const g=geometry(W,H),dh=g.diam
  turntable(c,g)
  let central=pose(g,0)
  zone('crest',central.x,central.y,g.diam,g.diam)
@@ -164,10 +154,12 @@ function paint(c,W,H,i,pics,sky,hot='',drift=0){
 }
 // Cache a pair of light maps for each crest.
 function relief(pic,make){
- const h=424,w=h*1.5,mask=make(w,h),m=mask.getContext('2d')
+ const h=256,w=h,mask=make(w,h),m=mask.getContext('2d',{willReadFrequently:true})
+ m.beginPath();m.arc(w/2,h/2,w*.434,0,tau);m.clip()
  m.drawImage(pic,0,0,w,h)
  const a=m.getImageData(0,0,w,h),d=a.data,f=new Float32Array(w*h)
  for(let j=0;j<f.length;j++)f[j]=(d[4*j]*.27+d[4*j+1]*.58+d[4*j+2]*.15)*d[4*j+3]/65025
+ mask.width=mask.height=1
  const facets=[]
  for(let dir of [-1,1]){
  const out=make(w,h),q=out.getContext('2d'),layer=q.createImageData(w,h),z=layer.data
@@ -179,11 +171,11 @@ function relief(pic,make){
  z[j*4+3]=l*248
  }q.putImageData(layer,0,0);facets.push(out)
  }
- return {facets,w,h,beam:make(w,h)}
+ return {facets,w,h}
 }
 function effects(c,o,r,t,px,py,pressure,active=1){
  const {x,y,dh,D,tone}=o
- const {facets,w,h,beam}=r,b=beam.getContext('2d')
+ const {facets,w,h}=r,b=beam.getContext('2d')
  let u=.5+.43*Math.sin(t*.49-1.2)*(1-pressure)+px*.4*pressure,v=.45+py*.48*pressure
  b.globalCompositeOperation='source-over';b.clearRect(0,0,w,h)
  const a=clamp(.5+(u-.5)*4,0,1)
@@ -191,7 +183,7 @@ function effects(c,o,r,t,px,py,pressure,active=1){
  b.globalAlpha=1;b.globalCompositeOperation='destination-in'
  let g=b.createRadialGradient(u*w,v*h,0,u*w,v*h,h*(.57-.2*pressure))
  g.addColorStop(0,'#fff');g.addColorStop(.33,'#ffffff9a');g.addColorStop(1,'#fff0');b.fillStyle=g;b.fillRect(0,0,w,h)
- c.save();c.globalCompositeOperation='screen';c.globalAlpha=(.27+.5*pressure)*active;c.drawImage(beam,x-dh*.75,y-dh*.5,dh*1.5,dh)
+ c.save();c.globalCompositeOperation='screen';c.globalAlpha=(.27+.5*pressure)*active;c.drawImage(beam,x-dh*.5,y-dh*.5,dh,dh)
  c.globalAlpha=1
  c.restore()
 }
@@ -229,40 +221,6 @@ function aura(c,x,y,w,h,color,p){
  const f=c.createRadialGradient(0,0,0,0,0,1)
  f.addColorStop(0,alpha(color,p));f.addColorStop(.28,alpha(color,p*.42));f.addColorStop(.62,alpha(color,p*.11));f.addColorStop(1,alpha(color,0))
  c.fillStyle=f;c.fillRect(-1,-1,2,2);c.restore()
-}
-function faceArt(pic,i,make){
- const d=864,cs=make(d,d),c=cs.getContext('2d'),col=tones[i]
- c.translate(d/2,d/2);c.scale(d/2,d/2)
- function disk(r,paint){c.fillStyle=paint;c.beginPath();c.arc(0,0,r,0,tau);c.fill()}
- function ring(r,s,w){c.strokeStyle=s;c.lineWidth=w;c.beginPath();c.arc(0,0,r,0,tau);c.stroke()}
- function metal(a,col){
- const spec=['#344255','#9babb4','#2c394d','#101521','#414657','#e3edff','#505966','#232733','#85766b','#171f2b','#607388','#e0e9ef','#2e3d4c','#141923','#646572','#eee3d1','#524739','#141a29','#516071','#bfcddd','#344255']
- if(c.createConicGradient){const m=c.createConicGradient(a,0,0);spec.forEach((s,k)=>m.addColorStop(k/(spec.length-1),s));return m}
- const m=c.createLinearGradient(-1,-1,1,1);spec.slice(0,9).forEach((s,k)=>m.addColorStop(k/8,s));return m
- }
- const m1=metal(.3,col),m2=metal(2.73,col)
- disk(1,m1);disk(.985,'#0b1018');disk(.979,m2);disk(.961,'#06090f')
- ring(.956,alpha(col,.79),.004);ring(.93,m1,.008)
- disk(.905,m2);disk(.89,'#0b0f15')
- const f=c.createRadialGradient(0,-.16,.02,0,0,.9);f.addColorStop(0,'#172335');f.addColorStop(1,'#020307');disk(.882,f)
- c.save();c.beginPath();c.arc(0,0,.881,0,tau);c.clip()
- c.globalCompositeOperation='screen'
- const h=[1.67,1.54,1.68,1.73,1.76,1.73,1.67][i];c.drawImage(pic,-.75*h,-h/2,h*1.5,h)
- c.restore()
- ring(.883,'#010408',.021);ring(.887,m1,.006)
- for(let k=0;k<160;k++){
- const a=k*tau/160,A=Math.cos(a),B=Math.sin(a)
- let r=k%10?.939:.913
- c.strokeStyle=k%5?alpha('#c7dcf8',.46):col;c.lineWidth=k%5?.002:.004
- c.beginPath();c.moveTo(r*A,r*B);c.lineTo(.952*A,.952*B);c.stroke()
- }
- for(let k=0;k<8;k++){
- let a=k*tau/8
- c.save();c.rotate(a)
- c.strokeStyle=col;c.lineWidth=.006;c.beginPath();c.arc(0,0,.971,-.144,.144);c.stroke()
- c.translate(.931,0);c.rotate(Math.PI/4);c.fillStyle='#0d1019';c.fillRect(-.031,-.031,.062,.062);c.strokeStyle=m1;c.lineWidth=.004;c.strokeRect(-.031,-.031,.062,.062);c.fillStyle=col;c.fillRect(-.014,-.014,.028,.028);c.restore()
- }
- disk(.999,alpha(col,.074));return cs
 }
 function turntable(c,g){
  const {W,H,diam}=g
@@ -307,7 +265,9 @@ function medal(c,a,face,tone,illum,hover){
  }
  c.globalAlpha=1;disk(0,"#04070e");c.globalAlpha=v
  c.scale(F,1)
- c.drawImage(face,-r,-r,D,D)
+ // The rim and its insignia are one decoded image, even after GPU memory reclamation.
+ c.save();c.beginPath();c.arc(0,0,r,0,tau);c.clip()
+ c.drawImage(face,-r,-r,D,D);c.restore()
  c.save();c.beginPath();c.arc(0,0,r*.994,0,tau);c.clip()
  const band=c.createLinearGradient(-r*1.2+illum*r,-r*.6,r*1.2+illum*r,r*.6)
  band.addColorStop(0,'#aadcff00');band.addColorStop(.31,'#bfdfff00');band.addColorStop(.455,'#ffefe817');band.addColorStop(.50,'#fffbf422');band.addColorStop(.56,'#fff6ef09');band.addColorStop(.85,'#d3e2ff00')
@@ -373,10 +333,10 @@ function introShine(c,o,t){
 }
 const $=s=>document.querySelector(s), el=$('#terminal'),base=$('#still'),fx=$('#fx'),buttons=$('#controls'),cache={},mq=matchMedia('(prefers-reduced-motion: reduce)')
 const make=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h})
-const sky=[$('#landscapeArt'),$('#portraitArt')],pics=[]
+const sky=[$('#landscapeArt'),$('#portraitArt')]
 let W,H,scale,i=1,view,r,hot='',moving=!mq.matches,sounding=false,audio,raf=0,time=0,last=0,pt=[0,0,0],aim=[0,0,0],press=null,cancelTap=0,slide=null,leaving=null
 try{const k=+sessionStorage.getItem('dwActiveFaction');if(sessionStorage.getItem('dwActiveFaction')!==null&&names[k])i=k}catch{}
-const faces=[],reflections=[]
+const faces=[],reflections=[],beam=make(256,256)
 let pos=i,goal=i,step=140
 function ping(low=false){
  if(!sounding||!audio)return
@@ -413,9 +373,9 @@ function init(){
  menu.forEach((n,k)=>{if(k)control('nav'+k,n,paths[k])})
 }
 function draw(){
- if(!view&&!r)return
+ if(!faces.length)return
  const c=base.getContext('2d');c.setTransform(scale,0,0,scale,0,0)
- view=paint(c,W,H,i,pics,sky,hot)
+ view=paint(c,W,H,i,sky,hot)
  Object.entries(view.hit).forEach(([k,[x,y,w,h]])=>{Object.assign(cache[k].style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'})})
  for(let d of [-3,3,-2,2,-1,1])cache['side'+d].setAttribute('aria-label','Выбрать — '+names[wrap(i+d)])
  for(const a of [cache.open,cache.crest]){a.href='factions/'+keys[i]+'.html';a.setAttribute('aria-label','Открыть досье — '+names[i])}
@@ -466,7 +426,7 @@ function frame(t){
  const k=1-smooth(.018,.32,Math.abs(pos-Math.round(pos)))
  pt=pt.map((n,j)=>n+(aim[j]-n)*.18)
  ringFrame(c,view.g,faces,pos,time,hot,pt[0]*pt[2])
- if(moving)effects(c,view,r,time,...pt,k)
+ if(moving&&r)effects(c,view,r,time,...pt,k)
  if(moving)introShine(c,view,time)
  if(leaving)exitFrame(c,W,H,leaving.id,clamp((t-leaving.start)/322,0,1),view)
  if(moving||leaving)schedule()
@@ -525,17 +485,21 @@ function listen(){
  mq.addEventListener?.('change',e=>{moving=!e.matches;slide=null;pos=goal;sync();draw()})
 }
 async function start(){
- const images=keys.map((k,j)=>new Promise((resolve,reject)=>{
- const a=new Image();a.onload=()=>{try{pics[j]=soften(a,make(1,1));resolve()}catch(e){reject(e)}};a.onerror=reject;a.src='assets/home/'+k+'.webp'
- }))
+ // Keep the decoded JPEGs as the source for every frame. No copies through transient canvases.
+ const images=keys.map(async (key,j)=>{
+  const img=new Image()
+  img.src='assets/home/medals/'+key+'.jpg'
+  await img.decode()
+  if(!img.naturalWidth||!img.naturalHeight)throw new Error(key)
+  faces[j]=img
+ })
  await Promise.all([...images,document.fonts.load('700 20px DW','РАЗДЕЛЁННЫЙ МИР').catch(()=>{})])
  const logo=$('#brandIcon')
  await Promise.all([...sky,logo].map(art=>art.decode()))
  prepareBrand(logo,make);init()
- for(let j=0;j<pics.length;j++){
- faces[j]=faceArt(pics[j],j,make)
- reflections[j]=relief(pics[j],make)
- pics[j].width=1;pics[j].height=1
+ // Decorative reflections are optional. Disabling them cannot erase the source art.
+ for(let j=0;j<faces.length;j++){
+  try{reflections[j]=relief(faces[j],make)}catch{reflections[j]=null}
  }
  const initial=location.hash?.match(/^#f([0-6])$/)
  if(initial)pos=goal=i=Number(initial[1])
