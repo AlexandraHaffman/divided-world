@@ -1,997 +1,187 @@
 <!DOCTYPE html>
-<html lang="ru">
-<head>
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-  <link rel="icon" href="favicon.ico?v=2" sizes="any">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Терминал: Разделённый мир</title>
-<style>
-  /* ── ШРИФТЫ ──
-     Orbitron, Rajdhani и Share Tech Mono не содержат кириллицы — русский текст
-     подменялся системным шрифтом, из-за чего буквы и цифры в одной строке
-     выглядели по-разному. Ставим первыми гарнитуры с кириллицей в том же
-     техно-стиле: Russo One (заголовки), Exo 2 (текст), JetBrains Mono
-     (моноширинные служебные подписи). Прежние шрифты остаются запасными. */
-  @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=JetBrains+Mono:wght@400;700&family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Russo+One&family=Rajdhani:wght@400;600;700&family=Orbitron:wght@700;900&display=swap');
-
-  :root {
-    --font-display: 'Russo One', 'Orbitron', sans-serif;
-    --font-ui: 'Exo 2', 'Rajdhani', sans-serif;
-    --font-mono: 'Share Tech Mono', 'JetBrains Mono', monospace;
-    --bg: #080c12;
-    --bg2: rgba(13,19,32,0.85);
-    --bg3: rgba(17,24,39,0.9);
-    --blue: #4fc3f7;
-    --blue-dim: #1a4a6b;
-    --blue-glow: rgba(79,195,247,0.15);
-    --text: #c8d8e8;
-    --text-dim: #5a7a9a;
-    --border: rgba(79,195,247,0.2);
-    --america: #4a9eff;
-    --tenebrion: #ff9d00;
-    --forge: #a8d8ff;
-    --arcadia: #2ecc71;
-    --rakshasy: #a55eea;
-    --white-zone: #94a3b8;
-    --quiet-harbor: #38bdf8;
-    --jamahiriya: #B8540A;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font-ui);
-    min-height: 100vh;
-    overflow-x: hidden;
-    position: relative;
-  }
-
-  /* ── ФОНОВЫЙ АРТ ──
-     bg.webp теперь широкоформатный (16:9, под десктоп-монитор) — старая
-     версия была вертикальной под телефон и на широких экранах обрезалась
-     через cover почти до сплошного чёрного. Позиция/яркость/оверлей
-     настроены под кадр с «воздухом» по центру (как на факциях). */
-  .bg-art {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    background-image: url('bg.webp');
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
-    /* Затемняем чтобы текст читался */
-    filter: brightness(0.55);
-  }
-
-  /* Градиент поверх фона — снизу темнее */
-  .bg-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    background: linear-gradient(
-      180deg,
-      rgba(8,12,18,0.45) 0%,
-      rgba(8,12,18,0.55) 40%,
-      rgba(8,12,18,0.88) 100%
-    );
-  }
-
-  /* Весь контент поверх фона */
-  #app {
-    position: relative;
-    z-index: 2;
-  }
-
-  /* Scanlines */
-  body::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: 999;
-    pointer-events: none;
-    background: repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 2px,
-      rgba(0,0,0,0.04) 2px,
-      rgba(0,0,0,0.04) 4px
-    );
-  }
-
-  /* ── HEADER ── */
-  .terminal-header {
-    padding: 48px 20px 20px;
-    border-bottom: 1px solid var(--border);
-    position: relative;
-    background: linear-gradient(180deg, rgba(8,12,18,0.6) 0%, transparent 100%);
-  }
-
-  .terminal-header::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--blue), transparent);
-  }
-
-  .terminal-label {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    color: var(--text-dim);
-    letter-spacing: 3px;
-    margin-bottom: 8px;
-  }
-
-  .terminal-title {
-    font-family: var(--font-display);
-    font-size: clamp(22px, 6vw, 30px);
-    font-weight: 900;
-    color: #fff;
-    letter-spacing: 2px;
-    line-height: 1.1;
-    text-shadow: 0 0 30px rgba(79,195,247,0.4);
-  }
-
-  .terminal-title span { color: var(--blue); }
-
-  .terminal-status {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    color: var(--text-dim);
-    letter-spacing: 2px;
-    margin-top: 10px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .status-dot {
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: #4ade80;
-    box-shadow: 0 0 8px #4ade80;
-    animation: pulse 2s infinite;
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.3; }
-  }
-
-  /* ── INTRO BUTTON ── */
-  .intro-section { padding: 20px 16px 0; }
-
-  .intro-btn {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    background: linear-gradient(90deg, rgba(79,195,247,0.12), rgba(13,19,32,0.7));
-    backdrop-filter: blur(8px);
-    border: 1px solid var(--blue);
-    color: var(--text);
-    text-decoration: none;
-    padding: 16px 18px;
-    position: relative;
-    overflow: hidden;
-    transition: all 0.2s;
-  }
-
-  .intro-btn::before {
-    content: '';
-    position: absolute;
-    top: 0; bottom: 0; left: 0;
-    width: 3px;
-    background: var(--blue);
-    box-shadow: 0 0 12px var(--blue);
-  }
-
-  .intro-btn:hover, .intro-btn:active {
-    background: linear-gradient(90deg, rgba(79,195,247,0.2), rgba(13,19,32,0.8));
-  }
-
-  .intro-btn-icon { font-size: 22px; flex-shrink: 0; }
-
-  .intro-btn-text {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-
-  .intro-btn-title {
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 14px;
-    letter-spacing: 3px;
-    color: #fff;
-  }
-
-  .intro-btn-sub {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 1px;
-    color: var(--text-dim);
-  }
-
-  .intro-btn-arrow {
-    font-size: 18px;
-    color: var(--blue);
-    flex-shrink: 0;
-  }
-
-  /* ── NAV ── */
-  .nav-section { padding: 20px 16px 0; }
-
-  .nav-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-  }
-
-  .nav-btn {
-    background: rgba(13,19,32,0.7);
-    backdrop-filter: blur(8px);
-    border: 1px solid var(--border);
-    color: var(--text);
-    font-family: var(--font-ui);
-    font-weight: 700;
-    font-size: 11px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    padding: 14px 6px;
-    cursor: pointer;
-    transition: all 0.2s;
-    text-align: center;
-    text-decoration: none;
-    display: block;
-    position: relative;
-  }
-
-  .nav-btn:hover, .nav-btn:active {
-    border-color: var(--blue);
-    color: var(--blue);
-    background: rgba(79,195,247,0.08);
-  }
-
-  .btn-icon {
-    display: block;
-    font-size: 18px;
-    margin-bottom: 6px;
-  }
-
-  /* Кастомная иконка (PNG/SVG) с фолбэком на emoji, если файла ещё нет —
-     onerror на <img> прячет картинку и показывает соседний emoji-span. */
-  .btn-icon-img {
-    width: 30px;
-    height: 30px;
-    object-fit: contain;
-    display: block;
-    margin: 0 auto;
-    filter: drop-shadow(0 0 6px rgba(79,195,247,0.6));
-  }
-  .btn-icon-fallback { display: none; }
-
-  /* ── Тултип с количеством записей (появляется при наведении) ── */
-  .nav-tip {
-    position: absolute;
-    left: 50%;
-    bottom: calc(100% + 8px);
-    transform: translateX(-50%) translateY(4px);
-    background: rgba(6,10,18,0.96);
-    border: 1px solid var(--blue);
-    box-shadow: 0 6px 20px rgba(0,0,0,0.5), 0 0 14px rgba(79,195,247,0.15);
-    padding: 7px 12px;
-    border-radius: 4px;
-    white-space: nowrap;
-    display: flex;
-    align-items: baseline;
-    gap: 5px;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s, transform 0.2s;
-    z-index: 20;
-  }
-  .nav-tip::after {
-    content: '';
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    border: 5px solid transparent;
-    border-top-color: var(--blue);
-  }
-  .nav-tip b {
-    font-family: var(--font-display);
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--blue);
-    line-height: 1;
-  }
-  .nav-tip span {
-    font-family: var(--font-mono);
-    font-size: 9px;
-    letter-spacing: 1.5px;
-    color: var(--text-dim);
-    text-transform: uppercase;
-  }
-  /* показываем тултип только при наличии курсора */
-  @media (hover: hover) and (pointer: fine) {
-    .nav-btn:hover .nav-tip {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-  }
-
-  /* ── SECTION LABEL ── */
-  .section-label {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    color: var(--text-dim);
-    letter-spacing: 3px;
-    padding: 28px 16px 14px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .section-label::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--border);
-  }
-
-  /* ── FACTION SLIDER ── */
-  .slider-wrapper { padding: 0 16px; position: relative; }
-
-  .slider-track {
-    display: flex;
-    gap: 12px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .slider-track::-webkit-scrollbar { display: none; }
-
-  /* ── Стрелки-навигация по каруселе (десктоп) ── */
-  .slider-nav {
-    position: absolute;
-    top: 42%;
-    transform: translateY(-50%);
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    border: 1px solid rgba(79,195,247,0.35);
-    background: rgba(6,10,18,0.72);
-    backdrop-filter: blur(6px);
-    color: var(--blue);
-    font-size: 22px;
-    line-height: 1;
-    cursor: pointer;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    z-index: 6;
-    transition: opacity 0.2s, background 0.2s, border-color 0.2s;
-    box-shadow: 0 4px 18px rgba(0,0,0,0.4);
-  }
-  .slider-nav:hover { background: rgba(79,195,247,0.16); border-color: var(--blue); }
-  .slider-nav.prev { left: 2px; }
-  .slider-nav.next { right: 2px; }
-  .slider-nav[disabled] { opacity: 0.25; pointer-events: none; }
-
-  /* показываем стрелки только на устройствах с курсором */
-  @media (hover: hover) and (pointer: fine) {
-    .slider-nav { display: flex; }
-  }
-
-  .faction-card {
-    flex: 0 0 85vw;
-    max-width: 340px;
-    scroll-snap-align: center;
-    border: 1px solid var(--card-color, var(--border));
-    background: rgba(13,19,32,0.82);
-    backdrop-filter: blur(12px);
-    position: relative;
-    overflow: hidden;
-    cursor: pointer;
-    transition: transform 0.2s;
-    text-decoration: none;
-    display: block;
-    color: inherit;
-  }
-
-  .faction-card:active { transform: scale(0.98); }
-
-  /* ── Блик по гербу фракции: медленный диагональный проблеск ── */
-  .faction-card::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -70%;
-    width: 55%;
-    height: 100%;
-    background: linear-gradient(105deg,
-      transparent 0%,
-      rgba(255,255,255,0.04) 35%,
-      rgba(255,255,255,0.16) 50%,
-      rgba(255,255,255,0.04) 65%,
-      transparent 100%);
-    transform: skewX(-16deg);
-    z-index: 1;
-    pointer-events: none;
-    animation: emblemSheen 7s ease-in-out infinite;
-  }
-  .faction-card:nth-child(2)::after { animation-delay: 1s; }
-  .faction-card:nth-child(3)::after { animation-delay: 2s; }
-  .faction-card:nth-child(4)::after { animation-delay: 3s; }
-  .faction-card:nth-child(5)::after { animation-delay: 4s; }
-  .faction-card:nth-child(6)::after { animation-delay: 5s; }
-  .faction-card:nth-child(7)::after { animation-delay: 6s; }
-
-  @keyframes emblemSheen {
-    0%   { left: -70%; }
-    60%, 100% { left: 170%; }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .faction-card::after { animation: none; }
-  }
-
-  .faction-card-glow {
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 2px;
-    background: var(--card-color, var(--blue));
-    box-shadow: 0 0 16px var(--card-color, var(--blue));
-    z-index: 3;
-  }
-
-  .faction-art-placeholder {
-    width: 100%;
-    height: 200px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: var(--font-mono);
-    font-size: 9px;
-    color: var(--text-dim);
-    letter-spacing: 2px;
-    border-bottom: 1px solid var(--border);
-    position: relative;
-    overflow: hidden;
-    /* Когда есть арт — заменить на: background: url(...) center/cover */
-    background: rgba(17,24,39,0.6);
-  }
-
-  .faction-art-placeholder::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at 50% 60%,
-      color-mix(in srgb, var(--card-color, var(--blue)) 20%, transparent) 0%,
-      transparent 70%);
-  }
-
-  /* Когда есть реальный арт */
-  .faction-art {
-    width: 100%;
-    aspect-ratio: 3 / 2;
-    height: auto;
-    object-fit: cover;
-    display: block;
-    border-bottom: 1px solid var(--border);
-    background: rgba(17,24,39,0.6);
-  }
-
-  .faction-info {
-    padding: 14px 16px 16px;
-    position: relative;
-    z-index: 2;
-    background: rgba(13,19,32,0.9);
-  }
-
-  .faction-tag {
-    font-family: var(--font-mono);
-    font-size: 9px;
-    letter-spacing: 3px;
-    color: var(--card-color, var(--blue));
-    margin-bottom: 6px;
-  }
-
-  .faction-name {
-    font-family: var(--font-display);
-    font-size: 15px;
-    font-weight: 700;
-    color: #fff;
-    letter-spacing: 1px;
-    margin-bottom: 8px;
-  }
-
-  .faction-ideology {
-    font-size: 13px;
-    color: var(--text-dim);
-    line-height: 1.4;
-  }
-
-  .faction-influence {
-    margin-top: 12px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .influence-label {
-    font-family: var(--font-mono);
-    font-size: 9px;
-    color: var(--text-dim);
-    letter-spacing: 2px;
-  }
-
-  .influence-bar {
-    flex: 1;
-    height: 2px;
-    background: rgba(255,255,255,0.08);
-  }
-
-  .influence-fill {
-    height: 100%;
-    background: var(--card-color, var(--blue));
-    box-shadow: 0 0 6px var(--card-color, var(--blue));
-  }
-
-  .influence-val {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--card-color, var(--blue));
-  }
-
-  /* Dots */
-  .slider-dots {
-    display: flex;
-    justify-content: center;
-    gap: 6px;
-    margin-top: 16px;
-  }
-
-  .dot {
-    width: 5px; height: 5px;
-    border-radius: 50%;
-    background: var(--text-dim);
-    transition: all 0.3s;
-    cursor: pointer;
-  }
-
-  .dot.active {
-    background: var(--blue);
-    box-shadow: 0 0 6px var(--blue);
-    width: 18px;
-    border-radius: 3px;
-  }
-
-  /* ── STATS ── */
-  .stats-section { padding: 0 16px 40px; }
-
-  .stats-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-
-  .stat-card {
-    background: rgba(13,19,32,0.75);
-    backdrop-filter: blur(8px);
-    border: 1px solid var(--border);
-    padding: 16px;
-    position: relative;
-  }
-
-  .stat-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0;
-    width: 2px; height: 100%;
-    background: var(--blue);
-    box-shadow: 0 0 8px var(--blue);
-  }
-
-  .stat-card.wide { grid-column: 1 / -1; }
-
-  .stat-label {
-    font-family: var(--font-mono);
-    font-size: 9px;
-    color: var(--text-dim);
-    letter-spacing: 3px;
-    margin-bottom: 6px;
-  }
-
-  .stat-value {
-    font-family: var(--font-display);
-    font-size: 22px;
-    font-weight: 700;
-    color: #fff;
-  }
-
-  .stat-value span { color: var(--blue); }
-
-  .stat-sub {
-    font-family: var(--font-mono);
-    font-size: 9px;
-    color: var(--text-dim);
-    margin-top: 4px;
-    letter-spacing: 1px;
-  }
-
-  /* ── FOOTER ── */
-  .terminal-footer {
-    padding: 16px;
-    border-top: 1px solid var(--border);
-    font-family: var(--font-mono);
-    font-size: 9px;
-    color: var(--text-dim);
-    letter-spacing: 2px;
-    text-align: center;
-    background: rgba(8,12,18,0.6);
-  }
-
-  /* ── Секретный вход в закрытый архив (древо мета-способностей).
-     Неприметный глиф в служебной строке: без подсказок, без курсора-указателя;
-     проявляется фосфорным свечением только при наведении. ── */
-  .sys-glyph {
-    color: inherit;
-    text-decoration: none;
-    cursor: text;
-    opacity: 0.5;
-    transition: color 0.4s, opacity 0.4s, text-shadow 0.4s;
-  }
-  .sys-glyph:hover {
-    color: #46e8a4;
-    opacity: 1;
-    text-shadow: 0 0 10px rgba(70,232,164,0.8);
-  }
-
-  /* ═══ Десктоп: титульная страница подгоняется под высоту ОКНА браузера ═══
-     Страница — одна колонка (#app) высотой ровно в видимую область вкладки:
-     от верхней служебной строки до нижней. Свободное место распределяется
-     между блоками (justify-content: space-between), а высота герба фракции
-     задана в vh — поэтому и на высоком мониторе пустоты снизу нет, и на
-     невысоком ноутбуке ничего не приходится докручивать.
-     Мобильная вёрстка не трогается. ═══ */
-  @media (min-width: 1024px) {
-    /* высота окна: dvh, если браузер её понимает (панели инструментов) */
-    :root { --screen-h: 100vh; }
-    @supports (height: 100dvh) { :root { --screen-h: 100dvh; } }
-
-    html, body { height: 100%; }
-
-    /* min-height, а не height: если окно совсем низкое и контент всё-таки
-       не поместился, страница просто прокрутится, а не обрежется. */
-    #app {
-      min-height: var(--screen-h);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .terminal-header { padding: clamp(14px, 2.4vh, 34px) 20px clamp(10px, 1.6vh, 22px); }
-    .terminal-title { font-size: clamp(26px, 3.4vh, 42px); }
-    .terminal-label, .terminal-status { font-size: clamp(10px, 1.15vh, 13px); }
-
-    .intro-section { padding: clamp(8px, 1.4vh, 20px) 16px 0; }
-    .intro-btn { padding: clamp(12px, 1.7vh, 22px) 18px; }
-    .intro-btn-title { font-size: clamp(14px, 1.7vh, 19px); }
-    .intro-btn-sub { font-size: clamp(10px, 1.2vh, 13px); }
-
-    .section-label { padding: clamp(10px, 1.8vh, 26px) 16px clamp(6px, 1vh, 14px); font-size: clamp(10px, 1.15vh, 13px); }
-
-    /* Карточка фракции: герб задаёт высоту, ширина = 3:2 от неё.
-       Обе величины считаются от высоты окна — отсюда автомасштаб. */
-    .slider-wrapper { --emblem-h: clamp(150px, 26vh, 330px); }
-    .faction-card { flex: 0 0 auto; width: calc(var(--emblem-h) * 1.5); max-width: none; }
-    .faction-art { height: var(--emblem-h); aspect-ratio: auto; }
-    .faction-info { padding: clamp(10px, 1.4vh, 18px) 16px clamp(12px, 1.6vh, 20px); }
-    .faction-name { font-size: clamp(14px, 1.7vh, 21px); }
-    .faction-ideology { font-size: clamp(12px, 1.45vh, 17px); }
-    .faction-tag, .influence-label { font-size: clamp(9px, 1.05vh, 12px); }
-    .slider-dots { margin-top: clamp(8px, 1.2vh, 16px); }
-
-    .nav-section { padding: clamp(8px, 1.4vh, 20px) 16px 0; }
-    .nav-btn { padding: clamp(11px, 1.6vh, 22px) 6px; font-size: clamp(11px, 1.3vh, 16px); }
-    .btn-icon { font-size: clamp(17px, 2vh, 26px); margin-bottom: clamp(4px, 0.7vh, 9px); }
-
-    .terminal-footer { padding: clamp(9px, 1.3vh, 18px) 16px; font-size: clamp(9px, 1.05vh, 12px); }
-  }
-</style>
-</head>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Разделённый мир</title>
+
+<meta name="theme-color" content="#050910">
+<link rel="stylesheet" href="assets/home/home.css">
+<link rel="preload" href="assets/home/manrope.woff" as="font" type="font/woff" crossorigin>
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.ico?v=2" sizes="any"></head>
 <body>
+<main id="terminal" hidden>
+<h1 class="off">Разделённый мир</h1><p class="off" aria-live="polite" id="now"></p>
+<canvas aria-hidden="true" id="still"></canvas><canvas aria-hidden="true" id="fx"></canvas>
 
-<!-- ФОНОВЫЙ АРТ -->
-<!-- Файл: bg.webp в корне проекта. Рекомендуемый формат — широкий кадр
-     (2560×1440 или 1920×1080, 16:9), с «воздухом»/негативным пространством
-     по центру — там ложится заголовок и кнопки. -->
-<div class="bg-art"></div>
-<div class="bg-overlay"></div>
+<nav aria-label="Разделы и фракции" id="controls"></nav>
+</main>
 
-<div id="app">
+<section id="backup">
+<header>
+<a href="tree/index.html" aria-label="Служебный раздел"><img alt="" id="brandIcon" src="apple-touch-icon.png"></a><h1><svg role="img" aria-label="Разделённый мир" viewBox="166 2 832 120"><path d="M167 95V33H197.06C218.15 33 218.15 73.92 197.06 73.92H175.08V95H167ZM175.08 43.54V63.38H196.16C207.38 63.38 207.38 43.54 196.16 43.54H175.08ZM219.94 95 243.27 33H249.55L272.88 95H263.46L258.52 81.36H236.54L240.13 71.44H254.94L246.41 47.26L228.91 95H219.94ZM280.96 33H309.22Q322.23 33 322.23 49.74Q322.23 59.04 316.4 62.76Q323.58 65.86 323.58 77.64Q323.58 95 309.67 95H280.06L284.1 84.46H308.77Q315.05 84.46 315.05 76.4Q315.05 68.34 308.77 68.34H290.38L294.42 58.42H307.88Q314.16 58.42 314.16 50.98Q314.16 43.54 307.88 43.54H280.96V33ZM334.35 84.46H340.18L360.37 33H367.1L387.29 84.46H393.12V103.68H385.49V95H341.97V103.68H334.35V84.46ZM349.6 84.46H377.86L363.73 46.64L349.6 84.46ZM403.89 33H444.26L440.23 43.54H411.96V58.42H437.98V68.96H411.96V84.46H444.26V95H403.89V33ZM451.44 95 474.77 33H481.05L504.38 95H494.96L477.91 47.26L460.86 95H451.44ZM515.15 33H555.53L551.49 43.54H523.23V58.42H549.25V68.96H523.23V84.46H555.53V95H515.15V33ZM523.68 18.12C523.68 21.54 525.68 24.32 528.16 24.32C530.64 24.32 532.65 21.54 532.65 18.12C532.65 14.7 530.64 11.92 528.16 11.92C525.68 11.92 523.68 14.7 523.68 18.12ZM539.83 18.12C539.83 21.54 541.84 24.32 544.31 24.32C546.79 24.32 548.8 21.54 548.8 18.12C548.8 14.7 546.79 11.92 544.31 11.92C541.84 11.92 539.83 14.7 539.83 18.12ZM566.3 33H574.37V58.42H603.09V33H611.16V95H603.09V68.96H574.37V95H566.3V33ZM621.93 33H630.01V58.42H658.72V33H666.79V95H658.72V68.96H630.01V95H621.93V33ZM677.56 33H685.64V54.08H704.93C726.02 54.08 726.02 95 704.93 95H677.56V33ZM685.64 64.62V84.46H704.03C715.25 84.46 715.25 64.62 704.03 64.62H685.64ZM726.91 33H734.99V95H726.91V33ZM745.76 33H753.83V77.64L785.24 33H792.42V95H784.34V50.36L752.94 95H745.76V33ZM754.73 11.92H762.81Q769.09 20.6 775.37 11.92H783.44Q781.65 26.18 769.09 26.18Q756.52 26.18 754.73 11.92ZM829.21 95V33H836.83L856.12 66.48L875.42 33H883.04V95H874.97V50.98L856.12 83.22L837.28 50.98V95H829.21ZM893.81 33H901.89V77.64L933.29 33H940.47V95H932.39V50.36L900.99 95H893.81V33ZM951.24 95V33H981.3C1002.38 33 1002.38 73.92 981.3 73.92H959.31V95H951.24ZM959.31 43.54V63.38H980.4C991.62 63.38 991.62 43.54 980.4 43.54H959.31Z" fill-rule="evenodd"/></svg></h1><span>2061</span></header>
+<div class="location" aria-hidden="true"><img alt="" class="desk" id="landscapeArt" src="assets/home/rift-wide.webp"><img alt="" class="tall" id="portraitArt" src="assets/home/rift-tall.webp"></div>
+<a class="intro" href="briefing/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 32 Q13 27 3 29 V8 Q14 7 20 12 Q26 7 37 8 V29 Q27 27 20 32 M20 12 V32 M7 13 L15 15 M7 18 L15 20 M7 23 L12 24 M25 15 L33 13 M25 20 L33 18 M25 25 L30 23"/></svg>Введение<b aria-hidden="true">→</b></a>
+<div class="track" tabindex="0" aria-label="Фракции">
+<article class="slide" id="f1" style="--c:#ffbd60;--f:7.2vw">
+<div class="deck">
+<a aria-label="Выбрать — Тихая гавань" style="left:41.915%;top:16.501%;width:13.166%;height:16.487%" href="#f5"><img alt="" width="900" height="600" src="assets/home/quiet-harbor.webp"></a>
+<a aria-label="Выбрать — Ракшасы" style="left:58.085%;top:16.501%;width:13.166%;height:16.487%" href="#f4"><img alt="" width="900" height="600" src="assets/home/rakshasy.webp"></a>
+<a aria-label="Выбрать — Белая зона" style="left:26.694%;top:23.659%;width:10.433%;height:22.498%" href="#f6"><img alt="" width="900" height="600" src="assets/home/white-zone.webp"></a>
+<a aria-label="Выбрать — Аркадия" style="left:73.306%;top:23.659%;width:10.433%;height:22.498%" href="#f3"><img alt="" width="900" height="600" src="assets/home/arcadia.webp"></a>
+<a aria-label="Выбрать — Единая Америка" style="left:12.212%;top:41.347%;width:23.355%;height:40.624%" href="#f0"><img alt="" width="900" height="600" src="assets/home/america.webp"></a>
+<a aria-label="Выбрать — Forge" style="left:87.788%;top:41.347%;width:23.355%;height:40.624%" href="#f2"><img alt="" width="900" height="600" src="assets/home/forge.webp"></a>
+<a aria-label="Открыть досье — Тенебрион" style="left:50.000%;top:57.399%;width:55.000%;height:62.133%" href="factions/tenebrion.html"><img alt="" width="900" height="600" src="assets/home/tenebrion.webp"></a></div>
+<div class="choice">
+<a href="#f0" aria-label="Единая Америка"></a><strong>Тенебрион</strong>
+<a href="#f2" aria-label="Forge"></a></div>
+<a class="entry" href="factions/tenebrion.html">Открыть досье <b>→</b></a>
+<div class="dots">
+<a href="#f1" aria-label="Тенебрион" aria-current="true"></a>
+<a href="#f2" aria-label="Forge"></a>
+<a href="#f3" aria-label="Аркадия"></a>
+<a href="#f4" aria-label="Ракшасы"></a>
+<a href="#f5" aria-label="Тихая гавань"></a>
+<a href="#f6" aria-label="Белая зона"></a>
+<a href="#f0" aria-label="Единая Америка"></a></div>
+</article>
+<article class="slide" id="f2" style="--c:#9ad9ff;--f:7.2vw">
+<div class="deck">
+<a aria-label="Выбрать — Белая зона" style="left:41.915%;top:16.501%;width:13.166%;height:16.487%" href="#f6"><img alt="" width="900" height="600" src="assets/home/white-zone.webp"></a>
+<a aria-label="Выбрать — Тихая гавань" style="left:58.085%;top:16.501%;width:13.166%;height:16.487%" href="#f5"><img alt="" width="900" height="600" src="assets/home/quiet-harbor.webp"></a>
+<a aria-label="Выбрать — Единая Америка" style="left:26.694%;top:23.659%;width:10.433%;height:22.498%" href="#f0"><img alt="" width="900" height="600" src="assets/home/america.webp"></a>
+<a aria-label="Выбрать — Ракшасы" style="left:73.306%;top:23.659%;width:10.433%;height:22.498%" href="#f4"><img alt="" width="900" height="600" src="assets/home/rakshasy.webp"></a>
+<a aria-label="Выбрать — Тенебрион" style="left:12.212%;top:41.347%;width:23.355%;height:40.624%" href="#f1"><img alt="" width="900" height="600" src="assets/home/tenebrion.webp"></a>
+<a aria-label="Выбрать — Аркадия" style="left:87.788%;top:41.347%;width:23.355%;height:40.624%" href="#f3"><img alt="" width="900" height="600" src="assets/home/arcadia.webp"></a>
+<a aria-label="Открыть досье — Forge" style="left:50.000%;top:57.399%;width:55.000%;height:62.133%" href="factions/forge.html"><img alt="" width="900" height="600" src="assets/home/forge.webp"></a></div>
+<div class="choice">
+<a href="#f1" aria-label="Тенебрион"></a><strong>Forge</strong>
+<a href="#f3" aria-label="Аркадия"></a></div>
+<a class="entry" href="factions/forge.html">Открыть досье <b>→</b></a>
+<div class="dots">
+<a href="#f1" aria-label="Тенебрион"></a>
+<a href="#f2" aria-label="Forge" aria-current="true"></a>
+<a href="#f3" aria-label="Аркадия"></a>
+<a href="#f4" aria-label="Ракшасы"></a>
+<a href="#f5" aria-label="Тихая гавань"></a>
+<a href="#f6" aria-label="Белая зона"></a>
+<a href="#f0" aria-label="Единая Америка"></a></div>
+</article>
+<article class="slide" id="f3" style="--c:#5edcaa;--f:7.2vw">
+<div class="deck">
+<a aria-label="Выбрать — Единая Америка" style="left:41.915%;top:16.501%;width:13.166%;height:16.487%" href="#f0"><img alt="" width="900" height="600" src="assets/home/america.webp"></a>
+<a aria-label="Выбрать — Белая зона" style="left:58.085%;top:16.501%;width:13.166%;height:16.487%" href="#f6"><img alt="" width="900" height="600" src="assets/home/white-zone.webp"></a>
+<a aria-label="Выбрать — Тенебрион" style="left:26.694%;top:23.659%;width:10.433%;height:22.498%" href="#f1"><img alt="" width="900" height="600" src="assets/home/tenebrion.webp"></a>
+<a aria-label="Выбрать — Тихая гавань" style="left:73.306%;top:23.659%;width:10.433%;height:22.498%" href="#f5"><img alt="" width="900" height="600" src="assets/home/quiet-harbor.webp"></a>
+<a aria-label="Выбрать — Forge" style="left:12.212%;top:41.347%;width:23.355%;height:40.624%" href="#f2"><img alt="" width="900" height="600" src="assets/home/forge.webp"></a>
+<a aria-label="Выбрать — Ракшасы" style="left:87.788%;top:41.347%;width:23.355%;height:40.624%" href="#f4"><img alt="" width="900" height="600" src="assets/home/rakshasy.webp"></a>
+<a aria-label="Открыть досье — Аркадия" style="left:50.000%;top:57.399%;width:55.000%;height:62.133%" href="factions/arcadia.html"><img alt="" width="900" height="600" src="assets/home/arcadia.webp"></a></div>
+<div class="choice">
+<a href="#f2" aria-label="Forge"></a><strong>Аркадия</strong>
+<a href="#f4" aria-label="Ракшасы"></a></div>
+<a class="entry" href="factions/arcadia.html">Открыть досье <b>→</b></a>
+<div class="dots">
+<a href="#f1" aria-label="Тенебрион"></a>
+<a href="#f2" aria-label="Forge"></a>
+<a href="#f3" aria-label="Аркадия" aria-current="true"></a>
+<a href="#f4" aria-label="Ракшасы"></a>
+<a href="#f5" aria-label="Тихая гавань"></a>
+<a href="#f6" aria-label="Белая зона"></a>
+<a href="#f0" aria-label="Единая Америка"></a></div>
+</article>
+<article class="slide" id="f4" style="--c:#bd8aff;--f:7.2vw">
+<div class="deck">
+<a aria-label="Выбрать — Тенебрион" style="left:41.915%;top:16.501%;width:13.166%;height:16.487%" href="#f1"><img alt="" width="900" height="600" src="assets/home/tenebrion.webp"></a>
+<a aria-label="Выбрать — Единая Америка" style="left:58.085%;top:16.501%;width:13.166%;height:16.487%" href="#f0"><img alt="" width="900" height="600" src="assets/home/america.webp"></a>
+<a aria-label="Выбрать — Forge" style="left:26.694%;top:23.659%;width:10.433%;height:22.498%" href="#f2"><img alt="" width="900" height="600" src="assets/home/forge.webp"></a>
+<a aria-label="Выбрать — Белая зона" style="left:73.306%;top:23.659%;width:10.433%;height:22.498%" href="#f6"><img alt="" width="900" height="600" src="assets/home/white-zone.webp"></a>
+<a aria-label="Выбрать — Аркадия" style="left:12.212%;top:41.347%;width:23.355%;height:40.624%" href="#f3"><img alt="" width="900" height="600" src="assets/home/arcadia.webp"></a>
+<a aria-label="Выбрать — Тихая гавань" style="left:87.788%;top:41.347%;width:23.355%;height:40.624%" href="#f5"><img alt="" width="900" height="600" src="assets/home/quiet-harbor.webp"></a>
+<a aria-label="Открыть досье — Ракшасы" style="left:50.000%;top:57.399%;width:55.000%;height:62.133%" href="factions/rakshasy.html"><img alt="" width="900" height="600" src="assets/home/rakshasy.webp"></a></div>
+<div class="choice">
+<a href="#f3" aria-label="Аркадия"></a><strong>Ракшасы</strong>
+<a href="#f5" aria-label="Тихая гавань"></a></div>
+<a class="entry" href="factions/rakshasy.html">Открыть досье <b>→</b></a>
+<div class="dots">
+<a href="#f1" aria-label="Тенебрион"></a>
+<a href="#f2" aria-label="Forge"></a>
+<a href="#f3" aria-label="Аркадия"></a>
+<a href="#f4" aria-label="Ракшасы" aria-current="true"></a>
+<a href="#f5" aria-label="Тихая гавань"></a>
+<a href="#f6" aria-label="Белая зона"></a>
+<a href="#f0" aria-label="Единая Америка"></a></div>
+</article>
+<article class="slide" id="f5" style="--c:#62d2ff;--f:6.2vw">
+<div class="deck">
+<a aria-label="Выбрать — Forge" style="left:41.915%;top:16.501%;width:13.166%;height:16.487%" href="#f2"><img alt="" width="900" height="600" src="assets/home/forge.webp"></a>
+<a aria-label="Выбрать — Тенебрион" style="left:58.085%;top:16.501%;width:13.166%;height:16.487%" href="#f1"><img alt="" width="900" height="600" src="assets/home/tenebrion.webp"></a>
+<a aria-label="Выбрать — Аркадия" style="left:26.694%;top:23.659%;width:10.433%;height:22.498%" href="#f3"><img alt="" width="900" height="600" src="assets/home/arcadia.webp"></a>
+<a aria-label="Выбрать — Единая Америка" style="left:73.306%;top:23.659%;width:10.433%;height:22.498%" href="#f0"><img alt="" width="900" height="600" src="assets/home/america.webp"></a>
+<a aria-label="Выбрать — Ракшасы" style="left:12.212%;top:41.347%;width:23.355%;height:40.624%" href="#f4"><img alt="" width="900" height="600" src="assets/home/rakshasy.webp"></a>
+<a aria-label="Выбрать — Белая зона" style="left:87.788%;top:41.347%;width:23.355%;height:40.624%" href="#f6"><img alt="" width="900" height="600" src="assets/home/white-zone.webp"></a>
+<a aria-label="Открыть досье — Тихая гавань" style="left:50.000%;top:57.399%;width:55.000%;height:62.133%" href="factions/quiet-harbor.html"><img alt="" width="900" height="600" src="assets/home/quiet-harbor.webp"></a></div>
+<div class="choice">
+<a href="#f4" aria-label="Ракшасы"></a><strong>Тихая гавань</strong>
+<a href="#f6" aria-label="Белая зона"></a></div>
+<a class="entry" href="factions/quiet-harbor.html">Открыть досье <b>→</b></a>
+<div class="dots">
+<a href="#f1" aria-label="Тенебрион"></a>
+<a href="#f2" aria-label="Forge"></a>
+<a href="#f3" aria-label="Аркадия"></a>
+<a href="#f4" aria-label="Ракшасы"></a>
+<a href="#f5" aria-label="Тихая гавань" aria-current="true"></a>
+<a href="#f6" aria-label="Белая зона"></a>
+<a href="#f0" aria-label="Единая Америка"></a></div>
+</article>
+<article class="slide" id="f6" style="--c:#c0cbd7;--f:6.2vw">
+<div class="deck">
+<a aria-label="Выбрать — Аркадия" style="left:41.915%;top:16.501%;width:13.166%;height:16.487%" href="#f3"><img alt="" width="900" height="600" src="assets/home/arcadia.webp"></a>
+<a aria-label="Выбрать — Forge" style="left:58.085%;top:16.501%;width:13.166%;height:16.487%" href="#f2"><img alt="" width="900" height="600" src="assets/home/forge.webp"></a>
+<a aria-label="Выбрать — Ракшасы" style="left:26.694%;top:23.659%;width:10.433%;height:22.498%" href="#f4"><img alt="" width="900" height="600" src="assets/home/rakshasy.webp"></a>
+<a aria-label="Выбрать — Тенебрион" style="left:73.306%;top:23.659%;width:10.433%;height:22.498%" href="#f1"><img alt="" width="900" height="600" src="assets/home/tenebrion.webp"></a>
+<a aria-label="Выбрать — Тихая гавань" style="left:12.212%;top:41.347%;width:23.355%;height:40.624%" href="#f5"><img alt="" width="900" height="600" src="assets/home/quiet-harbor.webp"></a>
+<a aria-label="Выбрать — Единая Америка" style="left:87.788%;top:41.347%;width:23.355%;height:40.624%" href="#f0"><img alt="" width="900" height="600" src="assets/home/america.webp"></a>
+<a aria-label="Открыть досье — Белая зона" style="left:50.000%;top:57.399%;width:55.000%;height:62.133%" href="factions/white-zone.html"><img alt="" width="900" height="600" src="assets/home/white-zone.webp"></a></div>
+<div class="choice">
+<a href="#f5" aria-label="Тихая гавань"></a><strong>Белая зона</strong>
+<a href="#f0" aria-label="Единая Америка"></a></div>
+<a class="entry" href="factions/white-zone.html">Открыть досье <b>→</b></a>
+<div class="dots">
+<a href="#f1" aria-label="Тенебрион"></a>
+<a href="#f2" aria-label="Forge"></a>
+<a href="#f3" aria-label="Аркадия"></a>
+<a href="#f4" aria-label="Ракшасы"></a>
+<a href="#f5" aria-label="Тихая гавань"></a>
+<a href="#f6" aria-label="Белая зона" aria-current="true"></a>
+<a href="#f0" aria-label="Единая Америка"></a></div>
+</article>
+<article class="slide" id="f0" style="--c:#65afff;--f:4.95vw">
+<div class="deck">
+<a aria-label="Выбрать — Ракшасы" style="left:41.915%;top:16.501%;width:13.166%;height:16.487%" href="#f4"><img alt="" width="900" height="600" src="assets/home/rakshasy.webp"></a>
+<a aria-label="Выбрать — Аркадия" style="left:58.085%;top:16.501%;width:13.166%;height:16.487%" href="#f3"><img alt="" width="900" height="600" src="assets/home/arcadia.webp"></a>
+<a aria-label="Выбрать — Тихая гавань" style="left:26.694%;top:23.659%;width:10.433%;height:22.498%" href="#f5"><img alt="" width="900" height="600" src="assets/home/quiet-harbor.webp"></a>
+<a aria-label="Выбрать — Forge" style="left:73.306%;top:23.659%;width:10.433%;height:22.498%" href="#f2"><img alt="" width="900" height="600" src="assets/home/forge.webp"></a>
+<a aria-label="Выбрать — Белая зона" style="left:12.212%;top:41.347%;width:23.355%;height:40.624%" href="#f6"><img alt="" width="900" height="600" src="assets/home/white-zone.webp"></a>
+<a aria-label="Выбрать — Тенебрион" style="left:87.788%;top:41.347%;width:23.355%;height:40.624%" href="#f1"><img alt="" width="900" height="600" src="assets/home/tenebrion.webp"></a>
+<a aria-label="Открыть досье — Единая Америка" style="left:50.000%;top:57.399%;width:55.000%;height:62.133%" href="factions/america.html"><img alt="" width="900" height="600" src="assets/home/america.webp"></a></div>
+<div class="choice">
+<a href="#f6" aria-label="Белая зона"></a><strong>Единая Америка</strong>
+<a href="#f1" aria-label="Тенебрион"></a></div>
+<a class="entry" href="factions/america.html">Открыть досье <b>→</b></a>
+<div class="dots">
+<a href="#f1" aria-label="Тенебрион"></a>
+<a href="#f2" aria-label="Forge"></a>
+<a href="#f3" aria-label="Аркадия"></a>
+<a href="#f4" aria-label="Ракшасы"></a>
+<a href="#f5" aria-label="Тихая гавань"></a>
+<a href="#f6" aria-label="Белая зона"></a>
+<a href="#f0" aria-label="Единая Америка" aria-current="true"></a></div>
+</article></div>
+<nav aria-label="Разделы">
+<a href="characters/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M9 33 V30 C9 20 31 20 31 30 V33 Z M9 11 C3 12 4 20 10 20 M31 11 C37 12 36 20 30 20 M7 24 Q2 25 2 31 H5 M33 24 Q38 25 38 31 H35"/><circle cx="20" cy="13" r="6"/></svg>Персонажи</a>
+<a href="map/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 10 L14 6 L26 10 L37 6 V30 L26 34 L14 30 L3 34 Z M14 6 V30 M26 10 V34 M6 25 L10 21 M17 20 L22 16 M29 18 L34 13"/></svg>Карта</a>
+<a href="timeline/cinematic.html"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 20 H7 M33 20 H37 M20 3 V7 M20 33 V37 M20 10 V20 L27 24 M5 5 V13 H13"/><path d="M5 13 A16 16 0 1 1 13 35"/></svg>Хронология</a></nav>
+</section>
 
-<!-- HEADER -->
-<header class="terminal-header">
-  <div class="terminal-label">SYS.ACCESS.GRANTED // CLEARANCE: OMNI-LEVEL</div>
-  <div class="terminal-title">ТЕРМИНАЛ: <span>РАЗДЕЛЁННЫЙ МИР</span></div>
-  <div class="terminal-status">
-    <div class="status-dot"></div>
-    SYSTEM STATUS: ACTIVE &nbsp;//&nbsp; ACCESS GRANTED
-  </div>
-</header>
+<script src="assets/home/home.js"></script>
 
-<!-- INTRO -->
-<div class="intro-section">
-  <a href="briefing/index.html" class="intro-btn">
-    <span class="intro-btn-icon">📡</span>
-    <span class="intro-btn-text">
-      <span class="intro-btn-title">БРИФИНГ</span>
-      <span class="intro-btn-sub">Краткая сводка по миру и системе</span>
-    </span>
-    <span class="intro-btn-arrow">→</span>
-  </a>
-</div>
-
-<!-- FACTION SLIDER -->
-<div class="section-label">РЕЕСТР ФРАКЦИЙ</div>
-<div class="slider-wrapper">
-  <button class="slider-nav prev" id="sliderPrev" aria-label="Предыдущая фракция" type="button">‹</button>
-  <button class="slider-nav next" id="sliderNext" aria-label="Следующая фракция" type="button">›</button>
-  <div class="slider-track" id="sliderTrack">
-
-    <a href="factions/america.html" class="faction-card" style="--card-color: var(--america)">
-      <div class="faction-card-glow"></div>
-      <img class="faction-art" src="data/images/factions/america.jpg" alt="Эмблема Единой Америки">
-      <div class="faction-info">
-        <div class="faction-tag">УРОВЕНЬ ВЛИЯНИЯ: 15</div>
-        <div class="faction-name">ЕДИНАЯ АМЕРИКА</div>
-        <div class="faction-ideology">Технократическая сверхдержава, удерживающая контроль над полушарием.</div>
-        <div class="faction-influence">
-          <span class="influence-label">PWR</span>
-          <div class="influence-bar"><div class="influence-fill" style="width:100%"></div></div>
-          <span class="influence-val">15</span>
-        </div>
-      </div>
-    </a>
-
-    <a href="factions/tenebrion.html" class="faction-card" style="--card-color: var(--tenebrion)">
-      <div class="faction-card-glow"></div>
-      <img class="faction-art" src="data/images/factions/tenebrion.jpg" alt="Эмблема Тенебриона">
-      <div class="faction-info">
-        <div class="faction-tag">УРОВЕНЬ ВЛИЯНИЯ: 14</div>
-        <div class="faction-name">ТЕНЕБРИОН</div>
-        <div class="faction-ideology">Теократический абсолютизм, воздвигнутый на руинах веры и тьмы.</div>
-        <div class="faction-influence">
-          <span class="influence-label">PWR</span>
-          <div class="influence-bar"><div class="influence-fill" style="width:93%"></div></div>
-          <span class="influence-val">14</span>
-        </div>
-      </div>
-    </a>
-
-    <a href="factions/forge.html" class="faction-card" style="--card-color: var(--forge)">
-      <div class="faction-card-glow"></div>
-      <img class="faction-art" src="data/images/factions/forge.jpg" alt="Эмблема Forge">
-      <div class="faction-info">
-        <div class="faction-tag">УРОВЕНЬ ВЛИЯНИЯ: 12</div>
-        <div class="faction-name">FORGE</div>
-        <div class="faction-ideology">Прогресс, технологическое развитие и восстановление справедливости.</div>
-        <div class="faction-influence">
-          <span class="influence-label">PWR</span>
-          <div class="influence-bar"><div class="influence-fill" style="width:80%"></div></div>
-          <span class="influence-val">12</span>
-        </div>
-      </div>
-    </a>
-
-    <a href="factions/arcadia.html" class="faction-card" style="--card-color: var(--arcadia)">
-      <div class="faction-card-glow"></div>
-      <img class="faction-art" src="data/images/factions/arcadia.webp" alt="Эмблема Аркадии">
-      <div class="faction-info">
-        <div class="faction-tag">УРОВЕНЬ ВЛИЯНИЯ: 10</div>
-        <div class="faction-name">АРКАДИЯ</div>
-        <div class="faction-ideology">Технократическая меритократия под непроницаемым Силовым Куполом.</div>
-        <div class="faction-influence">
-          <span class="influence-label">PWR</span>
-          <div class="influence-bar"><div class="influence-fill" style="width:67%"></div></div>
-          <span class="influence-val">10</span>
-        </div>
-      </div>
-    </a>
-
-    <a href="factions/rakshasy.html" class="faction-card" style="--card-color: var(--rakshasy)">
-      <div class="faction-card-glow"></div>
-      <img class="faction-art" src="data/images/factions/rakshasy.jpg" alt="Эмблема Ракшасов">
-      <div class="faction-info">
-        <div class="faction-tag">УРОВЕНЬ ВЛИЯНИЯ: 10</div>
-        <div class="faction-name">РАКШАСЫ</div>
-        <div class="faction-ideology">Энтропия, контролируемый хаос и социальный дарвинизм.</div>
-        <div class="faction-influence">
-          <span class="influence-label">PWR</span>
-          <div class="influence-bar"><div class="influence-fill" style="width:67%"></div></div>
-          <span class="influence-val">10</span>
-        </div>
-      </div>
-    </a>
-
-    <a href="factions/quiet-harbor.html" class="faction-card" style="--card-color: var(--quiet-harbor)">
-      <div class="faction-card-glow"></div>
-      <img class="faction-art" src="data/images/factions/quiet-harbor.jpg" alt="Эмблема Тихой Гавани">
-      <div class="faction-info">
-        <div class="faction-tag">УРОВЕНЬ ВЛИЯНИЯ: 6</div>
-        <div class="faction-name">ТИХАЯ ГАВАНЬ</div>
-        <div class="faction-ideology">Гедонистический изоляционизм под защитой абсолютного контроля над водой.</div>
-        <div class="faction-influence">
-          <span class="influence-label">PWR</span>
-          <div class="influence-bar"><div class="influence-fill" style="width:40%"></div></div>
-          <span class="influence-val">6</span>
-        </div>
-      </div>
-    </a>
-
-    <a href="factions/white-zone.html" class="faction-card" style="--card-color: var(--white-zone)">
-      <div class="faction-card-glow"></div>
-      <img class="faction-art" src="data/images/factions/white-zone.jpg" alt="Эмблема Белой Зоны">
-      <div class="faction-info">
-        <div class="faction-tag">СТАТУС: АНАРХИЯ</div>
-        <div class="faction-name">БЕЛАЯ ЗОНА</div>
-        <div class="faction-ideology">Радиоактивные пустоши, территории малых фракций и забытых богом городов.</div>
-        <div class="faction-influence">
-          <span class="influence-label">PWR</span>
-          <div class="influence-bar"><div class="influence-fill" style="width:20%"></div></div>
-          <span class="influence-val">—</span>
-        </div>
-      </div>
-    </a>
-
-  </div>
-  <div class="slider-dots" id="sliderDots"></div>
-</div>
-
-<!-- NAV -->
-<div class="nav-section">
-  <div class="nav-grid">
-    <a href="characters/index.html" class="nav-btn">
-      <span class="btn-icon">
-        <img src="assets/icons/nav-characters.png" alt="" class="btn-icon-img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
-        <span class="btn-icon-fallback">👤</span>
-      </span>ПЕРСОНАЖИ
-      <span class="nav-tip"><b id="count-chars">—</b><span id="count-chars-lbl">профилей</span></span>
-    </a>
-    <a href="map/index.html" class="nav-btn">
-      <span class="btn-icon">
-        <img src="assets/icons/nav-map.png" alt="" class="btn-icon-img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
-        <span class="btn-icon-fallback">🌎</span>
-      </span>КАРТА
-      <span class="nav-tip"><b id="count-locations">—</b><span id="count-locations-lbl">локаций</span></span>
-    </a>
-    <a href="timeline/cinematic.html" class="nav-btn">
-      <span class="btn-icon">
-        <img src="assets/icons/nav-history.png" alt="" class="btn-icon-img" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
-        <span class="btn-icon-fallback">📜</span>
-      </span>ИСТОРИЯ
-      <span class="nav-tip"><b id="count-events">—</b><span id="count-events-lbl">событий</span></span>
-    </a>
-  </div>
-</div>
-
-<div class="terminal-footer">
-  SYS.RECORD // EARTH • YEAR 2061 // ALL DATA CLASSIFIED <a class="sys-glyph" href="tree/index.html" aria-label="Служебный раздел">⌬</a>
-</div>
-
-</div><!-- /app -->
-
-<script>
-  const track = document.getElementById('sliderTrack');
-  const dotsContainer = document.getElementById('sliderDots');
-  const cards = track.querySelectorAll('.faction-card');
-
-  cards.forEach((_, i) => {
-    const dot = document.createElement('div');
-    dot.className = 'dot' + (i === 0 ? ' active' : '');
-    dot.addEventListener('click', () => {
-      cards[i].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-    });
-    dotsContainer.appendChild(dot);
-  });
-
-  const dots = dotsContainer.querySelectorAll('.dot');
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const idx = Array.from(cards).indexOf(entry.target);
-        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
-      }
-    });
-  }, { root: track, threshold: 0.6 });
-
-  cards.forEach(card => observer.observe(card));
-
-  /* ── Стрелки-навигация по каруселе фракций ── */
-  const prevBtn = document.getElementById('sliderPrev');
-  const nextBtn = document.getElementById('sliderNext');
-
-  function scrollByCard(dir) {
-    const card = track.querySelector('.faction-card');
-    const step = card ? card.getBoundingClientRect().width + 12 : track.clientWidth * 0.85;
-    track.scrollBy({ left: dir * step, behavior: 'smooth' });
-  }
-  function updateNavState() {
-    const scrollable = track.scrollWidth > track.clientWidth + 4;
-    prevBtn.disabled = !scrollable || track.scrollLeft <= 4;
-    nextBtn.disabled = !scrollable || track.scrollLeft >= track.scrollWidth - track.clientWidth - 4;
-  }
-  prevBtn.addEventListener('click', () => scrollByCard(-1));
-  nextBtn.addEventListener('click', () => scrollByCard(1));
-  track.addEventListener('scroll', updateNavState, { passive: true });
-  window.addEventListener('resize', updateNavState);
-  updateNavState();
-
-  /* ══════════════════════════════════════════
-     ДИНАМИЧЕСКИЕ СЧЁТЧИКИ (подтягиваются из разделов)
-     ── персонажи, локации, события ──
-     ══════════════════════════════════════════ */
-  const REPO = 'AlexandraHaffman/divided-world';
-
-  function plural(n, one, few, many) {
-    const n10 = n % 10, n100 = n % 100;
-    if (n10 === 1 && n100 !== 11) return one;
-    if (n10 >= 2 && n10 <= 4 && (n100 < 10 || n100 >= 20)) return few;
-    return many;
-  }
-  function setCount(numId, lblId, value, forms) {
-    const numEl = document.getElementById(numId);
-    const lblEl = document.getElementById(lblId);
-    if (numEl) numEl.textContent = value;
-    if (lblEl && forms) lblEl.textContent = plural(value, forms[0], forms[1], forms[2]);
-  }
-
-  // Персонажи — по числу профилей в data/characters (как в архиве персонажей)
-  (async () => {
-    try {
-      const res = await fetch(`https://api.github.com/repos/${REPO}/contents/data/characters`);
-      const data = await res.json();
-      if (Array.isArray(data)) {
-        const n = data.filter(f => f.name.endsWith('.json') && f.name !== '.keep').length;
-        if (n > 0) setCount('count-chars', 'count-chars-lbl', n, ['профиль', 'профиля', 'профилей']);
-      }
-    } catch (e) { /* тултип останется с «—» */ }
-  })();
-
-  // Локации — по числу задокументированных точек карты
-  (() => {
-    const s = document.createElement('script');
-    s.src = 'map/data/locations.js';
-    s.onload = () => {
-      if (Array.isArray(window.LOCATIONS_DATA)) {
-        setCount('count-locations', 'count-locations-lbl', window.LOCATIONS_DATA.length,
-          ['локация', 'локации', 'локаций']);
-      }
-    };
-    document.body.appendChild(s);
-  })();
-
-  // События — по числу записей в хронологии
-  (async () => {
-    try {
-      const res = await fetch('timeline/data/events.json');
-      const data = await res.json();
-      if (Array.isArray(data)) {
-        setCount('count-events', 'count-events-lbl', data.length,
-          ['событие', 'события', 'событий']);
-      }
-    } catch (e) { /* тултип останется с «—» */ }
-  })();
-</script>
-</body>
-</html>
+</body></html>
