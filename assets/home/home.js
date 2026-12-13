@@ -1,10 +1,86 @@
 (()=>{
 "use strict";
 const wordmark="M167 95V33H197.06C218.15 33 218.15 73.92 197.06 73.92H175.08V95H167ZM175.08 43.54V63.38H196.16C207.38 63.38 207.38 43.54 196.16 43.54H175.08ZM219.94 95 243.27 33H249.55L272.88 95H263.46L258.52 81.36H236.54L240.13 71.44H254.94L246.41 47.26L228.91 95H219.94ZM280.96 33H309.22Q322.23 33 322.23 49.74Q322.23 59.04 316.4 62.76Q323.58 65.86 323.58 77.64Q323.58 95 309.67 95H280.06L284.1 84.46H308.77Q315.05 84.46 315.05 76.4Q315.05 68.34 308.77 68.34H290.38L294.42 58.42H307.88Q314.16 58.42 314.16 50.98Q314.16 43.54 307.88 43.54H280.96V33ZM334.35 84.46H340.18L360.37 33H367.1L387.29 84.46H393.12V103.68H385.49V95H341.97V103.68H334.35V84.46ZM349.6 84.46H377.86L363.73 46.64L349.6 84.46ZM403.89 33H444.26L440.23 43.54H411.96V58.42H437.98V68.96H411.96V84.46H444.26V95H403.89V33ZM451.44 95 474.77 33H481.05L504.38 95H494.96L477.91 47.26L460.86 95H451.44ZM515.15 33H555.53L551.49 43.54H523.23V58.42H549.25V68.96H523.23V84.46H555.53V95H515.15V33ZM523.68 18.12C523.68 21.54 525.68 24.32 528.16 24.32C530.64 24.32 532.65 21.54 532.65 18.12C532.65 14.7 530.64 11.92 528.16 11.92C525.68 11.92 523.68 14.7 523.68 18.12ZM539.83 18.12C539.83 21.54 541.84 24.32 544.31 24.32C546.79 24.32 548.8 21.54 548.8 18.12C548.8 14.7 546.79 11.92 544.31 11.92C541.84 11.92 539.83 14.7 539.83 18.12ZM566.3 33H574.37V58.42H603.09V33H611.16V95H603.09V68.96H574.37V95H566.3V33ZM621.93 33H630.01V58.42H658.72V33H666.79V95H658.72V68.96H630.01V95H621.93V33ZM677.56 33H685.64V54.08H704.93C726.02 54.08 726.02 95 704.93 95H677.56V33ZM685.64 64.62V84.46H704.03C715.25 84.46 715.25 64.62 704.03 64.62H685.64ZM726.91 33H734.99V95H726.91V33ZM745.76 33H753.83V77.64L785.24 33H792.42V95H784.34V50.36L752.94 95H745.76V33ZM754.73 11.92H762.81Q769.09 20.6 775.37 11.92H783.44Q781.65 26.18 769.09 26.18Q756.52 26.18 754.73 11.92ZM829.21 95V33H836.83L856.12 66.48L875.42 33H883.04V95H874.97V50.98L856.12 83.22L837.28 50.98V95H829.21ZM893.81 33H901.89V77.64L933.29 33H940.47V95H932.39V50.36L900.99 95H893.81V33ZM951.24 95V33H981.3C1002.38 33 1002.38 73.92 981.3 73.92H959.31V95H951.24ZM959.31 43.54V63.38H980.4C991.62 63.38 991.62 43.54 980.4 43.54H959.31Z";
-const tau=Math.PI*2, clamp=(x,a,b)=>Math.max(a,Math.min(x,b)),wrap=i=>(i+7)%7;
-const keys=['america','tenebrion','forge','arcadia','rakshasy','quiet-harbor','white-zone'];
-const names=['Единая Америка','Тенебрион','Forge','Аркадия','Ракшасы','Тихая гавань','Белая зона'];
-const tones=['#65afff','#ffbd60','#9ad9ff','#5edcaa','#bd8aff','#62d2ff','#c0cbd7'];
+// Each public link in the track is a complete registry entry and a working no-script link.
+// Keep stable keys and fragment IDs when the display order changes.
+const track=document.querySelector('.track')
+const factions=Array.from(track.querySelectorAll('a[data-key]:not([hidden])'),link=>({
+ key:link.dataset.key, fragment:link.id, link:link.getAttribute('href'),
+ name:link.textContent.trim(), tone:link.style.getPropertyValue('--c').trim(),
+ font:link.style.getPropertyValue('--f').trim(), src:link.querySelector('img').getAttribute('src')
+}))
+const count=factions.length
+if(!count)return
+const keys=factions.map(item=>item.key),names=factions.map(item=>item.name),tones=factions.map(item=>item.tone)
+const tau=Math.PI*2, clamp=(x,a,b)=>Math.max(a,Math.min(x,b)),wrap=i=>((i%count)+count)%count
+// Seven positions on the orbit, independently of how many entries are published.
+const slots=7, radius=(slots-1)/2, visible=Math.min(count,slots)
+const offsets=Array.from({length:visible},(_,n)=>n-Math.floor(visible/2))
+const sides=offsets.filter(n=>n!==0).sort((a,b)=>Math.abs(b)-Math.abs(a))
+function dotIndex(index,k){
+ return count<=slots?k:wrap(index+offsets[k])
+}
+function initialIndex(){
+ const fragment=location.hash?.slice(1)
+ const requested=factions.findIndex(row=>row.fragment===fragment||row.key===fragment)
+ if(requested>=0)return requested
+ try{
+  const saved=sessionStorage.getItem('dwActiveFaction')
+  const old=factions.findIndex(row=>row.key===saved||row.fragment==='f'+saved)
+  if(old>=0)return old
+ }catch{}
+ return Math.max(0,keys.indexOf(track.dataset.start))
+}
+// Restore the same swipeable, linked fallback while the canvas assets load.
+function buildBackup(start){
+ const positions=[
+  [41.915,16.501,13.166,16.487],[26.694,23.659,10.433,22.498],[12.212,41.347,23.355,40.624],
+  [50,57.399,55,62.133],[87.788,41.347,23.355,40.624],[73.306,23.659,10.433,22.498],[58.085,16.501,13.166,16.487]
+ ]
+ function node(parent,tag,cls){
+  const el=document.createElement(tag)
+  if(cls)el.className=cls
+  parent.append(el)
+  return el
+ }
+ function link(parent,item,dossier=false){
+  const a=node(parent,'a')
+  a.href=dossier?item.link:'#'+item.fragment
+  a.setAttribute('aria-label',(dossier?'Открыть досье — ':'')+item.name)
+  return a
+ }
+ const content=document.createDocumentFragment()
+ for(let n=0;n<count;n++){
+  const idx=wrap(start+n),item=factions[idx],slide=node(content,'article','slide')
+  slide.id=item.fragment
+  slide.style.setProperty('--c',item.tone)
+  slide.style.setProperty('--f',item.font||'5vw')
+  const deck=node(slide,'div','deck')
+  for(const d of [...sides,0]){
+   const row=factions[wrap(idx+d)],el=link(deck,row,d===0)
+   const [x,y,w,h]=positions[radius+d]
+   Object.assign(el.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%'})
+   const img=node(el,'img')
+   img.alt='';img.width=img.height=720
+   if(n)img.loading='lazy'
+   img.src=row.src
+  }
+  const choice=node(slide,'div','choice')
+  link(choice,factions[wrap(idx-1)])
+  node(choice,'strong').textContent=item.name
+  link(choice,factions[wrap(idx+1)])
+  const open=link(slide,item,true)
+  open.className='entry';open.textContent='Открыть досье '
+  node(open,'b').textContent='→'
+  const dots=node(slide,'div','dots')
+  for(let k=0;k<visible;k++){
+   const target=count<=slots?wrap(start+k):dotIndex(idx,k)
+   const a=link(dots,factions[target])
+   if(idx===target)a.setAttribute('aria-current','true')
+  }
+ }
+ track.replaceChildren(content)
+}
 const menu=['Введение','Персонажи','Карта','Хронология'];
 const paths=['briefing/index.html','characters/index.html','map/index.html','timeline/cinematic.html'];
 const alpha=(s,f)=>s+Math.round(clamp(f,0,1)*255).toString(16).padStart(2,'0');
@@ -103,7 +179,7 @@ function paint(c,W,H,i,sky,hot='',drift=0){
  turntable(c,g)
  let central=pose(g,0)
  zone('crest',central.x,central.y,g.diam,g.diam)
- for(let d of [-3,3,-2,2,-1,1]){
+ for(let d of sides){
  const a=pose(g,d)
  let w=Math.min(2*Math.min(a.x,W-a.x),Math.max(44,a.w*1.12))
  zone('side'+d,a.x,a.y,w,a.d*1.12)
@@ -131,10 +207,10 @@ function paint(c,W,H,i,sky,hot='',drift=0){
  let ax=bw*.352;line(ax-6*sz,0,ax+7*sz,0,tone,1.5);for(let d of [-1,1])line(ax+2*sz,d*5*sz,ax+7*sz,0,tone,1.5)
  c.restore()
  let dy=H*(M?.804:.813),step=(M?38:36)*sz
- for(let k=0;k<7;k++){let a=x+(k-3)*step
+ for(let k=0;k<visible;k++){let a=x+(k-(visible-1)/2)*step,idx=dotIndex(i,k)
  zone('dot'+k,a,dy,step,Math.min(.062*H,44))
- if(i===k){diamond(a,dy,5.4*sz,tone);glow(a,dy,17*sz,17*sz,tone,.39)}
- diamond(a,dy,(i===k?2.9:2.4)*sz,hot==='dot'+k?paper:i===k?tone:'#7a8fa2',true)
+ if(i===idx){diamond(a,dy,5.4*sz,tone);glow(a,dy,17*sz,17*sz,tone,.39)}
+ diamond(a,dy,(i===idx?2.9:2.4)*sz,hot==='dot'+k?paper:i===idx?tone:'#7a8fa2',true)
  }
  // main navigation
  const rail=M?W:Math.min(W*.93,S*1290),ny=bot+(H-bot)*.48
@@ -203,7 +279,7 @@ function exitFrame(c,W,H,key,p,o){
  c.restore()
 }
 
-const pitch=tau/7
+const pitch=tau/visible
 function geometry(W,H){
  const mobile=H>W*1.09||W<650&&H>W*.9,diam=Math.min(mobile?.55*W:.285*W,(mobile?.306:.34)*H)
  const ray=mobile?Math.min(.638*W,diam*1.39):Math.min(.535*W,diam*3.22)
@@ -229,13 +305,13 @@ function turntable(c,g){
  let r=[.54,.566,.595,.608][k]
  c.beginPath()
  for(let j=0;j<=192;j++){
- const a=pose(g,j*7/192)
+ const a=pose(g,j*visible/192)
  let y=a.y+a.d*r
  if(j===0)c.moveTo(a.x,y);else c.lineTo(a.x,y)
  }
  c.closePath();c.strokeStyle=alpha('#a4cfee',[.155,.315,.19,.09][k]);c.lineWidth=k===1?1.12:.69;c.stroke()
  }
- for(let k=0;k<140;k++){
+ for(let k=0;k<visible*20;k++){
  let a=pose(g,k*.05);c.fillStyle=alpha('#b7def8',.33*a.p);let b=a.p*(k%5===0?2.3:1.04)
  c.fillRect(a.x-b/2,a.y+.582*a.d,b,b)
  }
@@ -245,6 +321,7 @@ function medal(c,a,face,tone,illum,hover){
  const {x,y,d,face:F,sin:sn}=a,v=clamp(a.v+hover*.17,0,1)
  c.save()
  const D=d*(1+.044*hover),r=D/2,l=sn*D*.086
+ c.globalAlpha=a.fade
  let baseY=y+d*.566
  aura(c,x,baseY,d*.54,.093*d,tone,.26*v)
  aura(c,x,baseY,.24*d,Math.max(2,d*.008),tone,.63*v)
@@ -257,13 +334,13 @@ function medal(c,a,face,tone,illum,hover){
  const bands=['#0b111b','#68798d','#cadbed','#404b59','#101621','#3d4b61','#879aaa','#1b232c','#070911','#495866','#c6cbd0','#263446','#060912']
  bands.forEach((s,k)=>grd.addColorStop(k/(bands.length-1),s))
  function disk(x,sty){c.beginPath();c.ellipse(x,0,F*r,r,0,0,tau);c.fillStyle=sty;c.fill()}
- c.globalAlpha=.22+.78*v
+ c.globalAlpha=(.22+.78*v)*a.fade
  if(Math.abs(l)>.15){
  disk(-l,grd)
  c.fillStyle=grd;c.fillRect(Math.min(-l,0),-r,Math.abs(l),2*r)
  for(const [n,color] of [[.88,'#060a10'],[.74,alpha(tone,.66)],[.57,'#090e17'],[.31,'#141c26'],[.096,grd]])disk(-l*n,color)
  }
- c.globalAlpha=1;disk(0,"#04070e");c.globalAlpha=v
+ c.globalAlpha=a.fade;disk(0,"#04070e");c.globalAlpha=v*a.fade
  c.scale(F,1)
  // The rim and its insignia are one decoded image, even after GPU memory reclamation.
  c.save();c.beginPath();c.arc(0,0,r,0,tau);c.clip()
@@ -285,14 +362,19 @@ function medal(c,a,face,tone,illum,hover){
  }
  c.restore()
 }
+function orbitPositions(g,pos){
+ const center=Math.round(pos)
+ return offsets.map(offset=>{
+  const n=offset+(center-pos)
+  const fade=count>slots?1-smooth(radius,radius+.5,Math.abs(n)):1
+  return {...pose(g,n),idx:wrap(center+offset),fade}
+ }).sort((a,b)=>b.z-a.z||a.idx-b.idx)
+}
 function ringFrame(c,g,faces,pos,t=0,hot='',px=0){
- const nearest=Math.round(pos)
- const stack=keys.map((_,j)=>{
- let n=j-pos;n-=7*Math.round(n/7)
- return {...pose(g,n),idx:j}
- }).sort((a,b)=>b.z-a.z)
+ const stack=orbitPositions(g,pos)
  c.save()
  for(let a of stack){
+ if(!faces[a.idx]||!a.fade)continue
  const glow=Math.sin(t*.56-.5)*.61+px*.67-1.54*a.sin
  medal(c,a,faces[a.idx],tones[a.idx],glow,Number(hot==='side'+Math.round(a.n)&&Math.abs(Math.round(a.n))>=1))
  }
@@ -334,8 +416,7 @@ function introShine(c,o,t){
 const $=s=>document.querySelector(s), el=$('#terminal'),base=$('#still'),fx=$('#fx'),buttons=$('#controls'),cache={},mq=matchMedia('(prefers-reduced-motion: reduce)')
 const make=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h})
 const sky=[$('#landscapeArt'),$('#portraitArt')]
-let W,H,scale,i=1,view,r,hot='',moving=!mq.matches,sounding=false,audio,raf=0,time=0,last=0,pt=[0,0,0],aim=[0,0,0],press=null,cancelTap=0,slide=null,leaving=null
-try{const k=+sessionStorage.getItem('dwActiveFaction');if(sessionStorage.getItem('dwActiveFaction')!==null&&names[k])i=k}catch{}
+let W,H,scale,i=initialIndex(),view,r,hot='',moving=!mq.matches,sounding=false,audio,raf=0,time=0,last=0,pt=[0,0,0],aim=[0,0,0],press=null,cancelTap=0,slide=null,leaving=null
 const faces=[],reflections=[],beam=make(256,256)
 let pos=i,goal=i,step=140
 function ping(low=false){
@@ -364,12 +445,12 @@ function control(id,label,action){
 }
 function init(){
  control('service','Служебный раздел','tree/index.html');control('sound','Звуки интерфейса',sound);control('motion','Анимация',motion);control('nav0',menu[0],paths[0])
- for(let d of [-3,3,-2,2,-1,1])control('side'+d,'Выбрать фракцию',()=>select(i+d))
- for(let d of [-1,1]){control('arrow'+d,d===1?'Следующая фракция':'Предыдущая фракция',()=>select(goal+d))
+ for(let d of sides)control('side'+d,'Выбрать фракцию',()=>select(i+d))
+ for(let d of [-1,1]){control('arrow'+d,d===1?'Следующая фракция':'Предыдущая фракция',()=>advance(d))
  }
- control('crest','Открыть фракцию','factions/tenebrion.html');cache.crest.tabIndex=-1
- control('open','Открыть досье','factions/tenebrion.html')
- names.forEach((n,k)=>control('dot'+k,n,()=>select(k)))
+ control('crest','Открыть фракцию',factions[i].link);cache.crest.tabIndex=-1
+ control('open','Открыть досье',factions[i].link)
+ for(let k=0;k<visible;k++)control('dot'+k,names[dotIndex(i,k)],()=>select(dotIndex(i,k)))
  menu.forEach((n,k)=>{if(k)control('nav'+k,n,paths[k])})
 }
 function draw(){
@@ -377,10 +458,13 @@ function draw(){
  const c=base.getContext('2d');c.setTransform(scale,0,0,scale,0,0)
  view=paint(c,W,H,i,sky,hot)
  Object.entries(view.hit).forEach(([k,[x,y,w,h]])=>{Object.assign(cache[k].style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'})})
- for(let d of [-3,3,-2,2,-1,1])cache['side'+d].setAttribute('aria-label','Выбрать — '+names[wrap(i+d)])
- for(const a of [cache.open,cache.crest]){a.href='factions/'+keys[i]+'.html';a.setAttribute('aria-label','Открыть досье — '+names[i])}
+ for(let d of sides)cache['side'+d].setAttribute('aria-label','Выбрать — '+names[wrap(i+d)])
+ for(const a of [cache.open,cache.crest]){a.href=factions[i].link;a.setAttribute('aria-label','Открыть досье — '+names[i])}
  cache.motion.setAttribute('aria-pressed',moving);cache.sound.setAttribute('aria-pressed',sounding)
- names.forEach((n,k)=>cache['dot'+k].setAttribute('aria-pressed',i===k))
+ for(let k=0;k<visible;k++){
+  const idx=dotIndex(i,k),dot=cache['dot'+k]
+  dot.setAttribute('aria-label',names[idx]);dot.setAttribute('aria-pressed',i===idx)
+ }
  schedule()
 }
 function resize(){
@@ -393,8 +477,8 @@ function resize(){
 function sync(){
  const next=wrap(Math.round(pos))
  if(i===next)return
- i=next;$('#now').textContent=names[i];r=reflections[i]
- try{sessionStorage.setItem('dwActiveFaction',i)}catch{}
+ i=next;$('#now').textContent=names[i];keepNearby(i);r=lightMap(i)
+ try{sessionStorage.setItem('dwActiveFaction',keys[i])}catch{}
  draw()
 }
 function settle(next,velocity=0){
@@ -402,9 +486,13 @@ function settle(next,velocity=0){
  if(!moving||Math.abs(goal-pos)<.0005){pos=goal;slide=null;sync();schedule();return}
  slide={...smoothMove(pos,goal,velocity),start:performance.now()};schedule()
 }
+function advance(d){
+ if(leaving||count===1)return
+ ping();settle(goal+d)
+}
 function select(k){
  if(leaving)return
- const next=k+7*Math.round((pos-k)/7)
+ const next=k+count*Math.round((pos-k)/count)
  if(next!==goal)ping()
  settle(next)
 }
@@ -415,17 +503,25 @@ function frame(t){
  if(t-last<30&&!slide&&!press&&!leaving&&moving&&!aim[2]){schedule();return}
  if(moving)time+=Math.min(.066,(t-last)/1000)
  last=t
- const c=fx.getContext('2d')
- c.setTransform(scale,0,0,scale,0,0);c.clearRect(0,0,W+1,H+1)
+
  if(slide){
  const dt=t-slide.start
  pos=slide.sample(dt)
  if(dt>=slide.ms){pos=goal;slide=null}
  sync()
  }
+ // Retain the previous frame until the current face is decoded.
+ if(!faces[i]){
+  const waitingFor=i
+  loadFace(i).catch(error=>{if(i===waitingFor)fallback(error)})
+  return
+ }
+ const c=fx.getContext('2d')
+ c.setTransform(scale,0,0,scale,0,0);c.clearRect(0,0,W+1,H+1)
  const k=1-smooth(.018,.32,Math.abs(pos-Math.round(pos)))
  pt=pt.map((n,j)=>n+(aim[j]-n)*.18)
  ringFrame(c,view.g,faces,pos,time,hot,pt[0]*pt[2])
+ if(!r&&faces[i])r=lightMap(i)
  if(moving&&r)effects(c,view,r,time,...pt,k)
  if(moving)introShine(c,view,time)
  if(leaving)exitFrame(c,W,H,leaving.id,clamp((t-leaving.start)/322,0,1),view)
@@ -439,7 +535,7 @@ function listen(){
  cancelTap=0
  const y=e.clientY-el.getBoundingClientRect().top
  if(e.target?.dataset?.id!=='nav0'&&y>H*.17&&y<H*.631){
- const t=performance.now()
+ const t=e.timeStamp??performance.now()
  press={x:e.clientX,y:e.clientY,p:e.pointerId,t,from:pos,drag:false,last:e.clientX,when:t,vs:0}
  point(e)
  }
@@ -452,7 +548,7 @@ function listen(){
  press.drag=true;slide=null
  try{el.setPointerCapture(e.pointerId)}catch{}
  }
- let t=performance.now(),dt=t-press.when
+ let t=e.timeStamp??performance.now(),dt=t-press.when
  if(dt>0&&e.clientX!==press.last){
  const v=(press.last-e.clientX)/step/Math.max(dt,9)
  press.vs=dt>95?v:press.vs*.42+v*.58;press.last=e.clientX;press.when=t
@@ -466,45 +562,85 @@ function listen(){
  if(e.pointerType!=='mouse')aim[2]=0
  if(!press||press.p!==e.pointerId)return
  drag(e)
- const d=press,t=performance.now()
+ const d=press,t=e.timeStamp??performance.now()
  press=null
- if(d.drag||Math.hypot(e.clientX-d.x,e.clientY-d.y)>9||t-d.t>510)cancelTap=t+280
+ if(d.drag||Math.hypot(e.clientX-d.x,e.clientY-d.y)>9||t-d.t>510)cancelTap=performance.now()+280
  if(!d.drag)return
  const vel=t-d.when>90||t-d.t<10?0:clamp(d.vs,-.014,.014)
- let target=Math.round(pos+vel*94)
+ // Short drags snap to the closest slot. A flick may travel several more.
+ const limit=Math.min(radius,Math.abs(pos-d.from)*1.24)
+ const coast=moving?clamp(vel*(72+4500*Math.abs(vel)),-limit,limit):0
+ let target=Math.round(pos+coast)
  if(Math.abs(pos-d.from)>.29&&target===Math.round(d.from)&&Math.abs(vel)<.004)target+=Math.sign(pos-d.from)
  if(target!==Math.round(d.from))ping()
  settle(target,vel)
  })
  el.addEventListener('click',e=>{if(e.detail&&performance.now()<cancelTap){e.stopImmediatePropagation();e.preventDefault()}},true)
  document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return
- if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();select(goal+(e.key==='ArrowLeft'?-1:1))}})
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();advance(e.key==='ArrowLeft'?-1:1)}})
  window.addEventListener('resize',resize)
  window.addEventListener('pageshow',()=>{leaving=null;hot='';slide=null;cancelTap=0;resize()})
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){raf=0;schedule()}else{cancelAnimationFrame(raf);raf=0}})
  mq.addEventListener?.('change',e=>{moving=!e.matches;slide=null;pos=goal;sync();draw()})
 }
-async function start(){
- // Keep the decoded JPEGs as the source for every frame. No copies through transient canvases.
- const images=keys.map(async (key,j)=>{
-  const img=new Image()
-  img.src='assets/home/medals/'+key+'.jpg'
-  await img.decode()
-  if(!img.naturalWidth||!img.naturalHeight)throw new Error(key)
-  faces[j]=img
- })
- await Promise.all([...images,document.fonts.load('700 20px DW','РАЗДЕЛЁННЫЙ МИР').catch(()=>{})])
- const logo=$('#brandIcon')
- await Promise.all([...sky,logo].map(art=>art.decode()))
- prepareBrand(logo,make);init()
- // Decorative reflections are optional. Disabling them cannot erase the source art.
- for(let j=0;j<faces.length;j++){
+// Preload three steps beyond the visible positions in each direction. Release
+// decoded faces and lighting maps outside the window, including after long swipes.
+const pending=new Map(), buffer=radius+3
+function nearby(center,span){
+ const ids=new Set([center])
+ for(let d=1;d<=span;d++){ids.add(wrap(center-d));ids.add(wrap(center+d))}
+ return ids
+}
+let retained=new Set()
+function loadFace(j){
+ if(faces[j])return Promise.resolve()
+ if(pending.has(j))return pending.get(j)
+ const image=new Image()
+ image.src=factions[j].src
+ const task=image.decode().then(()=>{
+  if(!image.naturalWidth||!image.naturalHeight)throw new Error(keys[j])
+  if(!retained.has(j))return
+  faces[j]=image
+  if(view)schedule()
+ }).finally(()=>pending.delete(j))
+ pending.set(j,task)
+ return task
+}
+function keepNearby(center){
+ if(retained.size===count)return
+ const next=nearby(center,buffer)
+ for(const j of retained)if(!next.has(j)){
+  delete faces[j];delete reflections[j]
+ }
+ retained=next
+ for(const j of retained)if(!faces[j])loadFace(j).catch(()=>{})
+}
+function lightMap(j){
+ if(!faces[j])return null
+ if(reflections[j]===undefined){
   try{reflections[j]=relief(faces[j],make)}catch{reflections[j]=null}
  }
- const initial=location.hash?.match(/^#f([0-6])$/)
- if(initial)pos=goal=i=Number(initial[1])
- r=reflections[i];$('#now').textContent=names[i]
+ return reflections[j]
+}
+function fallback(error){
+ console.error('Ошибка загрузки карусели',error)
+ cancelAnimationFrame(raf);raf=0;view=null
+ el.hidden=true;$('#backup').hidden=false
+}
+async function start(){
+ buildBackup(i)
+ const logo=$('#brandIcon')
+ retained=nearby(i,radius)
+ await Promise.all([
+  ...Array.from(retained,loadFace),
+  logo.decode(),
+  ...sky.map(art=>art.decode()),
+  document.fonts.load('700 20px DW','РАЗДЕЛЁННЫЙ МИР').catch(()=>{})
+ ])
+ prepareBrand(logo,make);init()
+ keepNearby(i)
+ r=lightMap(i);$('#now').textContent=names[i]
  el.hidden=false;resize();listen();$('#backup').hidden=true
 }
-start().catch(error=>{console.error("Ошибка загрузки карусели",error);el.hidden=true;$('#backup').hidden=false})
+start().catch(fallback)
 })();
