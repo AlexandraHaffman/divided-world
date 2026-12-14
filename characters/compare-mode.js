@@ -1118,7 +1118,7 @@ function injectCompareStyles() {
 /* ══════════════════════════════════════════
    ОТКРЫТИЕ ОТЧЁТА
    ══════════════════════════════════════════ */
-async function openCompare() {
+function openClassicCompare() {
   if (compareSelection.length < 2) return;
   injectCompareStyles();
   const chars = compareSelection.map(idx => allChars[idx]);
@@ -1180,15 +1180,6 @@ async function openCompare() {
     ${verdictRows}${contestedNote}
   </div>`;
 
-  // ── Авто-разбор словами + строка-итог ──
-  const { lines: autoLines, summary } = await autoVerdictLines(chars);
-  const autoBody = autoLines.map(l => `<div class="cv-auto-line">${l}</div>`).join("");
-  const autoSummary = summary ? `<div class="cv-auto-line cv-auto-summary">${summary}</div>` : "";
-  const autoHTML = (autoLines.length || summary) ? `<div class="compare-verdict">
-    <div class="cv-title">SYS.ANALYSIS // АВТО-РАЗБОР</div>
-    <div class="cv-auto">${autoBody}${autoSummary}</div>
-  </div>` : "";
-
   // ── Ранги по всей базе ──
   const archHTML = `<div class="compare-verdict">
     <div class="cv-title">SYS.ARCHIVE // РАНГ В БАЗЕ · ${allChars.length} ${pluralRu(allChars.length, 'ЗАПИСЬ', 'ЗАПИСИ', 'ЗАПИСЕЙ')}</div>
@@ -1211,9 +1202,6 @@ async function openCompare() {
   // ── «Слабое звено» ──
   const weaknessHTML = buildWeakness(chars, cols);
 
-  // ── Слоган-афиша матча ──
-  const sloganHTML = `<div class="compare-slogan">${matchupSlogan(chars)}</div>`;
-
   // ── Радар ──
   const radar = buildCompareRadar(chars, cols, 220);
 
@@ -1229,13 +1217,11 @@ async function openCompare() {
 
   document.getElementById("compare-inner").innerHTML = `
     <div class="compare-header">
-      <button class="compare-close" onclick="closeCompare()">← НАЗАД</button>
+      <button class="compare-close" onclick="openCompare()">← К СРАВНЕНИЮ</button>
       <div class="compare-title">SYS.COMPARE // ${chars.length} ${pluralRu(chars.length, 'ЗАПИСЬ', 'ЗАПИСИ', 'ЗАПИСЕЙ')}</div>
-      ${sloganHTML}
       <div class="compare-legend">${legend}</div>
     </div>
     ${verdictHTML}
-    ${autoHTML}
     ${scenariosHTML}
     ${archHTML}
     ${duelHTML}
@@ -1247,6 +1233,7 @@ async function openCompare() {
   `;
 
   ensureCompareTipTap();
+  document.getElementById("compare-overlay").scrollTop=0;
   document.getElementById("compare-overlay").classList.add("open");
   document.body.style.overflow = "hidden";
 }

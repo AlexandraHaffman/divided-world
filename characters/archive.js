@@ -189,10 +189,14 @@ const network = (() => {
   function render(chars){
     history=[];
     move(chars.includes(center)?center:chars[0],false);
-    loading??=fetch('../timeline/data/events.json').then(r=>r.json()).then(data=>{
+    timeline();
+  }
+  function timeline(){
+    return loading??=fetch('../timeline/data/events.json').then(r=>r.json()).then(data=>{
       events=data;
       if(currentCols===5 && currentFiltered.length)draw();
+      return events;
     }).catch(()=>{loading=null;});
   }
-  return {render,center:move};
+  return {render,center:move,neighbors,timeline};
 })();
