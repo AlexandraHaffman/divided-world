@@ -672,6 +672,39 @@ const approved=[
     ]
   },
   {
+    "id": "DW-0071",
+    "date": "2019-05-18",
+    "f": "rakshasy",
+    "cat": "bio",
+    "secondary": "meta",
+    "rank": 3,
+    "title": "Освобождение Амели Бертран",
+    "desc": "В условиях нарастающего европейского Коллапса психиатрическая лечебница, в которой принудительно содержится Амели Бертран, частично утрачивает работоспособность, хотя в ней ещё остаётся медицинский персонал.\n\nДариан Сорель, Валентина Блажек и Эмиль Грант случайно обнаруживают лечебницу и освобождают Амели. Знакомство с ещё одним обладателем разрушительных мета-способностей приводит к её присоединению к компании. Так складывается состав будущего Квартета Ракшасов, хотя сам союз окончательно оформится значительно позднее.",
+    "place": "Окрестности Ясс, Румыния",
+    "participants": [
+      {
+        "name": "Амели Бертран",
+        "href": "../characters/#%D0%B0%D0%BC%D0%B5%D0%BB%D0%B8-%D0%B1%D0%B5%D1%80%D1%82%D1%80%D0%B0%D0%BD",
+        "img": "../data/images/characters/amelie-bertrand-portrait-web.jpg"
+      },
+      {
+        "name": "Дариан Сорель",
+        "href": "../characters/#%D0%B4%D0%B0%D1%80%D0%B8%D0%B0%D0%BD-%D1%81%D0%BE%D1%80%D0%B5%D0%BB%D1%8C",
+        "img": "../data/images/characters/darian-sorel-portrait-web.jpg"
+      },
+      {
+        "name": "Валентина Блажек",
+        "href": "../characters/#%D0%B2%D0%B0%D0%BB%D0%B5%D0%BD%D1%82%D0%B8%D0%BD%D0%B0-%D0%B1%D0%BB%D0%B0%D0%B6%D0%B5%D0%BA",
+        "img": "../data/images/characters/valentina-blazhek-portrait-web.jpg"
+      },
+      {
+        "name": "Эмиль Грант",
+        "href": "../characters/#%D1%8D%D0%BC%D0%B8%D0%BB%D1%8C-%D0%B3%D1%80%D0%B0%D0%BD%D1%82",
+        "img": "../data/images/characters/emil-grant-portrait-web.jpg"
+      }
+    ]
+  },
+  {
     "id": "DW-0003",
     "date": "2019-06-15",
     "f": "america",
