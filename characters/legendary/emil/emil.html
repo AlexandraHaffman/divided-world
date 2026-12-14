@@ -284,6 +284,7 @@
   .bio-item .mirror-fact{font-size:14px;}
 }
 </style>
+<link rel="stylesheet" href="../reading.css?v=1">
 </head>
 <body>
 
@@ -305,7 +306,7 @@
   </div>
   <div class="hero-gradient"></div>
   <div class="hero-tools">
-    <button class="sound-btn" id="soundBtn" onclick="toggleSound()"><img id="soundIcon" src="ui-sound-off.png" alt=""></button>
+    <button class="sound-btn" id="soundBtn" aria-label="Переключить звук" onclick="toggleSound()"><img id="soundIcon" src="ui-sound-off.png" alt=""></button>
   </div>
   <audio id="themeAudio" src="theme.mp3" loop></audio>
   <div class="hero-content">
@@ -435,7 +436,7 @@
       <div>
         <div class="asur-name">Сюй Лэй</div>
         <div class="asur-role">Полевой командир</div>
-        <div class="asur-text">Единственный в окружении Эмиля, кто вправе оспорить план операции — и делает это достаточно часто, чтобы это право не отобрали. Схлопывает воздух направленными вакуумными разрывами: тихо, без огня и грохота — эффект тяжелее любого взрыва.</div>
+        <div class="asur-text">На совещаниях Сюй Лэй открыто спорит с Эмилем. Другому командиру такой дерзости не простили бы. Схлопывает воздух направленными вакуумными разрывами: тихо, без огня и грохота — эффект тяжелее любого взрыва.</div>
       </div>
     </div>
     <div class="asur-card">
@@ -446,7 +447,7 @@
       <div>
         <div class="asur-name">Аша Наир</div>
         <div class="asur-role">Хозяйка Патны</div>
-        <div class="asur-text">Соляные преграды на юго-западном рубеже держат направление без единого доклада о ходе работ — Эмиля это устраивает. Обращает живое и неживое в кристаллическую соль контактно — от леса до целого посёлка, без разбора.</div>
+        <div class="asur-text">Соляные преграды на юго-западном рубеже держат направление без единого доклада о ходе работ — Эмиля это устраивает. Одним прикосновением Аша может обратить в кристаллическую соль и лес, и целый посёлок.</div>
       </div>
     </div>
   </div>
@@ -505,7 +506,7 @@
       <div class="amelie-name">Амели Бертран</div>
       <div class="amelie-role">Хозяйка Бастиона</div>
     </div>
-    <button class="sound-btn amelie-sound-btn" id="amelieSoundBtn" onclick="toggleAmelieSound()"><img id="amelieSoundIcon" src="ui-sound-off.png" alt=""></button>
+    <button class="sound-btn amelie-sound-btn" id="amelieSoundBtn" aria-label="Переключить тему Амели" onclick="toggleAmelieSound()"><img id="amelieSoundIcon" src="ui-sound-off.png" alt=""></button>
   </div>
   <audio id="amelieAudio" src="theme-amelie.mp3" loop></audio>
 

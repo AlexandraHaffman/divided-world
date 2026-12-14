@@ -13,6 +13,7 @@ function injectCarouselContainer() {
   el.id = "carousel-mode";
   el.innerHTML = `
     <div class="carousel-group-switch">
+      <button class="watch" onclick="openCinema()">▷ Крупный план</button>
       <button class="carousel-group-btn active" data-group="tier">ПО ТИРАМ</button>
       <button class="carousel-group-btn" data-group="faction">ПО ФРАКЦИЯМ</button>
     </div>
@@ -159,6 +160,8 @@ function buildCarouselCard(c, idx) {
 function renderCarousel(chars, groupBy = "tier") {
   const container = document.getElementById("carousel-shelves");
   if (!container) return;
+  document.querySelector(".watch").disabled = !chars.length;
+  if (!chars.length) { container.innerHTML = '<div class="empty-state">НЕТ СОВПАДЕНИЙ</div>'; return; }
   let groups = [];
   if (groupBy === "tier") {
     TIER_ORDER.forEach(tier => {
@@ -327,7 +330,7 @@ function activateCarouselMode() {
   injectCarouselContainer();
   document.getElementById("carousel-mode").classList.add("active");
   document.getElementById("grid").style.display = "none";
-  const chars = (typeof currentFiltered!=="undefined"&&currentFiltered.length) ? currentFiltered : (typeof allChars!=="undefined"?allChars:[]);
+  const chars = currentFiltered;
   const activeGroup = document.querySelector(".carousel-group-btn.active");
   renderCarousel(chars, activeGroup ? activeGroup.dataset.group : "tier");
 }

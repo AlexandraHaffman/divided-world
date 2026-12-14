@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="dossier-landscape.css">
 <link rel="stylesheet" href="desktop.css?v=matrix1">
 <link rel="stylesheet" href="gallery.css?v=matrix3">
+<link rel="stylesheet" href="archive.css?v=1">
 <style>
   /* ── Секретный вход в закрытую трансляцию «Мисс Разделённый мир — 2061».
      Неприметный глиф в служебной строке: без подсказок и без курсора-указателя;
@@ -63,9 +64,10 @@
       <button class="cols-opt" data-cols="1" data-mode="ПОДБОРКИ" title="Подборки — карточки по тирам и фракциям">1</button>
       <button class="cols-opt active" data-cols="2" data-mode="ГАЛЕРЕЯ" title="Галерея и досье — основной режим">2</button>
       <button class="cols-opt" data-cols="3" data-mode="СРАВНЕНИЕ" title="Режим сравнения персонажей">3</button>
-      <button class="cols-opt" data-cols="5" data-mode="СВЯЗИ" title="Отображение связей — скоро">5</button>
+      <button class="cols-opt" data-cols="5" data-mode="СВЯЗИ" title="Карта связей">5</button>
       <button class="cols-opt" data-cols="10" data-mode="МАТРИЦА" title="Матрица портретов">10</button>
     </div>
+    <button id="saved" type="button" aria-pressed="false" hidden title="Избранное" aria-label="Избранное">♡ <span>Избранное</span></button>
     <span id="mode-name">ГАЛЕРЕЯ</span>
   </div>
   <div class="vc-group vc-right">
@@ -106,10 +108,11 @@
   <div id="compare-inner"></div>
 </div>
 
-<script src="matrix.js?v=2"></script>
-<script src="dossier.js?v=cinema1"></script>
+<script src="archive.js?v=1"></script>
+<script src="matrix.js?v=3"></script>
+<script src="dossier.js?v=archive1"></script>
 <script src="compare-mode.js"></script>
-<script src="carousel-mode.js?v=cinema1"></script>
+<script src="carousel-mode.js?v=archive1"></script>
 <script src="desktop.js"></script>
 
 </body>

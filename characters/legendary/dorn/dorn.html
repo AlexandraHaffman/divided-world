@@ -186,6 +186,7 @@
     .mansion-text, .philosophy-text{font-size:16px;}
   }
 </style>
+<link rel="stylesheet" href="../reading.css?v=1">
 </head>
 <body>
 
@@ -200,7 +201,7 @@
   <div class="hero-threat">
     <div class="hero-threat-num">50</div>
     <div class="hero-threat-lbl">THREAT</div>
-    <button class="sound-btn" id="soundBtn" onclick="toggleSound()">🔇</button>
+    <button class="sound-btn" id="soundBtn" aria-label="Переключить звук" onclick="toggleSound()">🔇</button>
   </div>
   <audio id="themeAudio" src="theme.mp3" loop></audio>
   <div class="hero-content">
@@ -314,7 +315,7 @@
     <div class="relation-portrait"><img src="28FE83B1-FC10-4100-8CB5-31A8FDEE101C.webp" alt="Алистер Бер"></div>
     <div>
       <div class="relation-name">Алистер Бер</div>
-      <div class="relation-text">Генерал Австралийского Протектората. Дорна и Бера свело не столько выгодой, сколько тем, что у обоих всё же есть принципы — редкость среди тех, с кем приходится вести дела. Переговоры ведут доверенные люди с обеих сторон, но решения принимают эти двое.</div>
+      <div class="relation-text">Генерал Австралийского Протектората. Дорн и Бер знают, на какие уступки каждый из них никогда не пойдёт. За столом переговоров оба ценят эту предсказуемость. Переговоры ведут доверенные люди с обеих сторон, но решения принимают эти двое.</div>
     </div>
   </div>
 
@@ -409,7 +410,7 @@ fetch('dorn-biography.json')
       </div>`).join('');
   })
   .catch(() => {
-    document.getElementById('bioTrack').innerHTML = '<div class="ph">Не удалось загрузить dorn-biography.json</div>';
+    document.getElementById('bioTrack').innerHTML = '<div class="ph">Не удалось загрузить биографию. Обновите страницу.</div>';
   });
 
 function shuffle(arr) {

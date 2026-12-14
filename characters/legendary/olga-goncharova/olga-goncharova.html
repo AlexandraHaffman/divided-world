@@ -217,6 +217,7 @@ footer.page-foot{text-align:center;padding:30px 16px 60px;font-size:9px;letter-s
   .node[data-status="reserved"] .node-core,.node[data-status="ready"] .node-halo{animation:none;}
 }
 </style>
+<link rel="stylesheet" href="../reading.css?v=1">
 </head>
 <body>
 
@@ -246,7 +247,7 @@ footer.page-foot{text-align:center;padding:30px 16px 60px;font-size:9px;letter-s
 <header class="masthead">
   <div class="masthead-eyebrow">Тенебрион · Управление внутренних дел</div>
   <h1>ОЛЬГА ГОНЧАРОВА</h1>
-  <div class="masthead-sub">Архив собран не по порядку и не для того, чтобы его читали с начала. Коснитесь отметки — линия разойдётся в этой точке, и глава прорастёт прямо из разрыва.</div>
+  <div class="masthead-sub">В архиве 23 главы. Первые четыре посвящены прошлому Ольги, остальные — делам, которые она вела.</div>
 </header>
 
 <section id="spineStage">
@@ -274,7 +275,7 @@ footer.page-foot{text-align:center;padding:30px 16px 60px;font-size:9px;letter-s
   </div>
   <div class="spine-legend">
     <span><span class="legend-dot ready"></span>глава готова</span>
-    <span><span class="legend-dot reserved"></span>зарезервировано</span>
+    <span><span class="legend-dot reserved"></span>ожидает публикации</span>
   </div>
   <div class="spine-scroll-hint" id="spineScrollHint">← прокрутите линию →</div>
 </section>
@@ -403,6 +404,7 @@ fetch('olga-goncharova-content.json')
   .then(r => r.json())
   .then(data => {
     CONTENT = data;
+    document.getElementById('muteBtn').hidden = !data.chapters.some(ch => ch.status === 'ready' && ch.audioTheme);
     AudioMgr.setThemes(data.audioThemes);
     Fracture.init(data.chapters);
   })
@@ -622,13 +624,21 @@ const Scene = (function(){
 
   function render(ch){
     layer.style.setProperty('--act-rgb', ACT_RGB[ch.act] || ACT_RGB[2]);
+    if (ch.status === 'reserved') {
+      bgImg.src = document.getElementById('pageBgImg').src;
+      bg.classList.remove('broken');
+      inner.innerHTML = `<div class="scene-eyebrow">Акт ${ch.act} · ${ACT_TITLES[ch.act] || ''}</div>
+        <div class="scene-title">Глава ${String(ch.number).padStart(2,'0')}${ch.title ? '. '+ch.title : ''}</div>
+        <div class="scene-body"><p>Материалы этой главы пока недоступны.</p></div>`;
+      return;
+    }
     const bgFile = isPortraitNow() ? ch.background.v : ch.background.h;
     bgImg.src = bgFile;
     bgImg.alt = '';
     bg.classList.remove('broken');
     bg.setAttribute('data-label', `нет сигнала · глава ${String(ch.number).padStart(2,'0')}`);
 
-    const statusLabel = ch.status === 'ready' ? 'глава готова' : 'зарезервировано';
+    const statusLabel = ch.status === 'ready' ? 'глава готова' : 'ожидает публикации';
     const bodyHtml = ch.body.map(p => `<p>${p}</p>`).join('');
     const imagesHtml = (ch.images || []).map(img => `
       <div>
@@ -669,7 +679,7 @@ const Scene = (function(){
     requestAnimationFrame(() => layer.classList.add('open'));
     open_ = true;
     layer.scrollTop = 0;
-    AudioMgr.play(ch.audioTheme);
+    if (ch.status === 'ready') AudioMgr.play(ch.audioTheme);
     document.body.style.overflow = 'hidden';
   }
 

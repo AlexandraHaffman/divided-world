@@ -70,37 +70,7 @@ const LEGENDARY_DOSSIER_SLUGS = { "Элиас Дорн": "dorn/dorn", "Курт 
    показывается вместо легендарной ссылки, когда персонаж числится mythical и есть в реестре. */
 const MYTHICAL_DOSSIER_SLUGS = { };
 
-/* ══════════════════════════════════════════
-   ОБРАТНАЯ СВЯЗЬ: анонимный счётчик просмотров (counterapi.dev v1)
-   ══════════════════════════════════════════ */
-const COUNTER_NS = "divided-world-chars";
-
-async function counterUp(key) {
-  try {
-    const res = await fetch(`https://api.counterapi.dev/v1/${COUNTER_NS}/${encodeURIComponent(key)}/up`);
-    const data = await res.json();
-    return typeof data.count === "number" ? data.count : null;
-  } catch (e) { return null; }
-}
-
-function injectFeedbackStyles() {
-  if (document.getElementById("feedback-styles")) return;
-  const style = document.createElement("style");
-  style.id = "feedback-styles";
-  style.textContent = `
-    .dossier-view-count{font-family:var(--font-mono);font-size:11px;color:#4a6a80;letter-spacing:0.1em;margin-top:8px;}
-  `;
-  document.head.appendChild(style);
-}
-
-async function incrementViewCounter(c) {
-  const el = document.getElementById("dossier-view-count");
-  if (!el || !c._slug) return;
-  el.textContent = "";
-  const n = await counterUp(`view-${c._slug}`);
-  if (n !== null) el.textContent = `👁 ПРОСМОТРОВ: ${n}`;
-}
-
+// CounterAPI v1 retired. Historical namespace: divided-world-chars, view-<slug>.
 let allChars = [], currentFiltered = [], currentCols = 2;
 let currentFaction = "all";
 let currentTier = "all";
@@ -279,10 +249,11 @@ function buildCard(c, i, cols) {
 }
 
 function renderGrid(chars) {
-  if (currentCols === 1) { activateCarouselMode(); return; }
+  if (currentCols === 1) { document.getElementById("count-shown").textContent = chars.length; activateCarouselMode(); return; }
   document.getElementById("count-shown").textContent = chars.length;
   const grid = document.getElementById("grid");
   if (!chars.length) { grid.innerHTML = `<div class="empty-state">НЕ НАЙДЕНО</div>`; applySearch(); return; }
+  if (currentCols === 5) { network.render(chars); applySearch(); return; }
   if (currentCols === 10) { matrix.render(chars); applySearch(); return; }
   grid.innerHTML = chars.map((c, i) => buildCard(c, i, currentCols)).join("");
   attachCardEvents();
@@ -292,6 +263,7 @@ function renderGrid(chars) {
 
 function refreshFiltered() {
   let base = currentFaction === "all" ? allChars : allChars.filter(c => c.faction === currentFaction);
+  if (collection.active()) base = base.filter(collection.has);
   if (currentTier !== "all") base = base.filter(c => getTier(c) === currentTier);
   if (metaOnly) base = base.filter(c => ((c.stats && c.stats.meta_power) || 0) > 0);
   currentFiltered = sortChars(base);
@@ -488,7 +460,6 @@ function openDossier(idx) {
           </div>
           <div class="dossier-status" style="--sc2:${sc};--sc-rgb:${scRgb};color:${sc}">${c.status || '—'}</div>
         </div>
-        <div id="dossier-view-count" class="dossier-view-count"></div>
         <div class="dossier-scroll-hint">
           <span>ДОСЬЕ</span>
           <div class="scroll-arrow" style="--dr:${col.rgb}"></div>
@@ -568,7 +539,7 @@ function openDossier(idx) {
   overlay.scrollTop = 0;
   document.body.style.overflow = "hidden";
 
-  incrementViewCounter(c);
+  collection.attach(c);
 }
 
 async function shareDossier(c) {
@@ -728,6 +699,7 @@ function applySearch() {
   clearBtn.classList.toggle("show", !!searchQuery);
 
   const matches = getSearchMatches();
+  if (currentCols === 5 && matches.length === 1) network.center(matches[0]);
   if (currentCols === 10) matrix.search(matches);
   if (!searchQuery) {
     wrap.classList.remove("no-match");
@@ -790,6 +762,7 @@ document.getElementById("search-suggestions").addEventListener("click", e => {
   applySearch();
   document.getElementById("search-suggestions").classList.remove("show");
   document.getElementById("search-input").blur();
+  if (currentCols === 5) network.center(c);
   if (currentCols === 10) matrix.search([c]);
 });
 
@@ -799,5 +772,5 @@ document.addEventListener("click", e => {
   }
 });
 
-injectFeedbackStyles();
+
 loadCharacters();

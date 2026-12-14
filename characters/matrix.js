@@ -130,13 +130,7 @@ const matrix = (() => {
       img.draggable = false;
       img.onerror = () => { img.onerror = null; img.src = c.avatar_web; };
       b.append(img);
-      b.onpointerenter = e => {
-        if (e.pointerType === 'mouse' && c !== selected) select(i);
-      };
-      b.onclick = e => {
-        select(i);
-        if (e.pointerType === 'mouse' || e.detail === 0) openDossier(allChars.indexOf(c));
-      };
+      b.onclick = () => select(i);
       b.onfocus = () => { if (b.matches(':focus-visible')) select(i); };
       b.onkeydown = e => {
         const delta = {ArrowUp:-10, ArrowDown:10, ArrowLeft:-1, ArrowRight:1}[e.key];

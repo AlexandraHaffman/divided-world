@@ -1,0 +1,22 @@
+/* Keep the seven dossiers’ individual typefaces and palettes. */
+:focus-visible { outline:2px solid currentColor; outline-offset:3px }
+:is(h1,h2,.scene-title,.chapter-title,.relation-name,.hero-name) { text-wrap:balance }
+:is(.scene-body,.relation-text,.info-body,.asur-text,.hero-lede,.bio-text,.mansion-text,.masthead-sub) {
+  text-wrap:pretty; overflow-wrap:anywhere; min-width:0;
+}
+@media (max-width:600px) {
+  .relation-text,.asur-text,.mansion-text,.hero-lede {font-size:15px;line-height:1.55}
+  .sound-btn,.mute-btn,.title-sound-btn {min-width:42px;min-height:42px}
+  .back,#back {padding-block:10px}
+  .pin-input {font-size:max(16px,1rem)}
+}
+@media (prefers-reduced-motion:reduce) {
+  .node-core,.node-halo,.crack-hover,.lens-hover {animation:none!important}
+}
+.pin-gate,.pin-form{grid-template-columns:minmax(0,1fr)}
+.pin-panel,.pin-input,.pin-submit{min-width:0;max-width:100%}
+@media (max-width:800px){
+  .hero:has(.hero-copy) {grid-template-columns:minmax(0,1fr)}
+  .hero-copy,.hero .portrait {min-width:0}
+  .hero-copy h1 {overflow-wrap:anywhere}
+}
