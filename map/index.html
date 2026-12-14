@@ -1475,7 +1475,7 @@ function drawStarfield(w, h, dpr){
 
 // ═══════════════ WEBGL ═══════════════
 const glCanvas = document.getElementById('glcanvas');
-const gl = glCanvas.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: false })
+const gl = glCanvas.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true })
         || glCanvas.getContext('experimental-webgl', { alpha: true });
 
 const VSH = `
@@ -1489,7 +1489,9 @@ const FSH = `
 precision highp float;
 uniform vec3  uView;      // cx, cy (GL-координаты), R в px
 uniform mat3  uMinv;      // view -> world
-uniform sampler2D uEarth, uWeather;
+uniform sampler2D uEarth, uWeather, uHills, uVapor;
+uniform vec2 uTile;
+uniform float uDetail;
 uniform float uAtlas,uDrift,uDensity;
 uniform sampler2D uTex;   // текстура всего мира
 uniform sampler2D uDet;   // детальная текстура видимого окна
@@ -1506,7 +1508,7 @@ void main(){
   float aa = 1.6 / uView.z;
 
   vec3  atm  = vec3(0.22, 0.52, 1.0);
-  float halo = exp(-max(d - 1.0, 0.0) * 15.) * 0.48;
+  float halo = exp(-max(d - 1.0, 0.0) * 28.) * 0.42;
 
   if (d < 1.0 + aa){
     float z = sqrt(max(1.0 - d * d, 0.0));
@@ -1544,24 +1546,44 @@ void main(){
     float glint = max(0.,mix(dot(reflect(-L,n),vec3(0.,0.,1.)),dot(reflect(-uSun,w),view),uNight));
     surface += water * vec3(1.,.88,.68)*(.31*pow(glint,65.)+.09*pow(glint,9.));
     float cloud = texture2D(uWeather,uv+vec2(uDrift,0.),bias).r;
+    float hills=0.;
+    float shadow=0.;
+    if(uDetail>0.){
+      vec2 local=vec2(mod(uv.x*360.-uTile.x+360.,360.),uv.y*180.-uTile.y)/60.;
+      vec2 edge=min(local,1.-local);
+      float fine=uDetail*smoothstep(0.,.105,min(edge.x,edge.y));
+      hills=(texture2D(uHills,local).r-.502)*fine;
+      vec2 vaporUV=local+vec2(6.*uDrift,0.);
+      float wisps=texture2D(uVapor,vaporUV).r;
+      shadow=texture2D(uVapor,vaporUV+vec2(-.0017,.0012)).r*fine;
+      cloud=mix(cloud,wisps,fine);
+    }
+    vec3 bare=surface;
     surface = mix(surface,vec3(.92,.96,1.),cloud*.87);
     vec3 dark = vec3(.011,.030,.073)+relief*vec3(.105,.155,.22)+cloud*vec3(.024,.037,.055);
     vec3 ground = mix(dark,surface*shade,day);
     ground += vec3(.30,.119,.037)*exp(-abs(sun)*18.)*(.23+cloud);
-    vec3 political = tex*(.94+.23*lit) + surface*.22;
+    vec3 political=tex*(.94+.23*lit)+bare*.22;
+    political*=clamp(1.+hills*1.12,.73,1.35);
+    political+=vec3(.035,.048,.056)*hills;
+    political*=1.-shadow*.16;
+    political=mix(political,vec3(.84,.91,1.),cloud*(.18+.33*uDetail));
     vec3 col = mix(ground,mix(political,tex,uDensity),uAtlas);
     float rim = pow(1.-z,3.);
     col += vec3(.32,.64,1.)*(rim*.88+.18*(1.-z))*mix(.21,1.,day);
     col += vec3(.92,.41,.09)*exp(-abs(sun)*7.)*rim;
     float m2 = 1.-smoothstep(1.-aa,1.+aa,d);
-    gl_FragColor = vec4(col, max(m2,halo));
+    // Premultiply explicitly, including on WebKit compositors.
+    float opacity=max(m2,halo);
+    gl_FragColor = vec4(col*opacity,opacity);
   } else {
     if (halo < 0.004) discard;
     // Ореол горит только там, где атмосферу освещает солнце: с ночной
     // стороны планета уходит в темноту без светящейся каймы.
     vec3 wl = uMinv * vec3(q / d, 0.0);
     float lit = mix(1.0, 0.28 + 0.72 * smoothstep(-0.30, 0.22, dot(wl, uSun)), uNight);
-    gl_FragColor = vec4(atm, halo * lit);
+    float opacity=halo*lit;
+    gl_FragColor = vec4(atm*opacity,opacity);
   }
 }
 `;
@@ -1592,7 +1614,7 @@ function initGL(){
   gl.enableVertexAttribArray(loc);
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
 
-  for (const name of ['uEarth','uWeather','uAtlas','uDensity','uDrift','uView','uMinv','uTex','uDet','uDetRect','uDetOn','uSun','uNight'])
+  for (const name of ['uHills','uVapor','uTile','uDetail','uEarth','uWeather','uAtlas','uDensity','uDrift','uView','uMinv','uTex','uDet','uDetRect','uDetOn','uSun','uNight'])
     uni[name] = gl.getUniformLocation(prog, name);
 
   gl.disable(gl.BLEND);
@@ -1619,6 +1641,87 @@ function initGL(){
   gl.uniform1i(uni.uDet, 1);
   gl.uniform1f(uni.uDetOn, 0);
   gl.activeTexture(gl.TEXTURE0);
+}
+
+// Natural Earth shaded relief (Tom Patterson, shadedrelief.jpg in basemap-data).
+// Each 45° tile packs hillshade above synthetic cloud cover. Only the current
+// 60° window is retained. Decode sequentially to limit peak memory on phones.
+const detailMaps=[];
+let requestWindow='', loadedWindow='', windowVersion=0, fetchingWindow=false;
+let detailSince=0;
+function initSurfaceDetail(){
+  for(const [i,name] of ['uHills','uVapor'].entries()){
+    const t=gl.createTexture();
+    detailMaps.push(t);
+    gl.activeTexture(gl.TEXTURE4+i);
+    gl.bindTexture(gl.TEXTURE_2D,t);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,1,1,0,gl.LUMINANCE,gl.UNSIGNED_BYTE,new Uint8Array([0]));
+    gl.uniform1i(uni[name],4+i);
+  }
+  gl.activeTexture(gl.TEXTURE0);
+}
+function requestSurface(){
+  const enabled=R/baseR>=2.35 && !mapLayer && surfaceReady;
+  if(!enabled){
+    if(requestWindow){requestWindow='';windowVersion++;}
+    return;
+  }
+  const lon=(((-ry/DEG+180)%360)+360)%360;
+  const lat=90-rx/DEG;
+  // Keep the window on a 15° grid so adjacent views share most files.
+  const x0=Math.round(lon/15)*15-30;
+  const y0=Math.max(0,Math.min(120,Math.round(lat/15)*15-30));
+  const key=x0+','+y0;
+  if(requestWindow!==key){requestWindow=key;windowVersion++;}
+  if(fetchingWindow || loadedWindow===key)return;
+  fetchWindow(key,x0,y0,windowVersion);
+}
+async function fetchWindow(key,x0,y0,version){
+  fetchingWindow=true;
+  const canvas=document.createElement('canvas');
+  const c=canvas.getContext('2d',{alpha:false});
+  const size=1800;
+  canvas.width=canvas.height=size;
+  // Compose two monochrome planes in temporary canvases
+  // only for this request, leaving the old GPU window intact while loading.
+  const clouds=document.createElement('canvas');
+  clouds.width=clouds.height=size;
+  const cc=clouds.getContext('2d',{alpha:false});
+  try{
+    for(let y=Math.floor(y0/45);y*45<y0+60;y++){
+      for(let x=Math.floor(x0/45);x*45<x0+60;x++){
+        const im=new Image();
+        im.src='detail/'+((x+8)%8)+'-'+y+'.webp';
+        await im.decode();
+        if(version!==windowVersion)return;
+        const dx=(x*45-x0)*30,dy=(y*45-y0)*30;
+        c.drawImage(im,0,0,1350,1350,dx,dy,1350,1350);
+        cc.drawImage(im,0,1350,1350,1350,dx,dy,1350,1350);
+        im.removeAttribute('src');
+      }
+    }
+    for(let i=0;i<2;i++){
+      gl.activeTexture(gl.TEXTURE4+i);
+      gl.bindTexture(gl.TEXTURE_2D,detailMaps[i]);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.LUMINANCE,gl.LUMINANCE,gl.UNSIGNED_BYTE,i?clouds:canvas);
+    }
+    gl.uniform2f(uni.uTile,x0,y0);
+    detailSince=loadedWindow ? 0 : performance.now();
+    loadedWindow=key;
+    dirty=true;
+  }catch(err){
+    // Offline or failed tile: keep the orbital textures, retry on a new view.
+    if(version===windowVersion) console.warn('Нет подробной текстуры',key,err);
+  }finally{
+    gl.activeTexture(gl.TEXTURE0);
+    canvas.width=clouds.width=1;
+    fetchingWindow=false;
+    if(version!==windowVersion && requestWindow)requestSurface();
+  }
 }
 
 function uploadTexture(){
@@ -2770,6 +2873,8 @@ function animating(){
 
 const coords=document.getElementById('focusCoords'),ring=document.getElementById('reticle');
 let lastFrame=0, lastRead=0, spinTime=0;
+let surfaceCheck=true;
+function sinDrift(now){return Math.sin(now*.00055)}
 function frame(now){
   if(autoRot && lastFrame && now-lastFrame<(compact?40:30)){requestAnimationFrame(frame);return}
   const dt=Math.min(125,now-lastFrame);lastFrame=now;
@@ -2798,7 +2903,13 @@ function frame(now){
   if (Math.abs(hoverA - ht) > 0.001){ hoverA += (ht - hoverA) * 0.22; dirty = true; }
 
   const moving = animating();
-  if (dirty || moving){
+  if(moving || dragging || dirty)surfaceCheck=true;
+  if(surfaceCheck && !moving && !dragging && !pointers.size){
+    surfaceCheck=false;
+    requestSurface();
+  }
+  const fade=REDUCED_MOTION.matches || !detailSince ? 1 : smooth01((now-detailSince)/300);
+  if (dirty || moving || (loadedWindow && fade<1)){
     const M = viewMatrix();
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
@@ -2812,8 +2923,9 @@ function frame(now){
     const z=R/baseR;
     const blend = mapLayer || !surfaceReady ? 1 : politicalOnly || selectedKey ? .89 : .91*smooth01((z-1.02)/.92);
     gl.uniform1f(uni.uAtlas,blend);
+    gl.uniform1f(uni.uDetail,loadedWindow && !mapLayer ? smooth01((z-2.35)/1.4)*fade : 0);
     gl.uniform1f(uni.uDensity,mapLayer?1:0);
-    gl.uniform1f(uni.uDrift,REDUCED_MOTION.matches?0:now*.0000011);
+    gl.uniform1f(uni.uDrift,REDUCED_MOTION.matches?0:.002*sinDrift(now));
     if(now-lastRead>90 || !moving){
       lastRead=now;
       const lon=((-ry/DEG+180)%360+360)%360-180;
@@ -2953,6 +3065,7 @@ function start(){
     return;
   }
   initGL();
+  initSurfaceDetail();
   resize();
   R = tR = baseR;
   // Считаем в ФИЗИЧЕСКИХ пикселях: у телефона ширина в CSS-пикселях ~390,
