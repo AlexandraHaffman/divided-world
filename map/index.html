@@ -4,7 +4,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
   <link rel="icon" href="../favicon.ico?v=2" sizes="any">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Терминал: Глобус — Разделённый мир</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
@@ -820,6 +820,89 @@
     .loccard.has-cover { width: auto; --cover-h: min(calc((100vw - 20px) * 4 / 3), 62vh); }
     .scalebar { bottom: 14px; }
   }
+@font-face{font-family:OrbitUI;src:url(../assets/home/manrope.woff);font-weight:700}
+:root{--font-label:OrbitUI,Arial,sans-serif;--text-dim:#9db4ce;--blue:#94dcff;--line:#a7ceff36}
+body{background:#050912}
+button{color:inherit;cursor:pointer}
+.back-link,.worldclock,.legend,.fcard,.controls{background:#07101eef;border:1px solid var(--line);border-radius:14px}
+.back-link,.worldclock{display:flex;align-items:center;top:20px;height:44px;left:22px;padding:0 15px;font-size:11px}
+.worldclock{left:165px}
+.legend{left:22px;bottom:24px;width:245px;max-height:calc(100% - 112px);overflow:hidden}
+.legend-head{min-height:49px;padding-inline:16px}
+.legend-title{font-size:10px;letter-spacing:1.8px;color:#cce8ff}
+.legend-toggle{font-size:17px}
+.lay-chip{min-height:36px;font-size:10px}
+.l-item{width:100%;background:none;border:0;border-left:2px solid transparent;text-align:left;padding:6px 14px;gap:10px;min-height:42px;font-family:OrbitUI,Arial,sans-serif}
+.l-name{font-size:13px;letter-spacing:0}
+.l-dot{box-shadow:none;margin-left:auto;background:var(--fc)}
+.medal{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;flex:none;box-shadow:0 0 0 1px #acd2fd2b}
+.seal{background:color-mix(in srgb,var(--fc) 16%,#08101b);color:var(--fc);font:700 15px OrbitUI}
+.controls{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;z-index:14;overflow:hidden}
+.controls button{background:none;border:none;height:46px;min-width:46px;font:22px Arial;color:#e0eeff}
+.controls button:hover{background:#94dcff20}
+.controls #orbit{font:700 13px OrbitUI;border-inline:1px solid var(--line);padding-inline:18px}
+.scalebar{pointer-events:none}
+.fcard{right:22px;top:90px;max-height:calc(100% - 184px);width:min(345px,29vw);overflow:hidden;border-top-color:var(--fc)}
+#grip{position:relative;flex:none;touch-action:none;display:block;width:100%;background:none;border:none;text-align:left;padding:20px 48px 17px 16px}
+#sheet{display:flex;align-items:center;gap:13px}
+#sheet .medal{width:50px;height:50px;font-size:23px}
+#sheet small{display:block;font:10px var(--font-mono);color:var(--fc);letter-spacing:1.35px;text-transform:uppercase;margin-bottom:4px}
+#sheet strong{display:block;font:700 21px/1.2 OrbitUI,sans-serif;color:#f3f8ff}
+.fcard-close,.lc-close{top:5px;right:4px;width:44px;height:44px;font-size:23px;z-index:4}
+.fcard-close{position:absolute;opacity:.9}
+.fcard:not(.expanded) .fcard-body,.fcard-body>.fcard-head{display:none}
+.fcard-body{padding:0 17px 18px;overscroll-behavior:contain}
+.fcard-ideo,.lc-value,.fc-note,.fc-meter-label{font:14px/1.55 var(--font-ui)}
+.fc-note,.fc-meter-label{font-size:12px}
+.lc-chip{font-size:13px;padding:8px 10px}
+.fc-stat-value{font-size:17px}
+#orbitReadout{position:absolute;right:28px;top:25px;color:#b9d6ed;text-align:right;pointer-events:none;font:12px/1.8 var(--font-mono);letter-spacing:1px}
+#orbitReadout small{display:block;color:#83b4cf;letter-spacing:3px}
+#reticle{position:absolute;pointer-events:none;left:50%;top:50%;transform:translate(-50%,-50%);opacity:.5;transition:opacity .4s}
+#reticle circle{fill:none;stroke:#bce4ff;stroke-width:1}
+@media(max-width:960px){
+ #reticle,#orbitReadout{display:none}
+ .back-link,.worldclock{top:calc(10px + env(safe-area-inset-top));font-size:10px;left:10px;padding:0 10px;letter-spacing:.6px}
+ .worldclock{left:auto;right:10px}
+ .legend,.controls{bottom:calc(12px + env(safe-area-inset-bottom));left:10px}
+ .legend{width:min(320px,calc(100vw - 20px));max-height:calc(100% - 90px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+ .legend.collapsed{width:calc(100vw - 190px);max-width:222px}
+ .legend-head{min-height:46px;padding:0 12px}
+ .legend-title{font-size:10px;letter-spacing:1px}
+ .l-item{min-height:46px}
+ .controls{transform:none;left:auto;right:10px}
+ .controls #orbit{padding:0 10px;font-size:12px}
+ .scalebar{bottom:auto;top:calc(69px + env(safe-area-inset-top));right:14px;pointer-events:none}
+ .fcard,.loccard{top:auto;bottom:calc(72px + env(safe-area-inset-bottom));right:10px;left:10px;width:auto;max-height:calc(100% - 145px - env(safe-area-inset-bottom) - env(safe-area-inset-top))}
+ .fcard{max-height:65dvh}
+ #grip{padding:20px 44px 14px 14px}
+ #grip:before{content:'';position:absolute;top:8px;left:calc(50% - 20px);width:40px;height:3px;border-radius:4px;background:#a3c2d891}
+ #sheet strong{font-size:19px}
+ .fcard-close{top:14px}
+ .legend:not(.collapsed){z-index:45}
+ .lc-chip,.lay-chip{min-height:42px}
+}
+@media(max-height:540px){.fcard{max-height:54vh}.scalebar{display:none}}
+.fcard-body>.lc-chips{margin:0 0 16px}
+.fcard .lc-row{margin:14px 0}
+.fcard .lc-label,.fc-stat-label{border:0;background:none;padding:0;letter-spacing:1.2px;font-size:10px;color:#aec1d5;margin-bottom:6px}
+.fcard .lc-chip,.fc-reglist .lc-chip{display:inline-flex;align-items:center;font:700 12px OrbitUI,sans-serif;border-color:#9abbda30;border-radius:8px;background:#b6ddff09;color:#dfeaf8}
+.fcard .lc-chip:hover{color:var(--fc);border-color:var(--fc)}
+.fc-stat-value{font:700 clamp(14px,1.1vw,18px) OrbitUI,sans-serif;text-shadow:none;letter-spacing:0}
+.fc-stat{background:transparent;padding:2px 9px;border-radius:0}
+.fc-stat:before{display:none}
+.fcard .fc-meter{height:4px}
+.fcard-ideo{border-top:1px solid var(--line);padding-top:13px}
+#grip:after{content:'⌄';position:absolute;right:19px;bottom:7px;font-size:18px;color:var(--fc)}
+.fcard:not(.expanded) #grip:after{transform:rotate(180deg)}
+@media(max-width:960px){#grip:after{display:none}}
+@media(min-width:961px) and (max-width:1200px){.legend{width:209px}.fcard{width:270px}}
+@media(max-width:365px){.legend-title{font-size:9px;letter-spacing:.6px}.legend-head{padding:0 8px}.controls button{min-width:43px}}
+@media(prefers-reduced-motion:reduce){#reticle,.fc-meter-fill{animation:none;transition:none}}
+
+.lay-chip{letter-spacing:.45px;font-size:10px;min-width:0;flex:auto}
+@media(min-width:961px) and (max-width:1200px){.lay-chip{letter-spacing:0;font-size:9px}}
+@media(min-width:961px){.lay-chip{font-family:OrbitUI,Arial,sans-serif}}
 </style>
 </head>
 <body>
@@ -840,14 +923,18 @@
   <span class="wc-time" id="wcTime">—</span>
 </button>
 
+<svg id="reticle" viewBox="0 0 1000 1000" aria-hidden="true"><circle cx="500" cy="500" r="490" stroke-opacity=".22"/><circle cx="500" cy="500" r="486" stroke-dasharray="1 7.4823" stroke-width="6" pathLength="3053.63"/></svg>
+<div id="orbitReadout"><small>ЦЕНТР ОБЗОРА</small><span id="focusCoords"></span></div>
+<div class="controls"><button data-zoom=".74" aria-label="Отдалить">−</button><button id="orbit" title="Вернуться на орбиту">Орбита</button><button data-zoom="1.35" aria-label="Приблизить">+</button></div>
 <div class="legend" id="legend">
-  <div class="legend-head" id="legendHead">
+  <button type="button" class="legend-head" id="legendHead" style="background:transparent;border:0;width:100%">
     <div class="legend-title">РЕЕСТР ФРАКЦИЙ</div>
     <div class="legend-toggle" id="legendToggle">–</div>
-  </div>
+  </button>
   <div class="legend-layers" id="legendLayers">
     <div class="lay-row">
-      <button class="lay-chip active" type="button" data-layer="">ТЕРРИТОРИИ</button>
+      <button class="lay-chip active" type="button" data-layer="">АВТО</button>
+      <button class="lay-chip" type="button" data-layer="political">ТЕРРИТОРИИ</button>
       <button class="lay-chip" type="button" data-layer="density">ПЛОТНОСТЬ</button>
     </div>
     <div class="lay-scale" id="layScale" hidden>
@@ -860,6 +947,7 @@
 </div>
 
 <div class="fcard" id="fcard">
+  <button id="grip" aria-controls="fcBody"><span id="sheet"></span></button>
   <button class="fcard-close" id="fcClose" aria-label="Закрыть">×</button>
   <div class="fcard-body" id="fcBody"></div>
 </div>
@@ -878,7 +966,7 @@
 
 <div id="loader">
   <div class="load-ring"></div>
-  <div class="load-text">INITIALIZING ORBITAL GRID…</div>
+  <div class="load-text">ВЫХОД НА ОРБИТУ</div>
 </div>
 
 <script src="data/land.js"></script>
@@ -1166,10 +1254,11 @@ function paintMap(c, W, H, rect, selectedKey, selRegKey, lineK, layer){
     c.save();
     c.strokeStyle = f.col;
     c.lineJoin = 'round'; c.lineCap = 'round';
-    c.setLineDash([7 * k, 6 * k]);
+    if(selectedKey!==fk)c.setLineDash([7*k,6*k]);
     for (let pass = 0; pass < 2; pass++){
       c.globalAlpha = pass ? (dim ? 0.28 : 0.55) : (dim ? 0.05 : 0.10);
-      c.lineWidth = (pass ? 1.1 : 3.4) * k;
+      if(selectedKey===fk){c.globalAlpha=pass?1:.28;c.strokeStyle=pass?'#b0efff':f.col;}
+      c.lineWidth=(selectedKey===fk?(pass?3.5:9):(pass?1.1:3.4))*k;
       const lines = SEA_ROUTES[fk];
       for (let i = 0; i < lines.length; i++){
         const offs = offsetsFor(ROUTE_BB[fk][i]);
@@ -1311,9 +1400,35 @@ function paintMap(c, W, H, rect, selectedKey, selRegKey, lineK, layer){
 
 const texCanvas = document.createElement('canvas');
 const detCanvas = document.createElement('canvas');
+// NASA Earth Observatory / Reto Stöckli, Blue Marble Next Generation,
+// topography & bathymetry (bmng.jpg, basemap-data 2.0). Clouds are synthetic.
+// https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/
+const compact = matchMedia('(pointer: coarse)').matches || Math.min(screen.width,screen.height)<720;
+let surfaceReady=false;
+function surfaceTexture(unit,name,path){
+  const t=gl.createTexture(),im=new Image();
+  function bind(){gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t)}
+  bind();
+  gl.uniform1i(uni[name],unit);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,255]));
+  gl.activeTexture(gl.TEXTURE0);
+  im.onload=()=>{
+    bind();
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+    gl.activeTexture(gl.TEXTURE0);
+    if(unit===2) surfaceReady=true;
+    dirty=true;
+  };
+  im.src=path;
+}
+
 let texSize = 4096;
 let detMax = 4096;               // потолок стороны детального окна
-const DET_MAX_TEXELS = 8e6;      // и потолок по площади, чтобы не съесть память
+const DET_MAX_TEXELS = compact ? 2.5e6 : 6e6;      // и потолок по площади, чтобы не съесть память
 // Ширина самой толстой обводки границы на экране (в CSS-пикселях) и то,
 // какому коэффициенту в коде она соответствует.
 const BORDER_MAX_PX = 5;
@@ -1374,6 +1489,8 @@ const FSH = `
 precision highp float;
 uniform vec3  uView;      // cx, cy (GL-координаты), R в px
 uniform mat3  uMinv;      // view -> world
+uniform sampler2D uEarth, uWeather;
+uniform float uAtlas,uDrift,uDensity;
 uniform sampler2D uTex;   // текстура всего мира
 uniform sampler2D uDet;   // детальная текстура видимого окна
 uniform vec4  uDetRect;   // loMin, laMin, loSpan, laSpan (градусы)
@@ -1389,15 +1506,16 @@ void main(){
   float aa = 1.6 / uView.z;
 
   vec3  atm  = vec3(0.22, 0.52, 1.0);
-  float halo = exp(-max(d - 1.0, 0.0) * 7.5) * 0.34;
+  float halo = exp(-max(d - 1.0, 0.0) * 15.) * 0.48;
 
   if (d < 1.0 + aa){
     float z = sqrt(max(1.0 - d * d, 0.0));
     vec3 n = vec3(q, z);
     vec3 w = uMinv * n;
     float lon = atan(w.x, w.z);
+    float bias = abs(lon)>3.09 ? -12.0 : 0.0;
     float pol = acos(clamp(w.y, -1.0, 1.0));
-    vec3 tex = texture2D(uTex, vec2(lon / 6.28318530718 + 0.5, pol / 3.14159265359)).rgb;
+    vec3 tex = texture2D(uTex, vec2(lon / 6.28318530718 + 0.5, pol / 3.14159265359),bias).rgb;
 
     // Вблизи общая текстура не тянет по разрешению, поэтому поверх неё
     // подмешивается окно, отрисованное только для видимого участка.
@@ -1411,25 +1529,32 @@ void main(){
       tex = mix(tex, texture2D(uDet, duv).rgb, m);
     }
 
-    // Освещение. Без терминатора — прежний мягкий «студийный» свет,
-    // привязанный к камере. С ним — настоящее солнце: направление на него
-    // приходит снаружи, посчитанное по времени мира.
-    vec3 L = normalize(vec3(-0.42, 0.34, 0.84));
-    float studio = 0.72 + 0.40 * max(dot(n, L), 0.0);
-    float sun = dot(w, uSun);
-    float day = smoothstep(-0.17, 0.13, sun);      // полоса сумерек, ~17°
-    vec3 base = tex * mix(studio, 0.66 + 0.50 * max(sun, 0.0), uNight);
-    // Ночь холоднее и тусклее, но границы и заливки остаются читаемыми:
-    // это затемнение, а не выключенный свет.
-    vec3 night = tex * vec3(0.46, 0.58, 0.86) * 0.60;
-    base = mix(base, mix(night, base, day), uNight);
-    // тёплая полоса на самом терминаторе — рассвет и закат
-    base += uNight * exp(-sun * sun * 900.0) * vec3(0.20, 0.085, 0.028);
-    float rim = pow(1.0 - z, 3.0);
-    vec3 col = base + atm * rim * 0.38 * mix(1.0, 0.25 + 0.75 * day, uNight);
-
-    float m2 = smoothstep(1.0 + aa, 1.0 - aa, d);
-    gl_FragColor = vec4(mix(atm, col, m2), max(m2, halo));
+    // Слой поверхности и облака плавно уступают место политической карте.
+    vec2 uv = vec2(lon/6.28318530718+0.5,pol/3.14159265359);
+    vec3 earth = texture2D(uEarth,uv,bias).rgb;
+    float water = smoothstep(.01,.085,earth.b-earth.r);
+    float relief = dot(earth,vec3(.32,.55,.13));
+    vec3 surface = earth * vec3(.94,1.04,1.13) + vec3(.01,.045,.082);
+    vec3 L = normalize(mix(vec3(-.56,.38,.79),uSun,uNight));
+    float sun = mix(dot(n,L),dot(w,uSun),uNight);
+    float day = smoothstep(-.16,.18,sun);
+    float lit = max(sun,0.);
+    float shade = .48+.66*sqrt(lit);
+    vec3 view = uMinv * vec3(0.,0.,1.);
+    float glint = max(0.,mix(dot(reflect(-L,n),vec3(0.,0.,1.)),dot(reflect(-uSun,w),view),uNight));
+    surface += water * vec3(1.,.88,.68)*(.31*pow(glint,65.)+.09*pow(glint,9.));
+    float cloud = texture2D(uWeather,uv+vec2(uDrift,0.),bias).r;
+    surface = mix(surface,vec3(.92,.96,1.),cloud*.87);
+    vec3 dark = vec3(.011,.030,.073)+relief*vec3(.105,.155,.22)+cloud*vec3(.024,.037,.055);
+    vec3 ground = mix(dark,surface*shade,day);
+    ground += vec3(.30,.119,.037)*exp(-abs(sun)*18.)*(.23+cloud);
+    vec3 political = tex*(.94+.23*lit) + surface*.22;
+    vec3 col = mix(ground,mix(political,tex,uDensity),uAtlas);
+    float rim = pow(1.-z,3.);
+    col += vec3(.32,.64,1.)*(rim*.88+.18*(1.-z))*mix(.21,1.,day);
+    col += vec3(.92,.41,.09)*exp(-abs(sun)*7.)*rim;
+    float m2 = 1.-smoothstep(1.-aa,1.+aa,d);
+    gl_FragColor = vec4(col, max(m2,halo));
   } else {
     if (halo < 0.004) discard;
     // Ореол горит только там, где атмосферу освещает солнце: с ночной
@@ -1467,11 +1592,11 @@ function initGL(){
   gl.enableVertexAttribArray(loc);
   gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
 
-  for (const name of ['uView','uMinv','uTex','uDet','uDetRect','uDetOn','uSun','uNight'])
+  for (const name of ['uEarth','uWeather','uAtlas','uDensity','uDrift','uView','uMinv','uTex','uDet','uDetRect','uDetOn','uSun','uNight'])
     uni[name] = gl.getUniformLocation(prog, name);
 
-  gl.enable(gl.BLEND);
-  gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+  gl.disable(gl.BLEND);
+
 
   tex = gl.createTexture();
   gl.activeTexture(gl.TEXTURE0);
@@ -1508,7 +1633,7 @@ function uploadTexture(){
 
 // ═══════════════ СОСТОЯНИЕ КАМЕРЫ ═══════════════
 const inputEl = document.getElementById('input');
-const dpr = Math.min(window.devicePixelRatio || 1, 2);
+const dpr = Math.min(window.devicePixelRatio || 1, compact?1.65:2, Math.sqrt(3100000/(innerWidth*innerHeight)));
 
 let W = 0, H = 0;             // CSS-пиксели
 let ry = 0.55, rx = 0.42;     // текущие углы
@@ -1535,9 +1660,12 @@ function resize(){
   overlay.width = W * dpr; overlay.height = H * dpr;
   gl.viewport(0, 0, glCanvas.width, glCanvas.height);
   drawStarfield(W, H, dpr);
-  const nb = Math.min(W, H) * 0.40;
+  const nb = Math.min(W,H)*(W>960?.402:.46);
+  document.getElementById('reticle').style.width=nb*2.16+'px';
+  if(baseR!==100){R*=nb/baseR;tR*=nb/baseR;}
   if (baseR === 100){ R = tR = nb; }
   baseR = nb;
+  gl.uniform1f(uni.uDetOn,0);
   detRect = null;
   dirty = true;
 }
@@ -1650,13 +1778,76 @@ const legendBody = document.getElementById('legendBody');
 const fcard = document.getElementById('fcard');
 let selectedKey = null;
 let selectedRegKey = null;
+const sheet=document.getElementById('sheet'), grip=document.getElementById('grip');
+const mobile=matchMedia('(max-width: 960px)');
+const medalKeys={america:'america',tenebrion:'tenebrion',arcadia:'arcadia',whitezone:'white-zone',quiet_harbor:'quiet-harbor',forge:'forge',rakshasy:'rakshasy'};
+function badge(f){
+  const key=medalKeys[f.key];
+  return key ? '<img alt="" class="medal" src="../assets/home/medals/'+key+'.jpg">' :
+    '<span class="medal seal">'+esc(f.name.slice(0,1))+'</span>';
+}
+function foldRegistry(){
+  legend.classList.add('collapsed');
+  document.getElementById('legendToggle').textContent='+';
+}
+function expandSheet(open){
+  fcard.classList.toggle('expanded',open);
+  grip.setAttribute('aria-expanded',String(open));
+  grip.setAttribute('aria-label',open?'Свернуть досье':'Развернуть досье');
+  if(!open)document.getElementById('fcBody').scrollTop=0;
+}
+function prepareSheet(f,r){
+  if(mobile.matches)foldRegistry();
+  const count=REGIONS.filter(x=>x.faction===f.key).length;
+  const caption=r?f.name:f.key==='quiet_harbor'?'Сеть семи Домов':count?'Регионов · '+count:'Территория';
+  sheet.innerHTML=badge(f)+'<span><small>'+esc(caption)+'</small><strong>'+esc((r||f).name)+'</strong></span>';
+  fcard.classList.add('open');
+  document.getElementById('fcBody').scrollTop=0;
+  expandSheet(!mobile.matches);
+  bindCardLinks();
+  fcard.querySelectorAll('[data-place]').forEach(b=>b.onclick=()=>{
+    const l=LOCATIONS.find(v=>v.id===b.dataset.place);
+    if(l){flyToLL(l.lat,l.lon,baseR*4);selectLocation(l)}
+  });
+}
+let startY,dragSheet=false;
+grip.onpointerdown=e=>{grip.setPointerCapture(e.pointerId);startY=e.clientY;dragSheet=false};
+grip.onpointerup=e=>{
+  const dy=e.clientY-startY;
+  dragSheet=Math.abs(dy)>20;
+  if(dragSheet)expandSheet(dy<0);
+};
+grip.onclick=e=>{if(!dragSheet||!e.detail)expandSheet(!fcard.classList.contains('expanded'));dragSheet=false};
+function frameFaction(f){
+  vy=vx=0;
+  const focus={quiet_harbor:[32,52],nusantara:[-5,138],america:[9,-80],whitezone:[52,85]};
+  const [a,b]=focus[f.key]||[f.clat,f.clon];
+  let k=({quiet_harbor:1.06,nusantara:1.45,america:1.02,whitezone:1.1,tenebrion:3.05,
+    arcadia:5.5,forge:3,rakshasy:2.8,australia:2.6,jamahiriya:4,shumery:5})[f.key]||FLY_FACTION;
+  if(!mobile.matches){
+    const room=(W/2-Math.min(345,W*.29)-40)/(baseR*.89);
+    k*=Math.min(1.17,Math.max(.78,(W-570)/H));
+    if(f.key==='quiet_harbor') k=Math.min(k,room);
+  }
+  tR=clampR(baseR*k);
+  flyToLL(a,b);
+}
+function orbit(){
+  closeLoc();select(null);vy=vx=0;tR=baseR;autoRot=false;dirty=true;
+  if(mobile.matches)foldRegistry();
+}
+document.getElementById('orbit').onclick=orbit;
+for(const btn of document.querySelectorAll('[data-zoom]'))btn.onclick=()=>{
+ autoRot=false;tR=clampR(tR*Number(btn.dataset.zoom));dirty=true;
+};
+
 
 for (const f of FACTIONS){
-  const it = document.createElement('div');
+  const it = document.createElement('button');
   it.className = 'l-item';
   it.style.setProperty('--fc', f.col);
   it.dataset.key = f.key;
-  it.innerHTML = `<div class="l-dot"></div><div class="l-name">${f.name}</div>`;
+  it.innerHTML = `${badge(f)}<div class="l-name">${f.name}</div><div class="l-dot"></div>`;
   it.addEventListener('click', () => select(selectedKey === f.key ? null : f.key, true));
   legendBody.appendChild(it);
 }
@@ -1666,10 +1857,13 @@ const layScale = document.getElementById('layScale');
 const layBar = document.getElementById('layBar');
 const layUnit = document.getElementById('layUnit');
 const layTicks = document.getElementById('layTicks');
+let politicalOnly=false;
 function setLayer(key){
-  mapLayer = key || null;
+  politicalOnly=key==='political';
+  mapLayer=key==='density'?key:null;
+  dirty=true;
   document.querySelectorAll('.lay-chip').forEach(el =>
-    el.classList.toggle('active', (el.dataset.layer || '') === (mapLayer || '')));
+    el.classList.toggle('active', el.dataset.layer === key));
   const spec = mapLayer ? LAYERS[mapLayer] : null;
   layScale.hidden = !spec;
   if (spec){
@@ -1691,7 +1885,7 @@ document.getElementById('legendHead').addEventListener('click', () => {
   legend.classList.toggle('collapsed');
   document.getElementById('legendToggle').textContent = legend.classList.contains('collapsed') ? '+' : '–';
 });
-if (window.innerWidth <= 700){
+if (mobile.matches){
   legend.classList.add('collapsed');
   document.getElementById('legendToggle').textContent = '+';
 }
@@ -1730,6 +1924,9 @@ function facCardHtml(f, skipHead){
   // повторять его отдельным заголовком внутри незачем.
   let h = skipHead ? '' :
     `<div class="fcard-head"><div class="fcard-dot"></div><div class="fcard-name">${esc(f.name)}</div></div>`;
+  if(f.key==='quiet_harbor'){
+    h+='<div class="lc-chips">'+LOCATIONS.filter(l=>l.faction===f.key).map(l=>'<button class="lc-chip" data-place="'+l.id+'">'+esc(l.name)+'</button>').join('')+'</div>';
+  }
   if (f.capital){
     h += `<div class="lc-row"><div class="lc-label">СТОЛИЦА</div><div class="lc-value">${esc(f.capital)}</div></div>`;
   }
@@ -1842,8 +2039,7 @@ function bindCardLinks(){
 function openCard(f){
   fcard.style.setProperty('--fc', f.col);
   document.getElementById('fcBody').innerHTML = facCardHtml(f);
-  fcard.classList.add('open');
-  bindCardLinks();
+  prepareSheet(f);
 }
 
 // Досье региона плюс, сверху, свёрнутая шапка его фракции: раньше клик по
@@ -1863,8 +2059,7 @@ function openRegionCard(r){
   }
   h += regCardHtml(r);
   document.getElementById('fcBody').innerHTML = h;
-  fcard.classList.add('open');
-  bindCardLinks();
+  prepareSheet(fac || r,r);
 }
 
 function shortestAngle(from, to){
@@ -1887,7 +2082,8 @@ function refreshTexture(){
   refreshTexture._last = key;
   buildTexture(selectedKey, selectedRegKey);
   uploadTexture();
-  detRect = null;   // детальное окно тоже устарело
+  detRect = null;
+  gl.uniform1f(uni.uDetOn,0);
   dirty = true;
 }
 
@@ -1904,7 +2100,7 @@ function select(key, fly){
   if (f){
     closeLoc();
     openCard(f);
-    if (fly) flyToLL(f.clat, f.clon, baseR * FLY_FACTION);
+    if (fly) frameFaction(f);
   } else {
     fcard.classList.remove('open');
   }
@@ -2182,7 +2378,7 @@ document.fonts && document.fonts.load('500 12px ' + LABEL_FONT).then(() => { dir
 function drawLabel(text, x, y, off, col, hot, a, big){
   if (a <= 0.05) return;
   // big: 0 — прочие, 1 — крупные метки, 2 — столицы
-  const fs = big === 2 ? 14 : big ? 12.5 : 11.5;
+  const fs = (big === 2 ? 14 : big ? 12.5 : 11.5) + (W>1200 ? 1.5 : 0);
   octx.save();
   octx.font = (hot || big === 2 ? '600 ' : '500 ') + fs + 'px ' + LABEL_FONT;
   if ('letterSpacing' in octx) octx.letterSpacing = big === 2 ? '2.2px' : '0.6px';
@@ -2197,7 +2393,7 @@ function drawLabel(text, x, y, off, col, hot, a, big){
   ];
   let at = null;
   for (const [lx, ly] of spots){
-    if (rectFree(lx - pad, ly - pad, tw + pad * 2, th + pad * 2)){ at = [lx, ly]; break; }
+    if (lx>3 && lx+tw<W-3 && ly>3 && ly+th<H-3 && rectFree(lx - pad, ly - pad, tw + pad * 2, th + pad * 2)){ at = [lx, ly]; break; }
   }
   if (!at){
     if (!hot){ octx.restore(); return; }
@@ -2244,7 +2440,7 @@ function updateHover(){
     // над меткой подсветка не нужна: щелчок там откроет локацию, а не регион
     // Где деления на регионы нет, отзывается сама фракция: тактильной
     // должна быть вся карта, а не только три поделённые державы.
-    if (f && !loc) next = regionAt(ll.lat, ll.lon, f.key) || (FAC_SPLIT[f.key] ? null : f);
+    if (f && !loc) next = (selectedKey===f.key || R>baseR*2.3) ? regionAt(ll.lat,ll.lon,f.key)||f : f;
   }
   inputEl.classList.toggle('pointing', point);
   if (next !== hoverReg){
@@ -2362,7 +2558,7 @@ function drawOverlay(M){
   // Как только проступают полноценные метки, огни им уступают, чтобы
   // одна и та же точка не двоилась. Столицы проступают раньше прочих —
   // их огонь и гаснет раньше.
-  if (nightOn && aMain < 0.98){
+  if (nightOn && !selectedKey && !mapLayer && aMain < 0.98){
     for (const loc of LOCATIONS){
       const lightA = 1 - (loc.type === 'capital' ? aCap : aMain);
       if (lightA <= 0.02) continue;
@@ -2385,13 +2581,15 @@ function drawOverlay(M){
     octx.globalAlpha = 1;
   }
 
-  if (aCap <= 0.02) return;
+  if (aCap <= 0.02 && !selectedKey) return;
 
   const placed = [];
   for (const loc of LOC_ORDER){
     const cap = loc.type === 'capital';
     const main = (TYPE_PRIO[loc.type] ?? 9) <= 3;
-    const a = cap ? aCap : main ? aMain : aAll;
+    const own=selectedKey===loc.faction;
+    const network=own && selectedKey==='quiet_harbor';
+    const a=network || (own && cap) ? 1 : (cap ? aCap : main ? aMain : aAll)*(selectedKey && !own ? .32 : 1);
     if (a <= 0.02) continue;
     const f = facOf(loc.faction);
     const p = projectLL(loc.lat, loc.lon, M, loc.float ? 1.04 : 1);
@@ -2416,13 +2614,13 @@ function drawOverlay(M){
     // точка занимает место ещё до того, как начнут ставиться подписи
     labelRects.push({ x: p.x - sz, y: p.y - sz, w: sz * 2, h: sz * 2 });
     placed.push({ loc, x: p.x, y: p.y, sz, hot, col: f.col,
-      la: (cap ? lCap : main ? lMain : lAll) * (hot ? 1 : 0.9), big: cap ? 2 : main ? 1 : 0 });
+      la: network || (own&&cap) ? 1 : selectedKey&&!own ? 0 : (cap ? lCap : main ? lMain : lAll) * (hot ? 1 : 0.9), big: cap ? 2 : main ? 1 : 0 });
   }
   // Подписи — вторым проходом и в порядке важности: выбранная, столицы,
   // крупные, прочие. Кто важнее, тот первым и занимает место.
   placed.sort((a, b) => (b.hot - a.hot) || (b.big - a.big));
   for (const q of placed){
-    drawLabel(q.big === 2 ? q.loc.name.toUpperCase() : q.loc.name, q.x, q.y, q.sz + 4,
+    drawLabel(selectedKey==='quiet_harbor' ? q.loc.name.replace(/^Дом /,'').replace(/^./,c=>c.toUpperCase()) : q.big === 2 ? q.loc.name.toUpperCase() : q.loc.name, q.x, q.y, q.sz + 4,
       q.loc.type === 'frontline' ? '#ff6655' : q.col, q.hot, q.la, q.big);
   }
   octx.globalAlpha = 1;
@@ -2539,6 +2737,10 @@ function selectLocation(loc){
   dirty = true;
 }
 function closeLoc(){
+  if(selectedLocId && selectedKey && !fcard.classList.contains('open')){
+    fcard.classList.add('open');
+    if(mobile.matches)expandSheet(false);
+  }
   selectedLocId = null;
   loccard.classList.remove('open');
   dirty = true;
@@ -2546,7 +2748,7 @@ function closeLoc(){
 
 // поиск метки под курсором по экранным позициям последнего кадра
 function locationAt(mx, my){
-  let best = null, bd = 18;
+  let best = null, bd = compact ? 22 : 18;
   for (const loc of LOCATIONS){
     if (loc._sx == null) continue;
     const d = Math.hypot(mx - loc._sx, my - loc._sy);
@@ -2566,16 +2768,27 @@ function animating(){
       || Math.abs(tR - R)  > 0.05;
 }
 
-function frame(){
-  if (autoRot) ty += 0.0032;
+const coords=document.getElementById('focusCoords'),ring=document.getElementById('reticle');
+let lastFrame=0, lastRead=0, spinTime=0;
+function frame(now){
+  if(autoRot && lastFrame && now-lastFrame<(compact?40:30)){requestAnimationFrame(frame);return}
+  const dt=Math.min(125,now-lastFrame);lastFrame=now;
+  if (autoRot) {
+    if (!document.hidden) spinTime += dt;
+    if (spinTime > (compact ? 15000 : 30000)) autoRot=false;
+    else ty += dt*.000060;
+  }
+  if(REDUCED_MOTION.matches){ry=ty;rx=tx;R=tR;vx=vy=0;}
   if (Math.abs(vy) > 1e-5 || Math.abs(vx) > 1e-5){
     ty += vy; tx += vx;
     vy *= 0.94; vx *= 0.94;
     tx = Math.max(-1.35, Math.min(1.35, tx));
   }
-  ry += (ty - ry) * 0.09;
-  rx += (tx - rx) * 0.09;
-  R  += (tR - R) * 0.12;
+  // Длительность подлёта не зависит от частоты обновления дисплея.
+  const ease = 1-Math.exp(-dt/155);
+  ry += (ty - ry) * ease;
+  rx += (tx - rx) * ease;
+  R  += (tR - R) * (1-Math.exp(-dt/125));
 
   // Глобус вращается — регион под неподвижным курсором меняется сам собой.
   // Пересчёт идёт не каждый кадр, а десять раз в секунду: разницы на глаз
@@ -2596,6 +2809,17 @@ function frame(){
       M.r2[0], M.r2[1], M.r2[2],
       M.r3[0], M.r3[1], M.r3[2],
     ]));
+    const z=R/baseR;
+    const blend = mapLayer || !surfaceReady ? 1 : politicalOnly || selectedKey ? .89 : .91*smooth01((z-1.02)/.92);
+    gl.uniform1f(uni.uAtlas,blend);
+    gl.uniform1f(uni.uDensity,mapLayer?1:0);
+    gl.uniform1f(uni.uDrift,REDUCED_MOTION.matches?0:now*.0000011);
+    if(now-lastRead>90 || !moving){
+      lastRead=now;
+      const lon=((-ry/DEG+180)%360+360)%360-180;
+      coords.textContent=Math.abs(rx/DEG).toFixed(2)+(rx>=0?'° С':'° Ю')+'  ·  '+Math.abs(lon).toFixed(2)+(lon>=0?'° В':'° З');
+      ring.style.opacity=z>.999&&z<1.01&&!selectedKey?'.6':'0';
+    }
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     drawOverlay(M);
     updateScale();
@@ -2668,6 +2892,7 @@ inputEl.addEventListener('pointerleave', () => { mouseX = mouseY = null; updateH
 inputEl.addEventListener('pointerup', e => {
   pointers.delete(e.pointerId);
   if (dragging && pointers.size === 0){
+    if(mobile.matches)foldRegistry();
     dragging = false;
     inputEl.classList.remove('dragging');
     if (performance.now() - lastMoveT < 60 && dragDist > 6){ vy = lastDX; vx = lastDY; }
@@ -2681,16 +2906,17 @@ inputEl.addEventListener('pointerup', e => {
         closeLoc();
         const ll = unproject(mx, my, viewMatrix());
         const reg = ll ? regionAt(ll.lat, ll.lon) : null;
-        if (reg){
+        if (reg && (selectedKey===reg.faction || R>baseR*2.3)){
           selectRegion(reg.key, false);
         } else {
           const f = ll ? factionAt(ll.lat, ll.lon) : null;
-          select(f ? f.key : null, false);
+          select(f ? f.key : null, !!f && f.key!==selectedKey);
         }
       }
     }
   }
   if (pointers.size < 2) pinch0 = 0;
+  if (!pointers.size) inputEl.classList.remove('dragging');
   if (e.pointerType === 'mouse'){
     const rect = inputEl.getBoundingClientRect();
     mouseX = e.clientX - rect.left; mouseY = e.clientY - rect.top;
@@ -2715,6 +2941,7 @@ window.addEventListener('keydown', e => {
 
 inputEl.addEventListener('wheel', e => {
   e.preventDefault();
+  autoRot=false;
   tR = clampR(tR * (e.deltaY > 0 ? 0.9 : 1.11));
   dirty = true;
 }, { passive: false });
@@ -2722,7 +2949,7 @@ inputEl.addEventListener('wheel', e => {
 // ═══════════════ СТАРТ ═══════════════
 function start(){
   if (!gl){
-    document.querySelector('.load-text').textContent = 'ERROR: WEBGL UNAVAILABLE';
+    document.querySelector('.load-text').textContent = 'Для карты требуется WebGL';
     return;
   }
   initGL();
@@ -2732,8 +2959,15 @@ function start(){
   // но плотность втрое выше, и текстура на 2048 давала заметное мыло.
   const maxTex = gl.getParameter(gl.MAX_TEXTURE_SIZE) || 4096;
   const shortPx = Math.min(screen.width, screen.height) * (window.devicePixelRatio || 1);
-  texSize = Math.min(shortPx < 700 ? 2048 : 4096, maxTex);
-  detMax = Math.min(4096, maxTex);
+  texSize = Math.min(compact || shortPx < 700 ? 2048 : 4096, maxTex);
+  detMax = Math.min(compact?2048:4096, maxTex);
+  if(maxTex>=2048){
+    surfaceTexture(2,'uEarth',compact||maxTex<4096?'earth-2048.webp':'earth-4096.webp');
+    surfaceTexture(3,'uWeather',compact?'weather-small.webp':'weather.webp');
+  }
+  ry=ty=-(nightOn?subsolar(worldNow()).lon-55:20)*DEG;
+  rx=tx=18*DEG;
+  autoRot=!REDUCED_MOTION.matches;
   buildTexture(null, null);
   uploadTexture();
   clockEl.classList.toggle('off', !nightOn);
