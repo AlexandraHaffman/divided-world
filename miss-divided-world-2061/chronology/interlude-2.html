@@ -29,10 +29,10 @@
     `<h1 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(30px,7vw,52px)">Вечер финалисток</h1>`+
     `<div class="sub">Накануне финала пятерых оставшихся собирают на общий ужин без камер главного эфира — узнать, какие они не на подиуме, а в жизни. Один стол, пять женщин, ради которых расколотый мир завтра остановится.</div>`+
     window.DWprogress("interlude-2")+`</div>`;
-  if(!window.DWspoilers()){
+  if(!DWcanRead()){
     host.innerHTML=hero+`<div class="spoiler-shield"><div class="serif" style="font-size:20px;color:var(--white)">Кто дошёл до пятёрки — пока тайна</div>`+
       `<p class="muted" style="margin-top:8px">Эта глава про вечер финалисток раскрывает состав топ-5. Откройте спойлеры или дойдите по хронике.</p>`+
-      `<button class="btn" onclick="window.DWsetSpoilers(true);location.reload()">Показать вечер финалисток</button></div>`+
+      `<button class="btn" onclick="DWreveal()">Показать вечер финалисток</button></div>`+
       window.DWchapnav("interlude-2");
     return;
   }

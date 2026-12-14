@@ -93,9 +93,9 @@ window.DWrenderParticipant=function(){
 
   // портреты 3
   const portraits =
-    portrait("", img(c.img.system_1x1), "Системный портрет 1:1", `1:1 ОЖИДАЕТСЯ<br>${esc(c.img.system_1x1_expected.split('/').pop())}`, c)+
-    portrait("", img(c.img.reference), "Портрет-референс", "РЕФЕРЕНС ОЖИДАЕТСЯ", c)+
-    portrait("", img(c.img.cinematic), "Кинематографический портрет", "КИНОПОРТРЕТ ОЖИДАЕТСЯ", c);
+    portrait("", img(c.img.system_1x1), "Портрет", `1:1 ОЖИДАЕТСЯ<br>${esc(c.img.system_1x1_expected.split('/').pop())}`, c)+
+    portrait("", img(c.img.reference), "Из архива", "РЕФЕРЕНС ОЖИДАЕТСЯ", c)+
+    portrait("", img(c.img.cinematic), "За кадром", "КИНОПОРТРЕТ ОЖИДАЕТСЯ", c);
 
   // профиль
   const prof=[["Конкурсный архетип",c.arch],["Причина участия",c.motive],["Стратегия",c.strategy],
@@ -104,7 +104,7 @@ window.DWrenderParticipant=function(){
     .map(([k,v])=>`<div class="drow"><div class="k">${k}</div><div class="v">${esc(v)}</div></div>`).join("");
 
   // раунды, в которых участвовала (есть балл) + arrival
-  const rounds = ORDER.filter(rk=>(DW.scores[rk]||{})[slug]);
+  const rounds = ORDER.filter(rk=>(spoil||DWreadRound(rk))&&(DW.scores[rk]||{})[slug]);
   const roundBlocks = rounds.map(rk=>{
     const sc=DW.scores[rk][slug];
     return `<div class="round-block"><div class="rb-head" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('collapsed')">`+
@@ -115,9 +115,9 @@ window.DWrenderParticipant=function(){
   // прибытие блок
   const arrivalBlock = arrival.mode?
     `<div class="card"><h3>Прибытие</h3><div class="chron">`+
-    `<p>${esc(arrival.mode)}</p>`+
+    `<p>${esc(edition.arrivals[slug]||arrival.mode)}</p>`+
     (arrival.first_line?`<p class="lead">«${esc(arrival.first_line).replace(/^«|»$/g,'')}»</p>`:"")+
-    (arrival.gesture?`<p class="muted">${esc(arrival.gesture)}</p>`:"")+`</div></div>`:"";
+    (arrival.gesture&&!edition.arrivals[slug]?`<p class="muted">${esc(arrival.gesture)}</p>`:"")+`</div></div>`:"";
 
   // реакция на результат (спойлер) — динамический итог + характер
   function outcome(pl){
@@ -151,8 +151,8 @@ window.DWrenderParticipant=function(){
       `</div></div>`+
 
     `<div class="section"><div class="shead"><span class="n">Портреты</span></div>`+
+      (slug==='харпер-вэнс'?'<div class="two-col"><img class="look61" alt="Харпер в купальнике" src="../assets/img/harper-4.webp"><img class="look61" alt="Харпер в вечернем платье" src="../assets/img/harper-5.webp"></div>':'')+
       `<div class="portraits3">${portraits}</div>`+
-      `<p class="faint mono" style="margin-top:8px;font-size:9px">Системный портрет 1:1 может быть добавлен позднее — место в интерфейсе зарезервировано.</p>`+
     `</div>`+
 
     ((c.appear||c.soul)?`<div class="section"><div class="card" style="border-left:3px solid var(--fc,var(--gold))">`+
@@ -189,7 +189,7 @@ window.DWrenderParticipant=function(){
 
     `<div class="section"><div class="shead big"><span class="n">Выступления по раундам</span></div>`+
       `<p class="muted" style="margin-bottom:12px">Нажмите на раунд, чтобы раскрыть образ, баллы и комментарии жюри.</p>`+
-      roundBlocks+`</div>`+
+      (roundBlocks||"<p>Здесь появятся выступления из открытых глав.</p>")+`</div>`+
 
     (reactionBlock?`<div class="section">${reactionBlock}</div>`:"")+
 

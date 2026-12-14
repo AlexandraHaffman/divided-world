@@ -28,13 +28,13 @@
   const host=document.getElementById("main");
   const t=(DW.timeline||[]).find(x=>x.key==="coronation")||{};
   function hero(){ return `<div class="round-hero"><div class="rn">${esc(t.date||"")} · финал</div>`+
-    `<h1>Коронация</h1><div class="sub">Возвращение всех, специальные титулы, запечатанный результат — и корона «Разлом» находит свою голову.</div>`+
+    `<h1>Коронация</h1><div class="sub">Возвращение всех, специальные титулы, запечатанный результат — и имя победительницы.</div>`+
     window.DWprogress("coronation")+`</div>`; }
-  if(!window.DWspoilers()){
+  if(!DWcanRead()){
     host.innerHTML=hero()+
       `<div class="spoiler-shield"><div class="serif" style="font-size:22px;color:var(--white)">Имя победительницы скрыто</div>`+
       `<p class="muted" style="margin-top:8px">Вы дошли до финала в режиме последовательного чтения. Откройте развязку — или вернитесь и досмотрите этапы.</p>`+
-      `<button class="btn" onclick="window.DWsetSpoilers(true);location.reload()">♛ Показать коронацию</button></div>`+
+      `<button class="btn" onclick="DWreveal()">♛ Показать коронацию</button></div>`+
       window.DWchapnav("coronation");
     return;
   }
@@ -53,7 +53,7 @@
   host.innerHTML=hero()+
     `<div class="stage-scene chron">`+
     `<p>Все тридцать пять возвращаются на кольцевую сцену — прошедшие и выбывшие, богини и наёмницы, святые и хищницы. Купол «эфирного неба» гаснет до одной серебряной линии над водой. Ведущие объявляют, что оценки запечатаны и изменить уже ничего нельзя: то, что произойдёт в следующие минуты, останется в истории расколотого мира.</p>`+
-    `<p>Сначала — специальные титулы. Шестнадцать наград расходятся по всему полю: их получают не только финалистки, и зал понимает, что этот конкурс запомнит куда больше трёх имён.</p></div>`+
+    `<p>Сначала — специальные титулы. Семнадцать наград расходятся по всему полю: их получают не только финалистки, и зал понимает, что этот конкурс запомнит куда больше трёх имён.</p></div>`+
 
     `<div class="section"><div class="shead"><span class="n">Специальные титулы</span></div>`+
     `<div class="awards-grid">${awards}</div>`+
@@ -71,11 +71,11 @@
     `<p><b>И корона.</b> Ведущий держит паузу дольше, чем позволяет регламент. Имя победительницы — <b style="color:var(--gold)">${esc(w.name)}</b>. `+
     `${esc(perf(w.slug).reaction||"")}</p></div></div>`+
 
-    `<div class="section"><div class="shead"><span class="n">Корона «${esc(cr.name)}»</span></div>`+
+    `<div class="section"><div class="shead"><span class="n">${esc(cr.name)}</span></div>`+
     `<div class="card"><div class="chron">`+
     `<p class="lead">${esc(cr.symbolism)}</p>`+
     `<p><b>Форма.</b> ${esc(cr.form)} <b>Материал.</b> ${esc(cr.material)}</p>`+
-    `<p>${esc(cr.tech)} Когда обруч ложится на голову ${esc(w.name)}, встроенный световод ловит сценический свет и распускает холодную кайму по контуру её лица. `+
+    `<p>${esc(cr.tech)} Когда победительница надевает корону, встроенный световод ловит сценический свет и распускает холодную кайму по контуру её лица. `+
     `Лента цвета эфирного серебра — «MISS DIVIDED WORLD · 2061» — ложится через плечо. Первый проход победительницы зал встречает стоя.</p></div></div></div>`+
 
     `<div class="section"><div class="stage-scene chron">`+

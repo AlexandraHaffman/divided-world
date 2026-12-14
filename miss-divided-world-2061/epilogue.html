@@ -27,11 +27,11 @@
   const hero=`<div class="round-hero" style="border:none;padding:0 0 8px"><div class="rn">после эфира</div>`+
     `<h1 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(32px,7vw,52px)">Эпилог</h1>`+
     `<div class="sub">Что произошло сразу после трансляции и в последующие дни и недели — в рамках конкурсной хроники, не переписывая канон мира.</div></div>`;
-  if(!window.DWspoilers()){
+  if(!DWcanRead()){
     host.innerHTML=`<div class="section">${hero}<div class="spoiler-shield">`+
       `<div class="serif" style="font-size:20px;color:var(--white)">Эпилог раскрывает исход</div>`+
       `<p class="muted" style="margin-top:8px">Он написан для тех, кто уже знает победительницу.</p>`+
-      `<button class="btn" onclick="window.DWsetSpoilers(true);location.reload()">Показать эпилог</button></div></div>`;
+      `<button class="btn" onclick="DWreveal()">Показать эпилог</button></div></div>`;
     return;
   }
   const P=[

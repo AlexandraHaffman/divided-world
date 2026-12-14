@@ -9,12 +9,12 @@ const ROUND_SHORT={presentation:"Пред",interview:"Интв",swimwear:"Куп
 
 window.DWrenderLeaderboard=function(){
   const host=document.getElementById("main");
-  if(!window.DWspoilers()){
+  if(!DWcanRead()){
     host.innerHTML =
       `<div class="section"><div class="shead big"><span class="n">Официальный рейтинг · 1–35</span></div>`+
       `<div class="spoiler-shield"><div class="serif" style="font-size:22px;color:var(--white)">Полный рейтинг — это спойлер</div>`+
       `<p class="muted" style="margin-top:8px">Итоговые места от короны до последней позиции скрыты в режиме последовательного чтения.</p>`+
-      `<button class="btn" onclick="window.DWsetSpoilers(true);location.reload()">Открыть полный рейтинг</button></div></div>`;
+      `<button class="btn" onclick="DWreveal()">Открыть полный рейтинг</button></div></div>`;
     return;
   }
   const final=DW.rankings.final||[];
@@ -25,8 +25,8 @@ window.DWrenderLeaderboard=function(){
     ["Топ-20 · выбывшие 20→10","semifinal",[11,12,13,14,15,16,17,18,19,20]],
     ["Выбывшие 35→20","prelim",[21,22,23,24,25,26,27,28,29,30,31,32,33,34,35]],
   ];
-  const METRIC={crown:"итог финала (образ+ответ+слово)",finalstage:"образ + общий вопрос",
-    top10:"полуфинал + персон. вопрос",semifinal:"предвар. + манифест",prelim:"предварительные раунды"};
+  const METRIC={crown:"итог финала (образ+ответ+слово)",finalstage:"образ + фото + общий вопрос",
+    top10:"полуфинал + вопрос + талант",semifinal:"предвар. + манифест + импровизация",prelim:"предварительные раунды"};
   const row=r=>{
     const c=by(r.slug);
     const rounds=["presentation","interview","swimwear","gown","costume"].map(rk=>{

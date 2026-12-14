@@ -27,12 +27,12 @@
   const host=document.getElementById("main");
   const hero=`<div class="round-hero" style="border:none;padding:0 0 8px"><div class="rn">специальные титулы</div>`+
     `<h1 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(32px,7vw,52px)">Награды</h1>`+
-    `<div class="sub">Шестнадцать титулов, отмечающих диапазон конкурса. Специальная награда не обязана совпадать с высоким итоговым местом — и часто не совпадает.</div></div>`;
-  if(!window.DWspoilers()){
+    `<div class="sub">Семнадцать титулов, отмечающих диапазон конкурса. Специальная награда не обязана совпадать с высоким итоговым местом — и часто не совпадает.</div></div>`;
+  if(!DWcanRead()){
     host.innerHTML=`<div class="section">${hero}<div class="spoiler-shield">`+
       `<div class="serif" style="font-size:20px;color:var(--white)">Награды раскрываются вместе с итогами</div>`+
       `<p class="muted" style="margin-top:8px">Специальные титулы — часть развязки. Откройте режим спойлеров, чтобы увидеть, кому они достались.</p>`+
-      `<button class="btn" onclick="window.DWsetSpoilers(true);location.reload()">Показать награды</button></div></div>`;
+      `<button class="btn" onclick="DWreveal()">Показать награды</button></div></div>`;
     return;
   }
   const desc={best_interview:"глубина, честность и владение словом в закрытой комнате",

@@ -167,15 +167,15 @@ function perfBlock(rk,slug,rr){
 window.DWrenderRound = function(cfg){
   const {key, roundKey, title, subtitle, host} = cfg;
   const el=document.getElementById(host||"main");
-  const pool=poolFor(roundKey); const rr=roundRank(roundKey);
+  if(!DWcheckRound(el))return;const pool=poolFor(roundKey); const rr=roundRank(roundKey);
   // показываем от последнего места раунда к первому — интрига сохраняется,
   // лучшая выходит в самом низу. Ранги (#N) при этом остаются верными.
-  const disp=pool.slice().reverse();
+  const disp=pool.slice().sort((a,b)=>by(a).name.localeCompare(by(b).name,'ru'));
   const t=(DW.timeline||[]).find(x=>x.key===key)||{};
   // индекс — по алфавиту, чтобы порядок не выдавал места раунда
   const idxOrder=pool.slice().sort((a,b)=>by(a).name.localeCompare(by(b).name,'ru'));
   const index = `<div class="perf-index">`+idxOrder.map(s=>`<a href="#p-${s}">${esc(by(s).name)}</a>`).join("")+`</div>`;
-  const note = `<p class="muted" style="margin:2px 0 14px;font-size:12.5px">↑ Порядок обратный: сверху — последнее место раунда, лучшая выходит в самом низу. Так итог раунда не раскрывается заранее.</p>`;
+  const note = "";
   const scene = cfg.scene?`<div class="stage-scene chron">${cfg.scene}</div>`:"";
   el.innerHTML =
     `<div class="round-hero"><div class="rn">${esc(t.date||"")} · осталось ${pool.length}</div>`+
@@ -207,8 +207,8 @@ window.DWrenderArrivals = function(cfg){
       (c.measure?`<div class="arr-stats mono">рост ${c.measure.height} см · ${c.measure.bust}–${c.measure.waist}–${c.measure.hips} · вес ${c.measure.weight} кг</div>`:"")+
       `<div class="chron">`+
       (c.appear?`<p class="lead">${esc(c.appear)}</p>`:"")+
-      (a.mode?`<p><b>Прибытие.</b> ${esc(a.mode)}</p>`:"")+
-      (a.gesture?`<p><b>Жест.</b> ${esc(a.gesture)}</p>`:"")+
+      (a.mode?`<p><b>Прибытие.</b> ${esc(edition.arrivals[c.slug]||a.mode)}</p>`:"")+
+      (a.gesture&&!edition.arrivals[c.slug]?`<p><b>Жест.</b> ${esc(a.gesture)}</p>`:"")+
       (a.first_line?`<p class="lead">«${esc(a.first_line).replace(/^«|»$/g,'')}»</p>`:"")+
       (c.soul?`<p><b>Душа.</b> ${esc(c.soul)}</p>`:"")+
       (a.crowd?`<p><b>Публика.</b> ${esc(a.crowd)}</p>`:"")+
@@ -228,7 +228,7 @@ window.DWrenderArrivals = function(cfg){
 window.DWrenderCut = function(cfg){
   // cfg: {key, cutKey:'35_to_20'|..., stageRanking:'prelim'|'semifinal'|'top10'|'top5', title, subtitle, scene}
   const el=document.getElementById(cfg.host||"main");
-  if(!window.DWspoilers()){
+  if(!DWcanRead()){
     el.innerHTML = spoilerShield(cfg);
     return;
   }
@@ -261,7 +261,7 @@ window.DWrenderCut = function(cfg){
       `<div class="stat-strip">`+
       stat("Лидер этапа",esc(leader.name.split(' ')[0]),fmt(leader.total)+" балла")+
       stat("Проходят / выбывают",nAdv+" / "+cut.eliminated.length,"из "+ranking.length)+
-      (cutGap!=null?stat("Разрыв на линии отсечения",fmt(cutGap),esc((lastIn.name.split(' ')[0]))+" → "+esc(firstOut.name.split(' ')[0])+(cutGap<0.15?" · на волоске":"")):"")+
+      (cutGap!=null?stat("Разрыв на линии отсечения",cutGap.toFixed(4).replace(".",","),esc((lastIn.name.split(' ')[0]))+" → "+esc(firstOut.name.split(' ')[0])+(cutGap<0.15?" · на волоске":"")):"")+
       stat("Разброс этапа",fmt(spread),"от первой до последней")+
       `</div>`;
   }
@@ -286,8 +286,8 @@ function spoilerShield(cfg){
     `<div class="sub">${esc(cfg.subtitle||"")}</div>${window.DWprogress(cfg.key)}</div>`+
     `<div class="spoiler-shield"><div class="serif" style="font-size:20px;color:var(--white)">Результаты сокращения скрыты</div>`+
     `<p class="muted" style="margin-top:8px">Вы читаете хронику последовательно. Итоги этого этапа — спойлер. `+
-    `Откройте режим спойлеров, чтобы увидеть, кто прошёл дальше и официальный рейтинг.</p>`+
-    `<button class="btn" onclick="window.DWsetSpoilers(true);location.reload()">Показать результаты</button></div>`+
+    `Откроется только этот отбор. Следующие результаты останутся скрыты.</p>`+
+    `<button class="btn" onclick="DWreveal()">Показать результаты</button></div>`+
     window.DWchapnav(cfg.key);
 }
 })();

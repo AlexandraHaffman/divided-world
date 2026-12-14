@@ -28,11 +28,11 @@
   const hero=`<div class="round-hero" style="border:none;padding:0 0 8px"><div class="rn">развязка</div>`+
     `<h1 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(32px,7vw,52px)">Финал</h1>`+
     `<div class="sub">Топ-5, топ-3 и корона. Финальные образы, общий вопрос и последнее слово.</div></div>`;
-  if(!window.DWspoilers()){
+  if(!DWcanRead()){
     host.innerHTML=`<div class="section">${hero}<div class="spoiler-shield">`+
       `<div class="serif" style="font-size:20px;color:var(--white)">Финал скрыт</div>`+
       `<p class="muted" style="margin-top:8px">Вы в режиме последовательного чтения. Откройте развязку или пройдите хронику до конца.</p>`+
-      `<button class="btn" onclick="window.DWsetSpoilers(true);location.reload()">♛ Показать финал</button></div></div>`;
+      `<button class="btn" onclick="DWreveal()">♛ Показать финал</button></div></div>`;
     return;
   }
   const perf=s=>(DW.performances||{})[s]||{};

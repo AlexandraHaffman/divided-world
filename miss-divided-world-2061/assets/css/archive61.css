@@ -1,0 +1,12 @@
+@font-face{font-family:P;src:url(../playfair-display/PlayfairDisplay_400Regular.ttf);font-display:swap}
+@font-face{font-family:M;src:url(../manrope/Manrope_400Regular.ttf);font-display:swap}
+:root{--gold:#ebcaa1;--text-dim:#bcc5ca;--text-faint:#adb6bd;--bg:#0a1013}
+body{font:16px/1.65 M,sans-serif;background:#0a1013;color:#e9e6df}
+body:after,body:before,.live-badge,.pcard .sigil,.pcard .initial{display:none!important}
+.topbar .brand,.page h1,.page h2,.page h3,.page .nm,.page .pname,.page .tl-title{font-family:P,serif!important;font-weight:400!important;letter-spacing:0!important}
+.page .chron,.page .speech .txt{font:19px/1.62 P,serif}.page .card,.page .perf,.page .arr{background:#10191d;border:0;border-top:1px solid #f6e0b933;box-shadow:none}
+.page .perf-index a,.page .chip,.page .tag,.page .mono,.page .rn,.page .drow .k,.page .fc{font:12px/1.5 M,sans-serif!important;letter-spacing:.02em!important}
+.page .chip,.page .perf-index a{padding:10px}.page .menu-toggle{min-width:44px;min-height:44px}.look61{width:min(100%,570px);margin:0 auto 25px;display:block}
+.page .perf,.page .arr{scroll-margin-top:80px}.page .lb-row .tot{font-size:15px}.page .wrap{overflow-wrap:anywhere}
+@media(max-width:850px){.page .wrap{padding-inline:18px}.page .topbar{gap:6px}.page .topbar .brand{font-size:20px}.page .topbar-links.open{max-height:75svh;overflow:auto}.page .lb-row{grid-template-columns:26px 18px minmax(0,1fr) 66px}.page .lb-row .tot{min-width:64px}.page .chron{font-size:18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;opacity:1}}
