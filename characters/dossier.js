@@ -35,7 +35,7 @@ const TIER_FILTER_COLORS = {
 const REPO = "AlexandraHaffman/divided-world";
 /* Реестр системных портретов (лицо на чёрном), не связан с экспортом
    Obsidian — переживает re-export заметок. См. data/portraits.json */
-const PORTRAITS_URL = "https://AlexandraHaffman.github.io/divided-world/data/portraits.json";
+const PORTRAITS_URL = "../data/portraits.json";
 const TOP_FACTIONS = new Set(["Тенебрион", "Единая Америка", "Аркадия", "Forge", "Ракшасы"]);
 
 /* Краткие пояснения характеристик — всплывают по наведению на название
@@ -182,7 +182,7 @@ function buildCard(c, i, cols) {
   const col = getFactionColor(c);
   const hasPhoto = !!c.avatar_web;
   const tier = getTier(c);
-  const delay = Math.min(i * 0.04, 0.8);
+  const delay = Math.min(i * 0.035, 0.28);
   const factionLabel = c.faction || '—';
   const metaAttr = ((c.stats && c.stats.meta_power) || 0) >= 100 ? ' data-meta="divine"' : '';
   const globalIdx = allChars.indexOf(c);
@@ -227,6 +227,8 @@ function buildCard(c, i, cols) {
   }
 
   if (hasPhoto) {
+    const emblem = { "Тенебрион":"tenebrion", "Единая Америка":"america", "Ракшасы":"rakshasy",
+      "Аркадия":"arcadia", "Forge":"forge", "Тихая гавань":"quiet-harbor", "Белая зона":"white-zone" }[c.faction];
     const top = isTopFaction(c);
     const factionEl = top
       ? `<div class="faction-badge">${factionLabel}</div>`
@@ -246,7 +248,9 @@ function buildCard(c, i, cols) {
                 <div class="card-photo-threat-num">${c.threat_level || 0}</div>
                 <div class="card-photo-threat-lbl">THREAT</div>
               </div>
-              ${factionEl}
+              <div class="gallery-faction">${factionEl}
+                ${emblem ? `<img loading="lazy" src="../assets/home/medals/${emblem}.jpg" alt="">` : ''}
+              </div>
             </div>
           </div>
         </div>
@@ -278,7 +282,8 @@ function renderGrid(chars) {
   if (currentCols === 1) { activateCarouselMode(); return; }
   document.getElementById("count-shown").textContent = chars.length;
   const grid = document.getElementById("grid");
-  if (!chars.length) { grid.innerHTML = `<div class="empty-state">НЕ НАЙДЕНО</div>`; return; }
+  if (!chars.length) { grid.innerHTML = `<div class="empty-state">НЕ НАЙДЕНО</div>`; applySearch(); return; }
+  if (currentCols === 10) { matrix.render(chars); applySearch(); return; }
   grid.innerHTML = chars.map((c, i) => buildCard(c, i, currentCols)).join("");
   attachCardEvents();
   if (currentCols === 3 && typeof applyCompareSelectionState === "function") applyCompareSelectionState();
@@ -330,27 +335,36 @@ function setTierFilter(tier) {
   refreshFiltered();
 }
 
+// The repository builds this catalog on every dossier change.
+async function loadRecords() {
+  try {
+    const res = await fetch("../data/catalog/characters-full.json", {cache:"no-cache"});
+    if (res.ok) {
+      const {characters, count} = await res.json();
+      if (Array.isArray(characters) && count && characters.length === count) return characters;
+    }
+  } catch { /* Fall back to the original per-file loader. */ }
+  const res = await fetch(`https://api.github.com/repos/${REPO}/contents/data/characters`);
+  const files = await res.json();
+  if (!Array.isArray(files)) throw new Error(files.message || "Неизвестная ошибка API");
+  return Promise.all(files.filter(f => f.name.endsWith(".json")).map(async f => {
+    const record = await (await fetch(f.download_url)).json();
+    record._slug = f.name.replace(/\.json$/, "");
+    return record;
+  }));
+}
+
 async function loadCharacters() {
   try {
-    const [res, portraits] = await Promise.all([
-      fetch(`https://api.github.com/repos/${REPO}/contents/data/characters`),
+    const [records, portraits] = await Promise.all([
+      loadRecords(),
       fetch(PORTRAITS_URL).then(r => r.ok ? r.json() : {}).catch(() => ({}))
     ]);
-    const data = await res.json();
-    if (!Array.isArray(data)) {
-      const msg = data.message || "Неизвестная ошибка API";
-      throw new Error(msg);
+    for (const c of records) {
+      c._slug ||= c.id;
+      if (portraits[c._slug]) c.portrait_web = portraits[c._slug];
     }
-    allChars = (await Promise.all(
-      data
-        .filter(f => f.name.endsWith(".json") && f.name !== ".keep")
-        .map(async f => {
-          const c = await (await fetch(f.download_url)).json();
-          c._slug = f.name.replace(/\.json$/, "");
-          if (portraits[c._slug]) c.portrait_web = portraits[c._slug];
-          return c;
-        })
-    )).sort((a, b) => (b.threat_level || 0) - (a.threat_level || 0));
+    allChars = records.sort((a,b) => (b.threat_level || 0) - (a.threat_level || 0));
     currentFaction = "all";
     currentFiltered = sortChars(allChars);
     buildFilters();
@@ -640,6 +654,7 @@ document.getElementById("cols-slider").addEventListener("click", e => {
   const btn = e.target.closest(".cols-opt");
   if (!btn) return;
   document.querySelectorAll(".cols-opt").forEach(b => b.classList.toggle("active", b === btn));
+  document.getElementById("mode-name").textContent = btn.dataset.mode;
   currentCols = parseInt(btn.dataset.cols);
   document.getElementById("grid").dataset.cols = btn.dataset.cols;
   deactivateCarouselMode();
@@ -692,7 +707,9 @@ function highlightMatch(name, query) {
 
 function getSearchMatches() {
   if (!searchQuery) return [];
-  return currentFiltered.filter(c => c.name.toLowerCase().includes(searchQuery));
+  const normalize = s => s.toLowerCase().replaceAll('ё','е');
+  const query = normalize(searchQuery);
+  return currentFiltered.filter(c => [c.name, ...(c.aliases || [])].some(s => normalize(s).includes(query)));
 }
 
 function applySearch() {
@@ -704,6 +721,8 @@ function applySearch() {
   document.querySelectorAll(".char-card.search-match").forEach(el => el.classList.remove("search-match"));
   clearBtn.classList.toggle("show", !!searchQuery);
 
+  const matches = getSearchMatches();
+  if (currentCols === 10) matrix.search(matches);
   if (!searchQuery) {
     wrap.classList.remove("no-match");
     suggBox.classList.remove("show");
@@ -712,7 +731,6 @@ function applySearch() {
     return;
   }
 
-  const matches = getSearchMatches();
   document.getElementById("count-shown").textContent = matches.length;
   wrap.classList.toggle("no-match", matches.length === 0);
 
@@ -766,6 +784,7 @@ document.getElementById("search-suggestions").addEventListener("click", e => {
   applySearch();
   document.getElementById("search-suggestions").classList.remove("show");
   document.getElementById("search-input").blur();
+  if (currentCols === 10) matrix.search([c]);
 });
 
 document.addEventListener("click", e => {
