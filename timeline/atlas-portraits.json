@@ -272,7 +272,9 @@
       "img": "../data/images/characters/valentina-blazhek-portrait-web.jpg"
     },
     {
-      "name": "Лоренц Вейр"
+      "name": "Лоренц Вейр",
+      "href": "../characters/#смотрящий-в-бездну",
+      "img": "../data/images/characters/smotryashchiy-v-bezdnu-portrait-web.jpg"
     },
     {
       "name": "Дариан Сорель",
