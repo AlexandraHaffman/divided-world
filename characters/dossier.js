@@ -460,6 +460,7 @@ function openDossier(idx) {
           </div>
           <div class="dossier-status" style="--sc2:${sc};--sc-rgb:${scRgb};color:${sc}">${c.status || '—'}</div>
         </div>
+        <span class="views"></span>
         <div class="dossier-scroll-hint">
           <span>ДОСЬЕ</span>
           <div class="scroll-arrow" style="--dr:${col.rgb}"></div>
@@ -540,6 +541,7 @@ function openDossier(idx) {
   document.body.style.overflow = "hidden";
 
   collection.attach(c);
+  readership.record(c);
 }
 
 async function shareDossier(c) {
@@ -665,7 +667,7 @@ document.getElementById("meta-toggle").addEventListener("click", () => {
 });
 
 document.addEventListener("keydown", e => {
-  if (e.key === "Escape") {
+  if (e.key === "Escape" && !document.querySelector("dialog[open]")) {
     closeDossier();
     if (typeof closeCompare === "function") closeCompare();
   }

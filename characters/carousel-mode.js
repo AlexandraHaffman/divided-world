@@ -73,7 +73,7 @@ function buildCarouselCard(c, idx) {
   ].filter(([, v]) => v > 0).map(([l, v, key]) =>
     `<div class="c-stat-row">
       <span class="c-stat-name" data-tip="${STAT_INFO[key] || ''}">${l}</span>
-      <div class="c-stat-track"><div class="c-stat-fill" style="width:${Math.min(v/10*100,100)}%"></div></div>
+      <div class="c-stat-track"><div class="c-stat-fill${v>10?" over":""}" style="width:${Math.min(v/10*100,100)}%"></div></div>
       <span class="c-stat-val">${v}</span>
     </div>`
   ).join("");
@@ -137,22 +137,32 @@ function buildCarouselCard(c, idx) {
     <div class="c-card-back" style="--cr:${col.rgb}">
       <div class="c-card-bar"></div>
       <div class="c-back-header">
-        <div>
-          <div class="c-back-sys">SYS.RECORD // DOSSIER</div>
+        <img loading="lazy" alt="" src="${c.avatar_web || photoUrl}">
+        <div class="c-back-id">
+          <div class="c-back-faction">${c.faction||"—"}</div>
           <div class="c-back-name">${c.name}</div>
-          <div class="c-back-role">${c.role || ""}</div>
+          <div class="c-back-role">${c.role||""}</div>
         </div>
-        <div class="c-back-faction">${c.faction || "—"}</div>
+        <div class="back-threat">${c.threat_level||0}<small>УГРОЗА</small></div>
       </div>
-      ${c.card_quote ? `<div class="c-back-quote">«${c.card_quote}»</div>` : ""}
-      <div class="c-back-meta">
-        ${c.gender ? `<div class="c-back-meta-cell"><div class="c-back-meta-label">Пол</div><div class="c-back-meta-val">${c.gender}</div></div>` : ""}
-        ${c.birthdate ? `<div class="c-back-meta-cell"><div class="c-back-meta-label">Дата рождения</div><div class="c-back-meta-val">${c.birthdate}</div></div>` : ""}
-        ${c.location ? `<div class="c-back-meta-cell"><div class="c-back-meta-label">Локация</div><div class="c-back-meta-val">${c.location}</div></div>` : ""}
+      <div class="record-tabs">
+        <img alt="" loading="lazy" src="${c.portrait_web||c.avatar_web||photoUrl}">
+        <button data-part="profile" aria-pressed="true">Профиль</button>
+        <button data-part="history" aria-pressed="false">Биография</button>
+        ${abilitiesHTML?'<button data-part="powers" aria-pressed="false">Силы</button>':''}
+        <button class="full-record" aria-label="Открыть полное досье"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 16 16 4M5 4h11v11"/></svg></button>
       </div>
-      ${statsHTML ? `<div class="c-back-stats"><div class="c-back-stat-label">Характеристики</div>${statsHTML}</div>` : ""}
-      ${bioHTML}
-      ${abilitiesHTML}
+      <div class="record-page" data-page="profile">
+        ${c.card_quote ? `<div class="c-back-quote">«${c.card_quote}»</div>` : ""}
+        <div class="c-back-meta">
+          ${c.gender ? `<div class="c-back-meta-cell"><div class="c-back-meta-label">Пол</div><div class="c-back-meta-val">${c.gender}</div></div>` : ""}
+          ${c.birthdate ? `<div class="c-back-meta-cell"><div class="c-back-meta-label">Рождение</div><div class="c-back-meta-val">${c.birthdate}</div></div>` : ""}
+          ${c.location ? `<div class="c-back-meta-cell"><div class="c-back-meta-label">Локация</div><div class="c-back-meta-val">${c.location}</div></div>` : ""}
+        </div>
+        ${statsHTML ? `<div class="c-back-stats">${statsHTML}</div>` : ""}
+      </div>
+      <div class="record-page" data-page="history" hidden>${bioHTML || 'Биография пока не опубликована.'}</div>
+      ${abilitiesHTML?`<div class="record-page" data-page="powers" hidden>${abilitiesHTML}</div>`:''}
     </div>
   </div>`;
 }
@@ -216,13 +226,26 @@ function glitchFlip(card) {
 
 function attachCarouselEvents() {
   document.querySelectorAll(".c-card").forEach(card => {
+    const reverse=card.querySelector(".c-card-back");
+    reverse.addEventListener("scroll",()=>{
+      reverse.classList.toggle("reading", reverse.scrollTop>=reverse.querySelector(".c-back-header").offsetHeight);
+    },{passive:true});
     let startX, startY, moved = false, lastTouch = 0;
     card.addEventListener("touchstart", e => { startX=e.touches[0].clientX; startY=e.touches[0].clientY; moved=false; }, {passive:true});
     card.addEventListener("touchmove", e => { if(Math.abs(e.touches[0].clientX-startX)>8||Math.abs(e.touches[0].clientY-startY)>8) moved=true; }, {passive:true});
-    card.addEventListener("touchend", e => { if(!moved){e.preventDefault(); lastTouch=Date.now(); glitchFlip(card);} });
+    card.addEventListener("touchend", e => { if(!moved && !e.target.closest("button")){e.preventDefault(); lastTouch=Date.now(); glitchFlip(card);} });
     // Клик мышью (десктоп). Игнорируем «синтетический» клик сразу после тача,
     // чтобы на телефоне переворот не срабатывал дважды.
-    card.addEventListener("click", () => {
+    card.addEventListener("click", e => {
+      const button=e.target.closest("button");
+      if (button) {
+        if (button.matches(".full-record")) {openDossier(Number(card.dataset.idx));return;}
+        const back=card.querySelector(".c-card-back");
+        back.querySelectorAll("[data-part]").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
+        back.querySelectorAll("[data-page]").forEach(page=>page.hidden=page.dataset.page!==button.dataset.part);
+        back.scrollTop=0;
+        return;
+      }
       if (Date.now() - lastTouch < 700) return;
       glitchFlip(card);
     });

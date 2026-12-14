@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="desktop.css?v=matrix1">
 <link rel="stylesheet" href="gallery.css?v=matrix3">
 <link rel="stylesheet" href="archive.css?v=1">
+<link rel="stylesheet" href="records.css?v=1">
 <style>
   /* ── Секретный вход в закрытую трансляцию «Мисс Разделённый мир — 2061».
      Неприметный глиф в служебной строке: без подсказок и без курсора-указателя;
@@ -43,7 +44,7 @@
 <div class="header">
   <div class="header-top">
     <a href="../index.html" class="back-btn">← ТЕРМИНАЛ</a>
-    <span class="sys-label">SYS.<span>PERSONNEL_DB</span> // CLEARANCE: OMNI<a class="miss-gate" href="../miss-divided-world-2061/index.html" aria-label="Закрытый раздел" title="">♛</a></span>
+    <span class="sys-label">SYS.<button type="button" id="reader-gate">PERSONNEL_DB</button> // CLEARANCE: OMNI<a class="miss-gate" href="../miss-divided-world-2061/index.html" aria-label="Закрытый раздел" title="">♛</a></span>
   </div>
   <div class="page-title">Персонажи</div>
   <div class="stats-row">
@@ -108,11 +109,12 @@
   <div id="compare-inner"></div>
 </div>
 
+<script src="readership.js?v=1"></script>
 <script src="archive.js?v=1"></script>
 <script src="matrix.js?v=3"></script>
-<script src="dossier.js?v=archive1"></script>
+<script src="dossier.js?v=records1"></script>
 <script src="compare-mode.js"></script>
-<script src="carousel-mode.js?v=archive1"></script>
+<script src="carousel-mode.js?v=records1"></script>
 <script src="desktop.js"></script>
 
 </body>
