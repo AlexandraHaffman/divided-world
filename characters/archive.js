@@ -4,13 +4,24 @@ const collection = (() => {
   let ids = new Set(), enabled = false;
   try { ids = new Set(JSON.parse(localStorage.getItem(key) || '[]')); } catch {}
   function sync() {
-    tab.hidden = !ids.size;
-    if (tab.hidden) enabled = false;
+    if (!ids.size) enabled = false;
+    tab.querySelector('b').textContent = ids.size || '';
+    tab.setAttribute('aria-label','Избранное · '+ids.size);
+    document.querySelector('#saved-help').hidden = true;
     tab.setAttribute('aria-pressed', String(enabled));
     tab.title = 'Избранное · ' + ids.size;
   }
   sync();
-  tab.onclick = () => { enabled = !enabled; sync(); refreshFiltered(); };
+  tab.onclick = () => {
+    if (!ids.size) {
+      const help = document.querySelector('#saved-help');
+      help.hidden = !help.hidden;
+      return;
+    }
+    enabled = !enabled;
+    sync();
+    refreshFiltered();
+  };
   const has = c => ids.has(c._slug);
   function attach(c) {
     const button = document.createElement('button');

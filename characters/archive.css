@@ -38,7 +38,7 @@
 .roster{display:flex;gap:7px;overflow-x:auto;position:relative;padding:12px 5px;margin-top:15px;border-top:1px solid #354553;scrollbar-width:thin}
 .roster button{flex:0 0 53px;height:58px;opacity:.68;padding:0}
 .roster button:is(:hover,[aria-pressed=true]){opacity:1;outline:1px solid #7bdfff;outline-offset:2px}
-@media(max-width:1200px){#saved span{display:none}.view-controls{flex-wrap:wrap}}
+@media(max-width:1200px){.view-controls{flex-wrap:wrap}}
 @media(max-width:1023px){
  .vc-left{gap:4px}.cols-slider{gap:0}.cols-opt{width:clamp(33px,10vw,53px)}#mode-name{margin-left:auto;font-size:10px;letter-spacing:.02em}
  .carousel-group-switch{padding-inline:9px;gap:4px;flex-wrap:wrap}.watch{font-size:12px;padding:9px 3px}.carousel-group-btn{padding-inline:6px;font-size:10px}
@@ -53,9 +53,22 @@
  .cols-slider .cols-opt{display:grid;width:100%;height:51px;place-content:center;gap:3px;font:16px Index}
  .cols-opt:after{content:attr(data-mode);font:clamp(8px,2.08vw,11px) Archive;letter-spacing:0;text-transform:uppercase}
  .cols-opt[data-cols="3"]:after{content:"СРАВНИТЬ"}
- #saved{min-width:33px}
+
 }
 @media(max-width:365px){
  .view-controls{padding-inline:6px}
  .cols-opt:after{font-size:7.6px}
 }
+.page-title #saved{order:2;display:inline-flex;align-items:center;justify-content:flex-end;gap:7px;padding:0 2px;color:#c2d7e6;min-height:44px;letter-spacing:0}
+.page-title #saved svg{color:#f0a1ac}
+.page-title #saved span{display:inline;font:14px Archive}
+.page-title #saved b{font:14px Index;color:#f7b5be}
+.page-title #saved[aria-pressed=true] svg{fill:currentColor}
+.page-title #saved[aria-pressed=true]{color:#ffbdc6}
+@media(max-width:480px){
+.header .page-title{font-size:clamp(17px,5.4vw,25px);gap:7px}
+.page-title #saved{gap:5px}
+.page-title #saved span{font-size:clamp(11px,3.1vw,14px)}
+}
+
+#saved-help{font:14px/1.5 system-ui;color:#d7e3f0;border-left:2px solid #eea2b2;padding:6px 12px;margin:6px auto 12px;max-width:1520px}
