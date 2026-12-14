@@ -144,14 +144,14 @@ window.DWrenderParticipant=function(){
       `<span class="tag">г.р. ${esc(c.birthdate)}</span>`+
       `<span class="tag">статус: ${esc(c.status)}</span></div>`+
       (c.measure?`<div class="pmeta"><span class="tag gold">рост ${c.measure.height} см</span>`+
-        `<span class="tag gold">${c.measure.bust}–${c.measure.waist}–${c.measure.hips}</span>`+
+        ``+
         `<span class="tag gold">вес ${c.measure.weight} кг</span></div>`:"")+
       `<div class="pmeta">${placeBadge}</div>`+
       (awards?`<div class="pmeta">${awards}</div>`:"")+
       `</div></div>`+
 
     `<div class="section"><div class="shead"><span class="n">Портреты</span></div>`+
-      (outfits[slug]?'<div class="two-col"><img class="look61" alt="Купальник" src="../assets/img/'+outfits[slug]+'-4.webp"><img class="look61" alt="Вечернее платье" src="../assets/img/'+outfits[slug]+'-5.webp"></div>':'')+
+      (outfits[slug]?'<div class="two-col"><img class="look61" alt="Купальник" src="../assets/img/'+outfits[slug]+'-4.webp?v=63"><img class="look61" alt="Вечернее платье" src="../assets/img/'+outfits[slug]+'-5.webp?v=63"></div>':'')+
       `<div class="portraits3">${portraits}</div>`+
     `</div>`+
 

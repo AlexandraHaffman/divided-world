@@ -182,7 +182,7 @@ window.DWrenderRound = function(cfg){
     `<h1>${esc(title)}</h1><div class="sub">${esc(subtitle||"")}</div>`+
     window.DWprogress(key)+`</div>`+
     scene + index + note +
-    disp.map(s=>{let h=perfBlock(roundKey,s,rr);if(s!=='харпер-вэнс'&&outfits[s]&&['swimwear','gown'].includes(roundKey))h=h.replace('<div class="pbody">','<div class="pbody"><img class="look61" loading="lazy" alt="'+esc(by(s).name)+'" src="../assets/img/'+outfits[s]+'-'+(roundKey==='gown'?5:4)+'.webp">');return h}).join("")+
+    disp.map(s=>{let h=perfBlock(roundKey,s,rr);if(s!=='харпер-вэнс'&&outfits[s]&&['swimwear','gown'].includes(roundKey))h=h.replace('<div class="pbody">','<div class="pbody"><img class="look61" loading="lazy" alt="'+esc(by(s).name)+'" src="../assets/img/'+outfits[s]+'-'+(roundKey==='gown'?5:4)+'.webp?v=63">');return h}).join("")+
     window.DWchapnav(key);
 };
 
@@ -204,7 +204,7 @@ window.DWrenderArrivals = function(cfg){
       `<div class="arr-body">`+
       `<div class="arr-head"><a href="${link}"><span class="nm">${esc(c.name)}</span></a>`+
       `<span class="fc">${esc(c.faction)}${c.subfaction?" · "+esc(c.subfaction):""}</span></div>`+
-      (c.measure?`<div class="arr-stats mono">рост ${c.measure.height} см · ${c.measure.bust}–${c.measure.waist}–${c.measure.hips} · вес ${c.measure.weight} кг</div>`:"")+
+      (c.measure?`<div class="arr-stats mono">рост ${c.measure.height} см · вес ${c.measure.weight} кг</div>`:"")+
       `<div class="chron">`+
       (c.appear?`<p class="lead">${esc(c.appear)}</p>`:"")+
       (a.mode?`<p><b>Прибытие.</b> ${esc(edition.arrivals[c.slug]||a.mode)}</p>`:"")+
