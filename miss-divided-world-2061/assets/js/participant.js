@@ -151,7 +151,7 @@ window.DWrenderParticipant=function(){
       `</div></div>`+
 
     `<div class="section"><div class="shead"><span class="n">Портреты</span></div>`+
-      (outfits[slug]?'<div class="two-col"><img class="look61" alt="Купальник" src="../assets/img/'+outfits[slug]+'-4.webp?v=63"><img class="look61" alt="Вечернее платье" src="../assets/img/'+outfits[slug]+'-5.webp?v=63"></div>':'')+
+      (outfits[slug]?'<div class="two-col"><img class="look61" alt="Купальник" src="../assets/img/'+outfits[slug]+'-4.webp?v=64"><img class="look61" alt="Вечернее платье" src="../assets/img/'+outfits[slug]+'-5.webp?v=64"></div>':'')+
       `<div class="portraits3">${portraits}</div>`+
     `</div>`+
 

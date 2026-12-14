@@ -182,7 +182,7 @@ window.DWrenderRound = function(cfg){
     `<h1>${esc(title)}</h1><div class="sub">${esc(subtitle||"")}</div>`+
     window.DWprogress(key)+`</div>`+
     scene + index + note +
-    disp.map(s=>{let h=perfBlock(roundKey,s,rr);if(s!=='харпер-вэнс'&&outfits[s]&&['swimwear','gown'].includes(roundKey))h=h.replace('<div class="pbody">','<div class="pbody"><img class="look61" loading="lazy" alt="'+esc(by(s).name)+'" src="../assets/img/'+outfits[s]+'-'+(roundKey==='gown'?5:4)+'.webp?v=63">');return h}).join("")+
+    disp.map(s=>{let h=perfBlock(roundKey,s,rr);if(s!=='харпер-вэнс'&&outfits[s]&&['swimwear','gown'].includes(roundKey))h=h.replace('<div class="pbody">','<div class="pbody"><img class="look61" loading="lazy" alt="'+esc(by(s).name)+'" src="../assets/img/'+outfits[s]+'-'+(roundKey==='gown'?5:4)+'.webp?v=64">');return h}).join("")+
     window.DWchapnav(key);
 };
 
