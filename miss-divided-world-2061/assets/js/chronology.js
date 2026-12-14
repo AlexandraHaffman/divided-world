@@ -170,7 +170,7 @@ window.DWrenderRound = function(cfg){
   if(!DWcheckRound(el))return;const pool=poolFor(roundKey); const rr=roundRank(roundKey);
   // показываем от последнего места раунда к первому — интрига сохраняется,
   // лучшая выходит в самом низу. Ранги (#N) при этом остаются верными.
-  const disp=pool.slice().sort((a,b)=>by(a).name.localeCompare(by(b).name,'ru'));
+  const outfits={"харпер-вэнс":"harper","нимфея-эленис":"look-00","ульяна-спасская":"look-01","валентина-блажек":"look-02","лилия-спасская":"look-03","тенебриа":"look-04","анаиса-аскирион":"look-05","амели-бертран":"look-06","ольга-гончарова":"look-07","эва-найт":"look-08","аша-наир":"look-09","кавита-рао":"look-11","изабелла-родригес":"look-12","лилит-блэквуд":"look-13","александра-вегас":"look-14","эмили-грей":"look-15","кристина-новак":"look-16","элари-уолш":"look-17","вероника-рин":"look-18","айша-хан":"look-19","кассандра-стерлинг":"look-20","селеста-орсини":"look-21","эмилия-эверетт":"look-22","марина-элеонора-геррера":"look-23","вивиан-мерсер":"look-24","эмили-картер":"look-25","абигейл-ли":"look-26","катарина-меланье":"look-27","ирэн-штайнер":"look-28","бьянка-скардино":"look-29","саманта-чен":"look-30","мария-жданова":"look-31","мириам-блум":"look-32","чэнь-вэй":"look-33","клара-уолш":"look-34"}; const disp=pool.slice().sort((a,b)=>by(a).name.localeCompare(by(b).name,'ru'));
   const t=(DW.timeline||[]).find(x=>x.key===key)||{};
   // индекс — по алфавиту, чтобы порядок не выдавал места раунда
   const idxOrder=pool.slice().sort((a,b)=>by(a).name.localeCompare(by(b).name,'ru'));
@@ -182,7 +182,7 @@ window.DWrenderRound = function(cfg){
     `<h1>${esc(title)}</h1><div class="sub">${esc(subtitle||"")}</div>`+
     window.DWprogress(key)+`</div>`+
     scene + index + note +
-    disp.map(s=>perfBlock(roundKey,s,rr)).join("")+
+    disp.map(s=>{let h=perfBlock(roundKey,s,rr);if(s!=='харпер-вэнс'&&outfits[s]&&['swimwear','gown'].includes(roundKey))h=h.replace('<div class="pbody">','<div class="pbody"><img class="look61" loading="lazy" alt="'+esc(by(s).name)+'" src="../assets/img/'+outfits[s]+'-'+(roundKey==='gown'?5:4)+'.webp">');return h}).join("")+
     window.DWchapnav(key);
 };
 
