@@ -78,7 +78,7 @@ window.DWrenderParticipant=function(){
   document.title=c.name+" · Мисс Разделённый мир 2061";
   const p=(DW.performances||{})[slug]||{};
   const spoil=window.DWspoilers();
-  const outfits={"харпер-вэнс":"harper","нимфея-эленис":"look-00","ульяна-спасская":"look-01","валентина-блажек":"look-02","лилия-спасская":"look-03","тенебриа":"look-04","анаиса-аскирион":"look-05","амели-бертран":"look-06","ольга-гончарова":"look-07","эва-найт":"look-08","аша-наир":"look-09","кавита-рао":"look-11","изабелла-родригес":"look-12","лилит-блэквуд":"look-13","александра-вегас":"look-14","эмили-грей":"look-15","кристина-новак":"look-16","элари-уолш":"look-17","вероника-рин":"look-18","айша-хан":"look-19","кассандра-стерлинг":"look-20","селеста-орсини":"look-21","эмилия-эверетт":"look-22","марина-элеонора-геррера":"look-23","вивиан-мерсер":"look-24","эмили-картер":"look-25","абигейл-ли":"look-26","катарина-меланье":"look-27","ирэн-штайнер":"look-28","бьянка-скардино":"look-29","саманта-чен":"look-30","мария-жданова":"look-31","мириам-блум":"look-32","чэнь-вэй":"look-33","клара-уолш":"look-34"};const cin=img(c.img.cinematic);
+const cin=img(c.img.cinematic);
   const av=img(c.img.system_1x1)||img(c.img.reference);
   const arrival=p.arrival||{};
 
@@ -150,7 +150,7 @@ window.DWrenderParticipant=function(){
       `</div></div>`+
 
     `<div class="section"><div class="shead"><span class="n">Портреты</span></div>`+
-      (outfits[slug]?'<div class="two-col"><img class="look61" alt="Купальник" src="../assets/img/'+outfits[slug]+'-4.webp?v=64"><img class="look61" alt="Вечернее платье" src="../assets/img/'+outfits[slug]+'-5.webp?v=64"></div>':'')+
+      '<div class="portraits3">'+[4,5,6].map(k=>'<img class="look61" loading="lazy" alt="'+['Купальник','Вечернее платье','Фракционный костюм'][k-4]+'" src="../'+c.looks[k]+'">').join('')+'</div>'+
       `<div class="portraits3">${portraits}</div>`+
     `</div>`+
 
