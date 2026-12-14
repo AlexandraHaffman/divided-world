@@ -19,4 +19,4 @@ html:has(.page .cities){scroll-behavior:auto}
 
 .cities{row-gap:22px}
 .cities small{display:block;font:400 clamp(10px,2.7vw,13px)/1.4 sans-serif;text-transform:none;letter-spacing:normal;text-wrap:balance}
-@media(min-width:1050px){.cities{grid-template-columns:repeat(6,minmax(0,1fr))}.cities span{font-size:clamp(16px,1.5vw,24px)}}
+@media(min-width:1050px){.cities{grid-template-columns:repeat(3,minmax(0,1fr))}.cities span{font-size:clamp(16px,1.5vw,24px)}}
