@@ -13,3 +13,19 @@ html:has(.viewer66[open]){overflow:hidden}
 .stage-scene.chron figure.still66{float:left;width:42%;margin:0 2em 1em 0}
 .stage-scene.chron figure.still66:has(img[src*="sisters"]){float:right;margin:0 0 1em 2em}
 }
+
+.supper{max-width:1070px;margin:auto}
+.supper>figure.still66{max-width:none}
+.supper>p{max-width:620px;margin: .65em auto}
+.supper section{border-top:1px solid #ba996452;padding:2em 0;margin-top:1em;display:flow-root}
+.supper section figure.still66{margin:0 auto 1.4em}
+.supper section p{margin:0 0 .72em}
+.supper figcaption a{color:inherit;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#b69a6377}
+.body.dinnerReader{max-width:1020px}
+.body.dinnerReader p:first-of-type:first-letter{font-size:inherit}
+@media(min-width:850px){
+.supper section{display:grid;grid-template-columns:45% 1fr;gap:5%;align-items:center}
+.supper section:nth-of-type(even){grid-template-columns:1fr 45%}
+.supper section:nth-of-type(even) figure{order:2}
+.supper section figure.still66{margin:0}
+}
