@@ -3132,8 +3132,13 @@ function start(){
   ry=ty=-(nightOn?subsolar(worldNow()).lon-55:20)*DEG;
   rx=tx=18*DEG;
   autoRot=!REDUCED_MOTION.matches;
-  buildTexture(null, null);
-  uploadTexture();
+  const initialRegion = new URLSearchParams(window.location.search).get('region');
+  if (initialRegion && REGIONS.some(r => r.key === initialRegion)) {
+    selectRegion(initialRegion, true);
+  } else {
+    buildTexture(null, null);
+    uploadTexture();
+  }
   clockEl.classList.toggle('off', !nightOn);
   wcIcon.textContent = nightOn ? '◐' : '☀';
   tickClock();
