@@ -29,11 +29,34 @@ function injectCarouselContainer() {
   });
 }
 
+// Keep the draw stable across sorting, filtering and regrouping.
+let carouselFrames = new WeakMap();
+
+function pickCinematic(slug, count) {
+  const key = 'carousel:frame:' + slug;
+  let last = -1;
+  try { last = parseInt(sessionStorage.getItem(key), 10); } catch {}
+  const skip = last >= 0 && last < count;
+  let index = Math.floor(Math.random() * (count - (skip ? 1 : 0)));
+  if (skip && index >= last) index++;
+  try { sessionStorage.setItem(key, String(index)); } catch {}
+  return index;
+}
+
+function carouselPortrait(c) {
+  if (!carouselFrames.has(c)) {
+    const urls = cinematicUrls(c);
+    const index = urls.length > 1 ? pickCinematic(c._slug, urls.length) : 0;
+    carouselFrames.set(c, urls[index] || "");
+  }
+  return carouselFrames.get(c);
+}
+
 function buildCarouselCard(c, idx) {
   const col = getFactionColor(c);
   const tier = getTier(c);
   const stats = c.stats || {};
-  const photoUrl = c.avatar_web_full || c.avatar_web || "";
+  const photoUrl = carouselPortrait(c);
 
   const radarFace = buildRadar(stats, col.rgb, 120);
 
@@ -310,6 +333,7 @@ function activateCarouselMode() {
 }
 
 function deactivateCarouselMode() {
+  carouselFrames = new WeakMap();
   const cm = document.getElementById("carousel-mode");
   if (cm) cm.classList.remove("active");
   document.getElementById("grid").style.display = "";
