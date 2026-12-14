@@ -101,6 +101,9 @@ const story={
 21:'Ведущий затянул паузу. По регламенту он уже должен был назвать имя.|<h2>Нимфея Эленис</h2>На мгновение свет лёг тонкой каймой вдоль её лица. В этот момент Нимфея посмотрела куда-то в зал. Кому именно она улыбнулась, ни одна камера так и не показала.'};
 function prose(s){return '<div class="body">'+s.split('|').map(v=>v.startsWith('@')?DWstill(v.slice(1)):v.replace(/^(<h2>.*?<\/h2>)?(.*)$/,'$1<p>$2</p>')).join('')+'</div>'}
 function next(i){return '<div class="rule"></div><div class="line">'+nav('Все главы','index')+(i<21?nav('Дальше '+arrow,'chapter',i+1,0,'primary'):nav('Эпилог '+arrow,'after',0,0,'primary'))+'</div>'}
+function kLooks(i){
+ return i===6?DWcostumes.shelf((slug,t)=>nav(t,'perf',cs.findIndex(x=>x.slug===slug),6,'city')):''
+}
 function chapter(i){
  let t=ch[i],key=round[i],cut=cuts[i],head=title(t[2]+' &nbsp; / &nbsp; Глава '+num(i+1),t[0],t[1]);
  if(!DWspoilers()&&!seen.has(i)&&(cut||i===21||i>=9&&![...Object.keys(cuts)].filter(v=>+v<i).every(v=>seen.has(+v))))return shield(t[2]+' · '+num(i+1),t[0],cut?'Здесь станет известно, кто проходит дальше. Результаты следующих отборов останутся закрыты.':i===21?'Здесь прозвучит имя победительницы.':'В этой главе видны участницы, прошедшие предыдущий отбор.','reveal('+i+')')
@@ -112,7 +115,7 @@ function chapter(i){
  let [key,n]=cut,rs=rank[key],k=Object.keys(cuts).indexOf(''+i);
  body='<p>'+fmts[k]+'</p><div class="rule"></div><div class="k">Разница на границе отбора</div><p class="sub">'+rs[n-1].name+' и '+rs[n].name+' &nbsp;·&nbsp; '+fx(rs[n-1].total-rs[n].total)+'</p>'+rs.map((r,j)=>(j==n?'<div class="spacer"></div><div class="k">Завершили выступления</div>':'')+row(by(r.slug),j+1,'',fx(r.total))).join('')
  }else if(i===1)body=alpha.map(c=>row(c,0)).join('')
- else if(key){let a=alpha.filter(c=>scores[key][c.slug]);body='<div class="tools">'+nav('Читать по порядку '+arrow,'perf',cs.indexOf(a[0]),i,'primary')+'</div><div class="spacer"></div><div class="k">Выбрать участницу</div>'+a.map(c=>row(c,0,'',arrow,'perf',i)).join('')}
+ else if(key){let a=alpha.filter(c=>scores[key][c.slug]);body=(kLooks(i))+'<div class="tools">'+nav('Читать по порядку '+arrow,'perf',cs.indexOf(a[0]),i,'primary')+'</div><div class="spacer"></div><div class="k">Выбрать участницу</div>'+a.map(c=>row(c,0,'',arrow,'perf',i)).join('')}
  return wrap(head+body+next(i),'stack')
 }
 
@@ -120,14 +123,18 @@ function showPerf(i,k){
  let c=cs[i],r=round[k],s=scores[r][c.slug],d=perf[c.slug][({presentation:'opening',final_question:'final_answer'})[r]||r],a=alpha.filter(x=>scores[r][x.slug]),n=a.indexOf(c),intro=title(ch[k][0]+' &nbsp; / &nbsp; '+num(n+1)+' из '+num(a.length),c.name),section='';
  function speak(t){return '<p class="quote">'+t+'</p>'}
  function pair(q,t){return '<div class="qa">'+q+'</div>'+speak(t)}
- if(r==='interview')section=d.questions.map(x=>pair(x.q,x.a)).join('');
+ const costume=k===6&&DWcostumes.collection[c.slug];
+ if(costume){
+  section='<h3>'+costume.city+' · '+costume.concept+'</h3>'+[costume.entrance,costume.silhouette,costume.climax].map(t=>'<p>'+t+'</p>').join('')+nav('Все костюмы','chapter',6)
+ }
+ else if(r==='interview')section=d.questions.map(x=>pair(x.q,x.a)).join('');
  else if(r==='stage_question'||r==='improv')section=pair(d.q||d.task,d.answer);
  else if(r==='presentation')section='<p>'+[d.outfit,d.walk,d.pose].filter(Boolean).join(' ')+'</p>'+speak(d.line);
  else if(d.text)section=(r==='final_question'?'<div class="qa">'+ch[k][1].split('?')[0]+'?</div>':'')+speak(d.text);
  else section='<h3>'+(d.concept||d.act||'')+'</h3>'+[d.silhouette,d.staging,d.look,d.pose,d.detail,d.climax].filter(Boolean).map(t=>'<p>'+t+'</p>').join('');
  section+='<details><summary>Оценки семи судей</summary>'+jury.map((j,h)=>'<div class="score"><span>'+j+'</span><span>'+fx(s.judges[id[h]])+'</span></div>').join('')+'<div class="score"><strong>Средний балл</strong><span>'+fx(s.avg)+'</span></div></details>';
  let move=j=>btn((j<n?'← ':'')+a[j].name+(j>n?' →':''),"go('perf',"+cs.indexOf(a[j])+","+k+",true)");
- return wrap('<div class="split"><img style="object-fit:'+(k===16||look(c,k)?'contain':'cover')+'" src="'+(k===16?c.dress:look(c,k)||c.port)+'" alt="'+c.name+'"><article>'+intro+'<div class="spacer"></div>'+section+nav('Портрет участницы '+arrow,'profile',i)+'<div class="choice">'+(n?move(n-1):nav('Все выступления','chapter',k))+(n<a.length-1?move(n+1):nav('Далее '+arrow,'chapter',k+1))+'</div></article></div>')
+ return wrap('<div class="split">'+(costume?DWcostumes.photo(c.slug):'<img style="object-fit:'+(k===16||look(c,k)?'contain':'cover')+'" src="'+(k===16?c.dress:look(c,k)||c.port)+'" alt="'+c.name+'">')+'<article>'+intro+'<div class="spacer"></div>'+section+nav('Портрет участницы '+arrow,'profile',i)+'<div class="choice">'+(n?move(n-1):nav('Все выступления','chapter',k))+(n<a.length-1?move(n+1):nav('Далее '+arrow,'chapter',k+1))+'</div></article></div>')
 }
 function rules(){let lines=['Председатель. Гилберт следит за выступлением целиком. Землячкам из Единой Америки поблажек от него ждать не приходится.','Остерман слушает, как меняется зал, когда участница берёт слово. Своих слышит охотнее. Грубая лесть у него почти наверняка отнимет баллы.','Уолш замечает, как скроено платье и что с ним происходит в движении. У двух участниц его фамилия.','У Сореля свои фаворитки среди Ракшасов. В первую очередь он смотрит, насколько эффектным получился выход. К Кавите Рао он особенно холоден.','Вистнер проверяет, сходится ли сказанное со сцены с тем, что он только что увидел. Единственной представительнице Аркадии он готов простить чуть больше.','Дорн ждёт момента, когда у собеседницы кончатся заученные ответы. Ему интереснее всего, что она рискнёт сказать после паузы.','Грей следит за движением. Одну из участниц он старается судить особенно строго. Все в зале знают, что она его невеста.'];return wrap(title('Судейская ложа','Семь голосов','Каждый судья ставит свою оценку. Балл за выход — среднее арифметическое всех семи.')+jury.map((j,k)=>'<div class="rule"></div><h3><em>'+num(k+1)+'</em> &nbsp; '+j+'</h3><p>'+lines[k]+'</p>').join('')+'<div class="rule"></div><h2>Как считают баллы</h2>'+fmts.map(t=>'<p>'+t+'</p>').join('')+'<p class="note">Оценки в протоколе округлены до четырёх знаков. Баллы разных этапов можно сравнивать только внутри одной группы.</p>','stack')}
 function results(after,open){if(!DWspoilers()&&!open&&!seen.has(21))return shield('19 октября',after?'После эфира':'Итоги конкурса','В этом разделе раскрывается имя победительницы. В остальных главах сохранится ваш прогресс чтения.',"go('"+(after?'after':'results')+"',1,0,true)");
@@ -144,7 +151,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&stack.length&&!docu
 Object.assign(window,{turnLook,go,back,reset,filter,change,render,reveal});
 Object.defineProperties(window,{day:{get:()=>day,set:v=>day=v},query:{get:()=>query,set:v=>query=v},fac:{get:()=>fac,set:v=>fac=v}});
 if(history.state?.miss){state=history.state.miss;stack=history.state.stack||[];day=history.state.day||16}
-const direct={'#dinner':['chapter',15,0],'#backstage':['chapter',7,0],'#podium':['runway',cs.indexOf(models[0]),4],'#duet':['duet',16,4],'#atelier':['atelier',2,4],'#diary':['diary',0,5]}[location.hash];
+const direct={'#costumes':['chapter',6,0],'#dinner':['chapter',15,0],'#backstage':['chapter',7,0],'#podium':['runway',cs.indexOf(models[0]),4],'#duet':['duet',16,4],'#atelier':['atelier',2,4],'#diary':['diary',0,5]}[location.hash];
 if(direct&&!history.state?.miss){const [page,a,b]=direct;state={page,a,b}}render(history.state?.scroll||0);
 window.addEventListener('pageshow',e=>{if(e.persisted){let d=JSON.parse(localStorage.getItem('mdw_reader61')||'{}');seen=new Set(d.seen||[]);saved=d.saved||0;render(scrollY)}});
 window.addEventListener('pagehide',()=>history.replaceState({miss:state,stack,day,scroll:scrollY},''));

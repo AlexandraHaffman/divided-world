@@ -1,0 +1,18 @@
+.cities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(5px,1vw,16px);margin:14px 0 34px}
+.cities button,.cities a{display:block;color:inherit;padding:0;border:0;background:transparent;text-align:center;text-decoration:none}
+.cities img{display:block;width:100%;height:auto;margin-bottom:10px;transition:filter .25s}
+.cities :is(button,a):hover img{filter:brightness(1.16)}
+.cities span{font:400 clamp(16px,4vw,27px)/1.4 P,Georgia,serif;display:block}
+.cities small{font:13px/1.6 sans-serif;color:#d9bd92}
+figure.still66.couture{width:100%;margin:0 auto 20px;max-width:620px}
+.couture img{max-height:85svh;object-fit:contain}
+@media(min-width:950px){.split>.couture{position:sticky;top:24px;align-self:start}}
+html:has(.page .cities){scroll-behavior:auto}
+.page .perf[id]{scroll-margin-top:84px}
+.page .protocol .jrow{grid-template-columns:minmax(0,1.8fr) minmax(28px,1fr) max-content}
+.page .protocol .sc,.page .protocol .avg{white-space:nowrap;min-width:max-content}
+@media(max-width:370px){
+.page .perf .phead{display:grid;grid-template-columns:42px minmax(0,1fr);gap:10px;align-items:center}
+.page .perf .phead>:last-child{grid-column:1/-1;justify-self:end}
+.page .perf .phead .av{width:42px;height:42px}
+}

@@ -72,15 +72,15 @@ function movementHTML(rk,slug){
 
 /* один перфоманс-блок */
 function perfBlock(rk,slug,rr){
-  const c=by(slug); const p=perf(slug); const sec=SECTION[rk]; const d=p[sec];
+  const c=by(slug); const p=perf(slug); const sec=SECTION[rk]; const design=rk==='costume'&&window.DWcostumes?.collection[slug]; const d=design?{...p[sec],...design}:p[sec];
   const isFashion = ["swimwear","gown","costume","final_look"].includes(rk);
   const isSpeech = ["manifesto","last_word"].includes(rk);
   const rank = rr?rr[slug]:null;
   const link=`${CB}contestants/participant.html?slug=${slug}`;
   let body="";
   if(isFashion){
-    body = `<div class="cols"><div class="chron">${fashionLead(c,d,rk)}`+
-      (rk==="costume"&&d&&d.entrance?`<p><b>Появление.</b> ${esc(d.entrance)}</p>`:"")+
+    body = `<div class="cols"><div class="chron">${design?DWcostumes.photo(slug):fashionLead(c,d,rk)}`+
+      (!design&&rk==="costume"&&d&&d.entrance?`<p><b>Появление.</b> ${esc(d.entrance)}</p>`:"")+
       (d&&d.crowd&&d.focus&&rk!=="costume"?`<p><b>Из зала.</b> ${esc(d.crowd)}</p>`:"")+
       (PRELIM.includes(rk)?movementHTML(rk,slug):"")+
       `</div><div>${window.DWdossier(d,fac(c),rk==="final_look"?img(c.img.final_look):null)}</div></div>`+
@@ -173,7 +173,7 @@ window.DWrenderRound = function(cfg){
     `<div class="round-hero"><div class="rn">${esc(t.date||"")} · осталось ${pool.length}</div>`+
     `<h1>${esc(title)}</h1><div class="sub">${esc(subtitle||"")}</div>`+
     window.DWprogress(key)+`</div>`+
-    scene + index + note +
+    scene + (roundKey==='costume'&&window.DWcostumes?DWcostumes.shelf((slug,t)=>`<a href="#p-${slug}">${t}</a>`):'') + index + note +
     disp.map(s=>{let h=perfBlock(roundKey,s,rr);if(s!=='харпер-вэнс'&&outfits[s]&&['swimwear','gown'].includes(roundKey))h=h.replace('<div class="pbody">','<div class="pbody"><img class="look61" loading="lazy" alt="'+esc(by(s).name)+'" src="../assets/img/'+outfits[s]+'-'+(roundKey==='gown'?5:4)+'.webp?v=64">');return h}).join("")+
     window.DWchapnav(key);
 };
