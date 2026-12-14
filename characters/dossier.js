@@ -423,6 +423,12 @@ const DOSSIER_PORTRAIT_EXTRAS = {
   "дариан-сорель": ["darian-candles-cinematic.webp", "darian-son-cinematic.webp"]
 };
 
+function cinematicUrls(c) {
+  const primary = c.avatar_web_full || c.avatar_web;
+  const extras = DOSSIER_PORTRAIT_EXTRAS[c._slug] || [];
+  return primary ? [primary, ...extras.map(file => `../data/images/characters/${file}`)] : [];
+}
+
 function openDossier(idx) {
   const c = allChars[idx];
   const col = getFactionColor(c);
@@ -430,8 +436,8 @@ function openDossier(idx) {
   const isDead = (c.status || '').trim() === 'Мёртв';
   const sc = STATUS_COLORS[c.status] || STATUS_COLORS["Неизвестно"];
   const scRgb = sc === "#5dd98a" ? "93,217,138" : sc === "#f87171" ? "248,113,113" : "100,116,139";
-  const artUrl = c.avatar_web_full || c.avatar_web || "";
-  const portraitUrls = artUrl ? [artUrl, ...(DOSSIER_PORTRAIT_EXTRAS[c._slug] || []).map(file => `../data/images/characters/${file}`)] : [];
+  const portraitUrls = cinematicUrls(c);
+  const artUrl = portraitUrls[0];
   const mythicalSlug = tier === "mythical" ? MYTHICAL_DOSSIER_SLUGS[c.name] : null;
   const legendarySlug = !mythicalSlug && isLegendaryThreat(c) ? LEGENDARY_DOSSIER_SLUGS[c.name] : null;
   const stats = c.stats || {};
