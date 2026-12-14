@@ -1,0 +1,15 @@
+figure.still66{margin:1.6em auto;max-width:510px}
+figure.still66 button{display:block;position:relative;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+figure.still66 img{display:block;width:100%;height:auto}
+figure.still66 button:after{content:'⤢';position:absolute;bottom:10px;right:10px;color:white;background:#091119ab;border-radius:50%;font:23px/36px Georgia;width:36px;text-align:center}
+figure.still66 figcaption{text-align:center;color:#e3c598;font:italic 17px/1.5 Georgia,serif;margin:8px 0}
+dialog.viewer66{margin:auto;padding:0;border:none;background:transparent;max-height:100dvh;max-width:100vw;overflow:hidden;cursor:zoom-out}
+.viewer66::backdrop{background:#050808f5}
+dialog.viewer66 img{width:auto;height:auto;display:block;max-width:100vw;max-height:96vh;max-height:96dvh}
+dialog.viewer66 button{background:#071014cf;color:white;position:absolute;top:10px;right:10px;width:46px;height:46px;border:0;border-radius:50%;padding:0;font:32px/46px Arial;cursor:pointer}
+html:has(.viewer66[open]){overflow:hidden}
+@media(min-width:950px){
+.stage-scene.chron:has(.still66){display:flow-root}
+.stage-scene.chron figure.still66{float:left;width:42%;margin:0 2em 1em 0}
+.stage-scene.chron figure.still66:has(img[src*="sisters"]){float:right;margin:0 0 1em 2em}
+}
