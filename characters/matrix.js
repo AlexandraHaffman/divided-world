@@ -21,7 +21,7 @@ const matrix = (() => {
     preview.querySelector('small').textContent = c.faction;
     preview.querySelector('p').textContent = c.role || '';
     preview.querySelector('blockquote').textContent = c.card_quote ? '«'+c.card_quote+'»' : '';
-    preview.querySelector('output').textContent = (metrics[metric] || 'Угроза')+'  '+(metric ? value(c) : c.threat_level);
+    preview.querySelector('output').textContent = (metrics[metric] || 'Угроза')+'  '+(metrics[metric] ? value(c) : c.threat_level);
     // Avoid requesting every large illustration the cursor crosses.
     clearTimeout(timer);
     const image = preview.querySelector('img');
@@ -32,15 +32,53 @@ const matrix = (() => {
     }, 100);
   }
 
+  // Fixed bands across the entire archive. Exceptional scores don't rescale the others.
+  const colors = ['#628ad3', '#31cfca', '#ffde76', '#ff863e', '#ff354f'];
+  const limits = {
+    threat_level: [34, 39, 44, 49, 60],
+    combat: [2, 4, 6, 8, 10],
+    meta_power: [2, 4, 6, 8, 10],
+    will: [5, 6, 7, 8, 10]
+  };
+  let showScores = false;
+
   function paint() {
-    // Log scaling keeps ordinary scores distinguishable alongside divine outliers.
-    const max = metrics[metric] ? Math.max(1, ...allChars.map(value)) : 1;
+    const numeric = !!metrics[metric];
+    const bands = limits[metric] || [2, 4, 6, 8, 11];
+    const legend = grid.querySelector('.matrix-scale');
+    const toggle = grid.querySelector('.matrix-scores');
+    toggle.hidden = legend.hidden = !numeric;
+    toggle.setAttribute('aria-pressed', showScores);
+    cells.classList.toggle('with-scores', numeric && showScores);
+    legend.replaceChildren();
+    if (numeric) {
+      const labels = bands.map((end, i) => {
+        if (!i) return end === 2 ? '1–2' : '≤' + end;
+        const start = bands[i-1]+1;
+        return start === end ? String(end) : start+'–'+end;
+      });
+      const key = (color, label) => {
+        const span = document.createElement('span');
+        span.style.setProperty('--tone', color);
+        span.textContent = label;
+        legend.append(span);
+      };
+      if (allChars.some(c => value(c) === 0)) key('#384150','0');
+      labels.forEach((label, i) => key(colors[i], label));
+      if (allChars.some(c => value(c) > bands[4])) key('#f7f2fa','>'+bands[4]);
+    }
     Array.from(cells.children).forEach((btn,i) => {
       const c = currentFiltered[i];
-      const intensity = metrics[metric] ? .75 * Math.log1p(value(c)) / Math.log1p(max) : .36;
-      btn.style.setProperty('--shade', metric ? intensity : 0);
-      btn.style.setProperty('--tone', metric === 'faction' ? getFactionColor(c).hex : '#ff9947');
-      btn.title = c.name + (metrics[metric] ? ' · '+metrics[metric]+' '+value(c) : '');
+      const score = numeric ? value(c) : 0;
+      const band = bands.findIndex(max => score <= max);
+      const tone = metric === 'faction' ? getFactionColor(c).hex :
+        !numeric ? 'transparent' : !score ? '#384150' : colors[band] || '#fff4dc';
+      btn.style.setProperty('--tone', tone);
+      btn.dataset.score = score;
+      btn.classList.toggle('exceptional', band === -1);
+      btn.classList.toggle('zero', numeric && !score);
+      btn.title = c.name + (numeric ? ' · '+metrics[metric]+' '+score : '');
+      btn.setAttribute('aria-label', btn.title);
     });
   }
 
@@ -62,17 +100,23 @@ const matrix = (() => {
 
   function render(chars) {
     grid.innerHTML = `<div class="matrix-board">
-      <label>Подсветка <select><option value="">Без подсветки</option>
+      <div class="matrix-tools"><label>Подсветка <select><option value="">Без подсветки</option>
       <option value="faction">Фракции</option>
       ${Object.entries(metrics).map(([key,label]) => `<option value="${key}">${label}</option>`).join('')}
-      </select></label><div class="matrix-faces"></div></div>
+      </select></label>
+      <button type="button" class="matrix-scores" aria-label="Показать значения на портретах" title="Числа на портретах">123</button></div>
+      <div class="matrix-scale"></div><div class="matrix-faces"></div></div>
       <aside class="matrix-preview"><img alt=""><div><small></small><h2></h2><p></p>
       <blockquote></blockquote><output></output><button type="button">Досье →</button></div></aside>`;
     cells = grid.querySelector('.matrix-faces');
     preview = grid.querySelector('aside');
     const options = grid.querySelector('select');
+    grid.querySelector('.matrix-scores').onclick = () => {
+      showScores = !showScores;
+      paint();
+    };
     options.value = metric;
-    options.onchange = () => { metric = options.value; paint(); select(chars.indexOf(selected)); };
+    options.onchange = () => { metric = options.value; paint(); if (!preview.hidden) select(chars.indexOf(selected)); };
     preview.querySelector('button').onclick = () => openDossier(allChars.indexOf(selected));
     const board = cells;
     preview.hidden = true;
