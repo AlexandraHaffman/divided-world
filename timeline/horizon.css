@@ -265,22 +265,21 @@ dialog:has(#feature) .close{background:#020811c2}
 .strip.now{background-image:var(--old)}
 #city i.now,.strip.now{background-image:url(assets/city.webp)}dialog:has(#coast){max-width:1920px;width:100%;max-height:94dvh;margin:auto;border-top:1px solid var(--c);background:linear-gradient(164deg,color-mix(in srgb,var(--c) 13%,#09101b),#060c14 58%)}
 #panel:has(#coast){padding:clamp(18px,3vh,42px) 5% 24px}
-#panel:has(#coast) h2{font-size:clamp(26px,3vw,52px);letter-spacing:-.035em;margin:5px 0 18px}
+#panel:has(#coast) #heading{margin-bottom:18px}
 #coast{margin:0 -5.556%;overflow:auto;scrollbar-width:none}
 #coast div{width:100%;aspect-ratio:4.56;background-size:100% 304%;animation:reveal .6s ease-out}
 @keyframes reveal{from{opacity:.35}to{opacity:1}}
 #ports,.bottomNav{display:flex;align-items:center;justify-content:space-between;color:var(--gold);gap:8px}
 #ports{margin:0 -2%;border-bottom:1px solid var(--wire)}
-#portsList{position:relative;display:flex;overflow:auto;scrollbar-width:none;gap:24px}
-#portsList button{white-space:nowrap;color:#b7c3d1;padding:20px 0;font-size:14px;border-bottom:2px solid transparent}
-#portsList [aria-pressed=true]{color:var(--gold);border-color:currentColor}
+#portsList{position:relative;display:flex;overflow:auto;scrollbar-width:none}
+#portsList button{flex:none;display:grid;place-items:center;width:clamp(24px,3vw,42px);height:46px}
+#portsList button:before{content:"";width:5px;height:5px;transform:rotate(45deg);background:#8290a2}
+#portsList [aria-pressed=true]:before{background:var(--gold);outline:1px solid var(--gold);outline-offset:3px}
 #ports>button{flex:none;width:42px;height:48px}
 .bottomNav{font-size:13px;letter-spacing:.12em;color:#abb7c9}
 .bottomNav button,#toLands{color:var(--gold);padding:14px 0}
 #panel:has(#coast) #rows{display:grid;grid-template-columns:repeat(3,1fr);gap:0 24px}
 #panel:has(#coast) .row{padding:13px 0}
-@media(max-width:850px){#coast div{width:255%}#panel:has(#coast) #rows{grid-template-columns:1fr}#portsList{gap:18px}#portsList button{padding:15px 0}#ports{margin:0 -4%}}
+@media(max-width:850px){#coast div{width:255%}#panel:has(#coast) #rows{grid-template-columns:1fr}#ports{margin:0 -4%}}
 @media(prefers-reduced-motion:reduce){#coast div{animation:none}}
 dialog:has(#coast){margin:3dvh auto auto}
-#portsList{mask-image:linear-gradient(90deg,transparent,black 12px,black calc(100% - 12px),transparent);padding-inline:14px}
-#portsList button{flex:none}

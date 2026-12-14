@@ -97,7 +97,7 @@ function landscape(i){
  i=(i+lands.length)%lands.length;
  const [key,title]=lands[i],f=F.find(v=>v.key===key),arr=events.filter(e=>e.f===f);
  const num=v=>String(v).padStart(2,'0');
- show(title,f.name+'  ·  2061','<div id="coast" tabindex="0" role="img" aria-label="'+title+'"><div style="background-image:url('+sheets[Math.floor(i/3)]+');background-position:50% '+[.3,50,99.7][i%3]+'%"></div></div><div id="ports"><button id="west" aria-label="Предыдущая панорама">'+L+'</button><div id="portsList">'+lands.map(([k,n],j)=>'<button aria-pressed="'+(i===j)+'">'+n+'</button>').join('')+'</div><button id="east" aria-label="Следующая панорама">'+R+'</button></div><div class="bottomNav"><button id="erasBack">Смена эпох</button><span>'+num(i+1)+'　/　12</span></div>'+(arr.length?'<div id="rows"></div>':''),f.col)
+ show('',f.name+'  ·  2061','<div id="coast" tabindex="0" role="img" aria-label="'+title+'"><div style="background-image:url('+sheets[Math.floor(i/3)]+');background-position:50% '+[.3,50,99.7][i%3]+'%"></div></div><div id="ports"><button id="west" aria-label="Предыдущая панорама">'+L+'</button><div id="portsList">'+lands.map(([k,n],j)=>'<button aria-label="'+esc(F.find(v=>v.key===k).name+' · '+n)+'" aria-pressed="'+(i===j)+'"></button>').join('')+'</div><button id="east" aria-label="Следующая панорама">'+R+'</button></div><div class="bottomNav"><button id="erasBack">Смена эпох</button><span>'+num(i+1)+'　/　12</span></div>'+(arr.length?'<div id="rows"></div>':''),f.col)
  const a=$('coast');a.scrollLeft=(a.scrollWidth-a.clientWidth)*([.38,.76,.4,.5,.46,.5,.65,.62,.56,.82,.5,.45][i]);
  $('west').onclick=()=>landscape(i-1);$('east').onclick=()=>landscape(i+1);
  $('erasBack').onclick=()=>tour(eraIndex());
@@ -110,7 +110,7 @@ function region(f){const i=lands.findIndex(([k])=>k===f.key);if(i>=0)landscape(i
 modal.addEventListener('keydown',e=>{if(!$('coast')||e.target===$('coast'))return;if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();$(e.key==='ArrowRight'?'east':'west').click()}})
 
 function tour(index){
- show('Город над рекой','Панорамы · 1975 — 2061','<div id="atlas">'+layers+'</div><input id="century" type="range" min="0" max="8" step="1" aria-label="Панорама"><div class="tour"><button id="earlier" aria-label="Раньше">'+L+'</button><b id="era"></b><button id="later" aria-label="Позже">'+R+'</button></div><button id="watch" class="sectionBtn">▶ Смотреть смену эпох</button><div><button id="toLands">Панорамы фракций · 2061　→</button></div><p class="explain">Условный город показывает, как менялся мир. Даты панорам ориентировочные.</p>');
+ show('','Панорамы · 1975 — 2061','<div id="atlas">'+layers+'</div><input id="century" type="range" min="0" max="8" step="1" aria-label="Панорама"><div class="tour"><button id="earlier" aria-label="Раньше">'+L+'</button><b id="era"></b><button id="later" aria-label="Позже">'+R+'</button></div><button id="watch" class="sectionBtn">▶ Смотреть смену эпох</button><div><button id="toLands">Панорамы фракций · 2061　→</button></div><p class="explain">Даты панорам ориентировочные.</p>');
  $('toLands').onclick=()=>{pause();landscape(0)};let range=$('century'),a=$('atlas'),timer;
  function pick(i){index=clamp(i,0,8);setSky(a,index);$('era').textContent=epochs[index];range.value=index;$('earlier').disabled=index===0;$('later').disabled=index===8}
  function pause(){clearInterval(timer);timer=null;if($('watch'))$('watch').textContent='▶ Смотреть смену эпох'}
@@ -272,7 +272,7 @@ $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1)
 function mag(k){zoom=clamp(k,.53,2.6);draw()}
 $('plus').onclick=()=>mag(zoom*1.4);$('less').onclick=()=>mag(zoom/1.4)
 function show(title,meta,html,col='var(--gold)'){
- modal.style.setProperty('--c',col);panel.innerHTML='<div class="meta">'+esc(meta)+'</div><h2 id="heading">'+esc(title)+'</h2>'+html;
+ modal.style.setProperty('--c',col);panel.innerHTML=(title?'<div class="meta">'+esc(meta)+'</div><h2 id="heading">'+esc(title)+'</h2>':'<div class="meta" id="heading">'+esc(meta)+'</div>')+html;
  if(!modal.open)modal.showModal();modal.scrollTop=0
 }
 document.querySelector('.close').onclick=()=>modal.close();modal.onpointerdown=e=>{if(e.target===modal){const b=modal.getBoundingClientRect();if(e.clientY<b.top||e.clientY>b.bottom||e.clientX<b.left||e.clientX>b.right)modal.close()}}
