@@ -55,16 +55,8 @@ function avatarHTML(c){
 
 /* хроника-лид для модных раундов */
 function fashionLead(c,d,rk){
-  if(rk==="swimwear"){
-    // «горячее» художественное описание, а не сухие цифры (цифры — при прибытии)
-    return `<p class="lead">${esc(c.sensual)}</p>`+
-           (d&&d.impression?`<p>${esc(d.impression)}</p>`:"")+
-           (d&&d.walk?`<p><b>Выход.</b> ${esc(d.walk)}</p>`:"");
-  }
-  const bits=[];
-  bits.push(`<span class="lead">${esc(c.temper.replace(/\.$/,''))}.</span> ${esc(c.sensual)}`);
-  if(d&&d.walk) bits.push(esc(d.walk));
-  return `<p>${bits.join(" ")}</p>`;
+  if(d?.focus)return '<p class="lead">'+esc(c.appear)+'</p><p>'+esc(c.strategy)+'</p>';
+  return '<p>'+esc(c.motive)+'</p>'+(d?.walk?'<p>'+esc(d.walk)+'</p>':'');
 }
 
 /* движение места (prelim) */
@@ -89,7 +81,7 @@ function perfBlock(rk,slug,rr){
   if(isFashion){
     body = `<div class="cols"><div class="chron">${fashionLead(c,d,rk)}`+
       (rk==="costume"&&d&&d.entrance?`<p><b>Появление.</b> ${esc(d.entrance)}</p>`:"")+
-      (d&&d.crowd&&rk!=="costume"?`<p><b>Зал.</b> ${esc(d.crowd)}</p>`:"")+
+      (d&&d.crowd&&d.focus&&rk!=="costume"?`<p><b>Из зала.</b> ${esc(d.crowd)}</p>`:"")+
       (PRELIM.includes(rk)?movementHTML(rk,slug):"")+
       `</div><div>${window.DWdossier(d,fac(c),rk==="final_look"?img(c.img.final_look):null)}</div></div>`+
       window.DWprotocol(rk,slug,"Протокол · "+ROUND_TITLE[rk]);
@@ -101,7 +93,7 @@ function perfBlock(rk,slug,rr){
     body = `<div class="cols"><div class="chron">`+
       (op.outfit?`<p><b>Наряд.</b> ${esc(op.outfit)}</p>`:"")+
       (op.walk?`<p><b>Выход.</b> ${esc(op.walk)} ${esc(op.pose||"")}</p>`:"")+
-      (op.line?`<p class="lead">«${esc(op.line).replace(/^«|»$/g,'')}»</p>`:"")+
+      (op.line?`<p class="lead">${esc(op.line)}</p>`:"")+
       (op.crowd?`<p><b>Зал.</b> ${esc(op.crowd)}</p>`:"")+
       (op.jury?`<p class="muted">${esc(op.jury)}</p>`:"")+
       movementHTML(rk,slug)+
@@ -145,7 +137,7 @@ function perfBlock(rk,slug,rr){
       (ph.pose?`<div class="drow"><div class="k">Кадр</div><div class="v">${esc(ph.pose)}</div></div>`:"")+
       (ph.crowd?`<div class="drow"><div class="k">Площадка</div><div class="v">${esc(ph.crowd)}</div></div>`:"")+
       `</div>`+
-      (ph.hot?`<div class="impression"><b>Чувственность</b>${esc(ph.hot)}</div>`:"")+
+      (ph.hot?`<div class="impression"><b>На снимке</b>${esc(ph.hot)}</div>`:"")+
       (ph.jury?`<div class="climax">${esc(ph.jury)}</div>`:"")+
       `</div></div>`+
       `<div>${window.DWprotocol(rk,slug,"Протокол · Фотосессия")}</div></div>`;

@@ -18,7 +18,7 @@
 </div>
 <script src="data/data.js"></script>
 <script>window.CB="";</script>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/main.js?v=65"></script>
 <script>
 (function(){
   if(!window.DWguard()) return;
@@ -31,7 +31,7 @@
   if(!DWcanRead()){
     host.innerHTML=`<div class="section">${hero}<div class="spoiler-shield">`+
       `<div class="serif" style="font-size:20px;color:var(--white)">Финал скрыт</div>`+
-      `<p class="muted" style="margin-top:8px">Вы в режиме последовательного чтения. Откройте развязку или пройдите хронику до конца.</p>`+
+      `<p class="muted" style="margin-top:8px">Здесь названы финалистки и победительница. Можно сразу открыть результаты или вернуться к хронике.</p>`+
       `<button class="btn" onclick="DWreveal()">♛ Показать финал</button></div></div>`;
     return;
   }

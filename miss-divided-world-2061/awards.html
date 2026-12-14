@@ -18,7 +18,7 @@
 </div>
 <script src="data/data.js"></script>
 <script>window.CB="";</script>
-<script src="assets/js/main.js"></script>
+<script src="assets/js/main.js?v=65"></script>
 <script>
 (function(){
   if(!window.DWguard()) return;
@@ -27,7 +27,7 @@
   const host=document.getElementById("main");
   const hero=`<div class="round-hero" style="border:none;padding:0 0 8px"><div class="rn">специальные титулы</div>`+
     `<h1 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(32px,7vw,52px)">Награды</h1>`+
-    `<div class="sub">Семнадцать титулов, отмечающих диапазон конкурса. Специальная награда не обязана совпадать с высоким итоговым местом — и часто не совпадает.</div></div>`;
+    `<div class="sub">За отдельные выступления жюри присудило семнадцать наград. Получить их могли и те, кто выбыл до финала.</div></div>`;
   if(!DWcanRead()){
     host.innerHTML=`<div class="section">${hero}<div class="spoiler-shield">`+
       `<div class="serif" style="font-size:20px;color:var(--white)">Награды раскрываются вместе с итогами</div>`+

@@ -29,7 +29,7 @@ function roundBody(rk,c,p){
     return `<div class="chron">`+
       (op.outfit?`<p><b>Наряд.</b> ${esc(op.outfit)}</p>`:"")+
       (op.walk?`<p><b>Выход.</b> ${esc(op.walk)} ${esc(op.pose||"")}</p>`:"")+
-      (op.line?`<p class="lead">«${esc(op.line).replace(/^«|»$/g,'')}»</p>`:"")+
+      (op.line?`<p class="lead">${esc(op.line)}</p>`:"")+
       (op.jury?`<p class="muted">${esc(op.jury)}</p>`:"")+`</div>`+window.DWprotocol(rk,c.slug,"Протокол");
   }
   if(["manifesto","last_word"].includes(rk)) return window.DWspeech(p[sec])+window.DWprotocol(rk,c.slug,"Протокол");
@@ -59,7 +59,7 @@ function roundBody(rk,c,p){
       (ph.pose?`<div class="drow"><div class="k">Кадр</div><div class="v">${esc(ph.pose)}</div></div>`:"")+
       (ph.crowd?`<div class="drow"><div class="k">Площадка</div><div class="v">${esc(ph.crowd)}</div></div>`:"")+
       `</div>`+
-      (ph.hot?`<div class="impression"><b>Чувственность</b>${esc(ph.hot)}</div>`:"")+
+      (ph.hot?`<div class="impression"><b>На снимке</b>${esc(ph.hot)}</div>`:"")+
       (ph.jury?`<div class="climax">${esc(ph.jury)}</div>`:"")+
       `</div>`+window.DWprotocol(rk,c.slug,"Протокол");
   }
@@ -98,8 +98,8 @@ window.DWrenderParticipant=function(){
     portrait("", img(c.img.cinematic), "За кадром", "КИНОПОРТРЕТ ОЖИДАЕТСЯ", c);
 
   // профиль
-  const prof=[["Конкурсный архетип",c.arch],["Причина участия",c.motive],["Стратегия",c.strategy],
-    ["Сценический темперамент",c.temper],["Речевой стиль",c.speech],["Тип образа",c.sensual],
+  const prof=[["Зачем приехала",c.motive],["На сцене",c.strategy],
+    
     ["Сильные стороны",c.strengths],["Слабые стороны",c.weaknesses]]
     .map(([k,v])=>`<div class="drow"><div class="k">${k}</div><div class="v">${esc(v)}</div></div>`).join("");
 
@@ -156,9 +156,8 @@ window.DWrenderParticipant=function(){
     `</div>`+
 
     ((c.appear||c.soul)?`<div class="section"><div class="card" style="border-left:3px solid var(--fc,var(--gold))">`+
-      `<h3>Внешность и манеры</h3><div class="chron">`+
+      `<h3>Перед камерой</h3><div class="chron">`+
       (c.appear?`<p class="lead">${esc(c.appear)}</p>`:"")+
-      (c.soul?`<p><b class="mono" style="font-size:9px;letter-spacing:2px;color:var(--gold)">ДУША</b> ${esc(c.soul)}</p>`:"")+
       `</div></div></div>`:"")+
 
     ((p.voices&&p.voices.length)?`<div class="section"><div class="shead"><span class="n">Голоса соперниц</span></div>`+
@@ -179,16 +178,16 @@ window.DWrenderParticipant=function(){
         `<p>${esc((c.card_bio||c.biography||"").split("\n\n")[0])}</p>`+
         `<div class="chips" style="margin-top:10px">`+(c.abilities||[]).slice(0,6).map(a=>`<span class="tag">${esc(a)}</span>`).join("")+`</div>`+
       `</div></div>`+
-      `<div class="card"><h3>Конкурсный профиль</h3><div class="drows" style="padding:0">${prof}</div></div>`+
+      `<div class="card"><h3>На конкурсе</h3><div class="drows" style="padding:0">${prof}</div></div>`+
     `</div></div>`+
 
-    `<div class="section"><div class="shead"><span class="n">Базовые конкурсные атрибуты</span></div>`+
+    `<div class="section"><div class="shead"><span class="n">По каким критериям судят</span></div>`+
       window.DWattrs(c.attrs,fac(c))+`</div>`+
 
     (arrivalBlock?`<div class="section">${arrivalBlock}</div>`:"")+
 
     `<div class="section"><div class="shead big"><span class="n">Выступления по раундам</span></div>`+
-      `<p class="muted" style="margin-bottom:12px">Нажмите на раунд, чтобы раскрыть образ, баллы и комментарии жюри.</p>`+
+      `<p class="muted" style="margin-bottom:12px">В каждом раунде собраны описание выхода, оценки и замечания судей.</p>`+
       (roundBlocks||"<p>Здесь появятся выступления из открытых глав.</p>")+`</div>`+
 
     (reactionBlock?`<div class="section">${reactionBlock}</div>`:"")+

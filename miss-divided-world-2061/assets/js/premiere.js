@@ -17,13 +17,41 @@ function gallery(i,k){
  return wrap('<h1>Подиум</h1><div class="looks">'+tab('Купальники',4)+tab('Вечерние платья',5)+'</div><div class="contact">'+models.map(c=>nav('<img loading="lazy" alt="" src="'+look(c,k)+'"><span>'+c.name+'</span>','runway',cs.indexOf(c),k,c===cs[i]?'current':'')).join('')+'</div>','album')
 }
 
+const modes=['Два выхода','Ателье','Дневник выхода'];
+const studioPage=['duet','atelier','diary'];
+function studioTabs(i,k,page){
+ return '<div class="stabs">'+modes.map((t,j)=>btn(t,"go('"+studioPage[j]+"',"+i+","+k+","+(page!=='runway')+")",page===studioPage[j]?'chosen':'')).join('')+'</div>';
+}
+function studio(i,k){
+ const c=cs[i],page=state.page,mode=studioPage.indexOf(page),n=models.indexOf(c),p=perf[c.slug],d=p[round[k]];
+ const pic=r=>'<img alt="'+c.name+' · '+p[round[r]].concept+'" src="'+look(c,r)+'">';
+ const move=j=>btn(j>0?'→':'←',"go('"+page+"',"+cs.indexOf(models[(n+j+models.length)%models.length])+","+k+",true)",'circle');
+ const tabs=[4,5].map(r=>btn(r===4?'Купальник':'Платье',"go('"+page+"',"+i+","+r+",true)",r===k?'chosen':'')).join('');
+ const footer='<div class="line cycle">'+move(-1)+'<select aria-label="Участница" onchange="go(\''+page+'\',Number(this.value),'+k+',true)">'+models.map(m=>'<option value="'+cs.indexOf(m)+'" '+(m===c?'selected':'')+'>'+m.name+'</option>').join('')+'</select>'+move(1)+'</div>';
+ let frame,copy;
+ if(mode===0){
+ frame='<div class="sframe duo">'+pic(4)+pic(5)+'<i aria-hidden="true">‹　›</i><input aria-label="Слева купальник, справа платье" type="range" min="0" max="100" value="50" oninput="this.parentNode.style.setProperty(\'--x\',this.value+\'%\')"></div>';
+ copy='<div class="stabs">'+btn('Рядом',"pairView(this)")+'</div><h1>'+c.name+'</h1>'+[4,5].map(r=>'<div class="srole"><small>'+(r===4?'Купальник':'Платье')+'</small>'+nav(p[round[r]].concept+' '+arrow,'atelier',i,r)+'</div>').join('');
+ }else if(mode===1){
+ frame='<div class="sframe cloth" style="--focus:'+d.focus+'%">'+pic(k)+btn('Весь образ',"clothView(this)")+'</div>';
+ copy='<div class="stabs">'+tabs+'</div><h1>'+d.concept+'</h1><p>'+d.silhouette+' '+d.detail+'</p>';
+ }else{
+ frame='<div class="sframe scene">'+pic(k)+'<section><div class="k">'+c.name+'</div><h2>'+d.concept+'</h2><p>'+d.climax+'</p></section></div>';
+ copy='<div class="stabs">'+tabs+'</div><h1>'+c.name+'</h1><p>'+c.motive+'</p>';
+ }
+ return '<div class="studio m'+mode+'"><div class="shead">'+btn('← Подиум',"go('runway',"+i+","+k+",true)")+'<span class="k">'+num(n+1)+' / 35</span></div>'+studioTabs(i,k,page)+'<div class="studioBody">'+frame+'<article>'+copy+footer+'<div class="line">'+nav('Все образы','gallery',i,k)+nav('Досье '+arrow,'profile',i)+'</div></article></div></div>';
+}
+function clothView(b){b.textContent=b.parentNode.classList.toggle('whole')?'Крупный план':'Весь образ'}
+function pairView(b){b.textContent=document.querySelector('.duo').classList.toggle('side')?'Сдвигать':'Рядом'}
+Object.assign(window,{clothView,pairView})
+
 function runway(i,k){
  let c=cs[i];if(!c||!outfits[c.slug])c=models[0];i=cs.indexOf(c);
  const n=models.indexOf(c);k=k===5?5:4;
  const d=perf[c.slug][round[k]];
  const button=(name,r)=>btn(name,"go('runway',"+i+","+r+",true)",k===r?'selected':'');
  const move=j=>btn(j>0?'→':'←',"go('runway',"+cs.indexOf(models[(n+j+models.length)%models.length])+","+k+",true)",'circle');
- return '<div class="runway"><div class="model"><button aria-label="Увеличить фотографию" onclick="document.getElementById(\'zoom\').showModal()"><img src="'+look(c,k)+'" alt="'+c.name+'"></button><dialog id="zoom"><button onclick="this.parentElement.close()" aria-label="Закрыть"><img src="'+look(c,k)+'" alt="'+c.name+'"><span>×</span></button></dialog></div><article><div class="line">'+bye()+'<span class="k">Подиум &nbsp; / &nbsp; '+num(n+1)+' из '+models.length+'</span></div><h1>'+c.name+'</h1><div class="looks">'+button('Купальник',4)+button('Вечернее платье',5)+'</div><div class="line cycle">'+move(-1)+'<select aria-label="Участница" onchange="go(\'runway\',Number(this.value),'+k+',true)">'+models.map(m=>'<option value="'+cs.indexOf(m)+'" '+(m===c?'selected':'')+'>'+m.name+'</option>').join('')+'</select>'+move(1)+'</div><div class="line runlinks">'+nav('Все образы','gallery',i,k)+(c.slug==='ольга-гончарова'&&k===5?btn('Со спины','turnLook(this)'):'')+'</div><h3><em>'+d.concept+'</em></h3><p>'+d.silhouette+'</p>'+(c.slug==='ольга-гончарова'?'<details><summary>Карта татуировок</summary><p>На животе — День Стеклянных Стен. На спине — Тенебрия. Правую руку Ольга отвела под операции своего отдела, левую — под мета-силы. На правой ноге записана история Рубежа и устройства державы, на левой — Великое Обращение, церковь и Исповедь.</p></details>':'')+nav('Смотреть выход '+arrow,'perf',i,k)+' &nbsp; '+nav('Досье '+arrow,'profile',i)+'</article></div>'
+ return '<div class="runway"><div class="model"><button aria-label="Увеличить фотографию" onclick="document.getElementById(\'zoom\').showModal()"><img src="'+look(c,k)+'" alt="'+c.name+'"></button><dialog id="zoom"><button onclick="this.parentElement.close()" aria-label="Закрыть"><img src="'+look(c,k)+'" alt="'+c.name+'"><span>×</span></button></dialog></div><article><div class="line">'+bye()+'<span class="k">Подиум &nbsp; / &nbsp; '+num(n+1)+' из '+models.length+'</span></div><h1>'+c.name+'</h1>'+studioTabs(i,k,'runway')+'<div class="looks">'+button('Купальник',4)+button('Вечернее платье',5)+'</div><div class="line cycle">'+move(-1)+'<select aria-label="Участница" onchange="go(\'runway\',Number(this.value),'+k+',true)">'+models.map(m=>'<option value="'+cs.indexOf(m)+'" '+(m===c?'selected':'')+'>'+m.name+'</option>').join('')+'</select>'+move(1)+'</div><div class="line runlinks">'+nav('Все образы','gallery',i,k)+(c.slug==='ольга-гончарова'&&k===5?btn('Со спины','turnLook(this)'):'')+'</div><h3><em>'+d.concept+'</em></h3><p>'+d.silhouette+' '+d.detail+'</p>'+(c.slug==='ольга-гончарова'?'<details><summary>Карта татуировок</summary><p>На животе — День Стеклянных Стен. На спине — Тенебрия. Правую руку Ольга отвела под операции своего отдела, левую — под мета-силы. На правой ноге записана история Рубежа и устройства державы, на левой — Великое Обращение, церковь и Исповедь.</p></details>':'')+nav('Смотреть выход '+arrow,'perf',i,k)+' &nbsp; '+nav('Досье '+arrow,'profile',i)+'</article></div>'
 }
 function addLinks(p,a,b){
  let links={index:'chronology.html',list:'contestants.html',jury:'jury.html',after:'epilogue.html',results:'leaderboard.html',profile:'contestants/participant.html?slug='+cs[a]?.slug,chapter:DW.timeline[a]?.href,perf:DW.timeline[b]?.href+'#p-'+cs[a]?.slug};
@@ -107,17 +135,18 @@ function results(after,open){if(!DWspoilers()&&!open&&!seen.has(21))return shiel
  if(after)return wrap(title('Эпилог','После эфира')+prose('Купол над лагуной погас не сразу. Несколько секунд в эфире оставалась серебряная линия на тёмной воде. По обе стороны Рубежа операторы ждали, кто первым обрежет сигнал.|<h2>Третий халат</h2>Через месяц метеослужбы семи Домов зарегистрировали над главной гаванью Ульяны «аномально устойчивый циклон». Лилия гостила у сестры девять дней. Халат так и не вернула.|Ульяна заказала третий. Гостевой.|<h2>На память</h2>На прощание Эва вернула Ольге заколки. Одной в наборе не хватало. Майор не стала спрашивать какой.|<h2>Посылка</h2>Раз в месяц Марии Ждановой приходит посылка без обратного адреса. Обычно там соль и специи. Однажды пришёл розмарин в горшке.')+nav('Вернуться к началу '+arrow,'home'),'stack');
  return wrap(title('19 октября &nbsp; / &nbsp; Итоги','Нимфея Эленис','Мисс Разделённый мир — 2061')+'<img class="dress" src="'+cs[0].dress+'" alt="Нимфея Эленис"><p>'+fmts[4]+'</p><details open><summary>Специальные награды · '+aw.length+'</summary>'+aw.map(x=>row(by(x.slug),0,x.title)).join('')+'</details><h2>Итоговый протокол</h2><p class="note">В каждой группе учитывается балл последнего этапа, до которого дошла участница.</p>'+rank.final.map((x,i)=>({0:'Тройка',3:'Финал',5:'Десятка',10:'Двадцатка',20:'Первый отбор'}[i]?'<div class="spacer"></div><div class="k">'+({0:'Тройка',3:'Финал',5:'Десятка',10:'Двадцатка',20:'Первый отбор'})[i]+'</div>':'')+row(by(x.slug),i+1,'',fx(x.total))).join('')+nav('Эпилог '+arrow,'after',1),'stack')}
 function render(y=0){let {page:p,a,b}=state;
- app.innerHTML=header(p)+'<main>'+({gallery,runway,home:()=>home(false),faces:()=>home(true),menu,days,index:directory,list,profile,perf:showPerf,chapter,jury:rules,results:x=>results(false,x),after:x=>results(true,x)})[p](a,b)+'</main>';
+ app.innerHTML=header(p)+'<main>'+({duet:studio,atelier:studio,diary:studio,gallery,runway,home:()=>home(false),faces:()=>home(true),menu,days,index:directory,list,profile,perf:showPerf,chapter,jury:rules,results:x=>results(false,x),after:x=>results(true,x)})[p](a,b)+'</main>';
  addLinks(p,a,b);if(p==='list'){$('input').value=query;$('select').value=fac;filter()}
  window.scrollTo(0,y)}
 let touch;
 app.addEventListener('touchstart',e=>{touch=e.touches[0]},{passive:true});
 app.addEventListener('touchend',e=>{if(!touch||touch.clientX<28||touch.clientX>innerWidth-28)return;let t=e.changedTouches[0],dx=t.clientX-touch.clientX;if(state.page==='runway'&&!document.querySelector('dialog[open]')&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(t.clientY-touch.clientY)*1.5){document.querySelectorAll('.cycle button')[dx<0?1:0].click();return}if(['home','faces'].includes(state.page)&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(t.clientY-touch.clientY)*1.5)change(dx<0?1:-1)},{passive:true})
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&stack.length)back();if(['home','faces'].includes(state.page)&&['ArrowLeft','ArrowRight'].includes(e.key))change(e.key==='ArrowLeft'?-1:1)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&stack.length&&!document.querySelector('dialog[open]'))back();if(['home','faces'].includes(state.page)&&['ArrowLeft','ArrowRight'].includes(e.key))change(e.key==='ArrowLeft'?-1:1)})
 Object.assign(window,{turnLook,go,back,reset,filter,change,render,reveal});
 Object.defineProperties(window,{day:{get:()=>day,set:v=>day=v},query:{get:()=>query,set:v=>query=v},fac:{get:()=>fac,set:v=>fac=v}});
 if(history.state?.miss){state=history.state.miss;stack=history.state.stack||[];day=history.state.day||16}
-if(location.hash==='#podium'&&!history.state?.miss)state={page:'runway',a:cs.indexOf(models[0]),b:4};render(history.state?.scroll||0);
+const direct={'#podium':['runway',cs.indexOf(models[0]),4],'#duet':['duet',16,4],'#atelier':['atelier',2,4],'#diary':['diary',0,5]}[location.hash];
+if(direct&&!history.state?.miss){const [page,a,b]=direct;state={page,a,b}}render(history.state?.scroll||0);
 window.addEventListener('pageshow',e=>{if(e.persisted){let d=JSON.parse(localStorage.getItem('mdw_reader61')||'{}');seen=new Set(d.seen||[]);saved=d.saved||0;render(scrollY)}});
 window.addEventListener('pagehide',()=>history.replaceState({miss:state,stack,day,scroll:scrollY},''));
 });
