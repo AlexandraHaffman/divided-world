@@ -22,6 +22,7 @@ function portrait(frameCls,src,capText,noimgText,c){
 
 function roundBody(rk,c,p){
   const sec=SECTION[rk], d=p[sec];
+  if(rk==='costume'&&DWcostumes.collection[c.slug])return DWcostumes.photo(c.slug)+DWdossier({...d,...DWcostumes.collection[c.slug]},fac(c))+DWprotocol(rk,c.slug,'Протокол');
   if(["swimwear","gown","costume","final_look"].includes(rk))
     return window.DWdossier(d,fac(c),rk==="final_look"?img(c.img.final_look):null)+window.DWprotocol(rk,c.slug,"Протокол");
   if(rk==="interview") return window.DWinterview(p.interview,fac(c))+window.DWprotocol(rk,c.slug,"Протокол");
@@ -143,9 +144,7 @@ window.DWrenderParticipant=function(){
       `<span class="tag">${esc(c.tier)}</span>`+
       `<span class="tag">г.р. ${esc(c.birthdate)}</span>`+
       `<span class="tag">статус: ${esc(c.status)}</span></div>`+
-      (c.measure?`<div class="pmeta"><span class="tag gold">рост ${c.measure.height} см</span>`+
-        ``+
-        `<span class="tag gold">вес ${c.measure.weight} кг</span></div>`:"")+
+      DWappearance(c)+
       `<div class="pmeta">${placeBadge}</div>`+
       (awards?`<div class="pmeta">${awards}</div>`:"")+
       `</div></div>`+
