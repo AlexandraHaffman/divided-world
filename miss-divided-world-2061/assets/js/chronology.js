@@ -178,7 +178,7 @@ window.DWrenderRound = function(cfg){
     window.DWchapnav(key);
 };
 
-/* ── прибытия (35 карточек, без баллов) ── */
+/* ── прибытия (38 карточек, без баллов) ── */
 window.DWrenderArrivals = function(cfg){
   const el=document.getElementById(cfg.host||"main");
   // порядок: по фракциям, затем по имени — как парад делегаций (не спойлер)
@@ -202,7 +202,7 @@ window.DWrenderArrivals = function(cfg){
       (a.mode?`<p><b>Прибытие.</b> ${esc(edition.arrivals[c.slug]||a.mode)}</p>`:"")+
       (a.gesture&&!edition.arrivals[c.slug]?`<p><b>Жест.</b> ${esc(a.gesture)}</p>`:"")+
       (a.first_line?`<p class="lead">«${esc(a.first_line).replace(/^«|»$/g,'')}»</p>`:"")+
-      (c.soul?`<p><b>Душа.</b> ${esc(c.soul)}</p>`:"")+
+      (c.soul?`<p><b>На полях.</b> ${esc(c.soul)}</p>`:"")+
       (a.crowd?`<p><b>Публика.</b> ${esc(a.crowd)}</p>`:"")+
       (a.press?`<p class="muted">Пресса: ${esc(a.press)}</p>`:"")+
       `</div></div></div>`;
