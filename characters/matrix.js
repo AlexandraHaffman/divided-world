@@ -27,7 +27,8 @@ const matrix = (() => {
     const image = preview.querySelector('img');
     const thumb = cells.children[i].querySelector('img').getAttribute('src');
     if (thumb) image.src = thumb;
-    preview.style.setProperty('--backdrop',thumb?.startsWith('data:image/') ? 'url("'+thumb+'")' : 'none');
+    preview.querySelector('div').scrollTop = 0;
+    preview.querySelector('blockquote').scrollTop = 0;
     timer = setTimeout(() => {
       if (currentCols === 10 && c.avatar_web) {
         const full = new Image();
