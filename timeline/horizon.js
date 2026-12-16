@@ -119,8 +119,6 @@ function tour(index){
  modal.addEventListener('close',pause,{once:true});pick(index);a.scrollLeft=(a.scrollWidth-a.clientWidth)/2
 }
 function eraIndex(){return current.year>=2054?8:current.year>=2040?7:current.year>=2030?6:current.year<=1989?0:current.year<=2006?1:current.year<=2016?2:center<phases[1]?3:center<phases[3]?4:5}
-$('skyOpen').onclick=()=>tour(eraIndex());
-for(const k of ['pointerdown','pointerup','pointermove'])$('skyOpen').addEventListener(k,e=>e.stopPropagation());
 
 function draw(){
  heads();
@@ -322,7 +320,7 @@ travel.onpointercancel=travel.onpointerup=e=>{pointers.delete(e.pointerId);if(!d
  else if(t.axis==='y')choose(near(center,sequence()));
  }
 travel.addEventListener('click',e=>{if(stopClick&&e.detail){e.stopPropagation();stopClick=false}},true)
-let wheelTime=-Infinity, wheelDirection=0, wheelRest=0, wheelRun=0;
+let wheelTime=-Infinity, wheelDirection=0, wheelRest=0;
 document.querySelector('main').addEventListener('wheel',e=>{
  if(modal.open||drag||!e.deltaY||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
  e.preventDefault();
@@ -334,22 +332,17 @@ document.querySelector('main').addEventListener('wheel',e=>{
   return;
  }
  // A pause or reversal starts a fresh, precise step. Accumulate small trackpad deltas.
- if(dir!==wheelDirection||now-wheelTime>155){wheelRun=0;wheelRest=0}
+ if(dir!==wheelDirection||now-wheelTime>155){wheelRest=0}
  wheelDirection=dir;wheelTime=now;
  let ticks;
- if(pixels>=40){
+ if(pixels>=80 || e.deltaMode!==0){
   ticks=Math.max(1,Math.round(pixels/100));wheelRest=0;
  }else{
-  wheelRest+=pixels;ticks=Math.floor(wheelRest/56);wheelRest-=ticks*56;
+  wheelRest+=pixels;ticks=Math.floor(wheelRest/90);wheelRest-=ticks*90;
  }
  if(!ticks)return;
- let steps=0;
- for(let i=0;i<ticks&&steps<12;i++){
-  steps+=pixels<40?1:Math.min(3,1+wheelRun);
-  wheelRun++;
- }
  const seq=sequence(),index=seq.indexOf(current);
- const target=seq[clamp(index+dir*Math.min(12,steps),0,seq.length-1)];
+ const target=seq[clamp(index+dir*Math.min(3,ticks),0,seq.length-1)];
  if(target!==current)choose(target,true,true);
 },{passive:false});
 document.onkeydown=e=>{if(modal.open)return;if(e.key==='ArrowUp'||e.key==='ArrowRight')step(1);if(e.key==='ArrowDown'||e.key==='ArrowLeft')step(-1)}
