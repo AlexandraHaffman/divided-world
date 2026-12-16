@@ -1361,6 +1361,35 @@ const approved=[
       }
     ],
     "pair": "DW-0072"
+  },
+  {
+    "id": "DW-0074",
+    "date": "2029-10-01",
+    "dateLabel": "Осень 2029",
+    "f": "arcadia",
+    "cat": "politics",
+    "secondary": "society",
+    "rank": 5,
+    "title": "Британский кризис и появление Спасителей",
+    "desc": "Осенью 2029 года противоречия между сторонниками Тенебриона и Единой Америки, накопившиеся после открытия британских границ, перерастают в масштабные беспорядки. Напряжённость усугубляется притоком беженцев из Белой зоны. Кризис ставит под угрозу стабильность Британских островов, несмотря на отсутствие мета-людей среди участников противостояния.\n\nСовместными усилиями Курт Вистнер, Элиас Дорн и Юлиан Грей восстанавливают порядок. Британское руководство добровольно передаёт им властные полномочия при широкой поддержке населения. Именно их роль в спасении островов приносит будущим основателям Аркадии титул Спасителей.\n\nПосле кризиса страна вновь закрывает границы. К этому времени проект силового Купола уже готов: в 2030 году разворачивается его строительство.",
+    "place": "Британские острова",
+    "participants": [
+      {
+        "name": "Курт Вистнер",
+        "href": "../characters/#%D0%BA%D1%83%D1%80%D1%82-%D0%B2%D0%B8%D1%81%D1%82%D0%BD%D0%B5%D1%80",
+        "img": "../data/images/characters/kurt-wistner-portrait-web.jpg"
+      },
+      {
+        "name": "Элиас Дорн",
+        "href": "../characters/#%D1%8D%D0%BB%D0%B8%D0%B0%D1%81-%D0%B4%D0%BE%D1%80%D0%BD",
+        "img": "../data/images/characters/elias-dorn-portrait-web.jpg"
+      },
+      {
+        "name": "Юлиан Грей",
+        "href": "../characters/#%D1%8E%D0%BB%D0%B8%D0%B0%D0%BD-%D0%B3%D1%80%D0%B5%D0%B9",
+        "img": "../data/images/characters/julian-grey-portrait-web.jpg"
+      }
+    ]
   }
 ];
 const keys=Object.keys(categories),demo=[];
@@ -1382,7 +1411,7 @@ let test=false,mode='near',center=frac(approved[0]),selected=approved[0],enabled
 function records(){return [...approved,...(test?demo:[])].filter(e=>enabled.has(e.f)).sort((a,b)=>a.date.localeCompare(b.date)||a.id.localeCompare(b.id))}
 function color(e){return F.find(f=>f.key===e.f)?.c||'#91a4b8'}
 function node(tag,cls,txt){let e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
-function dateText(e){return e.date.split('-').reverse().join('.')}
+function dateText(e){return e.dateLabel||e.date.split('-').reverse().join('.')}
 let portraitIndex=0,portraitStart=null;
 const pin='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.3" fill="#101b21"/></svg>';
 function participants(e){return e.participants|| (e.person?[e.person]:[])}
@@ -1395,7 +1424,7 @@ function setDetail(){
   const m=node('div','meta');m.innerHTML=svg(categories[e.cat][1]);m.setAttribute('role','img');m.setAttribute('aria-label',[categories[e.cat][0],e.secondary&&categories[e.secondary][0]].filter(Boolean).join(' · '));
   if(e.secondary){let s=node('span','secondary');s.innerHTML=svg(categories[e.secondary][1]);s.title=categories[e.secondary][0];m.append(s)}
   const year=node('div','year',String(yr(e)));
-  content.append(m,node('div','date',e.date.slice(8,10)+'.'+e.date.slice(5,7)),year,node('h1','',e.title));
+  content.append(m,node('div','date',e.dateLabel?e.dateLabel.replace(/\s+\d{4}$/,''):e.date.slice(8,10)+'.'+e.date.slice(5,7)),year,node('h1','',e.title));
   if(e.place){let place=node('div','place');place.innerHTML=pin;place.append(node('span','',e.place));content.append(place)}
   const scroll=node('div','desc-wrap');scroll.append(node('p','desc',e.desc||''));content.append(scroll);
   if(e.pair){let p=records().find(x=>x.id===e.pair);if(p){let rel=node('div','related');for(let x of [e,p].sort((a,b)=>a.date.localeCompare(b.date))){let b=node('button','',dateText(x)+' · '+x.title);b.onclick=()=>choose(x);rel.append(b)}scroll.append(rel)}}
@@ -1432,7 +1461,7 @@ function dialog(title){$('modalTitle').textContent=title;$('modalBody').replaceC
 function group(es){if(es.length===1){choose(es[0]);return}let b=dialog('События');for(let e of es){let a=node('button','choice',dateText(e)+' · '+e.title);a.style.setProperty('--fc',color(e));a.onclick=()=>{$('modal').close();choose(e)};b.append(a)}}
 function filters(){let b=dialog('Фракции');for(let f of F){let l=node('label','filter');l.style.setProperty('--fc',f.c);let c=node('input');c.type='checkbox';c.checked=enabled.has(f.key);c.onchange=()=>{if(c.checked)enabled.add(f.key);else if(enabled.size>1)enabled.delete(f.key);else c.checked=true;if(selected&&!enabled.has(selected.f))selected=null;layout();sync()};l.append(c,node('i'),node('span','',f.name));b.append(l)}let all=node('button','choice','Показать все');all.onclick=()=>{enabled=new Set(order);layout();sync();filters()};b.append(all)}
 $('filter').onclick=filters;$('close').onclick=()=>$('modal').close();
-$('help').onclick=()=>{let b=dialog('Хронология');b.append(node('p','','Нажмите на пиктограмму, чтобы открыть событие. Перемещайте шкалу пальцем или мышью. Стрелки переключают соседние события, ползунок — год. Режим «Вся история» показывает весь диапазон.'));let l=node('label','filter'),c=node('input');c.type='checkbox';c.checked=test;c.onchange=()=>{test=c.checked;if(selected?.demo)choose(approved[0]);layout();sync()};l.append(c,node('span','','Показать условные тестовые записи'));b.append(l,node('p','','В реестре 32 согласованных события. Тестовые записи не входят в канон.'))};
+$('help').onclick=()=>{let b=dialog('Хронология');b.append(node('p','','Нажмите на пиктограмму, чтобы открыть событие. Перемещайте шкалу пальцем или мышью. Стрелки переключают соседние события, ползунок — год. Режим «Вся история» показывает весь диапазон.'));let l=node('label','filter'),c=node('input');c.type='checkbox';c.checked=test;c.onchange=()=>{test=c.checked;if(selected?.demo)choose(approved[0]);layout();sync()};l.append(c,node('span','','Показать условные тестовые записи'));b.append(l,node('p','','В реестре '+approved.length+' согласованных событий. Тестовые записи не входят в канон.'))};
 $('near').onclick=()=>{mode='near';layout()};$('wide').onclick=()=>{mode='wide';layout()};$('prev').onclick=()=>adjacent(-1);$('next').onclick=()=>adjacent(1);$('seek').oninput=e=>go(+e.target.value+.5);
 function fromX(x){let w=canvas.clientWidth;return mode==='wide'?1974.5+x/w*88:center+(x/w-.5)*span()}
 canvas.addEventListener('pointerdown',e=>{if(e.button!==0)return;drag={x:e.clientX,y:e.clientY,center,moved:false};canvas.setPointerCapture(e.pointerId)});
