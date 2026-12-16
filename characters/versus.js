@@ -137,6 +137,22 @@ function versusFace(id, other, position) {
   return {file, classes:'sheet'+sheet+' side'+side+(side===position?'':' reverse')+(personal?' personal':'')};
 }
 
+// Open a public comparison link once. A dossier hash takes priority.
+function openLinkedPair() {
+  const url = new URL(location.href);
+  const ids = url.searchParams.get('vs')?.split(',');
+  if (ids?.length !== 2 || ids[0] === ids[1]) return false;
+  const pair = ids.map(id => allChars.findIndex(c => c._slug === id));
+  if (pair.includes(-1)) return false;
+  compareSelection = pair;
+  document.querySelector('.cols-opt[data-cols="3"]').click();
+  updateCompareBar();
+  openCompare();
+  url.searchParams.delete('vs');
+  history.replaceState(history.state, '', url);
+  return true;
+}
+
 function openCompare() {
   if(compareSelection.length<2) return;
   const team=compareSelection.map(i=>allChars[i]), n=team.length;

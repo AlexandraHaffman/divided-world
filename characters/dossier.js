@@ -339,6 +339,7 @@ async function loadCharacters() {
     buildTierFilters();
     renderGrid(currentFiltered);
     document.getElementById("count-total").textContent = allChars.length;
+    if (!location.hash && typeof openLinkedPair === "function" && openLinkedPair()) return;
     openFromHash();
   } catch (e) {
     document.getElementById("grid").innerHTML =
