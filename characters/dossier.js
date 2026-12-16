@@ -688,7 +688,8 @@ function getSearchMatches() {
   if (!searchQuery) return [];
   const normalize = s => s.toLowerCase().replaceAll('ё','е');
   const query = normalize(searchQuery);
-  return currentFiltered.filter(c => [c.name, ...(c.aliases || [])].some(s => normalize(s).includes(query)));
+  const former={'Тенебриа':'Натали Рут','Эмили Грей':'Эмили Рут','Смотрящий в бездну':'Лоренц Вейр','Йоханнес Вернер':'Эну'};
+  return currentFiltered.filter(c => [c.name, former[c.name] || '', ...(c.aliases || [])].some(s => normalize(s).includes(query)));
 }
 
 function applySearch() {
@@ -701,7 +702,7 @@ function applySearch() {
   clearBtn.classList.toggle("show", !!searchQuery);
 
   const matches = getSearchMatches();
-  if (currentCols === 5 && matches.length === 1) network.center(matches[0]);
+  if (currentCols === 5) network.search(matches);
   if (currentCols === 10) matrix.search(matches);
   if (!searchQuery) {
     wrap.classList.remove("no-match");
