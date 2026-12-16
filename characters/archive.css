@@ -6,10 +6,10 @@
 .cols-opt.active:after{color:#b2eaff}
 .vc-right button{border:0;border-radius:0;background:#ffffff04;border-bottom:1px solid #354452}
 #saved,.heart,.watch{border:0;background:none;color:#bcd2e5;cursor:pointer;font:inherit}
-#saved,.heart{font:24px/1 system-ui;min-height:42px;min-width:42px}
-#saved span{font:12px Archive;vertical-align:middle}
+#saved,.heart{font:18px/1 system-ui;min-height:44px;min-width:44px}
+
 #saved[aria-pressed=true],.heart[aria-pressed=true]{color:#ff97aa}
-.heart{margin-left:auto;background:#081019a8;border-radius:50%;position:relative;pointer-events:auto}
+.heart{margin-left:auto;background:radial-gradient(circle,#08101999 45%,transparent 48%);border-radius:50%;position:relative;pointer-events:auto}
 .watch{font:13px Archive;color:#92dcff;padding:10px;border-bottom:1px solid #64bce0;margin-right:auto}
 .theatre{width:100%;height:100%;max-width:none;max-height:none;border:0;background:#050911;padding:0;margin:0}
 .theatre iframe{border:none;width:100%;height:100%;display:block}
@@ -31,16 +31,16 @@
  .view-controls{padding-inline:6px}
  .cols-opt:after{font-size:7.6px}
 }
-.page-title #saved{order:2;display:inline-flex;align-items:center;justify-content:flex-end;gap:5px;padding:0 2px;color:#c2d7e6;min-height:44px;letter-spacing:0}
-.page-title #saved svg{color:#f0a1ac;width:15px;height:15px}
-.page-title #saved span{display:inline;font:12px Archive}
-.page-title #saved b{font:12px Index;color:#f7b5be}
+.page-title #saved{order:2;display:inline-flex;align-items:center;justify-content:center;padding:0;color:#90a6b8;letter-spacing:0}
+.page-title #saved svg{width:13px;height:13px}
+.page-title #saved span,.page-title #saved b{display:none}
+.page-title #saved:focus-visible{outline:1px solid currentColor}
+@media(hover:hover){.page-title #saved:hover{color:#f0a1ac}}
 .page-title #saved[aria-pressed=true] svg{fill:currentColor}
 .page-title #saved[aria-pressed=true]{color:#ffbdc6}
 @media(max-width:480px){
 .header .page-title{font-size:clamp(17px,5.4vw,25px);gap:7px}
-.page-title #saved{gap:4px}
-.page-title #saved span{font-size:clamp(10.5px,2.8vw,12px)}
+
 }
 
 #saved-help{font:14px/1.5 system-ui;color:#d7e3f0;border-left:2px solid #eea2b2;padding:6px 12px;margin:6px auto 12px;max-width:1520px}
