@@ -27,8 +27,15 @@ const matrix = (() => {
     const image = preview.querySelector('img');
     const thumb = cells.children[i].querySelector('img').getAttribute('src');
     if (thumb) image.src = thumb;
+    preview.style.setProperty('--backdrop',thumb?.startsWith('data:image/') ? 'url("'+thumb+'")' : 'none');
     timer = setTimeout(() => {
-      if (currentCols === 10 && c.avatar_web) image.src = c.avatar_web;
+      if (currentCols === 10 && c.avatar_web) {
+        const full = new Image();
+        full.onload = () => {
+          if (selected === c && image.isConnected) image.src = full.src;
+        };
+        full.src = c.avatar_web;
+      }
     }, 100);
   }
 

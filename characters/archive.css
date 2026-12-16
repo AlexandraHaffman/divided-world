@@ -3,7 +3,9 @@
 .cols-slider{border:0;background:none;gap:3px;padding:0}
 .cols-opt,.cols-opt.active{border-radius:0;box-shadow:none;position:relative;height:42px;background:none;color:#9ab0c4}
 .cols-opt.active{color:#d9f6ff;background:linear-gradient(transparent,#3aa4d92e);box-shadow:inset 0 -2px #78d5ff}
-.cols-opt.active:after{color:#b2eaff}
+.cols-slider .cols-opt{font:700 clamp(10px,.87vw,14px) Archive,Arial,sans-serif;letter-spacing:.055em}
+.cols-slider .cols-opt:after{content:none}
+@media(max-width:1023px){.cols-slider .cols-opt{font-size:clamp(8px,2.4vw,13px);letter-spacing:0}}
 .vc-right button{border:0;border-radius:0;background:#ffffff04;border-bottom:1px solid #354452}
 #saved,.heart,.watch{border:0;background:none;color:#bcd2e5;cursor:pointer;font:inherit}
 #saved,.heart{font:18px/1 system-ui;min-height:44px;min-width:44px}
@@ -22,14 +24,12 @@
  .vc-left{display:flex;align-items:stretch}
  #mode-name{display:none}
  .cols-slider{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));flex:1;min-width:0}
- .cols-slider .cols-opt{display:grid;width:100%;height:51px;place-content:center;gap:3px;font:16px Index}
- .cols-opt:after{content:attr(data-mode);font:clamp(8px,2.08vw,11px) Archive;letter-spacing:0;text-transform:uppercase}
- .cols-opt[data-cols="3"]:after{content:"СРАВНИТЬ"}
-
+ .cols-slider .cols-opt{display:grid;width:100%;height:44px;place-content:center}
+ .cols-slider{grid-template-columns:1.13fr 1fr 1.24fr .76fr 1fr}
 }
 @media(max-width:365px){
  .view-controls{padding-inline:6px}
- .cols-opt:after{font-size:7.6px}
+
 }
 .page-title #saved{order:2;display:inline-flex;align-items:center;justify-content:center;padding:0;color:#90a6b8;letter-spacing:0}
 .page-title #saved svg{width:13px;height:13px}
@@ -48,6 +48,15 @@
 .relation-tile{position:relative;display:block;padding:0;min-width:0;overflow:hidden;background:#0a1422;border:1px solid #203041;border-radius:4px;container-type:inline-size;color:#e8f4ff;cursor:pointer;touch-action:manipulation}
 .relation-tile[hidden]{display:none}
 .relation-tile:is(:hover,:focus-visible,:active){border-color:#72cdff}
-.relation-tile img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-bottom:2px solid var(--ink)}
+.relation-tile img{display:block;width:100%;aspect-ratio:1;object-fit:cover;}
 .relation-tile span{font:bold clamp(9px,15cqw,15px)/1.18 Arial;display:flex;align-items:center;justify-content:center;flex-direction:column;height:3.3em;padding:0 1px}
+@media(min-width:1024px){
+ .grid[data-cols="5"]{max-width:min(94vw,1860px);padding:clamp(16px,1.5vw,32px);gap:clamp(18px,1.6vw,36px) clamp(14px,1.3vw,30px)}
+ .relation-tile{border-radius:3px;aspect-ratio:4/5;background:radial-gradient(ellipse at 50% 30%,color-mix(in srgb,var(--ink) 18%,#09101a),#03070d 78%);isolation:isolate}
+ .relation-tile img{position:absolute;inset:0;width:100%;height:100%;object-position:center 25%;transition:transform .38s ease}
+ .relation-tile span{position:absolute;inset:auto 0 0;height:44%;align-items:flex-start;justify-content:flex-end;padding:0 6% 6%;background:linear-gradient(transparent,#030810be 52%,#030811f7);font:700 clamp(16px,8cqw,34px)/1.13 Archive,Arial,sans-serif;text-align:left;letter-spacing:-.025em}
+ .relation-tile b:first-child:not(:last-child){font:700 clamp(11px,4.7cqw,19px)/1.6 Archive,Arial,sans-serif!important;letter-spacing:.1em;text-transform:uppercase;color:color-mix(in srgb,var(--ink) 35%,white)}
+ .relation-tile:is(:hover,:focus-visible){border-color:var(--ink)}
+ @media(prefers-reduced-motion:no-preference){.relation-tile:is(:hover,:focus-visible) img{transform:scale(1.045)}}
+}
 .relation-window{overflow:hidden;height:100dvh}

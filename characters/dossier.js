@@ -197,8 +197,6 @@ function buildCard(c, i, cols) {
   }
 
   if (hasPhoto) {
-    const emblem = { "Тенебрион":"tenebrion", "Единая Америка":"america", "Ракшасы":"rakshasy",
-      "Аркадия":"arcadia", "Forge":"forge", "Тихая гавань":"quiet-harbor", "Белая зона":"white-zone" }[c.faction];
     const top = isTopFaction(c);
     const factionEl = top
       ? `<div class="faction-badge">${factionLabel}</div>`
@@ -218,9 +216,7 @@ function buildCard(c, i, cols) {
                 <div class="card-photo-threat-num">${c.threat_level || 0}</div>
                 <div class="card-photo-threat-lbl">THREAT</div>
               </div>
-              <div class="gallery-faction">${factionEl}
-                ${emblem ? `<img loading="lazy" src="../assets/home/medals/${emblem}.jpg" alt="">` : ''}
-              </div>
+              <div class="gallery-faction">${factionEl}</div>
             </div>
           </div>
         </div>
