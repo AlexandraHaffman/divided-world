@@ -8,7 +8,7 @@
 <title>Жюри · Мисс Разделённый мир 2061</title>
 <link rel="stylesheet" href="assets/css/main.css">
 <link rel="stylesheet" href="assets/css/rounds.css">
-</head>
+<link rel="stylesheet" href="assets/css/press.css?v=78"></head>
 <body>
 <div class="page">
   <div id="topbar"></div>
@@ -17,7 +17,7 @@
 </div>
 <script src="data/data.js?v=73"></script>
 <script>window.CB="";</script>
-<script src="assets/js/main.js?v=77"></script>
+<script src="assets/js/main.js?v=77"></script><script src="assets/js/press.js?v=78"></script>
 <script>
 (function(){
   if(!window.DWguard()) return;
@@ -30,6 +30,7 @@
     const acc=Object.keys(j.accent||{}).map(k=>ATTR_RU[k]||k);
     const objective = (j.id==="j_gilbert");
     return `<div class="card" style="border-left:3px solid ${objective?'var(--gold)':'var(--fc,var(--gold))'}">`+
+      Press61.photo('jury',i+1,false)+
       `<div class="mono" style="font-size:9px;letter-spacing:2px;color:var(--text-faint)">СУДЬЯ ${i+1} / 7${objective?' · ПРЕДСЕДАТЕЛЬ':''}</div>`+
       `<h3 style="font-size:18px;font-family:'Cormorant Garamond',serif;font-weight:600">${esc(j.name)}</h3>`+
       `<div class="mono" style="font-size:9.5px;letter-spacing:1px;color:var(--gold);text-transform:uppercase;margin:2px 0 6px">${esc(j.role)}</div>`+
@@ -48,6 +49,7 @@
     `<div class="section"><div class="round-hero" style="border:none;padding:0 0 8px">`+
     `<div class="rn">судейская ложа</div><h1 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(32px,7vw,52px)">Семь голосов жюри</h1>`+
     `<div class="sub">В ложе семь человек. Для одних участницы — соотечественницы, для других — родственницы или давние соперницы. В протоколе видны все семь оценок. Их среднее и есть балл за раунд.</div></div>`+
+    Press61.photo('jury',0)+
     `<div class="section"><div class="three-col">${cards}</div></div>`+
     `<div class="section"><div class="two-col">`+
     `<div class="card"><h3>Что ложа различает</h3><div class="chips">${crit.map(c=>`<span class="tag">${c}</span>`).join("")}</div>`+

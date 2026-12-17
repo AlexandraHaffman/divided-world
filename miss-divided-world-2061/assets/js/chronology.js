@@ -187,12 +187,9 @@ window.DWrenderArrivals = function(cfg){
   const t=(DW.timeline||[]).find(x=>x.key==="arrivals")||{};
   const cards = cs.map(c=>{
     const a=perf(c.slug).arrival||{};
-    const src=img(c.img.cinematic)||img(c.img.reference);
-    const link=`${CB}contestants/participant.html?slug=${c.slug}`;
-    const ph=src?`<img src="${src}" alt="${esc(c.name)}" loading="lazy">`
-      :`<div class="noimg" style="${fac(c)}">◈</div>`;
+    const link=CB+'contestants/participant.html?slug='+c.slug;
     return `<div class="arr" style="${fac(c)}"><div class="facbar"></div>`+
-      `<a class="photo" href="${link}">${ph}</a>`+
+      Press61.photo('arrivals',Press61.index(c.slug))+
       `<div class="arr-body">`+
       `<div class="arr-head"><a href="${link}"><span class="nm">${esc(c.name)}</span></a>`+
       `<span class="fc">${esc(c.faction)}${c.subfaction?" · "+esc(c.subfaction):""}</span></div>`+
