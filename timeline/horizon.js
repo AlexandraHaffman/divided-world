@@ -78,7 +78,7 @@ function light(a,b){
  return t*t*(3-2*t)
 }
 const sceneArt='assets/glass.webp';
-const related={'DW-0002':'DW-0028','DW-0028':'DW-0002','DW-0024':'DW-0029','DW-0029':'DW-0024'};
+const related={'DW-0077':'DW-0078','DW-0078':'DW-0077','DW-0002':'DW-0028','DW-0028':'DW-0002','DW-0024':'DW-0029','DW-0029':'DW-0024'};
 const epochs=[1975,1999,2015,2018,2019,2025,2033,2046,2061];
 const layers=epochs.map((v,i)=>'<i class="strip '+['past','now','late'][Math.floor(i/3)]+' sheet'+(i%3+1)+'"></i>').join('');
 $('city').innerHTML=layers;
@@ -253,7 +253,7 @@ function draw(){
  if(cache!==current.id){
  cache=current.id;const e=current,c=$('card');c.style.setProperty('--c',e.f.col);
  $('jump').firstElementChild.textContent=e.year;
- $('date').innerHTML='<i></i>'+e.date.split('.').map((p,i)=>i===1?['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'][Number(p)-1]:Number(p)).join(' ');
+ $('date').innerHTML='<i></i>'+(e.dateLabel?esc(e.dateLabel):e.date.split('.').map((p,i)=>i===1?['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'][Number(p)-1]:Number(p)).join(' '));
  $('title').textContent=e.title;$('place').textContent=e.where;
  const art=e.people[0]?.img||e.f.img;$('art').hidden=!art;if(art)$('art').src=art;else $('art').removeAttribute('src');
  $('title').style.fontSize='';let size=parseFloat(getComputedStyle($('title')).fontSize);
@@ -286,19 +286,19 @@ document.querySelector('.close').onclick=()=>modal.close();modal.onpointerdown=e
 function detail(e){
  let avatars=e.people.filter(p=>p.img),cols=Math.min(4,avatars.length);if(avatars.length===6||avatars.length===5)cols=3;
  let people='<div class="people" style="--faces:'+cols+';max-width:'+(cols*129)+'px">'+avatars.map(p=>'<a href="../'+esc(p.href.replace('../',''))+'" target="_blank" rel="noopener"><img src="'+esc(p.img)+'" alt="">'+esc(p.name)+'</a>').join('')+'</div>';
- show(e.title,e.date+'  ·  '+e.f.name,'<div class="where">'+esc(e.where)+'</div>'+(cols?people:'')+'<p>'+esc(e.text)+'</p><div class="rank"><span>'+esc(categoryNames[e.type]||'Событие')+'</span><span>Значимость</span>'+Array.from({length:5},(_,i)=>'<i class="'+(i<e.rank?'lit':'')+'"></i>').join('')+' '+e.rank+'/5</div>',e.f.col)
+ show(e.title,(e.dateLabel||e.date)+'  ·  '+e.f.name,'<div class="where">'+esc(e.where)+'</div>'+(cols?people:'')+'<p>'+esc(e.text)+'</p><div class="rank"><span>'+esc(categoryNames[e.type]||'Событие')+'</span><span>Значимость</span>'+Array.from({length:5},(_,i)=>'<i class="'+(i<e.rank?'lit':'')+'"></i>').join('')+' '+e.rank+'/5</div>',e.f.col)
  if(e.id==='DW-0002'){let im=new Image();im.id='feature';im.alt='Освобождение узников комплекса Вистнера';im.src=sceneArt;panel.prepend(im)}
  const other=events.find(a=>a.id===related[e.id]);
- if(other){let b=document.createElement('button');b.className='link';b.innerHTML='<span><small>'+(other.z===e.z&&['DW-0024','DW-0002'].includes(e.id)?'Следствие':'Причина')+'</small>'+esc(other.title)+'</span>'+R;b.onclick=()=>{choose(other,false);detail(other)};panel.append(b)}
+ if(other){let b=document.createElement('button');b.className='link';b.innerHTML='<span><small>'+(e.id==='DW-0077'?'Завершение строительства · 2037':e.id==='DW-0078'?'Начало строительства · 2030':other.z===e.z&&['DW-0024','DW-0002'].includes(e.id)?'Следствие':'Причина')+'</small>'+esc(other.title)+'</span>'+R;b.onclick=()=>{choose(other,false);detail(other)};panel.append(b)}
 }
 $('card').onclick=()=>detail(current);
-function rows(arr){$('rows').innerHTML=arr.map((e,i)=>'<button class="row" style="--c:'+e.f.col+'" data-go="'+i+'">'+medal(e.f)+'<span><small>'+e.date+' · '+esc(e.f.name)+'</small>'+esc(e.title)+'</span></button>').join('')||'<p>Событий не найдено</p>';
+function rows(arr){$('rows').innerHTML=arr.map((e,i)=>'<button class="row" style="--c:'+e.f.col+'" data-go="'+i+'">'+medal(e.f)+'<span><small>'+esc(e.dateLabel||e.date)+' · '+esc(e.f.name)+'</small>'+esc(e.title)+'</span></button>').join('')||'<p>Событий не найдено</p>';
  $('rows').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{modal.close();choose(arr[i],false)})}
 function list(arr,title){show(title,'Хронология','<div id="rows"></div>');rows(arr)}
 $('jump').onclick=()=>{let ys=[...new Set(events.map(e=>e.year))];show('Перейти к событию','Все фракции','<input type="search" placeholder="Год, имя, место или событие" aria-label="Поиск"><div class="tour"><button class="sectionBtn" id="legend">Значимость</button><button class="sectionBtn" id="viewSky">Панорамы до 2061</button></div><div id="years">'+ys.map(y=>'<button>'+y+'<small>× '+events.filter(e=>e.year===y).length+'</small></button>').join('')+'</div><div id="rows"></div>');
  $('legend').onclick=guide;$('viewSky').onclick=()=>tour(eraIndex());
  $('years').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>list(events.filter(e=>e.year===ys[i]),String(ys[i])));
- const q=panel.querySelector('input'),norm=s=>s.toLowerCase().replaceAll('ё','е');q.oninput=()=>{let term=norm(q.value.trim());$('years').hidden=!!term;if(!term)$('rows').replaceChildren();else rows(events.filter(e=>norm([e.title,e.where,e.date,e.f.name,...e.chars,...e.people.map(p=>p.name)].join(' ')).includes(term)))}
+ const q=panel.querySelector('input'),norm=s=>s.toLowerCase().replaceAll('ё','е');q.oninput=()=>{let term=norm(q.value.trim());$('years').hidden=!!term;if(!term)$('rows').replaceChildren();else rows(events.filter(e=>norm([e.title,e.where,e.dateLabel||e.date,e.f.name,...e.chars,...e.people.map(p=>p.name)].join(' ')).includes(term)))}
 }
 $('filter').onclick=()=>{let set=new Set(enabled);show('Фракции','Дорожки хронологии','<div id="choices">'+factions.map(f=>'<button class="row" style="--c:'+f.col+'">'+medal(f)+esc(f.name)+'<b>'+events.filter(e=>e.f===f).length+'</b><span class="mark"></span></button>').join('')+'</div><div class="controls"><button id="all">Выбрать все</button><button class="cta" id="apply">Применить</button></div>');
  let buttons=$('choices').querySelectorAll('button');function update(){buttons.forEach((b,i)=>{let a=set.has(factions[i]);b.setAttribute('aria-pressed',a);b.lastElementChild.textContent=a?'✓':''});$('apply').disabled=!set.size;$('all').textContent=set.size===factions.length?'Снять все':'Выбрать все'}
