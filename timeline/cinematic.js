@@ -780,6 +780,25 @@ const approved=[
     ]
   },
   {
+    "id": "DW-0075",
+    "date": "2019-07-01",
+    "dateLabel": "2019",
+    "f": "arcadia",
+    "cat": "science",
+    "secondary": "economy",
+    "rank": 3,
+    "title": "Разработка «Изумруда» и замысел Купола",
+    "desc": "Вскоре после переезда в Великобританию Курт Вистнер начинает работать над энергетической независимостью островов. Он берётся за усовершенствование технологии управляемого термоядерного синтеза. Из этой работы впоследствии вырастет энергетическая система «Изумруд».\n\nВистнер опасается, что мета-люди с континента сумеют добраться до островов даже при закрытых границах. Он приступает к разработке концепции силового Купола.",
+    "place": "Великобритания",
+    "participants": [
+      {
+        "name": "Курт Вистнер",
+        "href": "../characters/#%D0%BA%D1%83%D1%80%D1%82-%D0%B2%D0%B8%D1%81%D1%82%D0%BD%D0%B5%D1%80",
+        "img": "../data/images/characters/kurt-wistner-portrait-web.jpg"
+      }
+    ]
+  },
+  {
     "id": "reunion-ruth",
     "date": "2019-07-21",
     "f": "tenebrion",
@@ -1344,6 +1363,25 @@ const approved=[
     ]
   },
   {
+    "id": "DW-0076",
+    "date": "2025-07-01",
+    "dateLabel": "2025",
+    "f": "arcadia",
+    "cat": "science",
+    "secondary": "economy",
+    "rank": 4,
+    "title": "Первый промышленный реактор «Изумруда»",
+    "desc": "В Великобритании вводят в эксплуатацию первый промышленный термоядерный реактор, разработанный под руководством Курта Вистнера. При сравнительно небольших размерах установка выдаёт высокую мощность.\n\nС её запуска начинается создание «Изумруда» — сети реакторов, которая со временем обеспечит энергией и силовой Купол Аркадии.",
+    "place": "Великобритания",
+    "participants": [
+      {
+        "name": "Курт Вистнер",
+        "href": "../characters/#%D0%BA%D1%83%D1%80%D1%82-%D0%B2%D0%B8%D1%81%D1%82%D0%BD%D0%B5%D1%80",
+        "img": "../data/images/characters/kurt-wistner-portrait-web.jpg"
+      }
+    ]
+  },
+  {
     "id": "DW-0073",
     "date": "2028-05-14",
     "f": "arcadia",
@@ -1390,6 +1428,46 @@ const approved=[
         "img": "../data/images/characters/julian-grey-portrait-web.jpg"
       }
     ]
+  },
+  {
+    "id": "DW-0077",
+    "date": "2030-07-01",
+    "dateLabel": "2030",
+    "f": "arcadia",
+    "cat": "science",
+    "secondary": "infra",
+    "rank": 4,
+    "title": "Начало строительства Купола",
+    "desc": "В Аркадии начинается строительство силового Купола по проекту Курта Вистнера. К моменту Британского кризиса проект уже был готов. После повторного закрытия границ Спасители ускоряют его реализацию.\n\nВ разных частях страны разворачивают оборудование, которое предстоит подключить к «Изумруду» и объединить в единую систему защиты островов.",
+    "place": "Аркадия",
+    "participants": [
+      {
+        "name": "Курт Вистнер",
+        "href": "../characters/#%D0%BA%D1%83%D1%80%D1%82-%D0%B2%D0%B8%D1%81%D1%82%D0%BD%D0%B5%D1%80",
+        "img": "../data/images/characters/kurt-wistner-portrait-web.jpg"
+      }
+    ],
+    "pair": "DW-0078"
+  },
+  {
+    "id": "DW-0078",
+    "date": "2037-07-01",
+    "dateLabel": "2037",
+    "f": "arcadia",
+    "cat": "science",
+    "secondary": "infra",
+    "rank": 5,
+    "title": "Первое замыкание Купола над Аркадией",
+    "desc": "Спустя семь лет после начала строительства силовое поле впервые полностью накрывает Аркадию. Энергию для поддержания Купола обеспечивает «Изумруд» — сеть компактных термоядерных реакторов большой мощности.\n\nЗамысел Курта Вистнера, возникший ещё в 2019 году, воплощается в жизнь. Теперь острова от внешнего мира отделяет силовой барьер.",
+    "place": "Аркадия",
+    "participants": [
+      {
+        "name": "Курт Вистнер",
+        "href": "../characters/#%D0%BA%D1%83%D1%80%D1%82-%D0%B2%D0%B8%D1%81%D1%82%D0%BD%D0%B5%D1%80",
+        "img": "../data/images/characters/kurt-wistner-portrait-web.jpg"
+      }
+    ],
+    "pair": "DW-0077"
   }
 ];
 const keys=Object.keys(categories),demo=[];
@@ -1424,7 +1502,7 @@ function setDetail(){
   const m=node('div','meta');m.innerHTML=svg(categories[e.cat][1]);m.setAttribute('role','img');m.setAttribute('aria-label',[categories[e.cat][0],e.secondary&&categories[e.secondary][0]].filter(Boolean).join(' · '));
   if(e.secondary){let s=node('span','secondary');s.innerHTML=svg(categories[e.secondary][1]);s.title=categories[e.secondary][0];m.append(s)}
   const year=node('div','year',String(yr(e)));
-  content.append(m,node('div','date',e.dateLabel?e.dateLabel.replace(/\s+\d{4}$/,''):e.date.slice(8,10)+'.'+e.date.slice(5,7)),year,node('h1','',e.title));
+  content.append(m,...(e.dateLabel===String(yr(e))?[]:[node('div','date',e.dateLabel?e.dateLabel.replace(/\s+\d{4}$/,''):e.date.slice(8,10)+'.'+e.date.slice(5,7))]),year,node('h1','',e.title));
   if(e.place){let place=node('div','place');place.innerHTML=pin;place.append(node('span','',e.place));content.append(place)}
   const scroll=node('div','desc-wrap');scroll.append(node('p','desc',e.desc||''));content.append(scroll);
   if(e.pair){let p=records().find(x=>x.id===e.pair);if(p){let rel=node('div','related');for(let x of [e,p].sort((a,b)=>a.date.localeCompare(b.date))){let b=node('button','',dateText(x)+' · '+x.title);b.onclick=()=>choose(x);rel.append(b)}scroll.append(rel)}}
