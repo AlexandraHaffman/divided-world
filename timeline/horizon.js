@@ -342,7 +342,7 @@ document.querySelector('main').addEventListener('wheel',e=>{
  }
  if(!ticks)return;
  const seq=sequence(),index=seq.indexOf(current);
- const target=seq[clamp(index+dir*Math.min(3,ticks),0,seq.length-1)];
+ const target=seq[clamp(index-dir*Math.min(3,ticks),0,seq.length-1)];
  if(target!==current)choose(target,true,true);
 },{passive:false});
 document.onkeydown=e=>{if(modal.open)return;if(e.key==='ArrowUp'||e.key==='ArrowRight')step(1);if(e.key==='ArrowDown'||e.key==='ArrowLeft')step(-1)}
