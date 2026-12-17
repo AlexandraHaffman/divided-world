@@ -329,7 +329,7 @@ footer.page-foot{text-align:center;padding:30px 16px 60px;font-size:9px;letter-s
   let resizeTimer = null;
   function apply(){
     const portrait = matchMedia('(orientation: portrait)').matches;
-    const src = portrait ? `${slug}-page-bg-v.jpg` : `${slug}-page-bg-h.jpg`;
+    const src = portrait ? `${slug}-page-bg-v.webp` : `${slug}-page-bg-h.webp`;
     if (img.getAttribute('src') !== src) { wrap.classList.remove('broken'); img.src = src; }
   }
   img.addEventListener('error', () => wrap.classList.add('broken'));

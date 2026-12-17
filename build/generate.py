@@ -53,6 +53,9 @@ def load_contestants():
         # ожидаемый путь системного портрета 1:1 (даже если файла ещё нет)
         expect11 = "data/images/characters/%s-portrait-web.jpg" % _translit(slug)
         # фото финального выхода (если для этой участницы оно уже загружено)
+        web11 = expect11[:-4] + ".webp"
+        if os.path.isfile(os.path.join(ROOT, web11)) and not os.path.isfile(os.path.join(ROOT, expect11)):
+            expect11 = web11
         flpath = os.path.join(FINAL_LOOK_DIR, slug + ".jpg")
         final_look_photo = ("miss-divided-world-2061/assets/img/final-looks/%s.jpg" % slug) \
             if os.path.exists(flpath) else None

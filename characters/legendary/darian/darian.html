@@ -90,7 +90,7 @@ body[data-mode="heat"] #envAtmo{opacity:1;
   padding:7px 12px;border-radius:3px;text-decoration:none;letter-spacing:.1em;backdrop-filter:blur(6px)}
 
 /* ── дымчатое стекло: подложка панелей (главы, узнаваемая непрозрачная основа даже без текстуры) ── */
-.glass-panel{background-image:linear-gradient(rgba(5,5,8,.9),rgba(5,5,8,.9)),url('darian-texture-smoked-glass.jpg');
+.glass-panel{background-image:linear-gradient(rgba(5,5,8,.9),rgba(5,5,8,.9)),url('darian-texture-smoked-glass.webp');
   background-size:cover;background-position:center;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
   border:1px solid rgba(var(--brass),.16)}
 
@@ -99,10 +99,10 @@ body[data-mode="heat"] #envAtmo{opacity:1;
   background-image:linear-gradient(90deg,rgba(var(--violet),.8),rgba(var(--cold),.8),rgba(var(--amber),.8),rgba(var(--red),.8),rgba(var(--violet),.8));
   animation:spectrum-drift 18s linear infinite;opacity:.85}
 .spectral-line[data-line-mode]{background-size:220% auto;background-position:center center}
-.spectral-line[data-line-mode="normal"]{background-image:url('darian-spectrum-line-base.png')}
+.spectral-line[data-line-mode="normal"]{background-image:url('darian-spectrum-line-base.webp')}
 .spectral-line[data-line-mode="dark"]{background-image:url('darian-spectrum-line-dark.png')}
-.spectral-line[data-line-mode="cold"]{background-image:url('darian-spectrum-line-cold.png')}
-.spectral-line[data-line-mode="heat"]{background-image:url('darian-spectrum-line-heat.png')}
+.spectral-line[data-line-mode="cold"]{background-image:url('darian-spectrum-line-cold.webp')}
+.spectral-line[data-line-mode="heat"]{background-image:url('darian-spectrum-line-heat.webp')}
 @keyframes spectrum-drift{from{background-position-x:0%}to{background-position-x:100%}}
 
 /* ══════════════════════════════════════════
@@ -187,9 +187,9 @@ body[data-mode="heat"] #envAtmo{opacity:1;
 .chapter-frame::before{content:'';position:fixed;inset:10px;z-index:1;pointer-events:none;border:1px solid rgba(var(--brass),.22);
   border-radius:2px}
 .chapter-frame::after{content:'';position:fixed;inset:10px;z-index:1;pointer-events:none;
-  background-image:url('darian-frame-wide.png');background-size:100% 100%;opacity:.4}
+  background-image:url('darian-frame-wide.webp');background-size:100% 100%;opacity:.4}
 .chapter-panel[data-id="kavita"] .chapter-hero::before{content:'';position:absolute;inset:0;z-index:1;
-  width:34%;background-image:url('darian-frame-vertical.png');background-size:cover;background-position:left center;
+  width:34%;background-image:url('darian-frame-vertical.webp');background-size:cover;background-position:left center;
   opacity:.5;mix-blend-mode:luminosity;pointer-events:none}
 .chapter-close{position:fixed;top:16px;right:16px;z-index:5;width:38px;height:38px;border-radius:50%;
   border:1px solid rgba(var(--brass),.5);background:rgba(7,5,10,.7);color:rgba(var(--amber-br),1);
@@ -322,10 +322,10 @@ body[data-mode="heat"] #envAtmo{opacity:1;
 <body data-mode="normal">
 
 <div id="env">
-  <img id="envBase" src="darian-kunming-base.jpg" alt="">
-  <img id="envDark" src="darian-kunming-dark.jpg" alt="">
+  <img id="envBase" src="darian-kunming-base.webp" alt="">
+  <img id="envDark" src="darian-kunming-dark.webp" alt="">
   <img id="envCold" src="darian-kunming-cold.jpg" alt="">
-  <img id="envHeat" src="darian-kunming-heat.jpg" alt="">
+  <img id="envHeat" src="darian-kunming-heat.webp" alt="">
   <div id="envShade"></div>
 </div>
 <div id="envAtmo"></div>
@@ -339,7 +339,7 @@ body[data-mode="heat"] #envAtmo{opacity:1;
   <section class="hero">
     <div class="hero-visual">
       <div class="img-wrap" data-label="нет сигнала · портрет">
-        <img src="darian-hero.jpg" alt="Дариан Сорель" loading="eager">
+        <img src="darian-hero.webp" alt="Дариан Сорель" loading="eager">
       </div>
     </div>
     <div class="hero-text">

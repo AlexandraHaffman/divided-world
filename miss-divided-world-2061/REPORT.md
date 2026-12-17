@@ -106,15 +106,15 @@
 - Абигейл Ли → ожидаемый файл `data/images/characters/abigeyl-li-portrait-web.jpg`
 - Айша Хан → ожидаемый файл `data/images/characters/aysha-khan-portrait-web.jpg`
 - Бьянка Скардино → ожидаемый файл `data/images/characters/byanka-skardino-portrait-web.jpg`
-- Кавита Рао → ожидаемый файл `data/images/characters/kavita-rao-portrait-web.jpg`
+- Кавита Рао → ожидаемый файл `data/images/characters/kavita-rao-portrait-web.webp`
 - Кассандра Стерлинг → ожидаемый файл `data/images/characters/kassandra-sterling-portrait-web.jpg`
 - Катарина Меланье → ожидаемый файл `data/images/characters/katarina-melane-portrait-web.jpg`
 - Клара Уолш → ожидаемый файл `data/images/characters/klara-uolsh-portrait-web.jpg`
-- Кристина Новак → ожидаемый файл `data/images/characters/kristina-novak-portrait-web.jpg`
+- Кристина Новак → ожидаемый файл `data/images/characters/kristina-novak-portrait-web.webp`
 - Мириам Блум → ожидаемый файл `data/images/characters/miriam-blum-portrait-web.jpg`
 - Нимфея Эленис → ожидаемый файл `data/images/characters/nimfeya-elenis-portrait-web.jpg`
 - Саманта Чен → ожидаемый файл `data/images/characters/samanta-chen-portrait-web.jpg`
-- Тенебриа → ожидаемый файл `data/images/characters/tenebria-portrait-web.jpg`
+- Тенебриа → ожидаемый файл `data/images/characters/tenebria-portrait-web.webp`
 - Элари Уолш → ожидаемый файл `data/images/characters/elari-uolsh-portrait-web.jpg`
 - Эмили Грей → ожидаемый файл `data/images/characters/emili-grey-portrait-web.jpg`
 - Эмилия Эверетт → ожидаемый файл `data/images/characters/emiliya-everett-portrait-web.jpg`

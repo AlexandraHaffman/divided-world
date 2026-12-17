@@ -124,7 +124,7 @@ window.META_TREE = {
     "Омоложение через изменение формы",
     "Изменение агрегатного состояния воды"
    ],
-   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/28C1C4A0-8A00-40F1-9383-E4B1481AF389.jpeg",
+   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/28C1C4A0-8A00-40F1-9383-E4B1481AF389.webp",
    "aliases": [
     "Хозяйка Тихой гавани",
     "Леди семи Домов"
@@ -152,7 +152,7 @@ window.META_TREE = {
     "Ветровой телекинез",
     "Неуязвимость в форме ветра"
    ],
-   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/AD456BE7-25E6-4BF8-8F90-815F5AD2E63E.jpeg",
+   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/AD456BE7-25E6-4BF8-8F90-815F5AD2E63E.webp",
    "aliases": [
     "Спасская"
    ],
@@ -178,7 +178,7 @@ window.META_TREE = {
     "Психологическая дезориентация через визуальные искажения",
     "Манипуляция ионосферой"
    ],
-   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/CB26C36A-6EA2-42B5-841B-5665AF3765BC.jpeg",
+   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/CB26C36A-6EA2-42B5-841B-5665AF3765BC.webp",
    "aliases": [
     "Мастер Спектра",
     "Бог тьмы и света"
@@ -203,7 +203,7 @@ window.META_TREE = {
     "Создание искусственных вулканических катастроф",
     "Интуитивное понимание геологии, рельефа и динамики земной коры"
    ],
-   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/F83B5CC0-D0E9-4662-ACB2-C70BDBA4E433.jpeg",
+   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/F83B5CC0-D0E9-4662-ACB2-C70BDBA4E433.webp",
    "aliases": [
     "Щит Ракшасов"
    ]
@@ -253,7 +253,7 @@ window.META_TREE = {
     "Генерация направленных барических схлопываний",
     "Тактическое планирование"
    ],
-   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/FB9F39E2-52AA-4AFC-8C71-836611C08332.jpeg",
+   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/FB9F39E2-52AA-4AFC-8C71-836611C08332.webp",
    "aliases": []
   },
   {
@@ -278,7 +278,7 @@ window.META_TREE = {
     "Высокотехнологичная экипировка",
     "Боевые навыки"
    ],
-   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/BE8B8969-77BD-4AC3-9DA1-A2E16034E946.jpeg",
+   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/BE8B8969-77BD-4AC3-9DA1-A2E16034E946.webp",
    "aliases": [
     "Майор Гончарова"
    ]
@@ -303,7 +303,7 @@ window.META_TREE = {
     "Генерация макро-климатических аномалий",
     "Создание постоянных штормовых барьеров"
    ],
-   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/FEABC295-6625-4FCF-B3AF-D775986BFB4E.jpeg",
+   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/FEABC295-6625-4FCF-B3AF-D775986BFB4E.webp",
    "aliases": [
     "Хозяин бурь",
     "Радиоведущий Экватор-FM"
@@ -332,7 +332,7 @@ window.META_TREE = {
     "Кровная связь с сетью Обликов",
     "Массовый выброс поглощения"
    ],
-   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/A8EF8BDF-C887-4F22-99E3-F82990510B10.jpeg",
+   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/A8EF8BDF-C887-4F22-99E3-F82990510B10.webp",
    "aliases": [
     "Диди"
    ],
@@ -360,7 +360,7 @@ window.META_TREE = {
     "Биологическая сигнальная сеть",
     "Выращивание пищевых, лекарственных и ядовитых культур"
    ],
-   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/D84D0460-0CD2-4484-833F-FC2CF489AC5A.jpeg",
+   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/D84D0460-0CD2-4484-833F-FC2CF489AC5A.webp",
    "aliases": [
     "Егор Ветлицкий",
     "Хранитель Жилы"
@@ -387,7 +387,7 @@ window.META_TREE = {
     "Боевые навыки",
     "Интеллект"
    ],
-   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/8E4DA22F-9BB4-4839-9042-9FDCCADB8E8A.jpeg",
+   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/8E4DA22F-9BB4-4839-9042-9FDCCADB8E8A.webp",
    "aliases": [
     "Эва Найт",
     "Красный демон",
@@ -434,7 +434,7 @@ window.META_TREE = {
     "Бронекостюм с лазерным вооружением",
     "Рукопашный бой"
    ],
-   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/607CEB13-DAEE-49C6-8AD0-FF8273311379.jpeg",
+   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/607CEB13-DAEE-49C6-8AD0-FF8273311379.webp",
    "aliases": [
     "Феникс",
     "Светлячок"
@@ -481,7 +481,7 @@ window.META_TREE = {
     "Формирование локальных участков распада",
     "Заражение территорий спорами и ржавчиной"
    ],
-   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/AA6E2D00-481B-4679-9241-2087D50BD1CA.jpeg",
+   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/AA6E2D00-481B-4679-9241-2087D50BD1CA.webp",
    "aliases": [
     "Богиня смерти",
     "Хозяйка «Праха»"
@@ -510,7 +510,7 @@ window.META_TREE = {
     "Владение холодным оружием",
     "Рукопашный бой"
    ],
-   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/AF7BC85E-BB4B-49EB-A104-4F5C15DD7B97.jpeg",
+   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/AF7BC85E-BB4B-49EB-A104-4F5C15DD7B97.webp",
    "aliases": [
     "Златан Стефанов",
     "Гипнотизер",
@@ -539,7 +539,7 @@ window.META_TREE = {
     "Сверхмощное ментальное воздействие",
     "Эмпатическое сканирование"
    ],
-   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/8BAE4EE4-C51B-40A9-B4E2-C6B58B1E131E.jpeg",
+   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/8BAE4EE4-C51B-40A9-B4E2-C6B58B1E131E.webp",
    "aliases": [
     "Лоренц Вейр",
     "Первый Смотрящий"
@@ -565,7 +565,7 @@ window.META_TREE = {
     "Ощущение непосредственной угрозы",
     "Выдающиеся навыки рукопашного боя"
    ],
-   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/ED1A0484-9FE8-43E5-B71C-BC847E1FB783.jpeg",
+   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/ED1A0484-9FE8-43E5-B71C-BC847E1FB783.webp",
    "aliases": [
     "Тева Мануа"
    ]
@@ -589,7 +589,7 @@ window.META_TREE = {
     "Постепенное подавление мотивации и способности принимать решения",
     "Ораторские способности"
    ],
-   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/00449105-3896-4A3F-AE73-BF39854E2AE3.jpeg",
+   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/00449105-3896-4A3F-AE73-BF39854E2AE3.webp",
    "aliases": [
     "Стефан Дюпон"
    ]
@@ -613,7 +613,7 @@ window.META_TREE = {
     "Дезориентация вестибулярного аппарата",
     "Массовое подавление устойчивости"
    ],
-   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/B815AA9B-B641-4219-9F0E-84C5D88DD357.jpeg",
+   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/B815AA9B-B641-4219-9F0E-84C5D88DD357.webp",
    "aliases": [
     "Фогель"
    ]
@@ -639,7 +639,7 @@ window.META_TREE = {
     "Воинское мастерство",
     "Стирание памяти"
    ],
-   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/5AE861A9-E73F-490C-BA2E-9B13AE4F1884.jpeg",
+   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/5AE861A9-E73F-490C-BA2E-9B13AE4F1884.webp",
    "aliases": [
     "Алекс"
    ]
@@ -665,7 +665,7 @@ window.META_TREE = {
     "Лидерство",
     "Рукопашный бой"
    ],
-   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/11D1CC4F-84A4-4C94-995A-CC2FFE78A960.jpeg",
+   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/11D1CC4F-84A4-4C94-995A-CC2FFE78A960.webp",
    "aliases": [
     "Ян Вележин"
    ],
@@ -692,7 +692,7 @@ window.META_TREE = {
     "Лидерство",
     "Генерация силовых щитов"
    ],
-   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/C7235927-F255-43DA-B46C-DA65BD592AB1.jpeg",
+   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/C7235927-F255-43DA-B46C-DA65BD592AB1.webp",
    "aliases": [
     "Первый из Святых",
     "Верный клинок"
@@ -747,7 +747,7 @@ window.META_TREE = {
     "Навыки инфильтрации и сбора информации",
     "Прагматизм, цинизм, но с проявлениями эмпатии"
    ],
-   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/BFE6CD97-F082-4A80-8A50-7CAD9F40530E.jpeg",
+   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/BFE6CD97-F082-4A80-8A50-7CAD9F40530E.webp",
    "aliases": [
     "Пустельга"
    ]
@@ -799,7 +799,7 @@ window.META_TREE = {
     "Управление погодой (шторма, туманы)",
     "Ментальная связь с флотом"
    ],
-   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/BD4CB5F7-24A3-4111-8B07-A513A0D408CE.jpeg",
+   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/BD4CB5F7-24A3-4111-8B07-A513A0D408CE.webp",
    "aliases": [
     "Хранительница Атлантики",
     "Верховная Провидица Атлантического пояса",
@@ -850,7 +850,7 @@ window.META_TREE = {
     "Квантовое вычисление причинно-следственных связей",
     "Моделирование сценариев будущего"
    ],
-   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/B449F9C6-CD5D-4A90-8B8E-3E54DB24B150.jpeg",
+   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/B449F9C6-CD5D-4A90-8B8E-3E54DB24B150.webp",
    "aliases": [
     "Верховный Эну",
     "Жрец-Прорицатель"
@@ -879,7 +879,7 @@ window.META_TREE = {
     "Психологическое влияние",
     "Аналитический ум"
    ],
-   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/E9709DFE-E713-4D1D-8804-55275B534835.jpeg",
+   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/E9709DFE-E713-4D1D-8804-55275B534835.webp",
    "aliases": [
     "Ним",
     "Икона стиля"
@@ -933,7 +933,7 @@ window.META_TREE = {
     "Рукопашный бой",
     "Футуристическое оружие"
    ],
-   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/B2E17DCF-B3DC-49D7-9059-66CB1AEC6B5F.jpeg",
+   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/B2E17DCF-B3DC-49D7-9059-66CB1AEC6B5F.webp",
    "aliases": [
     "Северный Медведь"
    ]
@@ -958,7 +958,7 @@ window.META_TREE = {
     "Участие в ближнем бою",
     "Ораторское искусство"
    ],
-   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/65C1B316-90FF-410A-93C5-3632F02B0596.jpeg",
+   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/65C1B316-90FF-410A-93C5-3632F02B0596.webp",
    "aliases": []
   },
   {
@@ -980,7 +980,7 @@ window.META_TREE = {
     "Социальная инженерия",
     "Стратегическое управление"
    ],
-   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/AF32072F-0D73-4FCC-B2BF-5462BAA92F11.jpeg",
+   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/AF32072F-0D73-4FCC-B2BF-5462BAA92F11.webp",
    "aliases": [
     "Верховная Наставница"
    ]
@@ -1006,7 +1006,7 @@ window.META_TREE = {
     "Лидерство",
     "Вооружение бронетранспортера"
    ],
-   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/11294BB9-CE31-48BB-BCFC-3E76BD48689F.jpeg",
+   "avatar": "https://AlexandraHaffman.github.io/divided-world/data/images/characters/11294BB9-CE31-48BB-BCFC-3E76BD48689F.webp",
    "aliases": [
     "Эмиссар Тенебриона"
    ]

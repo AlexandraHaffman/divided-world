@@ -1936,7 +1936,7 @@ const mobile=matchMedia('(max-width: 960px)');
 const medalKeys={america:'america',tenebrion:'tenebrion',arcadia:'arcadia',whitezone:'white-zone',quiet_harbor:'quiet-harbor',forge:'forge',rakshasy:'rakshasy'};
 function badge(f){
   const key=medalKeys[f.key];
-  return key ? '<img alt="" class="medal" src="../assets/home/medals/'+key+'.jpg">' :
+  return key ? '<img alt="" class="medal" src="../assets/home/medals/'+key+'.webp">' :
     '<span class="medal seal">'+esc(f.name.slice(0,1))+'</span>';
 }
 function foldRegistry(){

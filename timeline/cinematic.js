@@ -18,7 +18,7 @@ const approved=[
       {
         "name": "Элиас Дорн",
         "href": "../characters/#%D1%8D%D0%BB%D0%B8%D0%B0%D1%81-%D0%B4%D0%BE%D1%80%D0%BD",
-        "img": "../data/images/characters/elias-dorn-portrait-web.jpg"
+        "img": "../data/images/characters/elias-dorn-portrait-web.webp"
       }
     ]
   },
@@ -35,7 +35,7 @@ const approved=[
       {
         "name": "Деймон Мур",
         "href": "../characters/#%D0%B4%D0%B5%D0%B9%D0%BC%D0%BE%D0%BD-%D0%BC%D1%83%D1%80",
-        "img": "../data/images/characters/damon-moore-portrait-web.jpg"
+        "img": "../data/images/characters/damon-moore-portrait-web.webp"
       }
     ]
   },
@@ -52,7 +52,7 @@ const approved=[
       {
         "name": "Курт Вистнер",
         "href": "../characters/#%D0%BA%D1%83%D1%80%D1%82-%D0%B2%D0%B8%D1%81%D1%82%D0%BD%D0%B5%D1%80",
-        "img": "../data/images/characters/kurt-wistner-portrait-web.jpg"
+        "img": "../data/images/characters/kurt-wistner-portrait-web.webp"
       }
     ]
   },
@@ -69,7 +69,7 @@ const approved=[
       {
         "name": "Артур Остерман",
         "href": "../characters/#%D0%B0%D1%80%D1%82%D1%83%D1%80-%D0%BE%D1%81%D1%82%D0%B5%D1%80%D0%BC%D0%B0%D0%BD",
-        "img": "../data/images/characters/arthur-osterman-portrait-web.jpg"
+        "img": "../data/images/characters/arthur-osterman-portrait-web.webp"
       }
     ]
   },
@@ -86,7 +86,7 @@ const approved=[
       {
         "name": "Юлиан Грей",
         "href": "../characters/#%D1%8E%D0%BB%D0%B8%D0%B0%D0%BD-%D0%B3%D1%80%D0%B5%D0%B9",
-        "img": "../data/images/characters/julian-grey-portrait-web.jpg"
+        "img": "../data/images/characters/julian-grey-portrait-web.webp"
       }
     ]
   },
@@ -103,7 +103,7 @@ const approved=[
       {
         "name": "Адриан Гилберт",
         "href": "../characters/#%D0%B0%D0%B4%D1%80%D0%B8%D0%B0%D0%BD-%D0%B3%D0%B8%D0%BB%D0%B1%D0%B5%D1%80%D1%82",
-        "img": "../data/images/characters/adrian-gilbert-portrait-web.jpg"
+        "img": "../data/images/characters/adrian-gilbert-portrait-web.webp"
       }
     ]
   },
@@ -120,7 +120,7 @@ const approved=[
       {
         "name": "Вильгельм Риверс",
         "href": "../characters/#%D0%B2%D0%B8%D0%BB%D1%8C%D0%B3%D0%B5%D0%BB%D1%8C%D0%BC-%D1%80%D0%B8%D0%B2%D0%B5%D1%80%D1%81",
-        "img": "../data/images/characters/vilgelm-rivers-portrait-web.jpg"
+        "img": "../data/images/characters/vilgelm-rivers-portrait-web.webp"
       }
     ]
   },
@@ -137,7 +137,7 @@ const approved=[
       {
         "name": "Дариан Сорель",
         "href": "../characters/#%D0%B4%D0%B0%D1%80%D0%B8%D0%B0%D0%BD-%D1%81%D0%BE%D1%80%D0%B5%D0%BB%D1%8C",
-        "img": "../data/images/characters/darian-sorel-portrait-web.jpg"
+        "img": "../data/images/characters/darian-sorel-portrait-web.webp"
       }
     ]
   },
@@ -154,7 +154,7 @@ const approved=[
       {
         "name": "Маро",
         "href": "../characters/#%D0%BC%D0%B0%D1%80%D0%BE",
-        "img": "../data/images/characters/maro-portrait-web.jpg"
+        "img": "../data/images/characters/maro-portrait-web.webp"
       }
     ]
   },
@@ -171,7 +171,7 @@ const approved=[
       {
         "name": "Амели Бертран",
         "href": "../characters/#%D0%B0%D0%BC%D0%B5%D0%BB%D0%B8-%D0%B1%D0%B5%D1%80%D1%82%D1%80%D0%B0%D0%BD",
-        "img": "../data/images/characters/amelie-bertrand-portrait-web.jpg"
+        "img": "../data/images/characters/amelie-bertrand-portrait-web.webp"
       }
     ]
   },
@@ -189,7 +189,7 @@ const approved=[
       {
         "name": "Натали Рут",
         "href": "../characters/#%D1%82%D0%B5%D0%BD%D0%B5%D0%B1%D1%80%D0%B8%D0%B0",
-        "img": "../data/images/characters/tenebria-portrait-web.jpg"
+        "img": "../data/images/characters/tenebria-portrait-web.webp"
       }
     ]
   },
@@ -223,7 +223,7 @@ const approved=[
       {
         "name": "Валентина Блажек",
         "href": "../characters/#%D0%B2%D0%B0%D0%BB%D0%B5%D0%BD%D1%82%D0%B8%D0%BD%D0%B0-%D0%B1%D0%BB%D0%B0%D0%B6%D0%B5%D0%BA",
-        "img": "../data/images/characters/valentina-blazhek-portrait-web.jpg"
+        "img": "../data/images/characters/valentina-blazhek-portrait-web.webp"
       }
     ]
   },
@@ -240,12 +240,12 @@ const approved=[
       {
         "name": "Лилия Спасская",
         "href": "../characters/#%D0%BB%D0%B8%D0%BB%D0%B8%D1%8F-%D1%81%D0%BF%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D1%8F",
-        "img": "../data/images/characters/liliya-spasskaya-portrait-web.jpg"
+        "img": "../data/images/characters/liliya-spasskaya-portrait-web.webp"
       },
       {
         "name": "Ульяна Спасская",
         "href": "../characters/#%D1%83%D0%BB%D1%8C%D1%8F%D0%BD%D0%B0-%D1%81%D0%BF%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D1%8F",
-        "img": "../data/images/characters/ulyana-spasskaya-portrait-web.jpg"
+        "img": "../data/images/characters/ulyana-spasskaya-portrait-web.webp"
       }
     ]
   },
@@ -263,7 +263,7 @@ const approved=[
       {
         "name": "Деймон Мур",
         "href": "../characters/#%D0%B4%D0%B5%D0%B9%D0%BC%D0%BE%D0%BD-%D0%BC%D1%83%D1%80",
-        "img": "../data/images/characters/damon-moore-portrait-web.jpg"
+        "img": "../data/images/characters/damon-moore-portrait-web.webp"
       }
     ]
   },
@@ -298,7 +298,7 @@ const approved=[
       {
         "name": "Курт Вистнер",
         "href": "../characters/#%D0%BA%D1%83%D1%80%D1%82-%D0%B2%D0%B8%D1%81%D1%82%D0%BD%D0%B5%D1%80",
-        "img": "../data/images/characters/kurt-wistner-portrait-web.jpg"
+        "img": "../data/images/characters/kurt-wistner-portrait-web.webp"
       }
     ]
   },
@@ -316,12 +316,12 @@ const approved=[
       {
         "name": "Курт Вистнер",
         "href": "../characters/#%D0%BA%D1%83%D1%80%D1%82-%D0%B2%D0%B8%D1%81%D1%82%D0%BD%D0%B5%D1%80",
-        "img": "../data/images/characters/kurt-wistner-portrait-web.jpg"
+        "img": "../data/images/characters/kurt-wistner-portrait-web.webp"
       },
       {
         "name": "Элиас Дорн",
         "href": "../characters/#%D1%8D%D0%BB%D0%B8%D0%B0%D1%81-%D0%B4%D0%BE%D1%80%D0%BD",
-        "img": "../data/images/characters/elias-dorn-portrait-web.jpg"
+        "img": "../data/images/characters/elias-dorn-portrait-web.webp"
       }
     ]
   },
@@ -339,12 +339,12 @@ const approved=[
       {
         "name": "Курт Вистнер",
         "href": "../characters/#%D0%BA%D1%83%D1%80%D1%82-%D0%B2%D0%B8%D1%81%D1%82%D0%BD%D0%B5%D1%80",
-        "img": "../data/images/characters/kurt-wistner-portrait-web.jpg"
+        "img": "../data/images/characters/kurt-wistner-portrait-web.webp"
       },
       {
         "name": "Элиас Дорн",
         "href": "../characters/#%D1%8D%D0%BB%D0%B8%D0%B0%D1%81-%D0%B4%D0%BE%D1%80%D0%BD",
-        "img": "../data/images/characters/elias-dorn-portrait-web.jpg"
+        "img": "../data/images/characters/elias-dorn-portrait-web.webp"
       }
     ]
   },
@@ -361,7 +361,7 @@ const approved=[
       {
         "name": "Эмиль Грант",
         "href": "../characters/#%D1%8D%D0%BC%D0%B8%D0%BB%D1%8C-%D0%B3%D1%80%D0%B0%D0%BD%D1%82",
-        "img": "../data/images/characters/emil-grant-portrait-web.jpg"
+        "img": "../data/images/characters/emil-grant-portrait-web.webp"
       }
     ]
   },
@@ -379,7 +379,7 @@ const approved=[
       {
         "name": "Курт Вистнер",
         "href": "../characters/#%D0%BA%D1%83%D1%80%D1%82-%D0%B2%D0%B8%D1%81%D1%82%D0%BD%D0%B5%D1%80",
-        "img": "../data/images/characters/kurt-wistner-portrait-web.jpg"
+        "img": "../data/images/characters/kurt-wistner-portrait-web.webp"
       }
     ]
   },
@@ -396,12 +396,12 @@ const approved=[
       {
         "name": "Валентина Блажек",
         "href": "../characters/#%D0%B2%D0%B0%D0%BB%D0%B5%D0%BD%D1%82%D0%B8%D0%BD%D0%B0-%D0%B1%D0%BB%D0%B0%D0%B6%D0%B5%D0%BA",
-        "img": "../data/images/characters/valentina-blazhek-portrait-web.jpg"
+        "img": "../data/images/characters/valentina-blazhek-portrait-web.webp"
       },
       {
         "name": "Курт Вистнер",
         "href": "../characters/#%D0%BA%D1%83%D1%80%D1%82-%D0%B2%D0%B8%D1%81%D1%82%D0%BD%D0%B5%D1%80",
-        "img": "../data/images/characters/kurt-wistner-portrait-web.jpg"
+        "img": "../data/images/characters/kurt-wistner-portrait-web.webp"
       }
     ]
   },
@@ -418,7 +418,7 @@ const approved=[
       {
         "name": "Маро",
         "href": "../characters/#%D0%BC%D0%B0%D1%80%D0%BE",
-        "img": "../data/images/characters/maro-portrait-web.jpg"
+        "img": "../data/images/characters/maro-portrait-web.webp"
       }
     ]
   },
@@ -436,7 +436,7 @@ const approved=[
       {
         "name": "Амели Бертран",
         "href": "../characters/#%D0%B0%D0%BC%D0%B5%D0%BB%D0%B8-%D0%B1%D0%B5%D1%80%D1%82%D1%80%D0%B0%D0%BD",
-        "img": "../data/images/characters/amelie-bertrand-portrait-web.jpg"
+        "img": "../data/images/characters/amelie-bertrand-portrait-web.webp"
       }
     ]
   },
@@ -453,7 +453,7 @@ const approved=[
       {
         "name": "Эва Найт",
         "href": "../characters/#%D1%8D%D0%B2%D0%B0-%D0%BD%D0%B0%D0%B9%D1%82",
-        "img": "../data/images/characters/eva-knight-portrait-web.jpg"
+        "img": "../data/images/characters/eva-knight-portrait-web.webp"
       },
       {
         "name": "Нимфея Эленис",
@@ -463,22 +463,22 @@ const approved=[
       {
         "name": "Айла Аббас",
         "href": "../characters/#%D0%B0%D0%B9%D0%BB%D0%B0-%D0%B0%D0%B1%D0%B1%D0%B0%D1%81",
-        "img": "../data/images/characters/ayla-abbas-portrait-web.jpg"
+        "img": "../data/images/characters/ayla-abbas-portrait-web.webp"
       },
       {
         "name": "Росс Пирсон",
         "href": "../characters/#%D1%80%D0%BE%D1%81%D1%81-%D0%BF%D0%B8%D1%80%D1%81%D0%BE%D0%BD",
-        "img": "../data/images/characters/ross-pearson-portrait-web.jpg"
+        "img": "../data/images/characters/ross-pearson-portrait-web.webp"
       },
       {
         "name": "Вероника Рин",
         "href": "../characters/#%D0%B2%D0%B5%D1%80%D0%BE%D0%BD%D0%B8%D0%BA%D0%B0-%D1%80%D0%B8%D0%BD",
-        "img": "../data/images/characters/veronika-rin-portrait-web.jpg"
+        "img": "../data/images/characters/veronika-rin-portrait-web.webp"
       },
       {
         "name": "Александра Вегас",
         "href": "../characters/#%D0%B0%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D0%B0-%D0%B2%D0%B5%D0%B3%D0%B0%D1%81",
-        "img": "../data/images/characters/alexandra-vegas-portrait-web.jpg"
+        "img": "../data/images/characters/alexandra-vegas-portrait-web.webp"
       }
     ]
   },
@@ -496,12 +496,12 @@ const approved=[
       {
         "name": "Натали Рут",
         "href": "../characters/#%D1%82%D0%B5%D0%BD%D0%B5%D0%B1%D1%80%D0%B8%D0%B0",
-        "img": "../data/images/characters/tenebria-portrait-web.jpg"
+        "img": "../data/images/characters/tenebria-portrait-web.webp"
       },
       {
         "name": "Деймон Мур",
         "href": "../characters/#%D0%B4%D0%B5%D0%B9%D0%BC%D0%BE%D0%BD-%D0%BC%D1%83%D1%80",
-        "img": "../data/images/characters/damon-moore-portrait-web.jpg"
+        "img": "../data/images/characters/damon-moore-portrait-web.webp"
       }
     ]
   },
@@ -518,7 +518,7 @@ const approved=[
       {
         "name": "Деймон Мур",
         "href": "../characters/#%D0%B4%D0%B5%D0%B9%D0%BC%D0%BE%D0%BD-%D0%BC%D1%83%D1%80",
-        "img": "../data/images/characters/damon-moore-portrait-web.jpg"
+        "img": "../data/images/characters/damon-moore-portrait-web.webp"
       }
     ]
   },
@@ -535,17 +535,17 @@ const approved=[
       {
         "name": "Дариан Сорель",
         "href": "../characters/#%D0%B4%D0%B0%D1%80%D0%B8%D0%B0%D0%BD-%D1%81%D0%BE%D1%80%D0%B5%D0%BB%D1%8C",
-        "img": "../data/images/characters/darian-sorel-portrait-web.jpg"
+        "img": "../data/images/characters/darian-sorel-portrait-web.webp"
       },
       {
         "name": "Валентина Блажек",
         "href": "../characters/#%D0%B2%D0%B0%D0%BB%D0%B5%D0%BD%D1%82%D0%B8%D0%BD%D0%B0-%D0%B1%D0%BB%D0%B0%D0%B6%D0%B5%D0%BA",
-        "img": "../data/images/characters/valentina-blazhek-portrait-web.jpg"
+        "img": "../data/images/characters/valentina-blazhek-portrait-web.webp"
       },
       {
         "name": "Эмиль Грант",
         "href": "../characters/#%D1%8D%D0%BC%D0%B8%D0%BB%D1%8C-%D0%B3%D1%80%D0%B0%D0%BD%D1%82",
-        "img": "../data/images/characters/emil-grant-portrait-web.jpg"
+        "img": "../data/images/characters/emil-grant-portrait-web.webp"
       }
     ]
   },
@@ -563,17 +563,17 @@ const approved=[
       {
         "name": "Вильгельм Риверс",
         "href": "../characters/#%D0%B2%D0%B8%D0%BB%D1%8C%D0%B3%D0%B5%D0%BB%D1%8C%D0%BC-%D1%80%D0%B8%D0%B2%D0%B5%D1%80%D1%81",
-        "img": "../data/images/characters/vilgelm-rivers-portrait-web.jpg"
+        "img": "../data/images/characters/vilgelm-rivers-portrait-web.webp"
       },
       {
         "name": "Маркус Кросс",
         "href": "../characters/#%D0%BC%D0%B0%D1%80%D0%BA%D1%83%D1%81-%D0%BA%D1%80%D0%BE%D1%81%D1%81",
-        "img": "../data/images/characters/marcus-cross-portrait-web.jpg"
+        "img": "../data/images/characters/marcus-cross-portrait-web.webp"
       },
       {
         "name": "Валентина Блажек",
         "href": "../characters/#%D0%B2%D0%B0%D0%BB%D0%B5%D0%BD%D1%82%D0%B8%D0%BD%D0%B0-%D0%B1%D0%BB%D0%B0%D0%B6%D0%B5%D0%BA",
-        "img": "../data/images/characters/valentina-blazhek-portrait-web.jpg"
+        "img": "../data/images/characters/valentina-blazhek-portrait-web.webp"
       },
       {
         "name": "Лоренц Вейр"
@@ -581,12 +581,12 @@ const approved=[
       {
         "name": "Дариан Сорель",
         "href": "../characters/#%D0%B4%D0%B0%D1%80%D0%B8%D0%B0%D0%BD-%D1%81%D0%BE%D1%80%D0%B5%D0%BB%D1%8C",
-        "img": "../data/images/characters/darian-sorel-portrait-web.jpg"
+        "img": "../data/images/characters/darian-sorel-portrait-web.webp"
       },
       {
         "name": "Эмиль Грант",
         "href": "../characters/#%D1%8D%D0%BC%D0%B8%D0%BB%D1%8C-%D0%B3%D1%80%D0%B0%D0%BD%D1%82",
-        "img": "../data/images/characters/emil-grant-portrait-web.jpg"
+        "img": "../data/images/characters/emil-grant-portrait-web.webp"
       }
     ]
   },
@@ -605,22 +605,22 @@ const approved=[
       {
         "name": "Валентина Блажек",
         "href": "../characters/#%D0%B2%D0%B0%D0%BB%D0%B5%D0%BD%D1%82%D0%B8%D0%BD%D0%B0-%D0%B1%D0%BB%D0%B0%D0%B6%D0%B5%D0%BA",
-        "img": "../data/images/characters/valentina-blazhek-portrait-web.jpg"
+        "img": "../data/images/characters/valentina-blazhek-portrait-web.webp"
       },
       {
         "name": "Дариан Сорель",
         "href": "../characters/#%D0%B4%D0%B0%D1%80%D0%B8%D0%B0%D0%BD-%D1%81%D0%BE%D1%80%D0%B5%D0%BB%D1%8C",
-        "img": "../data/images/characters/darian-sorel-portrait-web.jpg"
+        "img": "../data/images/characters/darian-sorel-portrait-web.webp"
       },
       {
         "name": "Эмиль Грант",
         "href": "../characters/#%D1%8D%D0%BC%D0%B8%D0%BB%D1%8C-%D0%B3%D1%80%D0%B0%D0%BD%D1%82",
-        "img": "../data/images/characters/emil-grant-portrait-web.jpg"
+        "img": "../data/images/characters/emil-grant-portrait-web.webp"
       },
       {
         "name": "Амели Бертран",
         "href": "../characters/#%D0%B0%D0%BC%D0%B5%D0%BB%D0%B8-%D0%B1%D0%B5%D1%80%D1%82%D1%80%D0%B0%D0%BD",
-        "img": "../data/images/characters/amelie-bertrand-portrait-web.jpg"
+        "img": "../data/images/characters/amelie-bertrand-portrait-web.webp"
       }
     ],
     "pair": "DW-0070"
@@ -639,12 +639,12 @@ const approved=[
       {
         "name": "Курт Вистнер",
         "href": "../characters/#%D0%BA%D1%83%D1%80%D1%82-%D0%B2%D0%B8%D1%81%D1%82%D0%BD%D0%B5%D1%80",
-        "img": "../data/images/characters/kurt-wistner-portrait-web.jpg"
+        "img": "../data/images/characters/kurt-wistner-portrait-web.webp"
       },
       {
         "name": "Элиас Дорн",
         "href": "../characters/#%D1%8D%D0%BB%D0%B8%D0%B0%D1%81-%D0%B4%D0%BE%D1%80%D0%BD",
-        "img": "../data/images/characters/elias-dorn-portrait-web.jpg"
+        "img": "../data/images/characters/elias-dorn-portrait-web.webp"
       }
     ]
   },
@@ -662,12 +662,12 @@ const approved=[
       {
         "name": "Айла Аббас",
         "href": "../characters/#%D0%B0%D0%B9%D0%BB%D0%B0-%D0%B0%D0%B1%D0%B1%D0%B0%D1%81",
-        "img": "../data/images/characters/ayla-abbas-portrait-web.jpg"
+        "img": "../data/images/characters/ayla-abbas-portrait-web.webp"
       },
       {
         "name": "Арнольд Хольцер",
         "href": "../characters/#%D0%B0%D1%80%D0%BD%D0%BE%D0%BB%D1%8C%D0%B4-%D1%85%D0%BE%D0%BB%D1%8C%D1%86%D0%B5%D1%80",
-        "img": "../data/images/characters/arnold-holzer-portrait-web.jpg"
+        "img": "../data/images/characters/arnold-holzer-portrait-web.webp"
       }
     ]
   },
@@ -685,12 +685,12 @@ const approved=[
       {
         "name": "Элиас Дорн",
         "href": "../characters/#%D1%8D%D0%BB%D0%B8%D0%B0%D1%81-%D0%B4%D0%BE%D1%80%D0%BD",
-        "img": "../data/images/characters/elias-dorn-portrait-web.jpg"
+        "img": "../data/images/characters/elias-dorn-portrait-web.webp"
       },
       {
         "name": "Курт Вистнер",
         "href": "../characters/#%D0%BA%D1%83%D1%80%D1%82-%D0%B2%D0%B8%D1%81%D1%82%D0%BD%D0%B5%D1%80",
-        "img": "../data/images/characters/kurt-wistner-portrait-web.jpg"
+        "img": "../data/images/characters/kurt-wistner-portrait-web.webp"
       }
     ],
     "pair": "DW-0073"
@@ -709,22 +709,22 @@ const approved=[
       {
         "name": "Амели Бертран",
         "href": "../characters/#%D0%B0%D0%BC%D0%B5%D0%BB%D0%B8-%D0%B1%D0%B5%D1%80%D1%82%D1%80%D0%B0%D0%BD",
-        "img": "../data/images/characters/amelie-bertrand-portrait-web.jpg"
+        "img": "../data/images/characters/amelie-bertrand-portrait-web.webp"
       },
       {
         "name": "Дариан Сорель",
         "href": "../characters/#%D0%B4%D0%B0%D1%80%D0%B8%D0%B0%D0%BD-%D1%81%D0%BE%D1%80%D0%B5%D0%BB%D1%8C",
-        "img": "../data/images/characters/darian-sorel-portrait-web.jpg"
+        "img": "../data/images/characters/darian-sorel-portrait-web.webp"
       },
       {
         "name": "Валентина Блажек",
         "href": "../characters/#%D0%B2%D0%B0%D0%BB%D0%B5%D0%BD%D1%82%D0%B8%D0%BD%D0%B0-%D0%B1%D0%BB%D0%B0%D0%B6%D0%B5%D0%BA",
-        "img": "../data/images/characters/valentina-blazhek-portrait-web.jpg"
+        "img": "../data/images/characters/valentina-blazhek-portrait-web.webp"
       },
       {
         "name": "Эмиль Грант",
         "href": "../characters/#%D1%8D%D0%BC%D0%B8%D0%BB%D1%8C-%D0%B3%D1%80%D0%B0%D0%BD%D1%82",
-        "img": "../data/images/characters/emil-grant-portrait-web.jpg"
+        "img": "../data/images/characters/emil-grant-portrait-web.webp"
       }
     ]
   },
@@ -742,12 +742,12 @@ const approved=[
       {
         "name": "Натали Рут",
         "href": "../characters/#%D1%82%D0%B5%D0%BD%D0%B5%D0%B1%D1%80%D0%B8%D0%B0",
-        "img": "../data/images/characters/tenebria-portrait-web.jpg"
+        "img": "../data/images/characters/tenebria-portrait-web.webp"
       },
       {
         "name": "Деймон Мур",
         "href": "../characters/#%D0%B4%D0%B5%D0%B9%D0%BC%D0%BE%D0%BD-%D0%BC%D1%83%D1%80",
-        "img": "../data/images/characters/damon-moore-portrait-web.jpg"
+        "img": "../data/images/characters/damon-moore-portrait-web.webp"
       }
     ]
   },
@@ -765,17 +765,17 @@ const approved=[
       {
         "name": "Натали Рут",
         "href": "../characters/#%D1%82%D0%B5%D0%BD%D0%B5%D0%B1%D1%80%D0%B8%D0%B0",
-        "img": "../data/images/characters/tenebria-portrait-web.jpg"
+        "img": "../data/images/characters/tenebria-portrait-web.webp"
       },
       {
         "name": "Эрик Сэнд",
         "href": "../characters/#%D1%8D%D1%80%D0%B8%D0%BA-%D1%81%D1%8D%D0%BD%D0%B4",
-        "img": "../data/images/characters/eric-sand-portrait-web.jpg"
+        "img": "../data/images/characters/eric-sand-portrait-web.webp"
       },
       {
         "name": "Джон Гарстон",
         "href": "../characters/#%D0%B4%D0%B6%D0%BE%D0%BD-%D0%B3%D0%B0%D1%80%D1%81%D1%82%D0%BE%D0%BD",
-        "img": "../data/images/characters/john-garston-portrait-web.jpg"
+        "img": "../data/images/characters/john-garston-portrait-web.webp"
       }
     ]
   },
@@ -794,7 +794,7 @@ const approved=[
       {
         "name": "Курт Вистнер",
         "href": "../characters/#%D0%BA%D1%83%D1%80%D1%82-%D0%B2%D0%B8%D1%81%D1%82%D0%BD%D0%B5%D1%80",
-        "img": "../data/images/characters/kurt-wistner-portrait-web.jpg"
+        "img": "../data/images/characters/kurt-wistner-portrait-web.webp"
       }
     ]
   },
@@ -811,7 +811,7 @@ const approved=[
       {
         "name": "Натали Рут",
         "href": "../characters/#%D1%82%D0%B5%D0%BD%D0%B5%D0%B1%D1%80%D0%B8%D0%B0",
-        "img": "../data/images/characters/tenebria-portrait-web.jpg"
+        "img": "../data/images/characters/tenebria-portrait-web.webp"
       },
       {
         "name": "Эмили Рут"
@@ -832,7 +832,7 @@ const approved=[
       {
         "name": "Натали Рут",
         "href": "../characters/#%D1%82%D0%B5%D0%BD%D0%B5%D0%B1%D1%80%D0%B8%D0%B0",
-        "img": "../data/images/characters/tenebria-portrait-web.jpg"
+        "img": "../data/images/characters/tenebria-portrait-web.webp"
       },
       {
         "name": "Эмили Рут"
@@ -840,7 +840,7 @@ const approved=[
       {
         "name": "Джон Гарстон",
         "href": "../characters/#%D0%B4%D0%B6%D0%BE%D0%BD-%D0%B3%D0%B0%D1%80%D1%81%D1%82%D0%BE%D0%BD",
-        "img": "../data/images/characters/john-garston-portrait-web.jpg"
+        "img": "../data/images/characters/john-garston-portrait-web.webp"
       }
     ]
   },
@@ -861,12 +861,12 @@ const approved=[
       {
         "name": "Джон Гарстон",
         "href": "../characters/#%D0%B4%D0%B6%D0%BE%D0%BD-%D0%B3%D0%B0%D1%80%D1%81%D1%82%D0%BE%D0%BD",
-        "img": "../data/images/characters/john-garston-portrait-web.jpg"
+        "img": "../data/images/characters/john-garston-portrait-web.webp"
       },
       {
         "name": "Натали Рут",
         "href": "../characters/#%D1%82%D0%B5%D0%BD%D0%B5%D0%B1%D1%80%D0%B8%D0%B0",
-        "img": "../data/images/characters/tenebria-portrait-web.jpg"
+        "img": "../data/images/characters/tenebria-portrait-web.webp"
       }
     ]
   },
@@ -884,12 +884,12 @@ const approved=[
       {
         "name": "Лилия Спасская",
         "href": "../characters/#%D0%BB%D0%B8%D0%BB%D0%B8%D1%8F-%D1%81%D0%BF%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D1%8F",
-        "img": "../data/images/characters/liliya-spasskaya-portrait-web.jpg"
+        "img": "../data/images/characters/liliya-spasskaya-portrait-web.webp"
       },
       {
         "name": "Ульяна Спасская",
         "href": "../characters/#%D1%83%D0%BB%D1%8C%D1%8F%D0%BD%D0%B0-%D1%81%D0%BF%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D1%8F",
-        "img": "../data/images/characters/ulyana-spasskaya-portrait-web.jpg"
+        "img": "../data/images/characters/ulyana-spasskaya-portrait-web.webp"
       }
     ]
   },
@@ -908,12 +908,12 @@ const approved=[
       {
         "name": "Лилия Спасская",
         "href": "../characters/#%D0%BB%D0%B8%D0%BB%D0%B8%D1%8F-%D1%81%D0%BF%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D1%8F",
-        "img": "../data/images/characters/liliya-spasskaya-portrait-web.jpg"
+        "img": "../data/images/characters/liliya-spasskaya-portrait-web.webp"
       },
       {
         "name": "Ульяна Спасская",
         "href": "../characters/#%D1%83%D0%BB%D1%8C%D1%8F%D0%BD%D0%B0-%D1%81%D0%BF%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D1%8F",
-        "img": "../data/images/characters/ulyana-spasskaya-portrait-web.jpg"
+        "img": "../data/images/characters/ulyana-spasskaya-portrait-web.webp"
       }
     ]
   },
@@ -932,22 +932,22 @@ const approved=[
       {
         "name": "Натали Рут",
         "href": "../characters/#%D1%82%D0%B5%D0%BD%D0%B5%D0%B1%D1%80%D0%B8%D0%B0",
-        "img": "../data/images/characters/tenebria-portrait-web.jpg"
+        "img": "../data/images/characters/tenebria-portrait-web.webp"
       },
       {
         "name": "Деймон Мур",
         "href": "../characters/#%D0%B4%D0%B5%D0%B9%D0%BC%D0%BE%D0%BD-%D0%BC%D1%83%D1%80",
-        "img": "../data/images/characters/damon-moore-portrait-web.jpg"
+        "img": "../data/images/characters/damon-moore-portrait-web.webp"
       },
       {
         "name": "Эрик Сэнд",
         "href": "../characters/#%D1%8D%D1%80%D0%B8%D0%BA-%D1%81%D1%8D%D0%BD%D0%B4",
-        "img": "../data/images/characters/eric-sand-portrait-web.jpg"
+        "img": "../data/images/characters/eric-sand-portrait-web.webp"
       },
       {
         "name": "Джон Гарстон",
         "href": "../characters/#%D0%B4%D0%B6%D0%BE%D0%BD-%D0%B3%D0%B0%D1%80%D1%81%D1%82%D0%BE%D0%BD",
-        "img": "../data/images/characters/john-garston-portrait-web.jpg"
+        "img": "../data/images/characters/john-garston-portrait-web.webp"
       }
     ]
   },
@@ -970,12 +970,12 @@ const approved=[
       {
         "name": "Адриан Гилберт",
         "href": "../characters/#%D0%B0%D0%B4%D1%80%D0%B8%D0%B0%D0%BD-%D0%B3%D0%B8%D0%BB%D0%B1%D0%B5%D1%80%D1%82",
-        "img": "../data/images/characters/adrian-gilbert-portrait-web.jpg"
+        "img": "../data/images/characters/adrian-gilbert-portrait-web.webp"
       },
       {
         "name": "Деймон Мур",
         "href": "../characters/#%D0%B4%D0%B5%D0%B9%D0%BC%D0%BE%D0%BD-%D0%BC%D1%83%D1%80",
-        "img": "../data/images/characters/damon-moore-portrait-web.jpg"
+        "img": "../data/images/characters/damon-moore-portrait-web.webp"
       }
     ]
   },
@@ -993,22 +993,22 @@ const approved=[
       {
         "name": "Маро",
         "href": "../characters/#%D0%BC%D0%B0%D1%80%D0%BE",
-        "img": "../data/images/characters/maro-portrait-web.jpg"
+        "img": "../data/images/characters/maro-portrait-web.webp"
       },
       {
         "name": "Натали Рут",
         "href": "../characters/#%D1%82%D0%B5%D0%BD%D0%B5%D0%B1%D1%80%D0%B8%D0%B0",
-        "img": "../data/images/characters/tenebria-portrait-web.jpg"
+        "img": "../data/images/characters/tenebria-portrait-web.webp"
       },
       {
         "name": "Сергей Курчатов",
         "href": "../characters/#%D1%81%D0%B5%D1%80%D0%B3%D0%B5%D0%B9-%D0%BA%D1%83%D1%80%D1%87%D0%B0%D1%82%D0%BE%D0%B2",
-        "img": "../data/images/characters/sergey-kurchatov-portrait-web.jpg"
+        "img": "../data/images/characters/sergey-kurchatov-portrait-web.webp"
       },
       {
         "name": "Андрей Журавлёв",
         "href": "../characters/#%D0%B0%D0%BD%D0%B4%D1%80%D0%B5%D0%B9-%D0%B6%D1%83%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%B2",
-        "img": "../data/images/characters/andrey-zhuravlev-portrait-web.jpg"
+        "img": "../data/images/characters/andrey-zhuravlev-portrait-web.webp"
       }
     ]
   },
@@ -1026,7 +1026,7 @@ const approved=[
       {
         "name": "Захир Аль-Нар",
         "href": "../characters/#%D0%B7%D0%B0%D1%85%D0%B8%D1%80-%D0%B0%D0%BB%D1%8C-%D0%BD%D0%B0%D1%80",
-        "img": "../data/images/characters/zahir-al-nar-portrait-web.jpg"
+        "img": "../data/images/characters/zahir-al-nar-portrait-web.webp"
       }
     ]
   },
@@ -1044,12 +1044,12 @@ const approved=[
       {
         "name": "Ульяна Спасская",
         "href": "../characters/#%D1%83%D0%BB%D1%8C%D1%8F%D0%BD%D0%B0-%D1%81%D0%BF%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D1%8F",
-        "img": "../data/images/characters/ulyana-spasskaya-portrait-web.jpg"
+        "img": "../data/images/characters/ulyana-spasskaya-portrait-web.webp"
       },
       {
         "name": "Лилия Спасская",
         "href": "../characters/#%D0%BB%D0%B8%D0%BB%D0%B8%D1%8F-%D1%81%D0%BF%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D1%8F",
-        "img": "../data/images/characters/liliya-spasskaya-portrait-web.jpg"
+        "img": "../data/images/characters/liliya-spasskaya-portrait-web.webp"
       }
     ]
   },
@@ -1068,7 +1068,7 @@ const approved=[
       {
         "name": "Ульяна Спасская",
         "href": "../characters/#%D1%83%D0%BB%D1%8C%D1%8F%D0%BD%D0%B0-%D1%81%D0%BF%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D1%8F",
-        "img": "../data/images/characters/ulyana-spasskaya-portrait-web.jpg"
+        "img": "../data/images/characters/ulyana-spasskaya-portrait-web.webp"
       }
     ]
   },
@@ -1085,17 +1085,17 @@ const approved=[
       {
         "name": "Артур Остерман",
         "href": "../characters/#%D0%B0%D1%80%D1%82%D1%83%D1%80-%D0%BE%D1%81%D1%82%D0%B5%D1%80%D0%BC%D0%B0%D0%BD",
-        "img": "../data/images/characters/arthur-osterman-portrait-web.jpg"
+        "img": "../data/images/characters/arthur-osterman-portrait-web.webp"
       },
       {
         "name": "Ольга Гончарова",
         "href": "../characters/#%D0%BE%D0%BB%D1%8C%D0%B3%D0%B0-%D0%B3%D0%BE%D0%BD%D1%87%D0%B0%D1%80%D0%BE%D0%B2%D0%B0",
-        "img": "../data/images/characters/olga-goncharova-portrait-web.jpg"
+        "img": "../data/images/characters/olga-goncharova-portrait-web.webp"
       },
       {
         "name": "Райан Янсенс",
         "href": "../characters/#%D1%80%D0%B0%D0%B9%D0%B0%D0%BD-%D1%8F%D0%BD%D1%81%D0%B5%D0%BD%D1%81",
-        "img": "../data/images/characters/ryan-jansens-portrait-web.jpg"
+        "img": "../data/images/characters/ryan-jansens-portrait-web.webp"
       }
     ]
   },
@@ -1113,22 +1113,22 @@ const approved=[
       {
         "name": "Деймон Мур",
         "href": "../characters/#%D0%B4%D0%B5%D0%B9%D0%BC%D0%BE%D0%BD-%D0%BC%D1%83%D1%80",
-        "img": "../data/images/characters/damon-moore-portrait-web.jpg"
+        "img": "../data/images/characters/damon-moore-portrait-web.webp"
       },
       {
         "name": "Маро",
         "href": "../characters/#%D0%BC%D0%B0%D1%80%D0%BE",
-        "img": "../data/images/characters/maro-portrait-web.jpg"
+        "img": "../data/images/characters/maro-portrait-web.webp"
       },
       {
         "name": "Сергей Курчатов",
         "href": "../characters/#%D1%81%D0%B5%D1%80%D0%B3%D0%B5%D0%B9-%D0%BA%D1%83%D1%80%D1%87%D0%B0%D1%82%D0%BE%D0%B2",
-        "img": "../data/images/characters/sergey-kurchatov-portrait-web.jpg"
+        "img": "../data/images/characters/sergey-kurchatov-portrait-web.webp"
       },
       {
         "name": "Андрей Журавлёв",
         "href": "../characters/#%D0%B0%D0%BD%D0%B4%D1%80%D0%B5%D0%B9-%D0%B6%D1%83%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%B2",
-        "img": "../data/images/characters/andrey-zhuravlev-portrait-web.jpg"
+        "img": "../data/images/characters/andrey-zhuravlev-portrait-web.webp"
       }
     ]
   },
@@ -1146,22 +1146,22 @@ const approved=[
       {
         "name": "Натали Рут",
         "href": "../characters/#%D1%82%D0%B5%D0%BD%D0%B5%D0%B1%D1%80%D0%B8%D0%B0",
-        "img": "../data/images/characters/tenebria-portrait-web.jpg"
+        "img": "../data/images/characters/tenebria-portrait-web.webp"
       },
       {
         "name": "Александра Вегас",
         "href": "../characters/#%D0%B0%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80%D0%B0-%D0%B2%D0%B5%D0%B3%D0%B0%D1%81",
-        "img": "../data/images/characters/alexandra-vegas-portrait-web.jpg"
+        "img": "../data/images/characters/alexandra-vegas-portrait-web.webp"
       },
       {
         "name": "Борич Дивац",
         "href": "../characters/#%D0%B1%D0%BE%D1%80%D0%B8%D1%87-%D0%B4%D0%B8%D0%B2%D0%B0%D1%86",
-        "img": "../data/images/characters/boric-divac-portrait-web.jpg"
+        "img": "../data/images/characters/boric-divac-portrait-web.webp"
       },
       {
         "name": "Адриан Гилберт",
         "href": "../characters/#%D0%B0%D0%B4%D1%80%D0%B8%D0%B0%D0%BD-%D0%B3%D0%B8%D0%BB%D0%B1%D0%B5%D1%80%D1%82",
-        "img": "../data/images/characters/adrian-gilbert-portrait-web.jpg"
+        "img": "../data/images/characters/adrian-gilbert-portrait-web.webp"
       }
     ]
   },
@@ -1179,17 +1179,17 @@ const approved=[
       {
         "name": "Натали Рут",
         "href": "../characters/#%D1%82%D0%B5%D0%BD%D0%B5%D0%B1%D1%80%D0%B8%D0%B0",
-        "img": "../data/images/characters/tenebria-portrait-web.jpg"
+        "img": "../data/images/characters/tenebria-portrait-web.webp"
       },
       {
         "name": "Эрик Сэнд",
         "href": "../characters/#%D1%8D%D1%80%D0%B8%D0%BA-%D1%81%D1%8D%D0%BD%D0%B4",
-        "img": "../data/images/characters/eric-sand-portrait-web.jpg"
+        "img": "../data/images/characters/eric-sand-portrait-web.webp"
       },
       {
         "name": "Джон Гарстон",
         "href": "../characters/#%D0%B4%D0%B6%D0%BE%D0%BD-%D0%B3%D0%B0%D1%80%D1%81%D1%82%D0%BE%D0%BD",
-        "img": "../data/images/characters/john-garston-portrait-web.jpg"
+        "img": "../data/images/characters/john-garston-portrait-web.webp"
       }
     ]
   },
@@ -1207,7 +1207,7 @@ const approved=[
       {
         "name": "Адриан Гилберт",
         "href": "../characters/#%D0%B0%D0%B4%D1%80%D0%B8%D0%B0%D0%BD-%D0%B3%D0%B8%D0%BB%D0%B1%D0%B5%D1%80%D1%82",
-        "img": "../data/images/characters/adrian-gilbert-portrait-web.jpg"
+        "img": "../data/images/characters/adrian-gilbert-portrait-web.webp"
       }
     ]
   },
@@ -1225,17 +1225,17 @@ const approved=[
       {
         "name": "Маро",
         "href": "../characters/#%D0%BC%D0%B0%D1%80%D0%BE",
-        "img": "../data/images/characters/maro-portrait-web.jpg"
+        "img": "../data/images/characters/maro-portrait-web.webp"
       },
       {
         "name": "Сергей Курчатов",
         "href": "../characters/#%D1%81%D0%B5%D1%80%D0%B3%D0%B5%D0%B9-%D0%BA%D1%83%D1%80%D1%87%D0%B0%D1%82%D0%BE%D0%B2",
-        "img": "../data/images/characters/sergey-kurchatov-portrait-web.jpg"
+        "img": "../data/images/characters/sergey-kurchatov-portrait-web.webp"
       },
       {
         "name": "Андрей Журавлёв",
         "href": "../characters/#%D0%B0%D0%BD%D0%B4%D1%80%D0%B5%D0%B9-%D0%B6%D1%83%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%B2",
-        "img": "../data/images/characters/andrey-zhuravlev-portrait-web.jpg"
+        "img": "../data/images/characters/andrey-zhuravlev-portrait-web.webp"
       }
     ]
   },
@@ -1253,17 +1253,17 @@ const approved=[
       {
         "name": "Натали Рут",
         "href": "../characters/#%D1%82%D0%B5%D0%BD%D0%B5%D0%B1%D1%80%D0%B8%D0%B0",
-        "img": "../data/images/characters/tenebria-portrait-web.jpg"
+        "img": "../data/images/characters/tenebria-portrait-web.webp"
       },
       {
         "name": "Эрик Сэнд",
         "href": "../characters/#%D1%8D%D1%80%D0%B8%D0%BA-%D1%81%D1%8D%D0%BD%D0%B4",
-        "img": "../data/images/characters/eric-sand-portrait-web.jpg"
+        "img": "../data/images/characters/eric-sand-portrait-web.webp"
       },
       {
         "name": "Джон Гарстон",
         "href": "../characters/#%D0%B4%D0%B6%D0%BE%D0%BD-%D0%B3%D0%B0%D1%80%D1%81%D1%82%D0%BE%D0%BD",
-        "img": "../data/images/characters/john-garston-portrait-web.jpg"
+        "img": "../data/images/characters/john-garston-portrait-web.webp"
       }
     ]
   },
@@ -1280,7 +1280,7 @@ const approved=[
       {
         "name": "Натали Рут",
         "href": "../characters/#%D1%82%D0%B5%D0%BD%D0%B5%D0%B1%D1%80%D0%B8%D0%B0",
-        "img": "../data/images/characters/tenebria-portrait-web.jpg"
+        "img": "../data/images/characters/tenebria-portrait-web.webp"
       },
       {
         "name": "Кристина Новак",
@@ -1290,12 +1290,12 @@ const approved=[
       {
         "name": "Эрик Сэнд",
         "href": "../characters/#%D1%8D%D1%80%D0%B8%D0%BA-%D1%81%D1%8D%D0%BD%D0%B4",
-        "img": "../data/images/characters/eric-sand-portrait-web.jpg"
+        "img": "../data/images/characters/eric-sand-portrait-web.webp"
       },
       {
         "name": "Джон Гарстон",
         "href": "../characters/#%D0%B4%D0%B6%D0%BE%D0%BD-%D0%B3%D0%B0%D1%80%D1%81%D1%82%D0%BE%D0%BD",
-        "img": "../data/images/characters/john-garston-portrait-web.jpg"
+        "img": "../data/images/characters/john-garston-portrait-web.webp"
       }
     ]
   },
@@ -1326,22 +1326,22 @@ const approved=[
       {
         "name": "Натали Рут",
         "href": "../characters/#%D1%82%D0%B5%D0%BD%D0%B5%D0%B1%D1%80%D0%B8%D0%B0",
-        "img": "../data/images/characters/tenebria-portrait-web.jpg"
+        "img": "../data/images/characters/tenebria-portrait-web.webp"
       },
       {
         "name": "Артур Остерман",
         "href": "../characters/#%D0%B0%D1%80%D1%82%D1%83%D1%80-%D0%BE%D1%81%D1%82%D0%B5%D1%80%D0%BC%D0%B0%D0%BD",
-        "img": "../data/images/characters/arthur-osterman-portrait-web.jpg"
+        "img": "../data/images/characters/arthur-osterman-portrait-web.webp"
       },
       {
         "name": "Ольга Гончарова",
         "href": "../characters/#%D0%BE%D0%BB%D1%8C%D0%B3%D0%B0-%D0%B3%D0%BE%D0%BD%D1%87%D0%B0%D1%80%D0%BE%D0%B2%D0%B0",
-        "img": "../data/images/characters/olga-goncharova-portrait-web.jpg"
+        "img": "../data/images/characters/olga-goncharova-portrait-web.webp"
       },
       {
         "name": "Райан Янсенс",
         "href": "../characters/#%D1%80%D0%B0%D0%B9%D0%B0%D0%BD-%D1%8F%D0%BD%D1%81%D0%B5%D0%BD%D1%81",
-        "img": "../data/images/characters/ryan-jansens-portrait-web.jpg"
+        "img": "../data/images/characters/ryan-jansens-portrait-web.webp"
       }
     ]
   },
@@ -1358,7 +1358,7 @@ const approved=[
       {
         "name": "Адриан Гилберт",
         "href": "../characters/#%D0%B0%D0%B4%D1%80%D0%B8%D0%B0%D0%BD-%D0%B3%D0%B8%D0%BB%D0%B1%D0%B5%D1%80%D1%82",
-        "img": "../data/images/characters/adrian-gilbert-portrait-web.jpg"
+        "img": "../data/images/characters/adrian-gilbert-portrait-web.webp"
       }
     ]
   },
@@ -1377,7 +1377,7 @@ const approved=[
       {
         "name": "Курт Вистнер",
         "href": "../characters/#%D0%BA%D1%83%D1%80%D1%82-%D0%B2%D0%B8%D1%81%D1%82%D0%BD%D0%B5%D1%80",
-        "img": "../data/images/characters/kurt-wistner-portrait-web.jpg"
+        "img": "../data/images/characters/kurt-wistner-portrait-web.webp"
       }
     ]
   },
@@ -1395,7 +1395,7 @@ const approved=[
       {
         "name": "Элиас Дорн",
         "href": "../characters/#%D1%8D%D0%BB%D0%B8%D0%B0%D1%81-%D0%B4%D0%BE%D1%80%D0%BD",
-        "img": "../data/images/characters/elias-dorn-portrait-web.jpg"
+        "img": "../data/images/characters/elias-dorn-portrait-web.webp"
       }
     ],
     "pair": "DW-0072"
@@ -1415,17 +1415,17 @@ const approved=[
       {
         "name": "Курт Вистнер",
         "href": "../characters/#%D0%BA%D1%83%D1%80%D1%82-%D0%B2%D0%B8%D1%81%D1%82%D0%BD%D0%B5%D1%80",
-        "img": "../data/images/characters/kurt-wistner-portrait-web.jpg"
+        "img": "../data/images/characters/kurt-wistner-portrait-web.webp"
       },
       {
         "name": "Элиас Дорн",
         "href": "../characters/#%D1%8D%D0%BB%D0%B8%D0%B0%D1%81-%D0%B4%D0%BE%D1%80%D0%BD",
-        "img": "../data/images/characters/elias-dorn-portrait-web.jpg"
+        "img": "../data/images/characters/elias-dorn-portrait-web.webp"
       },
       {
         "name": "Юлиан Грей",
         "href": "../characters/#%D1%8E%D0%BB%D0%B8%D0%B0%D0%BD-%D0%B3%D1%80%D0%B5%D0%B9",
-        "img": "../data/images/characters/julian-grey-portrait-web.jpg"
+        "img": "../data/images/characters/julian-grey-portrait-web.webp"
       }
     ]
   },
@@ -1444,7 +1444,7 @@ const approved=[
       {
         "name": "Курт Вистнер",
         "href": "../characters/#%D0%BA%D1%83%D1%80%D1%82-%D0%B2%D0%B8%D1%81%D1%82%D0%BD%D0%B5%D1%80",
-        "img": "../data/images/characters/kurt-wistner-portrait-web.jpg"
+        "img": "../data/images/characters/kurt-wistner-portrait-web.webp"
       }
     ],
     "pair": "DW-0078"
@@ -1464,7 +1464,7 @@ const approved=[
       {
         "name": "Курт Вистнер",
         "href": "../characters/#%D0%BA%D1%83%D1%80%D1%82-%D0%B2%D0%B8%D1%81%D1%82%D0%BD%D0%B5%D1%80",
-        "img": "../data/images/characters/kurt-wistner-portrait-web.jpg"
+        "img": "../data/images/characters/kurt-wistner-portrait-web.webp"
       }
     ],
     "pair": "DW-0077"
@@ -1474,10 +1474,10 @@ const keys=Object.keys(categories),demo=[];
 for(let i=0;i<140;i++){let y=2019+(i*17+Math.floor(i/7))%43,cat=keys[(i*5+3)%keys.length];demo.push({id:'demo'+i,date:y+'-'+String(1+i%12).padStart(2,'0')+'-'+String(1+i%27).padStart(2,'0'),f:order[(i*7+1)%13],cat,rank:1+i%5,title:categories[cat][0]+' — тестовая запись',desc:'Условное событие для проверки навигации и плотности шкалы. Не является частью канона.',demo:true})}
 demo.push({id:'period-a',date:'2024-01-01',f:'tenebrion',cat:'religion',rank:5,title:'Начало условного периода',desc:'Демонстрация связанного события.',pair:'period-b',demo:true},{id:'period-b',date:'2028-12-31',f:'tenebrion',cat:'religion',rank:5,title:'Завершение условного периода',desc:'Демонстрация связанного события.',pair:'period-a',demo:true});
 const demoPeople=[
- {name:'Натали Рут',img:'../data/images/characters/tenebria-portrait-web.jpg',href:'../characters/#'+encodeURIComponent('тенебриа')},
- {name:'Амели Бертран',img:'../data/images/characters/amelie-bertrand-portrait-web.jpg',href:'../characters/#'+encodeURIComponent('амели-бертран')},
- {name:'Ульяна Спасская',img:'../data/images/characters/ulyana-spasskaya-portrait-web.jpg',href:'../characters/#'+encodeURIComponent('ульяна-спасская')},
- {name:'Валентина Блажек',img:'../data/images/characters/valentina-blazhek-portrait-web.jpg',href:'../characters/#'+encodeURIComponent('валентина-блажек')}
+ {name:'Натали Рут',img:'../data/images/characters/tenebria-portrait-web.webp',href:'../characters/#'+encodeURIComponent('тенебриа')},
+ {name:'Амели Бертран',img:'../data/images/characters/amelie-bertrand-portrait-web.webp',href:'../characters/#'+encodeURIComponent('амели-бертран')},
+ {name:'Ульяна Спасская',img:'../data/images/characters/ulyana-spasskaya-portrait-web.webp',href:'../characters/#'+encodeURIComponent('ульяна-спасская')},
+ {name:'Валентина Блажек',img:'../data/images/characters/valentina-blazhek-portrait-web.webp',href:'../characters/#'+encodeURIComponent('валентина-блажек')}
 ];
 demo.push(
  {id:'portrait-two',date:'2001-06-03',f:'tenebrion',cat:'relations',rank:4,title:'Проверка двух участников',desc:'Условное событие для проверки смены двух портретов. Не является частью канона.',participants:demoPeople.slice(0,2),demo:true},
