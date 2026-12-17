@@ -220,6 +220,7 @@ window.DWpalette = function(arr){
 /* модное досье (купальник/платье/костюм/финальный образ) */
 window.DWdossier = function(d, fc, photo){
   if(!d) return "";
+  if(d.comments && d.kind==="Купальник")return `<div class="dossier" style="${fc||''}"><div class="dh"><div class="dkind">Купальник</div><div class="dconcept">${esc(d.concept)}</div></div><div style="padding:0 1rem 1rem;line-height:1.55"><p>${esc(d.silhouette)}</p><p>${esc(d.detail)}</p></div></div>`;
   const rowsSpec = d.kind==="Фракционный костюм"
     ? [["Силуэт","silhouette"],["Материалы","materials"],["Символы","symbols"],["Головной убор","headpiece"],["Появление","entrance"],["Техника","tech"],["Свет","light"],["Музыка","music"]]
     : d.kind==="Купальник"
@@ -246,14 +247,15 @@ window.DWdossier = function(d, fc, photo){
 /* протокол баллов раунда (7 судей) */
 window.DWprotocol = function(rk, slug, title){
   const sc = (DW.scores[rk]||{})[slug]; if(!sc) return "";
+  const remarks=rk==="swimwear" && DW.performances[slug].swimwear.comments;
   const jmap = {}; (DW.jury||[]).forEach(j=>jmap[j.id]=j);
   const rows = Object.entries(sc.judges).map(([jid,val])=>{
     const j=jmap[jid]||{name:jid,role:""};
     return `<div class="jrow"><div class="jn"><b>${esc(j.name)}</b><span>${esc(j.role)}</span></div>`+
-      `<div class="bar"><i style="width:${val*10}%"></i></div><div class="sc">${fmt(val)}</div></div>`;
+      `<div class="bar"><i style="width:${val*10}%"></i></div><div class="sc">${fmt(val)}</div></div>`+(remarks?.[jid]?`<p data-judge="${jid}" style="margin:0 0 1rem;line-height:1.55">${esc(remarks[jid])}</p>`:"");
   }).join("");
   return `<div class="protocol"><div class="ph"><span class="ttl">${esc(title||'Официальный протокол')}</span>`+
-    `<span class="avg">${fmt(sc.avg)}</span></div>${rows}</div>`;
+    `<span class="avg">${fmt(sc.avg)}</span></div>${remarks?`<details><summary style="cursor:pointer;padding:.85rem 0">Оценки и комментарии семи судей</summary>${rows}</details>`:rows}</div>`;
 };
 
 /* интервью Q&A */

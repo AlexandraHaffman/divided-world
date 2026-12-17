@@ -132,7 +132,9 @@ function showPerf(i,k){
  else if(d.text)section=(r==='final_question'?'<div class="qa">'+ch[k][1].split('?')[0]+'?</div>':'')+speak(d.text);
  else section='<h3>'+(d.concept||d.act||'')+'</h3>'+[d.silhouette,d.staging,d.look,d.pose,d.detail,d.climax!==d.detail&&d.climax].filter(Boolean).map(t=>'<p>'+t+'</p>').join('');
  const note=d.jury_note||d.jury; if(note)section+='<p class="sub">'+note+'</p>';
- section+='<details><summary>Оценки семи судей</summary>'+jury.map((j,h)=>'<div class="score"><span>'+j+'</span><span>'+fx(s.judges[id[h]])+'</span></div>').join('')+'<div class="score"><strong>Средний балл</strong><span>'+fx(s.avg)+'</span></div></details>';
+ if(r==='swimwear'&&d.comments){
+  section+='<details><summary>Оценки и комментарии семи судей</summary>'+DW.jury.map(j=>'<div class="score"><strong>'+j.name+'</strong><span>'+fx(s.judges[j.id])+'</span></div><p data-judge="'+j.id+'">'+DWesc(d.comments[j.id])+'</p>').join('')+'<div class="score"><strong>Средний балл</strong><span>'+fx(s.avg)+'</span></div></details>';
+ }else section+='<details><summary>Оценки семи судей</summary>'+jury.map((j,h)=>'<div class="score"><span>'+j+'</span><span>'+fx(s.judges[id[h]])+'</span></div>').join('')+'<div class="score"><strong>Средний балл</strong><span>'+fx(s.avg)+'</span></div></details>';
  let move=j=>btn((j<n?'← ':'')+a[j].name+(j>n?' →':''),"go('perf',"+cs.indexOf(a[j])+","+k+",true)");
  return wrap('<div class="split">'+(costume?DWcostumes.photo(c.slug):'<img style="object-fit:'+(k===16||look(c,k)?'contain':'cover')+'" src="'+(k===16?c.dress:look(c,k)||c.port)+'" alt="'+c.name+'">')+'<article>'+intro+'<div class="spacer"></div>'+section+nav('Портрет участницы '+arrow,'profile',i)+'<div class="choice">'+(n?move(n-1):nav('Все выступления','chapter',k))+(n<a.length-1?move(n+1):nav('Далее '+arrow,'chapter',k+1))+'</div></article></div>')
 }
