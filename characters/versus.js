@@ -160,7 +160,6 @@ function openCompare() {
   const esc=escapeDossierText;
   const palette=['#78d8ff','#ffc782','#abefbc','#ebacff','#ff8d97'];
   const defs=[['combat','Боевые навыки'],['meta_power','Мета-сила'],['will','Воля'],['stealth','Скрытность'],['intelligence','Интеллект'],['influence','Влияние'],['cruelty','Жестокость'],['unpredictability','Непредсказуемость']];
-  const note=compareNotes.find(([names])=>names.length===n&&team.every(c=>names.includes(c.name)));
   const selected=new Set(team);
   const pictures=team.map((c,i)=>`<figure style="--id:${palette[i]};--f:${getFactionColor(c).hex}">
     <img alt="">
@@ -172,7 +171,7 @@ function openCompare() {
   root.style.setProperty('--n',n);
   root.innerHTML=`<header><button class="leave">← Назад</button><h2>Сравнение</h2><span>0${n}</span></header>
     <div class="v-art">${pictures}</div>
-    <div class="v-nav"><button data-view="stats" aria-pressed="true">Показатели</button><button data-view="story" aria-pressed="false">Связи${note?' ✦':''}</button><button data-view="traits" aria-pressed="false">Способности</button></div>
+    <div class="v-nav"><button data-view="stats" aria-pressed="true">Показатели</button><button data-view="story" aria-pressed="false">Связи</button><button data-view="traits" aria-pressed="false">Способности</button></div>
     <div class="v-slot"></div>
     <button class="v-legacy">Расширенный отчёт · Дуэль и сценарии →</button>`;
   root.querySelectorAll('.v-art img').forEach((img,i)=>{
@@ -238,9 +237,9 @@ function openCompare() {
         if(!factions.has(c.faction))factions.set(c.faction,[]);
         factions.get(c.faction).push(c.name);
       }
-      for(const {peer,type,text} of network.neighbors(c).Личные){
+      for(const {peer,type} of network.neighbors(c).Личные){
         if(selected.has(peer)){
-          if(i<team.indexOf(peer)&&!(note&&n===2))personal.push(article(c.name+' · '+peer.name+' / '+type,text));
+          if(i<team.indexOf(peer))personal.push(article(c.name+' · '+peer.name,type));
         }else{
           if(!friends.has(peer))friends.set(peer,[]);
           friends.get(peer).push(c.name);
@@ -250,7 +249,7 @@ function openCompare() {
     const blocks=[...personal];
     for(const [f,names] of factions)if(names.length>1)blocks.push(article(f,names.join(' · ')));
     for(const [peer,names] of friends)if(names.length>1)blocks.push(article('Общая связь · '+peer.name,names.join(' · ')));
-    area.innerHTML=(note?`<div class="v-note">${article(note[1],note[2])}</div>`:'')+blocks.join('')+'<p class="v-loading">Проверяю хронологию…</p>';
+    area.innerHTML=blocks.join('')+'<p class="v-loading">Проверяю хронологию…</p>';
     const events=await network.timeline();
     if(!area.isConnected)return;
     const match=s=>s.toLowerCase().replaceAll('ё','е');

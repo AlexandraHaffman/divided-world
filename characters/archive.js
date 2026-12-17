@@ -333,7 +333,7 @@ const network = (() => {
     }
     window.addEventListener('popstate',close);
     modal.oncancel=e=>{e.preventDefault();history.back()};
-    frame.src='relations-map.html?v=union1';
+    frame.src='relations-map.html?v=types1';
     modal.append(frame);
     document.body.append(modal);
     modal.showModal();
