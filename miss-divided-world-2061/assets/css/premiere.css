@@ -32,3 +32,21 @@ input,select{border-bottom:1px solid #ffffff6b;border-radius:0;min-width:0;flex:
 @media(min-width:801px){.studioBody{grid-template-columns:minmax(0,min(47%,55svh)) minmax(0,1fr);justify-content:center}.studio .scene{max-height:77svh}.studio .cloth{max-height:74svh}}
 
 .pair{grid-template-columns:repeat(3,minmax(0,1fr))}.pair img,.contact img{object-fit:contain}.looks{flex-wrap:wrap;row-gap:0}.looks button{padding-inline:0}.stabs{flex-wrap:wrap}@media(max-width:420px){.looks{gap:0 12px}.looks button{font-size:13px}.pair{gap:6px}}
+
+.gallery img{aspect-ratio:4/5}
+.print61{text-align:center}
+.print61 button{min-height:44px}
+.enlarge61,.print61 dialog button{display:block;width:100%;padding:0;cursor:zoom-in}
+.enlarge61 img,.print61 dialog img{display:block;width:100%;height:clamp(280px,100svh - 320px,900px);object-fit:contain}
+.turn61{display:flex;align-items:center;justify-content:space-between;max-width:640px;margin:6px auto}
+.turn61 button{font:400 clamp(18px,4vw,27px)/1.15 P;min-width:48px}
+.turn61 button:is(:first-child,:last-child){font:26px sans-serif;color:var(--gold)}
+.print61 dialog{margin:auto;padding:0;border:0;background:#060a0d;color:white;max-width:none;max-height:none;width:100vw}
+.print61 dialog img{height:100dvh}
+.print61 dialog span{position:absolute;right:12px;top:max(12px,env(safe-area-inset-top));background:#0009;width:46px;line-height:46px;border-radius:50%;font-size:30px}
+body:has(.print61 dialog[open]){overflow:hidden}
+.wrap:has(.print61){padding-block:12px}
+.album:has(.print61){padding-bottom:0}
+.album:has(.print61) .back{margin:0;min-height:44px}
+.album:has(.print61) .looks{margin:0 0 12px}
+@media(min-width:800px){.enlarge61 img{height:clamp(280px,100svh - 310px,1000px)}}

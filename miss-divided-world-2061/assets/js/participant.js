@@ -78,7 +78,7 @@ window.DWrenderParticipant=function(){
   document.title=c.name+" · Мисс Разделённый мир 2061";
   const p=(DW.performances||{})[slug]||{};
   const spoil=window.DWspoilers();
-const cin=img(c.img.cinematic);
+const cin=c.album('portrait');
   const av=img(c.img.system_1x1)||img(c.img.reference);
   const arrival=p.arrival||{};
 
@@ -94,9 +94,9 @@ const cin=img(c.img.cinematic);
 
   // портреты 3
   const portraits =
-    portrait("", img(c.img.system_1x1), "Портрет", `1:1 ОЖИДАЕТСЯ<br>${esc(c.img.system_1x1_expected.split('/').pop())}`, c)+
-    portrait("", img(c.img.reference), "Из архива", "РЕФЕРЕНС ОЖИДАЕТСЯ", c)+
-    portrait("", img(c.img.cinematic), "За кадром", "КИНОПОРТРЕТ ОЖИДАЕТСЯ", c);
+    portrait("", c.album('portrait'), "Официальный портрет" , `1:1 ОЖИДАЕТСЯ<br>${esc(c.img.system_1x1_expected.split('/').pop())}`, c)+
+    portrait("", c.album('lagoon'), "Лагуна" , "РЕФЕРЕНС ОЖИДАЕТСЯ", c)+
+    portrait("", c.album('midnight'), "После полуночи" , "КИНОПОРТРЕТ ОЖИДАЕТСЯ", c);
 
   // профиль
   const prof=[["Зачем приехала",c.motive],["На сцене",c.strategy],
@@ -151,7 +151,7 @@ const cin=img(c.img.cinematic);
 
     `<div class="section"><div class="shead"><span class="n">Портреты</span></div>`+
       '<div class="portraits3">'+[4,5,6].map(k=>'<img class="look61" loading="lazy" alt="'+['Купальник','Вечернее платье','Фракционный костюм'][k-4]+'" src="../'+c.looks[k]+'">').join('')+'</div>'+
-      `<div class="portraits3">${portraits}</div>`+
+      `<div class="portraits3">${portraits}</div><details><summary>Из архива</summary><div class="portraits3">${portrait("",img(c.img.reference),"Референс","",c)+portrait("",img(c.img.cinematic),"За кадром","",c)}</div></details>`+
     `</div>`+
 
     ((c.appear||c.soul)?`<div class="section"><div class="card" style="border-left:3px solid var(--fc,var(--gold))">`+
