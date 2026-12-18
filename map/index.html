@@ -980,9 +980,10 @@ button{color:inherit;cursor:pointer}
 <script src="data/factions.js"></script>
 <script src="data/factions-geo.js"></script>
 <script src="data/routes.js"></script>
-<script src="data/locations.js"></script>
+<script src="data/locations.js?v=nus1"></script>
 <script src="data/regions.js"></script>
 <script src="data/regions-geo.js"></script>
+<script src="data/nusantara.js"></script>
 <script>
 (function(){
 "use strict";
@@ -2105,7 +2106,7 @@ function facCardHtml(f, skipHead){
   if (f.ideo) h += `<div class="fcard-ideo">${esc(f.ideo)}</div>`;
   const regs = REGIONS.filter(r => r.faction === f.key);
   if (regs.length){
-    h += `<div class="lc-row fc-reglist"><div class="lc-label">РЕГИОНЫ — ${regs.length}</div><div class="lc-chips">${
+    h += `<div class="lc-row fc-reglist"><div class="lc-label">${f.key === 'nusantara' ? 'МОРСКИЕ ОКРУГА' : 'РЕГИОНЫ'} — ${regs.length}</div><div class="lc-chips">${
       regs.map(r => `<a class="lc-chip${r.key === selectedRegKey ? ' cur' : ''}" data-reg="${r.key}">${esc(r.name)}</a>`).join('')}</div></div>`;
   }
   if (!f.capital && !f.population && !f.area && !f.influence && !f.leader && !f.ideo){
@@ -2130,7 +2131,7 @@ function regCardHtml(r){
   if (r.status) h += `<div class="fc-sub">${esc(r.status)}</div>`;
   // Как называется сама единица деления: регион, экзархат, провинция, домен.
   // Не задано — общее «региона», оно верно для всех.
-  if (r.capital) h += `<div class="lc-row"><div class="lc-label">СТОЛИЦА ${
+  if (r.capital) h += `<div class="lc-row"><div class="lc-label">${r.faction === 'nusantara' ? 'ЦЕНТР' : 'СТОЛИЦА'} ${
     esc((r.unit || 'региона').toUpperCase())}</div><div class="lc-value">${esc(r.capital)}</div></div>`;
   if (r.population || r.area){
     h += '<div class="fc-stats">';
@@ -2820,7 +2821,7 @@ function locCardHtml(loc, parent){
   else h += shotsHtml;
   if (parent) h += `<div class="lc-back" data-back="1">◄ ${esc(parent.name)}</div>`;
   h += `<div class="lc-name">${esc(loc.name)}</div>`;
-  h += `<div class="lc-badges"><span class="lc-type${loc.type === 'frontline' ? ' war' : ''}">${TYPE_RU[loc.type] || 'ОБЪЕКТ'}</span>`;
+  h += `<div class="lc-badges"><span class="lc-type${loc.type === 'frontline' ? ' war' : ''}">${loc.faction === 'nusantara' && loc.type === 'capital' ? 'ПРАВИТЕЛЬСТВЕННЫЙ ЦЕНТР' : TYPE_RU[loc.type] || 'ОБЪЕКТ'}</span>`;
   if (f.name) h += `<span class="lc-region">${esc(f.name)}</span>`;
   h += `</div>`;
   if (loc.subtitle) h += `<div class="lc-sub">${esc(loc.subtitle)}</div>`;
@@ -2830,7 +2831,7 @@ function locCardHtml(loc, parent){
   }
   for (const [key, label] of LOC_FIELDS){
     if (!loc[key]) continue;
-    h += `<div class="lc-row"><div class="lc-label">${label.toUpperCase()}</div><div class="lc-value">${esc(loc[key])}</div></div>`;
+    h += `<div class="lc-row"><div class="lc-label">${loc.faction === 'nusantara' && key === 'region' ? 'МОРСКОЙ ОКРУГ' : label.toUpperCase()}</div><div class="lc-value">${esc(loc[key])}</div></div>`;
   }
   for (const [key, label] of [['involved','СТОРОНЫ'], ['chars','КЛЮЧЕВЫЕ ФИГУРЫ']]){
     if (!loc[key] || !loc[key].length) continue;
