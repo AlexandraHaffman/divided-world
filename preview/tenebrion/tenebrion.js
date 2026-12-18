@@ -4,12 +4,12 @@ const T=THREE,pi=Math.PI,tau=2*pi,sin=Math.sin,cos=Math.cos
 let root=new T.Group();scene.add(root)
 let tiers=Array.from({length:7},()=>new T.Group());root.add(...tiers)
 const materials=[
- [0x60626a,0.12],[0x4c4844,0.22],[0x323640,0.48],[0x191b21,0.36],[0xb58a52,0.90],[0xefcd89,0.82],[0x815323,0.83],[0xe9a856,0.0,1],[0x999389,0.16],[0xffe6ae,0.1,1],[0x275048,.18]
+ [0x747377,0.12],[0x4c4844,0.22],[0x252631,0.48],[0x191b21,0.36],[0xb58a52,0.90],[0xefcd89,0.82],[0x815323,0.83],[0xe9a856,0.0,1],[0xbdb6a4,0.16],[0xffe6ae,0.1,1],[0x3e613e,.18],[0x75502e,.71],[0xffe6bd,.14,.41],[0xb5987a,.08],[0xae776f,.09]
 ]
-const vertexShader='varying vec3 N,P,Q;void main(){Q=(instanceMatrix*vec4(position,1.)).xyz;vec4 p=modelMatrix*instanceMatrix*vec4(position,1.);P=p.xyz;mat3 sm=mat3(instanceMatrix);vec3 n=normal/vec3(dot(sm[0],sm[0]),dot(sm[1],sm[1]),dot(sm[2],sm[2]));N=normalize(mat3(modelMatrix)*sm*n);gl_Position=projectionMatrix*viewMatrix*p;}'
+const vertexShader='varying vec2 vane;varying vec3 N,P,Q;void main(){vane=uv;Q=(instanceMatrix*vec4(position,1.)).xyz;vec4 p=modelMatrix*instanceMatrix*vec4(position,1.);P=p.xyz;mat3 sm=mat3(instanceMatrix);vec3 n=normal/vec3(dot(sm[0],sm[0]),dot(sm[1],sm[1]),dot(sm[2],sm[2]));N=normalize(mat3(modelMatrix)*sm*n);gl_Position=projectionMatrix*viewMatrix*p;}'
 const fragmentShader=`
-varying vec3 P,N,Q;
-uniform vec3 col;uniform float metal,lit,fade;
+varying vec2 vane;varying vec3 P,N,Q;
+uniform vec3 col;uniform float metal,lit,fade,isWing;
 uniform mat4 sunVP;uniform sampler2D depthMap;
 float hash(vec3 p){
  p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);
@@ -39,7 +39,15 @@ void main(){
  float gloss=pow(max(0.,dot(r,L)),26.)*visibility;
  float streak=exp(-19.*abs(r.x+.28*r.y-.37+.07*g));
  vec3 gold=col*(.18+.65*diff+.27*max(r.y,0.)+.76*streak+.34*edge+.41*rim)*(1.+.21*g+.24*h);
+ gold+=vec3(.86,.656,.363)*(.36*exp(-9.*abs(r.x+.5*r.y+.31))+.28*exp(-15.*abs(r.y-.23))+.09*max(dot(n,L),0.));
  vec3 c=mix(stone,gold,m)+vec3(1.,.92,.76)*(gloss*(.025+m*.85)+edge*.052);
+ if(isWing>.5){
+ float edgeDist=abs(vane.x);
+ float stroke=sin((vane.y-.072*edgeDist-.031*edgeDist*edgeDist)*148.);
+ float width=fwidth(vane.y)*148.;
+ c*=.93+.126*stroke*max(0.,1.-width*.26);
+ c+=vec3(.44,.295,.116)*exp(-edgeDist*21.);
+ }
  c=c/(1.+max(0.,max(c.x,max(c.y,c.z))-.81)*.78);c=mix(c,col*1.08,lit);
  gl_FragColor=vec4(c*fade,1.);
 }`
@@ -77,21 +85,56 @@ function spire(x,z,y,r,h,detail=1){
  box(4,x+s*r*.48,y+.735*h,z+c*r*.48,r*.055,.395*h,r*.055,a,-Math.atan(r*.91/(.39*h)))
  },pi/8)
 }
-// Summit • crown and faceted crystal
-tier=0
-cyl(4,2.36,.018,.30,.39,12)
-cyl(2,2.56,.39,.175,1.14,24)
-ring(5,2.658,1.165,.047);ring(0,2.71,1.11,.062)
-cyl(8,3.185,.839,.913,.003,4,0,0,.24)
-circle(4,(a,x,z)=>box(5,x*.424,3.19,z*.424,.025,1.266,.025,a,-.74),.24)
-circle(24,(a,x,z,i)=>{
- box(4,x*.754,2.55,z*.754,.023,.803,.022,a,1.33)
- if(i%3!==0){
- cyl(1,2.805,.042,.14,.042,6,x*.947,z*.947)
- cyl(2,2.98,.067,.37,.003,7,x*.947,z*.947)
+let seed=47
+const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+function tree(x,y,z,h,m=10){
+ const geo=cache.leaf??=new T.DodecahedronGeometry(1,0)
+ cyl(6,y+h*.24,h*.055,h*.46,h*.025,5,x,z)
+ for(let i=0;i<5;i++){
+ let ang=i*2.4,r=i===4?0:h*.2
+ put('leaf',geo,m,x+sin(ang)*r,y+h*(i===4?.91:.64+.1*rand()),z+cos(ang)*r,h*.26,h*.245,h*.27,ang,rand())
  }
+}
+function arc(m,x,y,z,w,h,ang){
+ const g=cache.arc??=new T.TorusGeometry(1,.092,5,12,pi)
+ put('arc',g,m,x,y,z,w,h,w,ang)
+}
+function radial(r,a){return (m,dx,y,dd,w,h,d,b=0,c=0)=>box(m,sin(a)*(r+dd)+cos(a)*dx,y,cos(a)*(r+dd)-sin(a)*dx,w,h,d,a,b,c)}
+tier=0
+cyl(4,2.38,.008,.28,.18,12)
+cyl(2,2.58,.16,.17,1.08,32)
+ring(4,2.644,1.064,.023);ring(5,2.665,1.105,.026);ring(0,2.70,1.09,.053)
+cyl(12,3.225,.94,1.02,.002,4,0,0,pi/4)
+circle(4,(a,x,z)=>{
+ let B=radial(.333,a)
+ for(let j=-5;j<=5;j++){
+ const dx=j*.117
+ B(j%2?5:8,dx*.5,3.23,.006,.012,Math.hypot(1.02,.666,dx),.013,-.578,Math.atan(dx/1.218))
+ }
+ for(let i=1;i<=5;i++){
+ let k=i/6
+ B(4,0,2.72+k*1.02,.666*(1-k)-.326,1.33*(1-k),.01,.012)
+ }
+ for(let j=-3;j<=3;j++){
+ B(8,j*.153,2.828,.346,.019,.202,.036);arc(5,x*.68+z*(j*.153+.076),2.864,z*.68-x*(j*.153+.076),.076,.105,a)
+ B(9,j*.153,2.798,.335,.073,.126,.026)
+ B(5,j*.153,2.953,.35,.027,.073,.025)
+ }
+ B(4,0,2.84,.395,.15,.25,.096);arc(5,x*.728,2.966,z*.728,.077,.084,a);B(5,0,3.073,.395,.024,.094,.025)
+ B(9,0,2.83,.449,.088,.198,.02)
+ for(let j=0;j<4;j++)B(8,0,2.77-j*.012,.47+j*.052,.21+j*.03,.016,.06)
 })
-hoop(5,0,3.05,-.36,.913,.012);hoop(4,0,3.05,-.36,.97,.007)
+circle(28,(a,x,z,i)=>{
+ if(i%7){
+ const h=.22+.29*rand()
+ cyl(10,2.72+h/2,.055,h,.002,7,x*.96,z*.96)
+ tree(x*1.04,2.72,z*1.04,.104,13)
+ }
+ box(5,x*.84,2.618,z*.84,.02,.018,.455,a,.17)
+})
+hoop(5,0,3.125,-.3,1.01,.011)
+hoop(4,0,3.125,-.3,1.032,.004)
+circle(48,(a,x,z,i)=>box(5,x*1.03,3.125+z*1.03,-.3,.009,i%6?.02:.087,.01,0,0,-a))
 // Nave and towers
 tier=1
 cyl(2,-.61,1.65,.17,1.61,32);ring(5,-.51,1.63,.036);cyl(1,-.46,1.53,.08,1.45,32)
@@ -155,7 +198,7 @@ circle(17,(a,s,c,i)=>{
 })
 // faceted shield
 tier=3
-cyl(2,-1.825,1.98,.44,2.24,32);ring(4,-1.68,2.268,.065);ring(5,-1.733,2.241,.022);ring(6,-1.973,2.09,.064)
+cyl(2,-1.825,2.06,.44,2.24,32);ring(4,-1.68,2.268,.065);ring(5,-1.733,2.241,.022);ring(6,-1.973,2.09,.064)
 cyl(3,-2.16,1.55,.26,2.04,32);ring(4,-2.262,1.66,.038)
 cyl(2,-2.46,.82,.345,1.53,16);ring(5,-2.617,.942,.04)
 cyl(4,-2.708,.57,.148,.91,16);ring(7,-2.792,.52,.028)
@@ -244,19 +287,68 @@ cyl(2,-.34,2.34,.19,2.63,48);ring(4,-.23,2.66,.047)
 ring(1,-.17,2.61,.08);ring(5,-.11,2.59,.024)
 cyl(2,.085,1.961,.39,1.93,40)
 ring(4,.295,1.97,.048)
-let roof=new T.CylinderGeometry(.001,1,1,4,1,false,pi/4)
-circle(36,(a,x,z,i)=>{
- let r=2.258,h=[.33,.46,.39,.52,.33,.41][i%6]
- function B(m,dx,y,dd,w,h,d){box(m,x*(r+dd)+z*dx,y,z*(r+dd)-x*dx,w,h,d,a)}
- B(i%2?0:8,0,h*.5-.1,0,.336,h,.34)
- B(4,0,h-.107,0,.36,.03,.365)
- put('roof',roof,2,x*r,h-.013,z*r,.27,.183,.29,a)
- for(let j=0;j<3;j++)for(let v=0;v<2;v++)B((i+j+v)%4?3:7,(j-1)*.088,.015+v*.148,.177,.045,.09,.015)
- if(i%4===0){
- let q=a+.088
- cyl(1,.004,.014,.219,.014,5,2.469*sin(q),2.469*cos(q))
- cyl(10,.172,.074,.377,.009,7,2.469*sin(q),2.469*cos(q))
+const train=new T.Group()
+tiers[5].add(train)
+const regular=batches[5];batches[5]=new Map()
+for(let d0 of [0,pi])for(let j=0;j<6;j++){
+ const B=radial(2.65,d0+(j-2.5)*.117)
+ B(2,0,.086,0,.30,.103,.119)
+ B(4,0,.122,0,.30,.019,.121)
+ B(5,0,.041,0,.296,.009,.124)
+ B(8,0,.141,0,.279,.019,.096)
+ for(let k=-2;k<=2;k++)B(9,.053*k,.089,.061,.039,.037,.006)
+ if(j===5||j===0){
+ let d=j===5?1:-1
+ B(4,d*.16,.066,0,.07,.057,.105,0,-.31*d)
+ B(9,d*.186,.061,.038,.019,.019,.026)
  }
+}
+const carParts=batches[5];batches[5]=regular
+circle(44,(a,x,z,i)=>{
+ const r=2.24,h=[.337,.5,.443,.39,.492,.322,.4][i%7]+rand()*.044
+ let B=radial(r,a),mat=[8,0,1,13,0,8][i%6]
+ if(i%11===0){
+  cyl(0,.14,.164,.49,.155,8,x*r,z*r)
+  cyl(5,.387,.173,.027,.173,8,x*r,z*r)
+  dome(x*r,.4,z*r,.16)
+ }else{
+ B(mat,0,h*.5-.1,0,.298,h,.295)
+ B(8,0,h-.107,0,.317,.019,.325)
+ B(4,0,h-.087,0,.313,.017,.32)
+ cyl(2,h-.036,.217,.105,.148,4,x*r,z*r,a+pi/4)
+ B(2,0,h+.022,0,.203,.015,.205)
+ B(1,.075,h+.048,-.061,.041,.067,.041)
+ for(let j=-1;j<=1;j++){
+ B(8,j*.085,h-.043,.14,.046,.054,.047)
+ B(3,j*.085,h-.044,.166,.025,.038,.009)
+ B(2,j*.085,h-.011,.14,.063,.024,.062)
+ }
+ }
+ let floors=h>.399?4:3
+ for(let v=0;v<floors;v++){
+ const y=-.096+h*(v+.46)/floors
+ B(1,0,y-.044,.15,.289,.011,.018)
+ for(let j=-1;j<2;j++){
+ let m=rand()>.59?rand()>.6?9:7:3
+ B(m,j*.083,y,.156,.036,.057,.01)
+ B(8,j*.083,y+.034,.162,.051,.009,.016)
+ }
+ }
+ if(i%3)tree(sin(a+.042)*2.467,-.09,cos(a+.042)*2.467,.19+rand()*.14,[10,13,14,10][i%4])
+ let X=x*2.65,Z=z*2.65
+ cyl(1,-.059,.028,.165,.027,6,X,Z)
+ arc(8,sin(a+pi/44)*2.65,-.104,cos(a+pi/44)*2.65,.189,.107,a+pi/44)
+})
+function rim(m,y,r,t){
+ let key='rim'+(t/r).toFixed(4)
+ let geo=cache[key]??=new T.TorusGeometry(1,t/r,5,120)
+ put(key,geo,m,0,y,0,r,r,r,0,pi/2)
+}
+rim(2,.008,2.65,.033);rim(5,.026,2.69,.008);rim(4,.028,2.61,.008)
+circle(88,(a,x,z,i)=>{
+ const B=radial(2.61,a)
+ B(4,0,-.255,0,.016,.144,.016,.75)
+ B(9,0,-.126,0,.016,.027,.018)
 })
 ring(1,.327,1.948,.02)
 ring(3,.352,1.73,.02)
@@ -276,22 +368,140 @@ circle(8,(a,x,z,i)=>{
 })
 // Swept metal pinions, behind the cathedral
 tier=3
-function feather(i,len,dy,base,w,mat,depth){
- let path=new T.Shape()
- path.moveTo(0,0);path.bezierCurveTo(.4,dy*.16,len*.67,dy*.41,len,dy)
- path.bezierCurveTo(len*.99,dy*.72-w,len*.57,dy*.20-w,0,-w*.31)
- path.closePath()
- let geo=new T.ExtrudeGeometry(path,{depth:.085,bevelSize:.019,bevelThickness:.018,bevelSegments:2,curveSegments:18})
- for(let side of [-1,1]){
- let a=side===1?0:pi
- put('feather'+i,geo,mat,side*1.18,base,depth,1,1,1,a)
- let line=new T.CubicBezierCurve3(new T.Vector3(0,0,.105),new T.Vector3(.4,dy*.16,.105),new T.Vector3(len*.67,dy*.41,.105),new T.Vector3(len,dy,.105))
- put('filigree'+i,new T.TubeGeometry(line,18,.018,5,false),5,side*1.18,base,depth+(side===1?0:.08),1,1,1,a)
+tier=5
+// Courtyard gardens are revealed only when the city opens
+let yards=batches[5];batches[5]=new Map()
+const courts=new T.Group();tiers[5].add(courts)
+circle(8,(a,x,z,i)=>{
+ const b=a+pi/8
+ for(let j=0;j<3;j++){
+ let r=.87+j*.359,w=.32+j*.18,B=radial(r,b)
+ B(4,0,.545,0,w+.022,.011,.248)
+ B(0,0,.593,0,w*.95,.018,.213)
+ B(8,0,.609,0,w*.74,.021,.148)
+ B(2,0,.622,0,w*.69,.019,.106)
+ for(let h of [-1,1]){
+ for(let l=-j-1;l<=j+1;l++){
+ B((l+j+i)%3?7:3,l*.082,.455,h*.111,.037,.089,.009)
+ B(1,l*.082,.512,h*.116,.05,.01,.019)
+ }
+ B(4,h*.388*w,.631,0,.032,.066,.042)
+ }
+ }
+ let B=radial(1,a)
+ for(let h of [-1,1]){
+ for(let j=0;j<6;j++){
+ const r=.688+j*.219
+ tree(sin(a)*r+cos(a)*.12*h,.368,cos(a)*r-sin(a)*.12*h,.124+.038*rand(),j%2?10:14)
+ }
+ B(4,h*.069,.419,.197,.012,.017,1.19)
+ }
+ B(5,0,.406,-.46,.13,.025,.115)
+})
+ring(3,.449,.307,.041)
+circle(12,(a,x,z)=>{
+ cyl(8,.587,.019,.259,.017,6,x*.267,z*.267)
+ cyl(5,.712,.032,.03,.032,6,x*.267,z*.267)
+})
+ring(4,.74,.316,.025);dome(0,.757,0,.294)
+const yardParts=batches[5];batches[5]=yards
+tier=3
+// Forged vanes. Faceted spine, two curved faces and a bevel along each edge.
+{
+const streams=new Map()
+function quad(m,a,b,c,d,flip){
+ if(!streams.has(m))streams.set(m,[])
+ const list=streams.get(m)
+ for(let p of flip?[a,c,b,a,d,c]:[a,b,c,a,c,d])list.push(...p)
+}
+for(let side of [-1,1]){
+ for(let row=0;row<3;row++){
+ const count=[12,10,8][row]
+ for(let j=0;j<count;j++){
+ let u=j/(count-1),rx=1.48+.65*(1-u)-.21*row,ry=-2.35+.19*row+(1-u)**1.9*(4.28-.95*row)
+ let tx=2.85+.80*sin(u*3.05)-.07*u-row*.34, ty=5.96-6.76*u-row*(1.20-.61*u)
+ let width=(.39-.1*u)*(1-.13*row),z=-1.05+row*.43+u*.88
+ function point(t){
+ let k=Math.max(0,1-t)
+ return [rx+(tx-rx)*(1-k**(1.43-.29*u))-.13*sin(t*pi), ry+(ty-ry)*(.24*t+.76*t**1.49)]
+ }
+ let prev
+ for(let l=0;l<=27;l++){
+ let t=l/27,p=point(t),v=point(t+.0001),ax=v[0]-p[0],ay=v[1]-p[1],h=Math.hypot(ax,ay)
+ let w=width*(.008+Math.pow(sin(pi*t),.78))*(1.08-.4*t)
+ let rib=[[-.82,0],[-.76,.085],[-.38,.165],[-.06,.205],[0,.265],[.06,.205],[.57,.14],[.97,.055],[1,0],[.5,-.086],[0,-.135],[-.48,-.093],[-.82,0]]
+ let pts=rib.map(([d,b])=>[side*(p[0]+d*w*ay/h),p[1]-d*w*ax/h,z+w*b+.235*sin(t*pi)-t*.11,d,t])
+ if(prev)for(let k=0;k<12;k++){
+ let edge=k===0||k===7||k===4, m=edge?5:(k===3?4:row===0?(k<4?4:11):row===1?(k<5?11:4):(k<5?2:0))
+ quad(m,prev[k],prev[k+1],pts[k+1],pts[k],side<0)
+ }
+ prev=pts
+ }
+ }
  }
 }
-for(let j=0;j<9;j++)feather(j,2.1+.225*sin(j*.44)-j*.051,5.42-j*.497,-1.98-j*.014,.405,j%2?0:8,-.76+j*.075)
-for(let j=0;j<6;j++)feather(10+j,1.65-j*.043,3.97-j*.53,-1.99,.29,j%2?4:2,.06+j*.075)
-for(let sign of [-1,1])for(let j=0;j<4;j++)box(4,sign*(1.29+j*.11),-1.955,.58,.11,.99,.14,0,0,-sign*.38)
+for(let [m,points] of streams){
+ const geo=new T.BufferGeometry()
+ const xyz=[],uv=[];for(let i=0;i<points.length;i+=5){xyz.push(points[i],points[i+1],points[i+2]);uv.push(points[i+3],points[i+4])}
+ geo.setAttribute("uv",new T.Float32BufferAttribute(uv,2));geo.setAttribute("position",new T.Float32BufferAttribute(xyz,3));geo.computeVertexNormals()
+ geo.userData.feather=true;put('plumes',geo,m,0,0,0,1,1,1)
+}
+}
+tier=1
+// Rosette and flying buttresses
+circle(20,(a,x,z,i)=>{
+ let dx=.153*x,dy=.153*z
+ box(i%2?7:9,dx,.387+dy,1.061,.021,.081,.013,0,0,-a)
+ box(5,.27*x,.387+.27*z,1.038,.017,.052,.021,0,0,-a)
+})
+cyl(4,.91,.08,.092,.032,5,0,1)
+for(let d of [-1,1]){
+ for(let j=-2;j<=2;j++){
+ const z=j*.274
+ for(let h of [0,.16]){
+  box(8,.752*d,.305+h,z,.035,.747,.042,0,0,d*.87)
+  box(5,.755*d,.333+h,z,.018,.747,.022,0,0,d*.87)
+ }
+ }
+ for(let j=0;j<3;j++){
+ box(7,d*(.224+.053*j),.18,1.037,.018,.31-j*.044,.015)
+ box(5,d*(.239+.053*j),.18,1.046,.009,.43-j*.044,.01)
+ }
+}
+circle(40,(a,x,z,i)=>{
+ const B=radial(1.603,a)
+ arc(4,x*1.606,-.672,z*1.606,.125,.109,a)
+ B(7,0,-.606,.012,.018,.058,.022)
+ if(i%5!==0)tree(x*1.427,-.4,z*1.427,.19+.1*rand(),i%3?10:14)
+})
+tier=2
+circle(17,(a,x,z,i)=>{
+ let B=radial(1.738,a)
+ for(let j=-2;j<=1;j++)arc(5,x*1.962+z*(j+.5)*.112,-.984,z*1.962-x*(j+.5)*.112,.056,.073,a)
+ B(9,0,-1.144,.194,.058,.153,.015)
+ for(let d of [-1,1]){
+ let t=a+d*.101
+ tree(sin(t)*2.044,-1.245,cos(t)*2.044,.18,i%3?10:14)
+ }
+ for(let j=0;j<4;j++)B(8,0,-1.207-j*.019,.24+.039*j,.112+.019*j,.018,.062)
+})
+tier=4
+circle(32,(a,x,z,i)=>{
+ arc(4,x*1.188,.005,z*1.188,.117,.103,a)
+ let B=radial(1.313,a)
+ B(4,0,-.24,0,.017,.12,.02)
+ B(7,0,.267,-.106,.094,.035,.046)
+ B(4,0,-.488,0,.042,.118,.074)
+ if(i%8===4)dome(x*.992,.318,z*.992,.185)
+})
+rim(5,-.186,1.315,.012)
+tier=3
+circle(48,(a,x,z,i)=>{
+ const B=radial(2.19,a)
+ B(4,0,-1.91,0,.013,.26,.055,.49)
+ B(i%2?7:9,0,-1.792,.024,.047,.093,.027,.46)
+ arc(4,x*2.223,-1.93,z*2.223,.139,.149,a)
+})
 let shield=new T.Shape()
 shield.moveTo(0,-1.55);shield.bezierCurveTo(.075,-1.44,.68,-1.17,.73,-.13);shield.lineTo(0,.15);shield.lineTo(-.73,-.13);shield.bezierCurveTo(-.68,-1.17,-.075,-1.44,0,-1.55)
 let sg=new T.ExtrudeGeometry(shield,{depth:.115,bevelSegments:2,bevelSize:.034,bevelThickness:.03})
@@ -304,9 +514,23 @@ for(let dir of [0,pi]){
  box(5,0,-1.72,cos(dir)*2.398,.849,.09,.078,dir)
  for(let sign of [-1,1])box(4,sign*.314,-1.89,cos(dir)*2.394,.435,.048,.057,dir,0,sign*.64*cos(dir))
 }
+for(let dir of [0,pi]){
+ let d=cos(dir)
+ for(let k of [-1,1]){
+ for(let j=0;j<12;j++){
+ let u=j/13,X=.57*(1-u*u),Y=-1.85-u*1.067
+ box(4,k*X,Y,d*2.363,.022,.107,.017,dir,0,-d*k*Math.atan(1.05*u))
+ box(5,k*(X-.058),Y,d*2.364,.034,.072,.018,dir,0,d*k*.59)
+ }
+ box(4,k*.181,-1.917,d*2.379,.017,.494,.021,dir,0,k*.77*d)
+ box(5,k*.176,-1.574,d*2.378,.021,.43,.023,dir,0,k*1.12*d)
+ }
+ box(5,0,-2.712,d*2.38,.139,.139,.035,dir,0,pi/4)
+ box(3,0,-2.711,d*2.4,.079,.079,.027,dir,0,pi/4)
+}
 let badgeParts=batches[3];batches[3]=baseline
-hoop(4,0,.33,-.55,1.42,.022)
-hoop(6,0,.33,-.55,1.32,.014)
+
+
 // Celestial sphere
 tier=6
 let atlas=document.createElement('canvas');atlas.width=1536;atlas.height=768
@@ -318,7 +542,20 @@ for(let coast of [[[-90,-180],[-84.556,179.788],[-84.491,178.593],[-84.286,177.1
  brush.beginPath();for(let [lat,lon] of coast)brush.lineTo((lon+180)*1536/360,(90-lat)*768/180);brush.closePath();brush.fill();brush.stroke()
 }
 let texMap=new T.CanvasTexture(atlas);texMap.colorSpace=T.SRGBColorSpace
-let planet=new T.Mesh(new T.SphereGeometry(.83,64,36),new T.MeshBasicMaterial({map:texMap}));planet.rotation.y=-1.52;planet.userData.tier=6;tiers[6].add(planet)
+let planet=new T.Mesh(new T.SphereGeometry(.83,64,36),new T.ShaderMaterial({
+ uniforms:{atlas:{value:texMap}},
+ vertexShader:`varying vec3 v;varying vec2 p;void main(){p=uv;v=normalMatrix*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`uniform sampler2D atlas;varying vec3 v;varying vec2 p;
+ void main(){
+ vec3 n=normalize(v);
+ float land=texture2D(atlas,p).r;
+ float light=dot(n,normalize(vec3(-.6,.7,.41)));
+ vec3 ocean=vec3(.039,.065,.103)+vec3(.045,.054,.072)*max(light,0.);
+ vec3 gold=vec3(.95,.71,.38)*(.42+.74*max(light,0.));
+ vec3 c=mix(ocean,gold,land)+vec3(1.,.865,.67)*(.53*pow(max(0.,light),28.)+.63*pow(1.-clamp(n.z,0.,1.),3.));
+ gl_FragColor=vec4(c,1.);
+ }`
+}));planet.rotation.y=-1.52;planet.userData.tier=6;tiers[6].add(planet)
 for(let j=0;j<3;j++){
  let radius=1.03+.16*j,tor=new T.TorusGeometry(radius,.021,7,96)
  put('orbit'+j,tor,j===2?5:4,0,0,0,1,1,1,j===1?.93:0,j===2?1.26:0,j*.63)
@@ -332,12 +569,24 @@ for(let d of [-1,1])cyl(5,1.087*d,.075,.32,.022,8)
 let shades=[]
 batches.forEach((list,k)=>{
  let fade={value:1};shades.push(fade)
- let mats=materials.map(([hex,m,lit=0])=>new T.ShaderMaterial({vertexShader,fragmentShader,uniforms:{...shadow,col:{value:new T.Color(hex).convertLinearToSRGB()},metal:{value:m},lit:{value:lit},fade}}))
+ let mats=materials.map(([hex,m,lit=0])=>new T.ShaderMaterial({vertexShader,fragmentShader,uniforms:{...shadow,isWing:{value:0},col:{value:new T.Color(hex).convertLinearToSRGB()},metal:{value:m},lit:{value:lit},fade}}))
  if(k===3)for(let {geo,m,mm} of badgeParts.values()){
  let badge=new T.InstancedMesh(geo,mats[m],mm.length);mm.forEach((mat,i)=>badge.setMatrixAt(i,mat));badge.position.y=2.14;badge.userData.tier=3;insignia.add(badge)
  }
+ if(k===5)for(let {geo,m,mm} of yardParts.values()){
+ const yard=new T.InstancedMesh(geo,mats[m],mm.length)
+ mm.forEach((v,i)=>yard.setMatrixAt(i,v));yard.userData.tier=5;courts.add(yard)
+ }
+ if(k===5)for(let {geo,m,mm} of carParts.values()){
+ const car=new T.InstancedMesh(geo,mats[m],mm.length)
+ mm.forEach((v,i)=>car.setMatrixAt(i,v));car.userData.tier=5;train.add(car)
+ }
  for(let {geo,m,mm} of list.values()){
- let obj=new T.InstancedMesh(geo,mats[m],mm.length);mm.forEach((mat,i)=>obj.setMatrixAt(i,mat));obj.userData.tier=k;tiers[k].add(obj)
+ let mat=mats[m]
+ if(geo.userData.feather){
+   mat=new T.ShaderMaterial({vertexShader,fragmentShader,uniforms:{...mat.uniforms,isWing:{value:1}}})
+ }
+ let obj=new T.InstancedMesh(geo,mat,mm.length);mm.forEach((mat,i)=>obj.setMatrixAt(i,mat));obj.userData.tier=k;tiers[k].add(obj)
  }
 })
 let canvas=document.createElement('canvas');canvas.width=canvas.height=128
@@ -345,12 +594,57 @@ let ctx=canvas.getContext('2d'),g=ctx.createRadialGradient(64,64,0,64,64,64)
 g.addColorStop(0,'#ffecb6');g.addColorStop(.14,'#ffc35581');g.addColorStop(.45,'#f7983327');g.addColorStop(1,'#da842000');ctx.fillStyle=g;ctx.fillRect(0,0,128,128)
 let tex=new T.CanvasTexture(canvas)
 function glow(i,x,y,z,w,h,opacity){let light=new T.Sprite(new T.SpriteMaterial({map:tex,transparent:true,opacity:opacity*.68,depthWrite:false,blending:T.AdditiveBlending}));light.scale.set(w,h,1);light.position.set(x,y,z);tiers[i].add(light)}
-glow(0,0,3.55,.13,1.5,1.5,.86);glow(0,0,2.75,.65,2.35,.85,.67)
+glow(0,0,3.55,.13,1.65,1.65,.71);glow(0,0,2.75,.65,2.35,.85,.67)
 glow(1,0,.383,1.13,.84,.84,.88);glow(1,0,2.13,0,.57,.57,.88)
 glow(3,0,-2.8,.56,1.4,.51,.76)
-const centre=[3.03,.62,-1.13,-.10,.37,.12,0],height=[4.81,.68,-1.16,-1.31,2.97,-2.015,-5.58],scale=[1,.98,1,1,.77,1,.70]
+const clouds=[],lights=[]
+let vapor=document.createElement('canvas');vapor.width=256;vapor.height=96
+const vc=vapor.getContext('2d')
+for(let i=0;i<270;i++){
+ const x=35+rand()*184,y=44+rand()*20-24*Math.sin(x/256*pi)*rand()
+ const r=6+rand()*23, gradient=vc.createRadialGradient(x,y,0,x,y,r)
+ gradient.addColorStop(0,'rgba(250,229,199,.16)');gradient.addColorStop(.58,'rgba(181,165,148,.072)');gradient.addColorStop(1,'rgba(128,133,145,0)')
+ vc.fillStyle=gradient;vc.fillRect(x-r,y-r,2*r,2*r)
+}
+const pix=vc.getImageData(0,0,256,96)
+ const noise=Array.from({length:65536},rand)
+ function sample(x,y){
+ let a=Math.floor(x)+256*Math.floor(y),u=x%1,v=y%1
+ return (noise[a]*(1-u)+noise[a+1]*u)*(1-v)+(noise[a+256]*(1-u)+noise[a+257]*u)*v
+ }
+ for(let y=0;y<96;y++)for(let x=0;x<256;x++){
+ let k=(x+y*256)*4,b=sample(x/14,y/14)*.6+sample(x/6,y/6)*.3+sample(x/2,y/2)*.1
+ pix.data[k+3]*=Math.max(0,b*2.7-.58)
+ for(let j=0;j<3;j++)pix.data[k+j]*=Math.max(.15,1.52-y*.013+b*.41)
+ }
+ vc.putImageData(pix,0,0)
+ const mist=new T.CanvasTexture(vapor)
+for(let i of [0,4])circle(10,(a,x,z,j)=>{
+ const s=new T.Sprite(new T.SpriteMaterial({map:mist,depthWrite:false,transparent:true,opacity:i?.32:.61}))
+ s.scale.set(1.04+rand()*.39,.41+rand()*.22,1)
+ s.position.set(x*(i?1.19:.984),i?-.46:2.612+rand()*.056,z*(i?1.19:.984))
+ tiers[i].add(s);clouds.push([s,a,i])
+})
+for(let i of [1,2,4,5]){
+ let [n,r,y]=({1:[8,1.068,.17],2:[17,1.96,-1.078],4:[16,1.16,-.076],5:[22,2.52,.118]})[i]
+ circle(n,(a,x,z,j)=>{
+ glow(i,x*r,y,z*r,.264,.217,.34)
+ lights.push([tiers[i].children.at(-1),a*4.12,i])
+ })
+}
+function animate(t){
+ train.rotation.y=.264+.241*t
+ planet.rotation.y=-1.52+.028*t
+ for(let [s,a,i] of clouds){
+  let angle=a+t*(i?.038:.065)
+  s.position.x=sin(angle)*(i?1.19:.984);s.position.z=cos(angle)*(i?1.19:.984)
+  s.material.opacity=(i?.18:.36)*shades[i].value
+ }
+ for(let [s,a,i] of lights)s.material.opacity=(.28+.138*sin(a+t*1.58)+.044*cos(t*3+a))*shades[i].value
+}
+const centre=[3.03,.62,-1.13,-.10,.37,.12,0],height=[4.75,.68,-1.16,-1.31,3.01,-2.04,-5.58],scale=[1,.98,1,1,.77,1,.70]
  tiers.forEach((g,i)=>{g.children.forEach(o=>o.position.y-=centre[i]);g.position.y=height[i]+.36;g.scale.setScalar(scale[i])})
- return {root,tiers,shades,centre,height,scale,insignia}
+ return {root,tiers,shades,centre,height,scale,insignia,train,animate,courts}
 }
 
 const $=id=>document.getElementById(id),R=[{"name":"Венский экзархат","capital":"Вена","desc":"Столичный экзархат и сакральное сердце Тенебриона. Здесь находятся центральные органы власти, резиденции Тенебрии и Апостола, Собор Абсолютного Света и высшие учреждения Церкви.","population":"12 млн","area":"84 тыс. км²"},{"name":"Пражский экзархат","capital":"Прага","desc":"Главный образовательный и научный центр государства. Объединяет университеты, церковные академии, архивы и систему подготовки управленческих кадров.","population":"16 млн","area":"127 тыс. км²"},{"name":"Мюнхенский экзархат","capital":"Мюнхен","desc":"Высокотехнологичный промышленный экзархат юга Германии и северной части Альп. Специализируется на точном машиностроении, военных технологиях и энергетике.","population":"30 млн","area":"147 тыс. км²"},{"name":"Берлинский экзархат","capital":"Берлин","desc":"Административный и военный центр северо-восточной Германии. Контролирует балтийские порты, северогерманские равнины и основные пути к Варшаве и Скандинавии.","population":"28 млн","area":"173 тыс. км²"},{"name":"Франкфуртский экзархат","capital":"Франкфурт-на-Майне","desc":"Промышленно-финансовое ядро Рейнско-Рурского пояса. Отвечает за тяжёлое производство, речную логистику, распределение ресурсов и значительную часть внутренней торговли.","population":"29 млн","area":"78 тыс. км²"},{"name":"Брюссельский экзархат","capital":"Брюссель","desc":"Густонаселённый урбанизированный экзархат Бенилюкса. Включает крупнейшие порты Северного моря, плотную сеть городов и важнейшие западные транспортные коридоры.","population":"26 млн","area":"75 тыс. км²"},{"name":"Парижский экзархат","capital":"Париж","desc":"Крупнейший административный, культурный и логистический центр западной части Тенебриона. Управляет северной и западной Францией, включая коридор к Ла-Маншу.","population":"33 млн","area":"320 тыс. км²"},{"name":"Лионский экзархат","capital":"Лион","desc":"Продовольственная и промышленная опора государства. Охватывает центральную и юго-восточную Францию, долины Роны и Соны, а также западные альпийские маршруты.","population":"28 млн","area":"236 тыс. км²"},{"name":"Мадридский экзархат","capital":"Мадрид","desc":"Административный центр центральной, северной и восточной Иберии. Контролирует внутренние железнодорожные магистрали, крупные города Испании и средиземноморские промышленные районы.","population":"30 млн","area":"369 тыс. км²"},{"name":"Кадисский экзархат","capital":"Кадис","desc":"Прифронтовой экзархат атлантической Иберии, включающий Португалию и юг Испании. Здесь сосредоточены береговая оборона, военно-морские базы и укрепления Кадисского фронта.","population":"17 млн","area":"230 тыс. км²"},{"name":"Миланский экзархат","capital":"Милан","desc":"Индустриальное ядро Северной Италии. Специализируется на машиностроении, фармацевтике, текстильном производстве и обслуживании альпийских и средиземноморских маршрутов.","population":"26 млн","area":"121 тыс. км²"},{"name":"Римский экзархат","capital":"Рим","desc":"Религиозно-исторический центр Италии и главная территория Капитула Надзора. Ватикан превращён в закрытый укреплённый комплекс церковных сил безопасности.","population":"25 млн","area":"194 тыс. км²"},{"name":"Варшавский экзархат","capital":"Варшава","desc":"Восточный стратегический рубеж Тенебриона. Обладает крупным населением, развитой сухопутной логистикой и мощной системой укреплений на границе с опасными территориями.","population":"34 млн","area":"310 тыс. км²"},{"name":"Будапештский экзархат","capital":"Будапешт","desc":"Дунайский экзархат, связывающий Центральную Европу с западными Балканами. Контролирует речной транспорт, сельскохозяйственные районы и коммуникации между Веной, Адриатикой и Белградом.","population":"23 млн","area":"309 тыс. км²"},{"name":"Бухарестский экзархат","capital":"Бухарест","desc":"Черноморский и нижнедунайский экзархат, объединяющий преимущественно Румынию и Болгарию. Важен благодаря зерновому производству, энергетике, портам и карпатским оборонительным районам.","population":"24 млн","area":"348 тыс. км²"},{"name":"Афинский экзархат","capital":"Афины","desc":"Южный морской экзархат, включающий Грецию, южные Балканы, Крит, Кипр и европейскую Фракию. Контролирует Эгейское море, островные коммуникации и подходы к проливам.","population":"16 млн","area":"236 тыс. км²"},{"name":"Скандинавский экзархат","capital":"Копенгаген","desc":"Крупнейший по площади и наиболее разреженный экзархат. Объединяет Данию, Норвегию и Швецию до полярного круга; обеспечивает Тенебрион гидроэнергией, металлами, лесом и выходом к северным морям. За кругом экзархат не держит ничего: тундра Финнмарка, шведское Заполярье и Шпицберген оставлены Белой зоне, и северной границей державы служит сам круг.","population":"18 млн","area":"660 тыс. км²"}]
@@ -538,7 +832,7 @@ function article(k){
  return body
 }
 let sel=-2,level=-1,stack=[],last,split=false,webgl=false
-let yaw=-.19,tilt=.125,zoom=1,request=()=>{},refresh=()=>{}
+let yaw=-.09,tilt=.125,zoom=1,request=()=>{},refresh=()=>{}
 const scrollAt=new Map();function go(k,back=false){if(sel===-2)scrollAt.clear();else scrollAt.set(sel,$('content').scrollTop);
  if(sel===-2){last=document.activeElement;stack=[]}
  else if(!back&&sel!==k){if(stack.includes(k))stack.length=stack.indexOf(k);else stack.push(sel)}
@@ -572,7 +866,7 @@ function toggle(value){
 $('split').onclick=()=>toggle(!split)
 $('minus').onclick=()=>{zoom=Math.max(.68,zoom/1.26);request()}
 $('plus').onclick=()=>{zoom=Math.min(2.4,zoom*1.26);request()}
-$('reset').onclick=()=>{zoom=1;yaw=-.19;tilt=.125;toggle(false)}
+$('reset').onclick=()=>{zoom=1;yaw=-.09;tilt=.125;toggle(false)}
 document.onkeydown=e=>{if(lightbox.open)return;
  if(e.key==='Escape'){if(sel!==-2)go(-2);else if(split)toggle(false)}
  if(e.key==='ArrowLeft')yaw-=.27;if(e.key==='ArrowRight')yaw+=.27
@@ -591,12 +885,12 @@ function run(){
  const shadow={depthMap:{value:rt.depthTexture},sunVP:{value:new T.Matrix4().multiplyMatrices(sun.projectionMatrix,sun.matrixWorldInverse)}}
  const shadows=renderer.capabilities.isWebGL2 || renderer.extensions.has('WEBGL_depth_texture')
  if(!shadows){shadow.depthMap.value=null;shadow.sunVP.value.elements[15]=0}
- const {tiers,root,shades,centre,height,scale,insignia}=makeModel(scene,shadow)
+ const {tiers,root,shades,centre,height,scale,insignia,train,animate,courts}=makeModel(scene,shadow)
  const marker=new T.Mesh(new T.OctahedronGeometry(.101),new T.MeshBasicMaterial({color:0xffedb5}))
  marker.scale.y=1.6;marker.visible=false;tiers[2].add(marker)
  const pins=mainKeys.map((key,i)=>{const a=document.createElement('button');a.className='pin';a.innerHTML='<i></i><span>'+(book[key]?.title??titles[key])+'</span>';a.onclick=()=>go(key);$('points').appendChild(a);return a})
- const widths=[2.5,3.46,4.52,7,3.56,5.48,2.86],heights=[2.12,3.2,2.54,6.94,2.43,2.05,2.73]
- let step=0
+ const widths=[2.88,3.46,4.52,7.6,3.56,5.48,2.86],heights=[2.34,3.2,2.54,9.44,2.43,2.05,2.73]
+ let shadowKey="",step=0,clock=0,running=!matchMedia("(prefers-reduced-motion: reduce)").matches,elapsed=0
  let W,H,U,CY,portrait,frame=0,goal,vals,now=0,focused=-1
  const motion=matchMedia('(prefers-reduced-motion: reduce)').matches
  function targets(){
@@ -614,17 +908,17 @@ function run(){
  renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));renderer.setSize(W,H,false)
  let top=document.querySelector('header').getBoundingClientRect().bottom+15,bottom=document.querySelector('footer').getBoundingClientRect().top-10
  if(H<=600&&W>H){top=5;bottom=H-5}
- CY=(top+bottom)*.5;U=Math.min(W*.135,(bottom-top)/12.92);step=Math.min(105,(bottom-top)/7)
+ CY=(top+bottom)*.5;U=Math.min(W*.126,(bottom-top)/12.92);step=Math.min(105,(bottom-top)/7)
  goal=targets();if(!vals)vals=goal.slice()
  }
  request=()=>{if(!frame)frame=requestAnimationFrame(draw)}
  function draw(t){
- frame=0;goal=targets();let diff=0,dt=Math.min(.06,(t-now)/1000);now=t
+ frame=0;goal=targets();let diff=0,realDt=Math.min(.14,(t-now)/1000),dt=Math.min(.06,realDt);now=t
  let f=motion?1:1-Math.exp(-dt*9.4)
  vals=vals.map((v,i)=>{let d=goal[i]-v;diff+=Math.abs(d);return Math.abs(d)<.00025?goal[i]:v+d*f})
  const [x,y,s,m,ex,z,rot,bend]=vals;if(level>=0)focused=level;else if(z<.001)focused=-1
  camera.left=-x/s;camera.right=(W-x)/s;camera.top=y/s;camera.bottom=-(H-y)/s;camera.updateProjectionMatrix()
- insignia.scale.set(1+.48*ex,1+.48*ex,1-.93*ex)
+ if(running&&sel===-2&&!split)elapsed+=realDt;animate(elapsed);courts.visible=ex>.032;courts.scale.y=Math.min(1,ex*2.7);insignia.scale.set(1+.48*ex,1+.48*ex,1-.93*ex)
  insignia.position.y=-2.04+2.6*ex
  root.rotation.set(bend*(1-ex),rot,0,'XYZ')
  tiers.forEach((g,i)=>{
@@ -644,7 +938,9 @@ function run(){
  }
  marker.visible=sel>=10&&sel<=26
  if(marker.visible){let a=(sel-10)*Math.PI*2/17;marker.position.set(2.019*Math.sin(a),-.326-centre[2],2.019*Math.cos(a))}
- if(shadows){
+ const key=[rot,bend,ex,z,s,focused].join(',')
+ if(shadows && key!==shadowKey){
+   shadowKey=key
    scene.overrideMaterial=depth
    const hidden=[];scene.traverseVisible(o=>{if(o.isSprite){hidden.push(o);o.visible=false}})
    renderer.setRenderTarget(rt);renderer.render(scene,sun);renderer.setRenderTarget(null)
@@ -653,6 +949,9 @@ function run(){
  renderer.render(scene,camera)
  if(!renderer.getContext().isContextLost()&&!document.body.classList.contains("live")){document.body.classList.add("live");refresh();request()}
  if(diff>.002&&!motion)request()
+ clearTimeout(clock)
+ if(running&&!document.hidden&&!document.querySelector('dialog[open]')&&!split&&sel===-2&&!frame)clock=setTimeout(request,42)
+ 
  }
  let active=new Map(),start=null,drag=false,prev=0
  let dist=()=>{let [a,b]=active.values();return Math.hypot(a.x-b.x,a.y-b.y)}
@@ -691,7 +990,18 @@ function run(){
  if(hit)go(keys[hit.object.userData.tier])
  }
  cv.onwheel=e=>{e.preventDefault();zoom=Math.max(.68,Math.min(2.4,zoom*Math.exp(-e.deltaY*.0012)));request()}
- window.addEventListener('resize',()=>{refresh();request()})
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)request()});window.addEventListener('resize',()=>{refresh();request()})
+ const togglePlay=document.createElement("button")
+ togglePlay.id="ambient"
+ const sheetStyle=document.createElement('style')
+ sheetStyle.textContent="#ambient{position:fixed;top:calc(58px + env(safe-area-inset-top));left:5vw;width:42px;height:42px;color:#dfbe84;display:none}#ambient svg{width:19px;height:19px;stroke-width:1.45}body.live:not(.open):not(.menu):not(.separated) #ambient{display:inline-flex}@media(max-height:600px){#ambient{top:43px}}"
+ document.head.appendChild(sheetStyle);document.body.appendChild(togglePlay)
+ function playState(){
+ togglePlay.setAttribute('aria-label',running?'Приостановить движение':'Включить движение')
+ togglePlay.innerHTML='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="'+(running?'M9 8v8M15 8v8':'M9 7l8 5-8 5z')+'"/></svg>'
+ }
+ togglePlay.onclick=()=>{running=!running;playState();request()}
+ playState()
  webgl=true;toggle(false)
 }
 function readingMode(){
@@ -702,7 +1012,7 @@ $("view").addEventListener("webglcontextlost",readingMode)
 try{run()}catch(err){console.error(err);readingMode()}
 
 let slide=0
-const lightbox=$('lightbox')
+const lightbox=$('lightbox');lightbox.addEventListener('close',()=>request())
 function showShot(i){
  slide=(i+shots.length)%shots.length
  const img=$('picture')
