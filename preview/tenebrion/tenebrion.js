@@ -893,6 +893,9 @@ function run(){
  let shadowKey="",step=0,clock=0,running=!matchMedia("(prefers-reduced-motion: reduce)").matches,elapsed=0
  let W,H,U,CY,portrait,frame=0,goal,vals,now=0,focused=-1
  const motion=matchMedia('(prefers-reduced-motion: reduce)').matches
+ // Ease layout changes on a separate clock from direct camera controls.
+ let transition=null,layout=0
+ const ease=u=>u*u*(3-2*u)
  function targets(){
  let x=W/2,y=CY,s=U*zoom,m=0,ex=0,z=0
  if(level>=0){
@@ -900,7 +903,7 @@ function run(){
  x=portrait?W/2:available/2;y=portrait?available/2:H/2
  s=zoom*Math.min((portrait?W:available)*.81/widths[level],(portrait?available:H)*.76/heights[level])
  m=0;ex=1;z=1
- }else if(split){ex=1;s=step;x=W*.5-Math.min(W*.267,186)}
+ }else if(split){ex=1;s=U;x=W*.5-Math.min(W*.267,186)}
  return [x,y,s,m,ex,z,yaw,tilt]
  }
  refresh=()=>{
@@ -914,8 +917,20 @@ function run(){
  request=()=>{if(!frame)frame=requestAnimationFrame(draw)}
  function draw(t){
  frame=0;goal=targets();let diff=0,realDt=Math.min(.14,(t-now)/1000),dt=Math.min(.06,realDt);now=t
- let f=motion?1:1-Math.exp(-dt*9.4)
- vals=vals.map((v,i)=>{let d=goal[i]-v;diff+=Math.abs(d);return Math.abs(d)<.00025?goal[i]:v+d*f})
+ const next=goal[5]?2:goal[4]?1:0
+ if(next!==layout){
+   const duration=next===2?820:layout===2?650:next===1?1100:850
+   transition=motion?null:{from:vals.slice(),start:t,duration}
+   layout=next
+ }
+ const progress=transition?Math.min(1,(t-transition.start)/transition.duration):1
+ const f=motion?1:1-Math.exp(-dt*9.4)
+ vals=vals.map((v,i)=>{
+   if(transition&&i<6)return transition.from[i]+(goal[i]-transition.from[i])*ease(progress)
+   let d=goal[i]-v;diff+=Math.abs(d)
+   return Math.abs(d)<.00025?goal[i]:v+d*f
+ })
+ if(progress===1)transition=null
  const [x,y,s,m,ex,z,rot,bend]=vals;if(level>=0)focused=level;else if(z<.001)focused=-1
  camera.left=-x/s;camera.right=(W-x)/s;camera.top=y/s;camera.bottom=-(H-y)/s;camera.updateProjectionMatrix()
  if(running&&sel===-2&&!split)elapsed+=realDt;animate(elapsed);courts.visible=ex>.032;courts.scale.y=Math.min(1,ex*2.7);insignia.scale.set(1+.48*ex,1+.48*ex,1-.93*ex)
@@ -927,10 +942,14 @@ function run(){
  g.rotation.x=bend*ex
  g.scale.setScalar(scale[i]*(1-ex)+ex*((1-z)*sz+z))
  g.position.y=(height[i]+.36)*(1-ex)+ex*pos*(1-z)+away
- g.visible=Math.abs(away)<10;shades[i].value=1-Math.min(1,Math.abs(away)*.14)
+ g.visible=Math.abs(away)<14.99;shades[i].value=1
  })
  if(split&&level===-1){
  pins.forEach((p,i)=>{
+ const reveal=ease(Math.min(1,Math.max(0,(ex*(1-z)-.43-i*.046)/.29)))
+ p.style.opacity=reveal
+ p.style.pointerEvents=reveal>.35?'auto':'none'
+ p.style.transform='translate('+((1-reveal)*10)+'px,-50%)'
  let offset=Math.min(W*.043,40)
  p.style.left=(W/2-offset)+'px';p.style.width=Math.min(W/2+offset-12,310)+'px'
  p.style.top=(CY+(i-3)*step)+'px'
@@ -948,7 +967,7 @@ function run(){
  }
  renderer.render(scene,camera)
  if(!renderer.getContext().isContextLost()&&!document.body.classList.contains("live")){document.body.classList.add("live");refresh();request()}
- if(diff>.002&&!motion)request()
+ if(transition||(diff>.002&&!motion))request()
  clearTimeout(clock)
  if(running&&!document.hidden&&!document.querySelector('dialog[open]')&&!split&&sel===-2&&!frame)clock=setTimeout(request,42)
  
@@ -986,7 +1005,7 @@ function run(){
  }else go(5)
  return
  }
- if(level>=0){go(-2);return}if(split&&e.clientX<W/2){let i=Math.round((e.clientY-CY)/step+3);if(i>=0&&i<7)go(mainKeys[i]);return}
+ if(level>=0){go(-2);return}if(split&&vals[4]<.6)return;if(split&&e.clientX<W/2){let i=Math.round((e.clientY-CY)/step+3);if(i>=0&&i<7)go(mainKeys[i]);return}
  if(hit)go(keys[hit.object.userData.tier])
  }
  cv.onwheel=e=>{e.preventDefault();zoom=Math.max(.68,Math.min(2.4,zoom*Math.exp(-e.deltaY*.0012)));request()}

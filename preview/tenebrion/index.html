@@ -29,8 +29,8 @@ footer>*{pointer-events:auto}#split{padding:0 23px;min-height:50px;background:#1
 #split:hover,#split[aria-pressed=true]{color:#fff3dc;background:#82582877}
 .zoom{display:flex;align-items:center;gap:3px}.zoom:before{content:'';height:19px;width:1px;background:#b9a78477;order:2}.zoom button:last-child{order:3}#reset{color:#e5d9c4}
 #veil{position:fixed;inset:0;background:#03060955;opacity:0;pointer-events:none;transition:opacity .38s}
-#sheet{position:fixed;top:0;bottom:0;right:0;width:min(450px,44vw);background:linear-gradient(148deg,#20232aef,#101319fa 51%);backdrop-filter:blur(19px);-webkit-backdrop-filter:blur(19px);border-left:1px solid #e9c08355;box-shadow:-15px 0 50px #01050140;display:flex;flex-direction:column;transform:translateX(110%);transition:transform .42s cubic-bezier(.25,.8,.2,1);visibility:hidden}
-.open #sheet{transform:none;visibility:visible}.open header,.open nav,.open #points,.open #guide,.open footer{opacity:0;pointer-events:none;visibility:hidden}.menu #veil{opacity:1;pointer-events:auto}
+#sheet{position:fixed;top:0;bottom:0;right:0;width:min(450px,44vw);background:linear-gradient(148deg,#20232aef,#101319fa 51%);backdrop-filter:blur(19px);-webkit-backdrop-filter:blur(19px);border-left:1px solid #e9c08355;box-shadow:-15px 0 50px #01050140;display:flex;flex-direction:column;transform:translateX(110%);transition:transform .65s cubic-bezier(.38,0,.2,1);visibility:hidden}
+.open #sheet{transform:none;visibility:visible;transition-duration:.82s}.open header,.open nav,.open #points,.open #guide,.open footer{opacity:0;pointer-events:none;visibility:hidden}.menu #veil{opacity:1;pointer-events:auto}
 #sheetTop{display:flex;justify-content:space-between;align-items:center;padding:18px 22px 10px 30px;flex-shrink:0;touch-action:none}
 #content{overflow:auto;overscroll-behavior:contain;padding:7px 30px calc(29px + env(safe-area-inset-bottom));scrollbar-width:thin;scrollbar-color:#ad9372 transparent}
 h2,h3{font:normal 37px/1.12 var(--serif);margin:0 0 17px;color:var(--ivory)}h3{font-size:23px;margin:20px 0 6px}
@@ -191,4 +191,4 @@ body:not(.live) footer{visibility:hidden}body:not(.live) header{position:relativ
 </main>
 <button id="artlist" aria-label="Иллюстрации"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="9" r="1.7"/><path d="m3 18 5-5 3 3 5-6 6 7"/></svg></button>
 <dialog id="lightbox" aria-label="Галерея"><div id="bar"><span id="counter"></span><button aria-label="Закрыть иллюстрацию" id="return">×</button></div><img id="picture" alt=""><div id="picfoot"><button id="behind" aria-label="Назад">‹</button><span id="pictureTitle" aria-live="polite"></span><button id="ahead" aria-label="Далее">›</button></div></dialog><script src="three.min.js"></script>
-<script src="tenebrion.js?v=215f000c"></script></body></html>
+<script src="tenebrion.js?v=906b87f9"></script></body></html>
