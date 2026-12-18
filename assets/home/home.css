@@ -81,3 +81,4 @@ dialog strong{font-size:14px;color:var(--t)}
 #controls [aria-disabled=true],#backup [aria-disabled=true]{cursor:default}
 
 .deck{max-height:100%;width:auto;height:100%}.deck img{object-fit:contain}.choice strong{font-size:min(3.75vw,3.8vh,30px);text-align:center;white-space:normal}
+.slide{grid-template-columns:minmax(0,1fr);overflow:hidden}.deck{min-width:0;min-height:0;width:100%;aspect-ratio:auto}.choice{min-width:0}
