@@ -1,28 +1,46 @@
 
-function makeModel(scene){
+function makeModel(scene,shadow){
 const T=THREE,pi=Math.PI,tau=2*pi,sin=Math.sin,cos=Math.cos
 let root=new T.Group();scene.add(root)
 let tiers=Array.from({length:7},()=>new T.Group());root.add(...tiers)
 const materials=[
- [0xedd9b8,0.12],[0xb59a78,0.22],[0x323640,0.48],[0x191b21,0.36],[0xd8a24e,0.90],[0xffdc90,0.82],[0x815323,0.83],[0xffcc66,0.0,1],[0xeee9df,0.16],[0xffe6ae,0.1,1],[0x275048,.18]
+ [0x60626a,0.12],[0x4c4844,0.22],[0x323640,0.48],[0x191b21,0.36],[0xb58a52,0.90],[0xefcd89,0.82],[0x815323,0.83],[0xe9a856,0.0,1],[0x999389,0.16],[0xffe6ae,0.1,1],[0x275048,.18]
 ]
-const vertexShader='varying vec3 N,P;void main(){vec4 p=modelMatrix*instanceMatrix*vec4(position,1.);P=p.xyz;mat3 sm=mat3(instanceMatrix);vec3 n=normal/vec3(dot(sm[0],sm[0]),dot(sm[1],sm[1]),dot(sm[2],sm[2]));N=normalize(mat3(modelMatrix)*sm*n);gl_Position=projectionMatrix*viewMatrix*p;}'
+const vertexShader='varying vec3 N,P,Q;void main(){Q=(instanceMatrix*vec4(position,1.)).xyz;vec4 p=modelMatrix*instanceMatrix*vec4(position,1.);P=p.xyz;mat3 sm=mat3(instanceMatrix);vec3 n=normal/vec3(dot(sm[0],sm[0]),dot(sm[1],sm[1]),dot(sm[2],sm[2]));N=normalize(mat3(modelMatrix)*sm*n);gl_Position=projectionMatrix*viewMatrix*p;}'
 const fragmentShader=`
-varying vec3 P,N;
+varying vec3 P,N,Q;
 uniform vec3 col;uniform float metal,lit,fade;
+uniform mat4 sunVP;uniform sampler2D depthMap;
+float hash(vec3 p){
+ p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);
+}
+float grain(vec3 p){
+ vec3 i=floor(p),u=fract(p);u=u*u*(3.-2.*u);
+ vec3 a=vec3(1.,0.,0.),b=a.yxz,d=a.zyx;
+ return mix(mix(mix(hash(i),hash(i+a),u.x),mix(hash(i+b),hash(i+a+b),u.x),u.y),
+ mix(mix(hash(i+d),hash(i+a+d),u.x),mix(hash(i+b+d),hash(i+a+b+d),u.x),u.y),u.z);
+}
 void main(){
- vec3 n=normalize(N); vec3 v=normalize(cameraPosition-P);vec3 r=reflect(-v,n);
- float edge=pow(1.-max(0.,dot(n,v)),3.);
- float day=max(0.,dot(n,normalize(vec3(-.69,.75,.35))));
- float side=max(0.,dot(n,normalize(vec3(.8,.3,-.55))));
- float bounce=max(0.,dot(n,normalize(vec3(.2,-.8,.4))));
- vec3 diff=vec3(.20,.224,.287)+vec3(.93,.88,.79)*day+vec3(.95,.83,.62)*side +vec3(.21,.17,.13)*bounce;
- float band=pow(abs(sin(r.x*5.2+r.y*2.+r.z*1.1)),12.);
- float spec=pow(max(0.,dot(r,normalize(vec3(-.65,.42,.55)))),10.)+pow(max(0.,dot(r,normalize(vec3(.9,.35,-.3)))),16.);
- vec3 c=col*(diff*(1.-metal*.4)+metal*(.09+.76*band+max(0.,r.y)*.44));
- c+=vec3(1.,.86,.66)*((.12+.65*metal)*spec+edge*(.17+.28*metal));
- c=c/(1.+max(0.,max(c.x,max(c.y,c.z))-.84)*.67);
- c=mix(c,col*1.14,lit);
+ vec3 n=normalize(N),v=normalize(cameraPosition-P),r=reflect(-v,n);
+ vec3 L=normalize(vec3(-11.,14.,9.));float k=max(0.,dot(n,L));
+ vec3 q=(sunVP*vec4(P+n*.009,1.)).xyz*.5+.5;
+ float visibility=0.;
+ for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){
+ visibility+=step(q.z-.00018,texture2D(depthMap,q.xy+vec2(float(i),float(j))*.00058).r)/9.;
+ }
+ if(sunVP[3][3]==0. || max(abs(q.x-.5),abs(q.y-.5))>.5)visibility=1.;
+ float m=smoothstep(.55,.8,metal);
+ float g=grain(Q*9.)-.5,h=grain(Q*64.)-.5;
+ float edge=pow(1.-clamp(dot(n,v),0.,1.),4.);
+ float rim=max(0.,dot(n,normalize(vec3(.94,.38,-.58))));
+ vec3 sky=vec3(.27,.315,.40)*(.81+.24*n.y);
+ vec3 diff=sky+vec3(1.,.91,.76)*k*(.09+.91*visibility)+vec3(.55,.59,.65)*rim;
+ vec3 stone=col*diff*(1.+.17*g+.16*h);
+ float gloss=pow(max(0.,dot(r,L)),26.)*visibility;
+ float streak=exp(-19.*abs(r.x+.28*r.y-.37+.07*g));
+ vec3 gold=col*(.18+.65*diff+.27*max(r.y,0.)+.76*streak+.34*edge+.41*rim)*(1.+.21*g+.24*h);
+ vec3 c=mix(stone,gold,m)+vec3(1.,.92,.76)*(gloss*(.025+m*.85)+edge*.052);
+ c=c/(1.+max(0.,max(c.x,max(c.y,c.z))-.81)*.78);c=mix(c,col*1.08,lit);
  gl_FragColor=vec4(c*fade,1.);
 }`
 let tier=0,batches=tiers.map(()=>new Map),cache={},o=new T.Object3D()
@@ -314,7 +332,7 @@ for(let d of [-1,1])cyl(5,1.087*d,.075,.32,.022,8)
 let shades=[]
 batches.forEach((list,k)=>{
  let fade={value:1};shades.push(fade)
- let mats=materials.map(([hex,m,lit=0])=>new T.ShaderMaterial({vertexShader,fragmentShader,uniforms:{col:{value:new T.Color(hex).convertLinearToSRGB()},metal:{value:m},lit:{value:lit},fade}}))
+ let mats=materials.map(([hex,m,lit=0])=>new T.ShaderMaterial({vertexShader,fragmentShader,uniforms:{...shadow,col:{value:new T.Color(hex).convertLinearToSRGB()},metal:{value:m},lit:{value:lit},fade}}))
  if(k===3)for(let {geo,m,mm} of badgeParts.values()){
  let badge=new T.InstancedMesh(geo,mats[m],mm.length);mm.forEach((mat,i)=>badge.setMatrixAt(i,mat));badge.position.y=2.14;badge.userData.tier=3;insignia.add(badge)
  }
@@ -326,7 +344,7 @@ let canvas=document.createElement('canvas');canvas.width=canvas.height=128
 let ctx=canvas.getContext('2d'),g=ctx.createRadialGradient(64,64,0,64,64,64)
 g.addColorStop(0,'#ffecb6');g.addColorStop(.14,'#ffc35581');g.addColorStop(.45,'#f7983327');g.addColorStop(1,'#da842000');ctx.fillStyle=g;ctx.fillRect(0,0,128,128)
 let tex=new T.CanvasTexture(canvas)
-function glow(i,x,y,z,w,h,opacity){let light=new T.Sprite(new T.SpriteMaterial({map:tex,transparent:true,opacity,depthWrite:false,blending:T.AdditiveBlending}));light.scale.set(w,h,1);light.position.set(x,y,z);tiers[i].add(light)}
+function glow(i,x,y,z,w,h,opacity){let light=new T.Sprite(new T.SpriteMaterial({map:tex,transparent:true,opacity:opacity*.68,depthWrite:false,blending:T.AdditiveBlending}));light.scale.set(w,h,1);light.position.set(x,y,z);tiers[i].add(light)}
 glow(0,0,3.55,.13,1.5,1.5,.86);glow(0,0,2.75,.65,2.35,.85,.67)
 glow(1,0,.383,1.13,.84,.84,.88);glow(1,0,2.13,0,.57,.57,.88)
 glow(3,0,-2.8,.56,1.4,.51,.76)
@@ -548,7 +566,7 @@ $('sheetTop').onpointerdown=e=>{sy=e.clientY;$('sheetTop').setPointerCapture(e.p
 $('sheetTop').onpointerup=e=>{if(e.clientY-sy>50)go(-2)}
 function toggle(value){
  if(!webgl){go(-1);return}
- split=value;zoom=1;tilt=.125;document.body.classList.toggle('separated',value);$('split').setAttribute('aria-pressed',value);$('split').querySelector('span').textContent=value?'Собрать ярусы':'Раскрыть ярусы'
+ split=value;zoom=1;tilt=.125;document.body.classList.toggle('separated',value);$('split').setAttribute('aria-pressed',value);$('split').querySelector('span').textContent=value?'Общий вид':'Выбрать раздел'
  $('points').hidden=!value;$('guide').style.display=value?'block':'none';refresh();request()
 }
 $('split').onclick=()=>toggle(!split)
@@ -564,7 +582,16 @@ function run(){
  const T=THREE,cv=$('view'),renderer=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'low-power'})
  const scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,.1,80)
  camera.position.z=25
- const {tiers,root,shades,centre,height,scale,insignia}=makeModel(scene)
+ const sun=new T.OrthographicCamera(-7,7,7,-7,1,39)
+ sun.position.set(-11,14,9);sun.lookAt(0,0,0);sun.updateMatrixWorld()
+ const size=renderer.capabilities.maxTextureSize>=2048?2048:1024
+ const rt=new T.WebGLRenderTarget(size,size)
+ rt.depthTexture=new T.DepthTexture(size,size)
+ const depth=new T.MeshDepthMaterial({side:T.FrontSide})
+ const shadow={depthMap:{value:rt.depthTexture},sunVP:{value:new T.Matrix4().multiplyMatrices(sun.projectionMatrix,sun.matrixWorldInverse)}}
+ const shadows=renderer.capabilities.isWebGL2 || renderer.extensions.has('WEBGL_depth_texture')
+ if(!shadows){shadow.depthMap.value=null;shadow.sunVP.value.elements[15]=0}
+ const {tiers,root,shades,centre,height,scale,insignia}=makeModel(scene,shadow)
  const marker=new T.Mesh(new T.OctahedronGeometry(.101),new T.MeshBasicMaterial({color:0xffedb5}))
  marker.scale.y=1.6;marker.visible=false;tiers[2].add(marker)
  const pins=mainKeys.map((key,i)=>{const a=document.createElement('button');a.className='pin';a.innerHTML='<i></i><span>'+(book[key]?.title??titles[key])+'</span>';a.onclick=()=>go(key);$('points').appendChild(a);return a})
@@ -617,6 +644,12 @@ function run(){
  }
  marker.visible=sel>=10&&sel<=26
  if(marker.visible){let a=(sel-10)*Math.PI*2/17;marker.position.set(2.019*Math.sin(a),-.326-centre[2],2.019*Math.cos(a))}
+ if(shadows){
+   scene.overrideMaterial=depth
+   const hidden=[];scene.traverseVisible(o=>{if(o.isSprite){hidden.push(o);o.visible=false}})
+   renderer.setRenderTarget(rt);renderer.render(scene,sun);renderer.setRenderTarget(null)
+   scene.overrideMaterial=null;hidden.forEach(o=>o.visible=true)
+ }
  renderer.render(scene,camera)
  if(!renderer.getContext().isContextLost()&&!document.body.classList.contains("live")){document.body.classList.add("live");refresh();request()}
  if(diff>.002&&!motion)request()
