@@ -5,10 +5,11 @@ const wordmark="M167 95V33H197.06C218.15 33 218.15 73.92 197.06 73.92H175.08V95H
 // Keep stable keys and fragment IDs when the display order changes.
 const track=document.querySelector('.track')
 const factions=Array.from(track.querySelectorAll('a[data-key]:not([hidden])'),link=>({
- key:link.dataset.key, fragment:link.id, link:link.getAttribute('href'),
+ teaser:link.hasAttribute("data-teaser"),key:link.dataset.key, fragment:link.id, link:link.getAttribute('href'),
  name:link.textContent.trim(), tone:link.style.getPropertyValue('--c').trim(),
  font:link.style.getPropertyValue('--f').trim(), src:link.querySelector('img').getAttribute('src')
 }))
+const locked=j=>factions[j].teaser
 const count=factions.length
 if(!count)return
 const keys=factions.map(item=>item.key),names=factions.map(item=>item.name),tones=factions.map(item=>item.tone)
@@ -18,7 +19,7 @@ const slots=7, radius=(slots-1)/2, visible=Math.min(count,slots)
 const offsets=Array.from({length:visible},(_,n)=>n-Math.floor(visible/2))
 const sides=offsets.filter(n=>n!==0).sort((a,b)=>Math.abs(b)-Math.abs(a))
 function dotIndex(index,k){
- return count<=slots?k:wrap(index+offsets[k])
+ return k
 }
 function initialIndex(){
  const fragment=location.hash?.slice(1)
@@ -45,6 +46,7 @@ function buildBackup(start){
  }
  function link(parent,item,dossier=false){
   const a=node(parent,'a')
+  if(dossier&&item.teaser){a.setAttribute("aria-disabled","true");a.dataset.teaser="true";return a}
   a.href=dossier?item.link:'#'+item.fragment
   a.setAttribute('aria-label',(dossier?'Открыть досье — ':'')+item.name)
   return a
@@ -61,7 +63,7 @@ function buildBackup(start){
    const [x,y,w,h]=positions[radius+d]
    Object.assign(el.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%'})
    const img=node(el,'img')
-   img.alt='';img.width=img.height=720
+   if(row.teaser)img.style.opacity='.49';img.alt='';img.width=img.height=720
    if(n)img.loading='lazy'
    img.src=row.src
   }
@@ -71,9 +73,10 @@ function buildBackup(start){
   link(choice,factions[wrap(idx+1)])
   const open=link(slide,item,true)
   open.className='entry';open.textContent='Открыть досье '
-  node(open,'b').textContent='→'
+  if(item.teaser)open.textContent='Скоро'
+  else node(open,'b').textContent='→'
   const dots=node(slide,'div','dots')
-  for(let k=0;k<visible;k++){
+  for(let k=0;k<count;k++){
    const target=count<=slots?wrap(start+k):dotIndex(idx,k)
    const a=link(dots,factions[target])
    if(idx===target)a.setAttribute('aria-current','true')
@@ -82,7 +85,7 @@ function buildBackup(start){
  track.replaceChildren(content)
 }
 const menu=['Введение','Персонажи','Карта','Хронология'];
-const paths=['briefing/index.html','characters/index.html','map/index.html','timeline/cinematic.html'];
+const paths=['briefing/index.html','characters/index.html','map/index.html','timeline/cinematic.html'].map(p=>''+p);
 const alpha=(s,f)=>s+Math.round(clamp(f,0,1)*255).toString(16).padStart(2,'0');
 function rng(){let s=4283;return ()=>((s=Math.imul(1664525,s)+1013904223>>>0)/4294967296)}
 function paint(c,W,H,i,sky,hot='',drift=0){
@@ -184,9 +187,11 @@ function paint(c,W,H,i,sky,hot='',drift=0){
  let w=Math.min(2*Math.min(a.x,W-a.x),Math.max(44,a.w*1.12))
  zone('side'+d,a.x,a.y,w,a.d*1.12)
  }
- const nameY=H*(M?.666:.688),nameSize=(M?29:L?36:45)*sz
+ const nameY=H*(M?.666:.688),nameSize=(M?29:L?26:45)*sz
  const steel=gradient(0,nameY-nameSize*.5,0,nameY+nameSize*.52,'#ffffff','#fffbf2','#c5c2be')
- txt(names[i].toUpperCase(),x,nameY,nameSize,(M?4.5:8)*sz,steel,M?W*.718:W*.79)
+ let title=names[i].toUpperCase(),lines=M&&title.length>15?title.split(' '):[title]
+ lines.forEach((v,j)=>txt(v,x,nameY+(j-(lines.length-1)/2)*21*sz-(lines.length>1?4*sz:0),lines.length>1?18*sz:nameSize,(M?2.6:5)*sz,steel,M?W*.718:W*.79))
+ txt(String(i+1).padStart(2,'0')+'   /   '+count,x,H*(M?.611:.637),11*sz,2*sz,tone)
  for(let s of [-1,1]){
  const a=x+s*(M?W*.421:Math.min(W*.21,g.diam*.725)),b=M?nameY:g.cy,key='arrow'+s
  zone(key,a,b,Math.max(44,54*sz),Math.max(44,65*sz))
@@ -195,9 +200,13 @@ function paint(c,W,H,i,sky,hot='',drift=0){
  line(a-h*s*.46,b-h,a+h*s*.51,b,hot===key?tone:paper,1.7)
  line(a-h*s*.46,b+h,a+h*s*.51,b,hot===key?tone:paper,1.7)
  }
- let by=H*(M?.735:.757),bw=(M?205:236)*sz,bh=Math.min((M?46:48)*sz,.063*H)
+ let by=H*(M?.74:L?.765:.757),bw=(M?205:236)*sz,bh=Math.min((M?46:48)*sz,.063*H)
  zone('open',x,by,bw,Math.min(.078*H,Math.max(42,bh)))
  c.save();c.translate(x,by)
+ if(locked(i)){
+ txt('СКОРО',0,0,12*sz,4*sz,'#bec9d6')
+ for(let dir of [-1,1])line(dir*52*sz,0,dir*84*sz,0,'#a5bac673')
+ }else{
  let cut=9*sz
  c.beginPath();c.moveTo(-bw/2+cut,-bh/2);c.lineTo(bw/2,-bh/2);c.lineTo(bw/2,bh/2-cut);c.lineTo(bw/2-cut,bh/2);c.lineTo(-bw/2,bh/2);c.lineTo(-bw/2,-bh/2+cut);c.closePath()
  c.fillStyle='#03060ce3';c.fill();c.fillStyle=gradient(0,-bh/2,0,bh/2,alpha(tone,hot==='open'?.33:.125),alpha(tone,.04));c.fill()
@@ -205,13 +214,19 @@ function paint(c,W,H,i,sky,hot='',drift=0){
  line(-bw/2+cut,-bh/2,-bw*.28,-bh/2,tone,2);line(bw/2-cut,bh/2,bw*.28,bh/2,tone,2)
  txt('ОТКРЫТЬ ДОСЬЕ',-12*sz,0,(M?11:12)*sz,2*sz,'#fff4e5')
  let ax=bw*.352;line(ax-6*sz,0,ax+7*sz,0,tone,1.5);for(let d of [-1,1])line(ax+2*sz,d*5*sz,ax+7*sz,0,tone,1.5)
+ }
  c.restore()
- let dy=H*(M?.804:.813),step=(M?38:36)*sz
- for(let k=0;k<visible;k++){let a=x+(k-(visible-1)/2)*step,idx=dotIndex(i,k)
+ let dy=H*(M?.804:.813),step=Math.min(W*.82/count,32*sz)
+ for(let k=0;k<count;k++){let a=x+(k-(count-1)/2)*step-20*sz,idx=dotIndex(i,k)
  zone('dot'+k,a,dy,step,Math.min(.062*H,44))
  if(i===idx){diamond(a,dy,5.4*sz,tone);glow(a,dy,17*sz,17*sz,tone,.39)}
  diamond(a,dy,(i===idx?2.9:2.4)*sz,hot==='dot'+k?paper:i===idx?tone:'#7a8fa2',true)
  }
+ let axx=x+(count-1)*.5*step+12*sz
+ zone('play',axx,dy,40*sz,42*sz)
+ arc(axx,dy,13*sz,0,tau,alpha(tone,.75))
+ if(auto){for(let dx of [-3,1])fill(axx+dx*sz,dy-4*sz,2*sz,8*sz,paper)}
+ else{c.beginPath();c.moveTo(axx-3*sz,dy-5*sz);c.lineTo(axx+5*sz,dy);c.lineTo(axx-3*sz,dy+5*sz);c.fillStyle=paper;c.fill()}
  // main navigation
  const rail=M?W:Math.min(W*.93,S*1290),ny=bot+(H-bot)*.48
  for(let j=1;j<4;j++){
@@ -227,41 +242,6 @@ function paint(c,W,H,i,sky,hot='',drift=0){
  txt(t,M?a:a+size*.5+8*f,M?ny+.026*H:ny,(M?11.3:14.5)*f,(M?.7:1.8)*f,K?tone:paper,rail/3-9)
  }
  return {hit,x,y:g.cy,dh,D:g.diam,tone,g}
-}
-// Cache a pair of light maps for each crest.
-function relief(pic,make){
- const h=256,w=h,mask=make(w,h),m=mask.getContext('2d',{willReadFrequently:true})
- m.beginPath();m.arc(w/2,h/2,w*.434,0,tau);m.clip()
- m.drawImage(pic,0,0,w,h)
- const a=m.getImageData(0,0,w,h),d=a.data,f=new Float32Array(w*h)
- for(let j=0;j<f.length;j++)f[j]=(d[4*j]*.27+d[4*j+1]*.58+d[4*j+2]*.15)*d[4*j+3]/65025
- mask.width=mask.height=1
- const facets=[]
- for(let dir of [-1,1]){
- const out=make(w,h),q=out.getContext('2d'),layer=q.createImageData(w,h),z=layer.data
- for(let j=2*w;j<f.length-2*w;j++){
- let dx=(f[j+1]-f[j-1])*.8+(f[j+2]-f[j-2])*.4,dy=f[j+w]-f[j-w]
- const half=Math.max(0,dir*dx*.76-dy*.62)
- const l=Math.min(1,half*2.9+f[j]*f[j]*.78)*Math.min(1,f[j]*6)
- for(let k=0;k<3;k++)z[j*4+k]=126+d[j*4+k]*.65
- z[j*4+3]=l*248
- }q.putImageData(layer,0,0);facets.push(out)
- }
- return {facets,w,h}
-}
-function effects(c,o,r,t,px,py,pressure,active=1){
- const {x,y,dh,D,tone}=o
- const {facets,w,h}=r,b=beam.getContext('2d')
- let u=.5+.43*Math.sin(t*.49-1.2)*(1-pressure)+px*.4*pressure,v=.45+py*.48*pressure
- b.globalCompositeOperation='source-over';b.clearRect(0,0,w,h)
- const a=clamp(.5+(u-.5)*4,0,1)
- b.globalAlpha=1-a;b.drawImage(facets[0],0,0);b.globalCompositeOperation='lighter';b.globalAlpha=a;b.drawImage(facets[1],0,0)
- b.globalAlpha=1;b.globalCompositeOperation='destination-in'
- let g=b.createRadialGradient(u*w,v*h,0,u*w,v*h,h*(.57-.2*pressure))
- g.addColorStop(0,'#fff');g.addColorStop(.33,'#ffffff9a');g.addColorStop(1,'#fff0');b.fillStyle=g;b.fillRect(0,0,w,h)
- c.save();c.globalCompositeOperation='screen';c.globalAlpha=(.27+.5*pressure)*active;c.drawImage(beam,x-dh*.5,y-dh*.5,dh,dh)
- c.globalAlpha=1
- c.restore()
 }
 function exitFrame(c,W,H,key,p,o){
  const [a,b,w,h]=o.hit[key],x=a+w/2,y=b+h/2,v=p*p
@@ -281,8 +261,8 @@ function exitFrame(c,W,H,key,p,o){
 
 const pitch=tau/visible
 function geometry(W,H){
- const mobile=H>W*1.09||W<650&&H>W*.9,diam=Math.min(mobile?.55*W:.285*W,(mobile?.306:.34)*H)
- const ray=mobile?Math.min(.638*W,diam*1.39):Math.min(.535*W,diam*3.22)
+ const mobile=H>W*1.09||W<650&&H>W*.9,diam=Math.min(mobile?.55*W:.285*W,(mobile?.292:.327)*H)
+ const ray=mobile?Math.min(.648*W,diam*1.39):Math.min(.535*W,diam*3.22)
  return {mobile,W,H,diam,ray,cx:W/2,cy:H*(mobile?.428:.429),depth:H*.251}
 }
 function smooth(a,b,x){const q=clamp((x-a)/(b-a),0,1);return q*q*(3-2*q)}
@@ -317,51 +297,65 @@ function turntable(c,g){
  }
  c.restore()
 }
-function medal(c,a,face,tone,illum,hover){
- const {x,y,d,face:F,sin:sn}=a,v=clamp(a.v+hover*.17,0,1)
- c.save()
- const D=d*(1+.044*hover),r=D/2,l=sn*D*.086
- c.globalAlpha=a.fade
- let baseY=y+d*.566
- aura(c,x,baseY,d*.54,.093*d,tone,.26*v)
- aura(c,x,baseY,.24*d,Math.max(2,d*.008),tone,.63*v)
- aura(c,x,y,d*.8,d*.76,tone,.138*v)
- c.globalAlpha=1
- c.translate(x,y)
- // Cylindrical rim, back and front sharing the same projected radius.
- c.transform(1,-.128*sn,0,1,0,0)
- let grd=c.createLinearGradient(0,-r,0,r)
- const bands=['#0b111b','#68798d','#cadbed','#404b59','#101621','#3d4b61','#879aaa','#1b232c','#070911','#495866','#c6cbd0','#263446','#060912']
- bands.forEach((s,k)=>grd.addColorStop(k/(bands.length-1),s))
- function disk(x,sty){c.beginPath();c.ellipse(x,0,F*r,r,0,0,tau);c.fillStyle=sty;c.fill()}
- c.globalAlpha=(.22+.78*v)*a.fade
- if(Math.abs(l)>.15){
- disk(-l,grd)
- c.fillStyle=grd;c.fillRect(Math.min(-l,0),-r,Math.abs(l),2*r)
- for(const [n,color] of [[.88,'#060a10'],[.74,alpha(tone,.66)],[.57,'#090e17'],[.31,'#141c26'],[.096,grd]])disk(-l*n,color)
+const wire=[]
+let birth=-2
+function prepare(j,img){
+ const n=360,small=make(n,n),a=small.getContext('2d')
+ a.drawImage(img,0,0,n,n)
+ const c=(wire[j]=make(n,n)).getContext('2d'),im=a.getImageData(0,0,n,n),p=im.data
+ const lum=new Float32Array(n*n)
+ for(let k=0;k<lum.length;k++)lum[k]=p[k*4]*.3+p[k*4+1]*.56+p[k*4+2]*.14
+ const rgb=tones[j].slice(1).match(/../g).map(x=>parseInt(x,16))
+ for(let k=n;k<lum.length-n;k++){
+ let w=Math.min(1,(Math.abs(lum[k-1]-lum[k+1])+Math.abs(lum[k-n]-lum[k+n]))*.007+lum[k]*.00135)
+ for(let m=0;m<3;m++)p[k*4+m]=w*(rgb[m]*.8+55)
  }
- c.globalAlpha=a.fade;disk(0,"#04070e");c.globalAlpha=v*a.fade
- c.scale(F,1)
- // The rim and its insignia are one decoded image, even after GPU memory reclamation.
- c.save();c.beginPath();c.arc(0,0,r,0,tau);c.clip()
- c.drawImage(face,-r,-r,D,D);c.restore()
- c.save();c.beginPath();c.arc(0,0,r*.994,0,tau);c.clip()
- const band=c.createLinearGradient(-r*1.2+illum*r,-r*.6,r*1.2+illum*r,r*.6)
- band.addColorStop(0,'#aadcff00');band.addColorStop(.31,'#bfdfff00');band.addColorStop(.455,'#ffefe817');band.addColorStop(.50,'#fffbf422');band.addColorStop(.56,'#fff6ef09');band.addColorStop(.85,'#d3e2ff00')
- c.fillStyle=band;c.fillRect(-r,-r,D,D)
- if(Math.abs(sn)>.01){
- const shade=c.createLinearGradient(-r,0,r,0)
- shade.addColorStop(sn>0?1:0,alpha('#00040d',Math.abs(sn)*.58))
- shade.addColorStop(sn>0?0:1,'#04081100')
- c.fillStyle=shade;c.fillRect(-r,-r,D,D)}
+ c.putImageData(im,0,0)
+}
+function medal(c,a,face,tone,illum,hover){
+ const {x,y,idx:j}=a,k=keys[j],front=1-smooth(.04,.97,Math.abs(a.n)),d=a.d*(1+.035*hover)
+ const age=moving?time-birth:100,scan=smooth(.03,.81,age),v=(locked(j)?(.68-.21*front):1)*a.fade*(.57+.43*front+hover*.18)
+ c.save();c.translate(x,y);c.transform(a.face,0,0,1,0,0);c.scale(d,d)
+ aura(c,0,.55,.49,.038,tone,.36*a.fade)
+ aura(c,0,0,.72,.72,tone,.14*front)
+ c.beginPath();c.arc(0,0,.53,0,tau);c.clip()
+ c.fillStyle='#030610';c.globalAlpha=.92*a.fade;c.fill()
+ c.globalCompositeOperation='screen'
+ const render=(pic,opacity)=>{if(opacity>.001){c.globalAlpha=clamp(v*opacity,0,1);c.drawImage(pic,-.61,-.61,1.22,1.22)}}
+ let reveal=!locked(j)&&scan<1&&front>.01
+ render(wire[j],reveal?1:1-front)
+ if(front>0){
+ if(reveal){c.save();c.beginPath();c.rect(-.55,-.55,1.1,scan*1.1);c.clip()}
+ if(k==='nusantara'&&moving&&age<1.6){
+ c.save();c.beginPath();c.arc(0,0,.423,0,tau);c.rect(-.6,-.6,1.2,1.2);c.clip('evenodd');render(face,front);c.restore()
+ c.save();c.beginPath();c.arc(0,0,.423,0,tau);c.clip();c.translate(0,-.018);c.rotate(-.16*Math.sin(6*age)*Math.pow(1-age/1.6,2));c.translate(0,.018);render(face,front);c.restore()
+ }else render(face,front)
+ if(reveal){
  c.restore()
- const q=-1.85+illum*.7
- for(let h of [q,q+Math.PI]){
- let X=Math.cos(h)*r*.975,Y=Math.sin(h)*r*.975
- aura(c,X,Y,d*.06,d*.06,tone,.52);aura(c,X,Y,d*.042,d*.005,'#ffffff',.68)
+ const sy=scan*1.1-.55;c.globalAlpha=front
+ for(let h=0;h<9;h++){c.fillStyle=alpha(tone,.45-h*.05);c.fillRect(-.53,sy-.009*h,1.06,.002)}
+ aura(c,0,sy,.55,.03,tone,.78*front);aura(c,0,sy,.52,.005,'#ffffff',front)
+ }
+ }
+ if(moving&&front>.1&&!locked(j)){
+ const pulse=(Math.sin(time*1.9)+1)/2
+ function light(x,y,w,h,t,col=tone){c.globalAlpha=front;aura(c,x,y,w,h,col,front*t)}
+ const points={tenebrion:[[0,-.24],[0,-.12]],america:[[0,-.31],[0,.04]],forge:[[-.1,-.23],[.04,-.05]],arcadia:[[0,-.02]],rakshasy:[[0,-.35],[0,.35],[-.35,0],[.35,0]],'quiet-harbor':[[0,.015]],'white-zone':[[0,-.18],[0,.16]],japan:[[0,-.33]],jamahiriya:[[0,-.18],[-.115,.04],[.115,.04]],australia:[[0,-.05],[-.15,.049],[.15,.049],[.075,.13],[0,.26]],ekvatornaya:[[-.17,-.16],[-.07,-.2],[-.01,-.13],[.01,-.02],[.07,.03],[.04,.13],[.04,.20]]}
+ if(k==='shumery')for(let m=0;m<9;m++)light((m%3-1)*.14,(Math.floor(m/3)-1)*.19-.02,.055,.092,.8*Math.exp(-((age-.37-m*.09)**2)/.025)+.13*pulse)
+ if(k==='ekvatornaya'){
+ const nodes=[[-.17,-.16],[-.07,-.2],[-.01,-.13],[.088,-.076],[.006,-.02],[.07,.03],[.04,.13],[.04,.20]]
+ let u=(age*3.1)%7,m=Math.floor(u),f=u-m
+ light(...nodes[m].map((v,l)=>v*(1-f)+nodes[m+1][l]*f),.031,.031,.94,'#fff5b4')
+ }
+ if(k==='japan')light(.15*Math.sin(time*.8),.142,.3,.018,.28,'#edf5ff')
+ if(k==='nusantara')light(0,-.21,.028,.14,.56*pulse)
+ if(k==='ekvatornaya')for(let b of [time*.74,time*.74+Math.PI])light(.344*Math.cos(b),.34*Math.sin(b),.08,.08,.54)
+ ;(points[k]||[]).forEach(([X,Y],m)=>light(X,Y,k==='japan'?.16:.09,k==='japan'?.032:.09,.1+.19*pulse+.65*Math.exp(-((age-.56-m*.084)**2)/.023)))
+ for(let b of [.97,4.11]){const angle=b+Math.sin(time*.65)*.64;light(.496*Math.cos(angle),.496*Math.sin(angle),.055,.052,.65,b>2?'#ffffff':tone)}
  }
  c.restore()
 }
+
 function orbitPositions(g,pos){
  const center=Math.round(pos)
  return offsets.map(offset=>{
@@ -416,8 +410,8 @@ function introShine(c,o,t){
 const $=s=>document.querySelector(s), el=$('#terminal'),base=$('#still'),fx=$('#fx'),buttons=$('#controls'),cache={},mq=matchMedia('(prefers-reduced-motion: reduce)')
 const make=(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h})
 const sky=[$('#landscapeArt'),$('#portraitArt')]
-let W,H,scale,i=initialIndex(),view,r,hot='',moving=!mq.matches,sounding=false,audio,raf=0,time=0,last=0,pt=[0,0,0],aim=[0,0,0],press=null,cancelTap=0,slide=null,leaving=null
-const faces=[],reflections=[],beam=make(256,256)
+let W,H,scale,i=initialIndex(),view,hot='',moving=!mq.matches,sounding=false,audio,raf=0,time=0,last=0,pt=[0,0,0],aim=[0,0,0],press=null,cancelTap=0,slide=null,leaving=null
+const faces=[]
 let pos=i,goal=i,step=140
 function ping(low=false){
  if(!sounding||!audio)return
@@ -433,6 +427,7 @@ function control(id,label,action){
  const link=typeof action==='string',n=document.createElement(link?'a':'button')
  n.setAttribute('aria-label',label);n.dataset.id=id
  if(link){n.href=action;n.onclick=e=>{
+ if(id==='open'||id==='crest'){e.preventDefault();if(!locked(i)&&!slide&&!press?.drag)details();return}
  if((slide||press?.drag)&&id==="crest"){e.preventDefault();return}
  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0||!moving)return
  e.preventDefault();if(leaving)return
@@ -444,24 +439,27 @@ function control(id,label,action){
  cache[id]=n;buttons.append(n)
 }
 function init(){
+ control('play','Автопоказ',toggleAuto)
  control('service','Служебный раздел','tree/index.html');control('sound','Звуки интерфейса',sound);control('motion','Анимация',motion);control('nav0',menu[0],paths[0])
  for(let d of sides)control('side'+d,'Выбрать фракцию',()=>select(i+d))
  for(let d of [-1,1]){control('arrow'+d,d===1?'Следующая фракция':'Предыдущая фракция',()=>advance(d))
  }
  control('crest','Открыть фракцию',factions[i].link);cache.crest.tabIndex=-1
  control('open','Открыть досье',factions[i].link)
- for(let k=0;k<visible;k++)control('dot'+k,names[dotIndex(i,k)],()=>select(dotIndex(i,k)))
+ for(let k=0;k<count;k++)control('dot'+k,names[dotIndex(i,k)],()=>select(dotIndex(i,k)))
  menu.forEach((n,k)=>{if(k)control('nav'+k,n,paths[k])})
 }
 function draw(){
  if(!faces.length)return
  const c=base.getContext('2d');c.setTransform(scale,0,0,scale,0,0)
- view=paint(c,W,H,i,sky,hot)
+ cache.play.setAttribute("aria-pressed",!!auto);view=paint(c,W,H,i,sky,hot)
  Object.entries(view.hit).forEach(([k,[x,y,w,h]])=>{Object.assign(cache[k].style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'})})
  for(let d of sides)cache['side'+d].setAttribute('aria-label','Выбрать — '+names[wrap(i+d)])
- for(const a of [cache.open,cache.crest]){a.href=factions[i].link;a.setAttribute('aria-label','Открыть досье — '+names[i])}
+ for(const a of [cache.open,cache.crest]){if(locked(i)){
+ a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.setAttribute('aria-label',names[i]+' — скоро')
+ }else{a.removeAttribute('aria-disabled');a.href=factions[i].link;a.setAttribute('aria-label','Открыть досье — '+names[i])}}
  cache.motion.setAttribute('aria-pressed',moving);cache.sound.setAttribute('aria-pressed',sounding)
- for(let k=0;k<visible;k++){
+ for(let k=0;k<count;k++){
   const idx=dotIndex(i,k),dot=cache['dot'+k]
   dot.setAttribute('aria-label',names[idx]);dot.setAttribute('aria-pressed',i===idx)
  }
@@ -477,7 +475,7 @@ function resize(){
 function sync(){
  const next=wrap(Math.round(pos))
  if(i===next)return
- i=next;$('#now').textContent=names[i];keepNearby(i);r=lightMap(i)
+ i=next;birth=time;$('#now').textContent=names[i];keepNearby(i)
  try{sessionStorage.setItem('dwActiveFaction',keys[i])}catch{}
  draw()
 }
@@ -500,7 +498,7 @@ function schedule(){if(!raf&&!document.hidden)raf=requestAnimationFrame(frame)}
 function frame(t){
  raf=0
  if(!view)return
- if(t-last<30&&!slide&&!press&&!leaving&&moving&&!aim[2]){schedule();return}
+ if(t-last<39&&!slide&&!press&&!leaving&&moving&&!aim[2]){schedule();return}
  if(moving)time+=Math.min(.066,(t-last)/1000)
  last=t
 
@@ -518,18 +516,20 @@ function frame(t){
  }
  const c=fx.getContext('2d')
  c.setTransform(scale,0,0,scale,0,0);c.clearRect(0,0,W+1,H+1)
- const k=1-smooth(.018,.32,Math.abs(pos-Math.round(pos)))
+ 
  pt=pt.map((n,j)=>n+(aim[j]-n)*.18)
  ringFrame(c,view.g,faces,pos,time,hot,pt[0]*pt[2])
- if(!r&&faces[i])r=lightMap(i)
- if(moving&&r)effects(c,view,r,time,...pt,k)
+ 
+ 
  if(moving)introShine(c,view,time)
  if(leaving)exitFrame(c,W,H,leaving.id,clamp((t-leaving.start)/322,0,1),view)
- if(moving||leaving)schedule()
+ if((moving||leaving)&&!panel.open)schedule()
 }
 function point(e){const b=el.getBoundingClientRect(),x=(e.clientX-b.left-view.x)/(view.D*.483),y=(e.clientY-b.top-view.y)/(view.D*.44)
  aim=[clamp(x,-1,1),clamp(y,-1,1),x*x+y*y<1.34?1:0]}
 function listen(){
+ el.addEventListener('pointerdown',e=>{if(auto&&e.target.dataset.id!=='play')stopAuto()},true)
+ document.addEventListener('keydown',e=>{if(e.key.startsWith('Arrow'))stopAuto()},true)
  el.addEventListener('pointerdown',e=>{
  if(!e.isPrimary||e.button!==0||leaving)return
  cancelTap=0
@@ -576,7 +576,7 @@ function listen(){
  settle(target,vel)
  })
  el.addEventListener('click',e=>{if(e.detail&&performance.now()<cancelTap){e.stopImmediatePropagation();e.preventDefault()}},true)
- document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return
+ document.addEventListener('keydown',e=>{if(panel.open||e.altKey||e.ctrlKey||e.metaKey)return
  if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();advance(e.key==='ArrowLeft'?-1:1)}})
  window.addEventListener('resize',resize)
  window.addEventListener('pageshow',()=>{leaving=null;hot='';slide=null;cancelTap=0;resize()})
@@ -600,7 +600,7 @@ function loadFace(j){
  const task=image.decode().then(()=>{
   if(!image.naturalWidth||!image.naturalHeight)throw new Error(keys[j])
   if(!retained.has(j))return
-  faces[j]=image
+  faces[j]=image;prepare(j,image)
   if(view)schedule()
  }).finally(()=>pending.delete(j))
  pending.set(j,task)
@@ -610,17 +610,10 @@ function keepNearby(center){
  if(retained.size===count)return
  const next=nearby(center,buffer)
  for(const j of retained)if(!next.has(j)){
-  delete faces[j];delete reflections[j]
+  delete faces[j];delete wire[j]
  }
  retained=next
  for(const j of retained)if(!faces[j])loadFace(j).catch(()=>{})
-}
-function lightMap(j){
- if(!faces[j])return null
- if(reflections[j]===undefined){
-  try{reflections[j]=relief(faces[j],make)}catch{reflections[j]=null}
- }
- return reflections[j]
 }
 function fallback(error){
  console.error('Ошибка загрузки карусели',error)
@@ -639,8 +632,86 @@ async function start(){
  ])
  prepareBrand(logo,make);init()
  keepNearby(i)
- r=lightMap(i);$('#now').textContent=names[i]
+ $('#now').textContent=names[i]
  el.hidden=false;resize();listen();$('#backup').hidden=true
 }
+const notes={
+ "tenebrion": [
+  "Вена",
+  "415 млн",
+  "Могущественная теократическая держава, объединяющая большую часть Европы вокруг живой богини Тенебрии. Все её жители ментально связаны с богиней, а многие получают от неё мета-силы, превращающие веру в источник общественного единства и военной мощи."
+ ],
+ "forge": [
+  "Нанкин",
+  "330 млн",
+  "Государство-корпорация, восстанавливающее промышленность, города и транспортную инфраструктуру Восточного Китая. Мощная производственная база и передовые технологии позволяют Forge расширять границы и освобождать новые территории от тиранов, бандитских объединений и других угроз."
+ ],
+ "arcadia": [
+  "Лондон",
+  "66 млн",
+  "Закрытое высокотехнологичное государство, включающее Британские острова, защищённые Силовым Куполом. Научная Академия служит основой управления и социальной иерархии, а автоматизация, передовая медицина и автономная энергетика обеспечивают один из самых высоких уровней жизни в мире."
+ ],
+ "rakshasy": [
+  "Бастион",
+  "1 млрд",
+  "Огромное квазигосударственное объединение, охватывающее значительную часть Южной и Восточной Азии. Его власть держится на колоссальной мощи четырёх лидеров и их последователей, контролирующих миллиардное население и ключевые города региона."
+ ],
+ "quiet-harbor": [
+  "Дом лазури, Дубай",
+  "0,5 млн",
+  "Распределённая сеть семи приморских анклавов, существующая под защитой Ульяны Спасской. Её власть распространяется на небольшое население, однако абсолютный контроль над водой делает порты Гавани безопасными и практически неприкосновенными."
+ ],
+ "white-zone": [
+  "Единой столицы нет",
+  "",
+  "В Белой зоне действуют самостоятельные группировки, среди которых Гарнизон, Ковчег, Гексагон и Отражение бездны."
+ ],
+ "nusantara": [
+  "Столицы нет · правительственный центр — Макасар",
+  "280 млн",
+  "Федеративная островная республика, связывающая архипелаги Юго-Восточной Азии и западной части Тихого океана. Её экономика опирается на морские перевозки, рыболовство, аквакультуру, добычу ресурсов, портовое обслуживание и лицензированное кораблестроение, а безопасность обеспечивают регулярный флот и Вольные эскадры. Союз с Единой Америкой даёт республике военные технологии и защиту от Forge, но оплачивается долговой зависимостью, присутствием американских баз и выгодными для ЕА контрактами."
+ ],
+ "jamahiriya": [
+  "Эр-Рияд",
+  "45 млн",
+  "Оборонительный союз производственных, медицинских и гарнизонных узлов Аравийского полуострова. Контроль над Ормузским и Баб-эль-Мандебским проливами, нефтехимия и развитая медицина делают Джамахирию одним из важнейших партнёров и посредников региона."
+ ],
+ "shumery": [
+  "Аккад",
+  "24 млн",
+  "Союз девяти автономных городов-крепостей, объединённых общей обороной и неошумерским культом. Система прогнозирования, укреплённые поселения и контроль сухопутных маршрутов позволяют Конфедерации сохранять устойчивость в одном из наиболее опасных регионов мира."
+ ],
+ "australia": [
+  "Канберра",
+  "30 млн",
+  "Подземное милитаризированное государство, пережившее уничтожение поверхности Австралии. Урановые месторождения, атомная инфраструктура и крупный флот обеспечивают ему стратегическую самостоятельность и значительный вес в Индо-Тихоокеанском регионе."
+ ],
+ "ekvatornaya": [
+  "Столицы нет",
+  "670 млн",
+  "Децентрализованная система африканских полисов, коммун и аграрных узлов, связанных торговлей и взаимопомощью. Материк защищает Экваториальный щит — гигантский пояс управляемых Маркусом Кроссом штормов, делающий внешнее вторжение практически невозможным."
+ ],
+ "america": [
+  "Нью-Йорк",
+  "1,14 млрд",
+  "Централизованная технократическая сверхдержава, контролирующая оба Американских континента. Обладает крупнейшей ресурсной базой, развитой инфраструктурой и вооружёнными силами глобального действия."
+ ]
+};
+const panel=$('#panel')
+let auto=0
+function stopAuto(){if(auto){clearInterval(auto);auto=0;draw()}}
+function toggleAuto(){if(auto)return stopAuto();auto=setInterval(()=>{if(!document.hidden&&!panel.open)advance(1)},3200);draw();advance(1)}
+function details(){
+ if(locked(i))return
+ if(!notes[keys[i]]){location.assign(factions[i].link);return}
+ stopAuto();panel.style.setProperty('--t',tones[i]);$('#number').textContent='2061   /   '+String(i+1).padStart(2,'0')
+ $('#heading').textContent=names[i];$('#meta').textContent=notes[keys[i]].slice(0,2).filter(Boolean).join('  ·  ');$('#desc').textContent=notes[keys[i]][2]
+ $('#more').href=factions[i].link;$('#more').textContent=factions[i].link.includes('map/')?'Карта мира ↗':'На сайте ↗'
+ panel.showModal()
+}
+panel.onclose=()=>{last=0;schedule()}
+$('#close').onclick=()=>panel.close()
+panel.onclick=e=>{if(e.target===panel&&e.target.closest('dialog')&&(e.clientX<panel.offsetLeft||e.clientX>panel.offsetLeft+panel.offsetWidth||e.clientY<panel.offsetTop||e.clientY>panel.offsetTop+panel.offsetHeight))panel.close()}
+
 start().catch(fallback)
 })();

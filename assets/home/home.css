@@ -37,7 +37,7 @@ canvas{pointer-events:none}
 #backup .entry{justify-self:center;align-self:center;display:flex;align-items:center;justify-content:center;gap:16px;min-width:min(55vw,240px);height:min(6.4vh,48px);min-height:36px;font-size:clamp(10px,2.8vw,13px);letter-spacing:.16em;color:white;border:1px solid var(--c);background:linear-gradient(#eeeeee12,#10151d63);background:linear-gradient(color-mix(in srgb,var(--c) 19%,transparent),transparent);clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px)}
 .entry b{color:var(--c);font:18px Arial}
 .dots,#backup nav{display:flex;justify-content:center;align-items:stretch}
-.dots a{display:grid;place-items:center;width:min(10.8vw,44px)}
+.dots a{display:grid;place-items:center;width:min(7vw,44px)}
 .dots a:before{content:"";width:5px;height:5px;transform:rotate(45deg);background:#869cb4}
 .dots a[aria-current]:before{background:var(--c);outline:1px solid var(--c);outline-offset:3px;box-shadow:0 0 12px var(--c)}
 #backup nav{position:relative;border-top:1px solid #bcddff44;align-items:center}
@@ -74,3 +74,14 @@ canvas{pointer-events:none}
 .track:has(>a[data-key]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,45vw),1fr));gap:1rem;overflow-y:auto;align-items:center;padding:1rem}
 .track>a[data-key]{font-size:clamp(11px,3vw,14px);letter-spacing:.05em}
 .track>a[data-key] img{display:block;margin:0 auto .5rem;width:min(110px,25vw);aspect-ratio:1;border-radius:50%}
+dialog{width:min(90vw,495px);max-height:85dvh;padding:32px 26px;background:linear-gradient(140deg,#172231,#060b14 75%);color:white;border:1px solid var(--t);box-shadow:0 10px 60px #000b}
+dialog::backdrop{background:#010610d9}
+dialog button{position:absolute;right:5px;top:3px;background:none;border:none;color:white;font-size:30px;width:46px;height:46px;cursor:pointer}
+dialog small,dialog a{color:var(--t);letter-spacing:2px;text-transform:uppercase;font-size:12px}
+dialog h2{margin:18px 0 12px;font-size:clamp(20px,5.6vw,32px)}
+dialog p{font:400 16px/1.55 system-ui;color:#d0dbe8;margin:18px 0 26px}
+dialog strong{font-size:14px;color:var(--t)}
+
+#controls [aria-disabled=true],#backup [aria-disabled=true]{cursor:default}
+.track>a[data-teaser] img{opacity:.48}
+.track>a[data-teaser]::after{content:" · скоро"}
