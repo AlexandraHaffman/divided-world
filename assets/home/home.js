@@ -5,7 +5,7 @@ const wordmark="M167 95V33H197.06C218.15 33 218.15 73.92 197.06 73.92H175.08V95H
 // Keep stable keys and fragment IDs when the display order changes.
 const track=document.querySelector('.track')
 const factions=Array.from(track.querySelectorAll('.slide[data-key]:not([hidden])'),link=>({
- teaser:link.hasAttribute("data-teaser"),key:link.dataset.key, fragment:link.id, link:link.dataset.link,
+ teaser:link.hasAttribute("data-teaser"),key:link.dataset.key, fragment:link.id, link:link.querySelector(".destination")?.getAttribute("href")||"",
  name:link.querySelector("strong").textContent.trim(), tone:link.style.getPropertyValue('--c').trim(),
  font:link.style.getPropertyValue('--f').trim(), src:link.dataset.art
 }))
@@ -135,11 +135,11 @@ function paint(c,W,H,i,sky,hot='',drift=0){
  let w=Math.min(2*Math.min(a.x,W-a.x),Math.max(44,a.w*1.12))
  zone('side'+d,a.x,a.y,w,a.d*1.12)
  }
- const nameY=H*(M?.666:.688),nameSize=(M?29:L?26:45)*sz
+ const nameY=H*(M?.697:.704),nameSize=(M?29:L?26:45)*sz
  const steel=gradient(0,nameY-nameSize*.5,0,nameY+nameSize*.52,'#ffffff','#fffbf2','#c5c2be')
  let title=names[i].toUpperCase(),lines=M&&title.length>15?title.split(' '):[title]
  lines.forEach((v,j)=>txt(v,x,nameY+(j-(lines.length-1)/2)*21*sz-(lines.length>1?4*sz:0),lines.length>1?18*sz:nameSize,(M?2.6:5)*sz,steel,M?W*.718:W*.79))
- txt(String(i+1).padStart(2,'0')+'   /   '+count,x,H*(M?.611:.637),11*sz,2*sz,tone)
+ txt(String(i+1).padStart(2,'0')+'   /   '+count,x,H*(M?.633:.647),11*sz,2*sz,tone)
  for(let s of [-1,1]){
  const a=x+s*(M?W*.421:Math.min(W*.21,g.diam*.725)),b=M?nameY:g.cy,key='arrow'+s
  zone(key,a,b,Math.max(44,54*sz),Math.max(44,65*sz))
@@ -148,23 +148,8 @@ function paint(c,W,H,i,sky,hot='',drift=0){
  line(a-h*s*.46,b-h,a+h*s*.51,b,hot===key?tone:paper,1.7)
  line(a-h*s*.46,b+h,a+h*s*.51,b,hot===key?tone:paper,1.7)
  }
- let by=H*(M?.74:L?.765:.757),bw=(M?205:236)*sz,bh=Math.min((M?46:48)*sz,.063*H)
- zone('open',x,by,bw,Math.min(.078*H,Math.max(42,bh)))
- c.save();c.translate(x,by)
- if(locked(i)){
- txt('СКОРО',0,0,12*sz,4*sz,'#bec9d6')
- for(let dir of [-1,1])line(dir*52*sz,0,dir*84*sz,0,'#a5bac673')
- }else{
- let cut=9*sz
- c.beginPath();c.moveTo(-bw/2+cut,-bh/2);c.lineTo(bw/2,-bh/2);c.lineTo(bw/2,bh/2-cut);c.lineTo(bw/2-cut,bh/2);c.lineTo(-bw/2,bh/2);c.lineTo(-bw/2,-bh/2+cut);c.closePath()
- c.fillStyle='#03060ce3';c.fill();c.fillStyle=gradient(0,-bh/2,0,bh/2,alpha(tone,hot==='open'?.33:.125),alpha(tone,.04));c.fill()
- c.lineWidth=1;c.strokeStyle=alpha(tone,.54);c.stroke()
- line(-bw/2+cut,-bh/2,-bw*.28,-bh/2,tone,2);line(bw/2-cut,bh/2,bw*.28,bh/2,tone,2)
- txt('ОТКРЫТЬ ДОСЬЕ',-12*sz,0,(M?11:12)*sz,2*sz,'#fff4e5')
- let ax=bw*.352;line(ax-6*sz,0,ax+7*sz,0,tone,1.5);for(let d of [-1,1])line(ax+2*sz,d*5*sz,ax+7*sz,0,tone,1.5)
- }
- c.restore()
- let dy=H*(M?.804:.813),step=Math.min(W*.82/count,32*sz)
+ if(locked(i))txt('СКОРО',x,H*.755,11*sz,4*sz,'#bec9d6')
+ let dy=H*(M?.792:.806),step=Math.min(W*.82/count,32*sz)
  for(let k=0;k<count;k++){let a=x+(k-(count-1)/2)*step-20*sz,idx=dotIndex(i,k)
  zone('dot'+k,a,dy,step,Math.min(.062*H,44))
  if(i===idx){diamond(a,dy,5.4*sz,tone);glow(a,dy,17*sz,17*sz,tone,.39)}
@@ -396,8 +381,7 @@ function control(id,label,action){
  const link=typeof action==='string',n=document.createElement(link?'a':'button')
  n.setAttribute('aria-label',label);n.dataset.id=id
  if(link){n.href=action;n.onclick=e=>{
- if(id==='open'||id==='crest'){e.preventDefault();if(!locked(i)&&!slide&&!press?.drag)details();return}
- if((slide||press?.drag)&&id==="crest"){e.preventDefault();return}
+ if(id==="crest"&&(!factions[i].link||slide||press?.drag)){e.preventDefault();return}
  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0||!moving)return
  e.preventDefault();if(leaving)return
  ping(true);leaving={id,start:performance.now()};schedule()
@@ -413,8 +397,7 @@ function init(){
  for(let d of sides)control('side'+d,'Выбрать фракцию',()=>select(i+d))
  for(let d of [-1,1]){control('arrow'+d,d===1?'Следующая фракция':'Предыдущая фракция',()=>advance(d))
  }
- control('crest','Открыть фракцию',factions[i].link);cache.crest.tabIndex=-1
- control('open','Открыть досье',factions[i].link)
+ control('crest','Открыть фракцию',factions[i].link)
  for(let k=0;k<count;k++)control('dot'+k,names[dotIndex(i,k)],()=>select(dotIndex(i,k)))
  menu.forEach((n,k)=>{if(k)control('nav'+k,n,paths[k])})
 }
@@ -424,9 +407,14 @@ function draw(){
  cache.play.setAttribute("aria-pressed",!!auto);view=paint(c,W,H,i,sky,hot)
  Object.entries(view.hit).forEach(([k,[x,y,w,h]])=>{Object.assign(cache[k].style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'})})
  for(let d of sides)cache['side'+d].setAttribute('aria-label','Выбрать — '+names[wrap(i+d)])
- for(const a of [cache.open,cache.crest]){if(locked(i)){
- a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.setAttribute('aria-label',names[i]+' — скоро')
- }else{a.removeAttribute('aria-disabled');a.href=factions[i].link;a.setAttribute('aria-label','Открыть досье — '+names[i])}}
+ const crest=cache.crest
+ if(factions[i].link){
+ crest.href=factions[i].link;crest.removeAttribute('aria-disabled');crest.removeAttribute('tabindex')
+ crest.setAttribute('aria-label','Открыть страницу фракции — '+names[i])
+ }else{
+ crest.removeAttribute('href');crest.setAttribute('aria-disabled','true');crest.tabIndex=-1
+ crest.setAttribute('aria-label',names[i]+(locked(i)?' — скоро':''))
+ }
  cache.motion.setAttribute('aria-pressed',moving);cache.sound.setAttribute('aria-pressed',sounding)
  for(let k=0;k<count;k++){
   const idx=dotIndex(i,k),dot=cache['dot'+k]
@@ -492,7 +480,7 @@ function frame(t){
  
  
  if(leaving)exitFrame(c,W,H,leaving.id,clamp((t-leaving.start)/322,0,1),view)
- if((moving||leaving)&&!panel.open)schedule()
+ if((moving||leaving))schedule()
 }
 function point(e){const b=el.getBoundingClientRect(),x=(e.clientX-b.left-view.x)/(view.D*.483),y=(e.clientY-b.top-view.y)/(view.D*.44)
  aim=[clamp(x,-1,1),clamp(y,-1,1),x*x+y*y<1.34?1:0]}
@@ -545,7 +533,7 @@ function listen(){
  settle(target,vel)
  })
  el.addEventListener('click',e=>{if(e.detail&&performance.now()<cancelTap){e.stopImmediatePropagation();e.preventDefault()}},true)
- document.addEventListener('keydown',e=>{if(panel.open||e.altKey||e.ctrlKey||e.metaKey)return
+ document.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey)return
  if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();advance(e.key==='ArrowLeft'?-1:1)}})
  window.addEventListener('resize',resize)
  window.addEventListener('pageshow',()=>{leaving=null;hot='';slide=null;cancelTap=0;resize()})
@@ -604,83 +592,8 @@ async function start(){
  $('#now').textContent=names[i]
  el.hidden=false;resize();listen();$('#backup').hidden=true
 }
-const notes={
- "tenebrion": [
-  "Вена",
-  "415 млн",
-  "Могущественная теократическая держава, объединяющая большую часть Европы вокруг живой богини Тенебрии. Все её жители ментально связаны с богиней, а многие получают от неё мета-силы, превращающие веру в источник общественного единства и военной мощи."
- ],
- "forge": [
-  "Нанкин",
-  "330 млн",
-  "Государство-корпорация, восстанавливающее промышленность, города и транспортную инфраструктуру Восточного Китая. Мощная производственная база и передовые технологии позволяют Forge расширять границы и освобождать новые территории от тиранов, бандитских объединений и других угроз."
- ],
- "arcadia": [
-  "Лондон",
-  "66 млн",
-  "Закрытое высокотехнологичное государство, включающее Британские острова, защищённые Силовым Куполом. Научная Академия служит основой управления и социальной иерархии, а автоматизация, передовая медицина и автономная энергетика обеспечивают один из самых высоких уровней жизни в мире."
- ],
- "rakshasy": [
-  "Бастион",
-  "1 млрд",
-  "Огромное квазигосударственное объединение, охватывающее значительную часть Южной и Восточной Азии. Его власть держится на колоссальной мощи четырёх лидеров и их последователей, контролирующих миллиардное население и ключевые города региона."
- ],
- "quiet-harbor": [
-  "Дом лазури, Дубай",
-  "0,5 млн",
-  "Распределённая сеть семи приморских анклавов, существующая под защитой Ульяны Спасской. Её власть распространяется на небольшое население, однако абсолютный контроль над водой делает порты Гавани безопасными и практически неприкосновенными."
- ],
- "white-zone": [
-  "Единой столицы нет",
-  "",
-  "В Белой зоне действуют самостоятельные группировки, среди которых Гарнизон, Ковчег, Гексагон и Отражение бездны."
- ],
- "nusantara": [
-  "Столицы нет · правительственный центр — Макасар",
-  "280 млн",
-  "Федеративная островная республика, связывающая архипелаги Юго-Восточной Азии и западной части Тихого океана. Её экономика опирается на морские перевозки, рыболовство, аквакультуру, добычу ресурсов, портовое обслуживание и лицензированное кораблестроение, а безопасность обеспечивают регулярный флот и Вольные эскадры. Союз с Единой Америкой даёт республике военные технологии и защиту от Forge, но оплачивается долговой зависимостью, присутствием американских баз и выгодными для ЕА контрактами."
- ],
- "jamahiriya": [
-  "Эр-Рияд",
-  "45 млн",
-  "Оборонительный союз производственных, медицинских и гарнизонных узлов Аравийского полуострова. Контроль над Ормузским и Баб-эль-Мандебским проливами, нефтехимия и развитая медицина делают Джамахирию одним из важнейших партнёров и посредников региона."
- ],
- "shumery": [
-  "Аккад",
-  "24 млн",
-  "Союз девяти автономных городов-крепостей, объединённых общей обороной и неошумерским культом. Система прогнозирования, укреплённые поселения и контроль сухопутных маршрутов позволяют Конфедерации сохранять устойчивость в одном из наиболее опасных регионов мира."
- ],
- "australia": [
-  "Канберра",
-  "30 млн",
-  "Подземное милитаризированное государство, пережившее уничтожение поверхности Австралии. Урановые месторождения, атомная инфраструктура и крупный флот обеспечивают ему стратегическую самостоятельность и значительный вес в Индо-Тихоокеанском регионе."
- ],
- "ekvatornaya": [
-  "Столицы нет",
-  "670 млн",
-  "Децентрализованная система африканских полисов, коммун и аграрных узлов, связанных торговлей и взаимопомощью. Материк защищает Экваториальный щит — гигантский пояс управляемых Маркусом Кроссом штормов, делающий внешнее вторжение практически невозможным."
- ],
- "america": [
-  "Нью-Йорк",
-  "1,14 млрд",
-  "Централизованная технократическая сверхдержава, контролирующая оба Американских континента. Обладает крупнейшей ресурсной базой, развитой инфраструктурой и вооружёнными силами глобального действия."
- ]
-};
-const panel=$('#panel')
 let auto=0
 function stopAuto(){if(auto){clearInterval(auto);auto=0;draw()}}
-function toggleAuto(){if(auto)return stopAuto();auto=setInterval(()=>{if(!document.hidden&&!panel.open)advance(1)},3200);draw();advance(1)}
-function details(){
- if(locked(i))return
- if(!notes[keys[i]]){location.assign(factions[i].link);return}
- stopAuto();panel.style.setProperty('--t',tones[i]);$('#number').textContent='2061   /   '+String(i+1).padStart(2,'0')
- $('#heading').textContent=names[i];$('#meta').textContent=notes[keys[i]].slice(0,2).filter(Boolean).join('  ·  ');$('#desc').textContent=notes[keys[i]][2]
- $('#more').href=factions[i].link;$('#more').textContent=factions[i].link.includes('map/')?'Карта мира ↗':'На сайте ↗'
- panel.showModal()
-}
-panel.onclose=()=>{last=0;schedule()}
-$('#close').onclick=()=>panel.close()
-panel.onclick=e=>{if(e.target===panel&&e.target.closest('dialog')&&(e.clientX<panel.offsetLeft||e.clientX>panel.offsetLeft+panel.offsetWidth||e.clientY<panel.offsetTop||e.clientY>panel.offsetTop+panel.offsetHeight))panel.close()}
-
+function toggleAuto(){if(auto)return stopAuto();auto=setInterval(()=>{if(!document.hidden)advance(1)},3200);draw();advance(1)}
 start().catch(fallback)
 })();
