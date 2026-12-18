@@ -15,16 +15,16 @@
   <div class="wrap"><div id="main"></div></div>
   <div id="foot"></div>
 </div>
-<script src="data/data.js?v=73"></script>
+<script src="data/data.js?v=79"></script>
 <script>window.CB="";</script>
-<script src="assets/js/main.js?v=77"></script>
+<script src="assets/js/main.js?v=79"></script>
 <script>
 (function(){
   if(!window.DWguard()) return;
   window.DWinit("chronology.html");
   const DW=window.DWget(), esc=window.DWesc;
   const DESC=Object.fromEntries(DW.timeline.map((t,i)=>[t.key,edition.titles[i][1]]));
-  const items=(DW.timeline||[]).map(t=>{
+  const items=DWorder.map(i=>DW.timeline[i]).map(t=>{
     const cls=t.key==="coronation"?"tl-item crown":"tl-item";
     return `<a class="${cls}" href="${t.href}">`+
       `<div class="tl-top"><span class="tl-date">${esc(t.date)}</span><span class="tl-remain">осталось ${t.remaining}</span></div>`+
@@ -34,7 +34,7 @@
   }).join("");
   document.getElementById("main").innerHTML=
     `<div class="section"><div class="round-hero" style="border:none;padding:0 0 8px">`+
-    `<div class="rn">22 главы · 8 дней</div><h1 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(34px,8vw,56px)">Хроника конкурса</h1>`+
+    `<div class="rn">23 главы · 8 дней</div><h1 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(34px,8vw,56px)">Хроника конкурса</h1>`+
     `<div class="sub">Читайте последовательно, как большой иллюстрированный репортаж: от подготовки и прибытия первой участницы до момента, когда корона оказалась на голове победительницы. Результаты каждого отбора открываются отдельно.</div></div>`+
     `<div class="timeline">${items}</div>`+
     `<div class="center section"><a class="btn" href="chronology/prologue.html">▶ Начать с пролога</a></div></div>`;

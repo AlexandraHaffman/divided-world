@@ -5,7 +5,7 @@ const DW=window.DWget(), esc=window.DWesc, fac=window.DWfac, fmt=window.DWfmt;
 const CB=window.DWH.CB, by=window.DWby;
 const MEDAL={1:"♛",2:"✦",3:"✦"};
 const RANKCLS={1:"gold",2:"silver",3:"bronze"};
-const ROUND_SHORT={presentation:"Пред",interview:"Интв",swimwear:"Куп",gown:"Плат",costume:"Кост"};
+const ROUND_SHORT={presentation:"Пред",interview:"Интв",swimwear:"Куп",gown:"Плат",costume:"Кост",hidden:"Тал",talent:"Шоу"};
 
 window.DWrenderLeaderboard=function(){
   const host=document.getElementById("main");
@@ -26,10 +26,10 @@ window.DWrenderLeaderboard=function(){
     ["Выбывшие 38→20","prelim",[21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38]],
   ];
   const METRIC={crown:"итог финала (образ+ответ+слово)",finalstage:"образ + фото + общий вопрос",
-    top10:"полуфинал + вопрос + талант",semifinal:"предвар. + манифест + импровизация",prelim:"предварительные раунды"};
+    top10:"полуфинал + вопрос + «Без границ»",semifinal:"предвар. + манифест + импровизация",prelim:"предварительные раунды"};
   const row=r=>{
     const c=by(r.slug);
-    const rounds=["presentation","interview","swimwear","gown","costume"].map(rk=>{
+    const rounds=["presentation","interview","swimwear","gown","costume","hidden","talent"].map(rk=>{
       const sc=(DW.scores[rk]||{})[r.slug]; return sc?`${ROUND_SHORT[rk]} ${fmt(sc.avg)}`:"";
     }).join(" · ");
     return `<div class="lb-row ${RANKCLS[r.place]||''}" style="${fac(c)}"><div class="facbar"></div>`+

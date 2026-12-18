@@ -92,7 +92,7 @@
  },
  {
   "key": "talent",
-  "title": "Конкурс талантов · Топ-10",
+  "title": "Без границ · Топ-10",
   "date": "18 октября",
   "remaining": 10,
   "href": "chronology/talent.html"
@@ -152,5 +152,12 @@
   "date": "19 октября",
   "remaining": 1,
   "href": "chronology/coronation.html"
+ },
+ {
+  "key": "hidden",
+  "title": "Скрытые таланты",
+  "date": "16 октября",
+  "remaining": 38,
+  "href": "chronology/hidden.html"
  }
 ]

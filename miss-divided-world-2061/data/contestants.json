@@ -96,10 +96,11 @@
    "final_look": 9.1105,
    "photo": 9.0635,
    "final_question": 9.766,
-   "last_word": 9.2493
+   "last_word": 9.2493,
+   "hidden": 7.8286
   },
   "best_round": "interview",
-  "worst_round": "swimwear",
+  "worst_round": "hidden",
   "awards": [
    "Лучшее интервью",
    "Лучшее вечернее платье"
@@ -205,10 +206,11 @@
    "final_look": 9.4141,
    "photo": 9.6118,
    "final_question": 8.6919,
-   "last_word": 8.5415
+   "last_word": 8.5415,
+   "hidden": 7.8571
   },
   "best_round": "presentation",
-  "worst_round": "interview",
+  "worst_round": "hidden",
   "awards": [
    "Лучший выход в купальнике",
    "Лучший манифест"
@@ -315,7 +317,8 @@
    "final_look": 9.3508,
    "photo": 9.3159,
    "final_question": 7.9004,
-   "last_word": 8.0553
+   "last_word": 8.0553,
+   "hidden": 8.0429
   },
   "best_round": "presentation",
   "worst_round": "interview",
@@ -406,7 +409,7 @@
    "final_look": "miss-divided-world-2061/assets/img/final-looks/лилия-спасская.webp"
   },
   "placement": 4,
-  "prelim_rank": 4,
+  "prelim_rank": 5,
   "elim_band": "Выбыла 5→3 (Топ-5)",
   "elim_metric": "finalstage",
   "total": 8.2868,
@@ -422,7 +425,8 @@
    "talent": 9.2694,
    "final_look": 8.2808,
    "photo": 8.8049,
-   "final_question": 7.5709
+   "final_question": 7.5709,
+   "hidden": 8.6071
   },
   "best_round": "costume",
   "worst_round": "interview",
@@ -514,7 +518,7 @@
    "final_look": "miss-divided-world-2061/assets/img/final-looks/тенебриа.webp"
   },
   "placement": 5,
-  "prelim_rank": 5,
+  "prelim_rank": 4,
   "elim_band": "Выбыла 5→3 (Топ-5)",
   "elim_metric": "finalstage",
   "total": 8.2458,
@@ -530,7 +534,8 @@
    "talent": 9.2281,
    "final_look": 8.6509,
    "photo": 8.4675,
-   "final_question": 7.2873
+   "final_question": 7.2873,
+   "hidden": 9.0429
   },
   "best_round": "costume",
   "worst_round": "interview",
@@ -621,11 +626,11 @@
    "system_1x1_expected": "data/images/characters/anaisa-askirion-portrait-web.jpg",
    "final_look": null
   },
-  "placement": 7,
+  "placement": 8,
   "prelim_rank": 8,
   "elim_band": "Выбыла 10→5 (Топ-10)",
   "elim_metric": "top10",
-  "total": 7.8512,
+  "total": 7.8607,
   "round_avg": {
    "presentation": 7.8191,
    "interview": 6.4466,
@@ -635,7 +640,8 @@
    "manifesto": 6.9469,
    "improv": 7.8827,
    "stage_question": 7.3786,
-   "talent": 8.4912
+   "talent": 8.4912,
+   "hidden": 8.3357
   },
   "best_round": "costume",
   "worst_round": "interview",
@@ -721,11 +727,11 @@
    "system_1x1_expected": "data/images/characters/ameli-bertran-portrait-web.jpg",
    "final_look": null
   },
-  "placement": 8,
+  "placement": 7,
   "prelim_rank": 9,
   "elim_band": "Выбыла 10→5 (Топ-10)",
   "elim_metric": "top10",
-  "total": 7.8475,
+  "total": 7.8636,
   "round_avg": {
    "presentation": 7.2068,
    "interview": 7.3997,
@@ -735,7 +741,8 @@
    "manifesto": 7.0797,
    "improv": 7.8523,
    "stage_question": 7.6461,
-   "talent": 8.3773
+   "talent": 8.3773,
+   "hidden": 8.4071
   },
   "best_round": "costume",
   "worst_round": "swimwear",
@@ -830,7 +837,7 @@
   "prelim_rank": 7,
   "elim_band": "Выбыла 10→5 (Топ-10)",
   "elim_metric": "top10",
-  "total": 7.8445,
+  "total": 7.8526,
   "round_avg": {
    "presentation": 8.0032,
    "interview": 7.3899,
@@ -840,9 +847,10 @@
    "manifesto": 7.304,
    "improv": 7.512,
    "stage_question": 7.8145,
-   "talent": 8.0309
+   "talent": 8.0309,
+   "hidden": 8.3429
   },
-  "best_round": "gown",
+  "best_round": "hidden",
   "worst_round": "interview",
   "awards": [],
   "looks": {
@@ -928,11 +936,11 @@
    "system_1x1_expected": "data/images/characters/eva-nayt-portrait-web.jpg",
    "final_look": null
   },
-  "placement": 11,
+  "placement": 12,
   "prelim_rank": 11,
   "elim_band": "Выбыла 20→10 (Топ-20)",
   "elim_metric": "semifinal",
-  "total": 7.4331,
+  "total": 7.4715,
   "round_avg": {
    "presentation": 7.6071,
    "interview": 6.828,
@@ -940,9 +948,10 @@
    "gown": 7.3589,
    "costume": 7.8322,
    "manifesto": 6.9708,
-   "improv": 7.3911
+   "improv": 7.3911,
+   "hidden": 8.3571
   },
-  "best_round": "swimwear",
+  "best_round": "hidden",
   "worst_round": "interview",
   "awards": [
    "Лучшая пластика"
@@ -1029,11 +1038,11 @@
    "system_1x1_expected": "data/images/characters/asha-nair-system-20261207.webp",
    "final_look": null
   },
-  "placement": 12,
+  "placement": 11,
   "prelim_rank": 12,
   "elim_band": "Выбыла 20→10 (Топ-20)",
   "elim_metric": "semifinal",
-  "total": 7.427,
+  "total": 7.4844,
   "round_avg": {
    "presentation": 8.0687,
    "interview": 5.377,
@@ -1041,9 +1050,10 @@
    "gown": 7.4992,
    "costume": 7.5255,
    "manifesto": 7.0771,
-   "improv": 7.4894
+   "improv": 7.4894,
+   "hidden": 8.6071
   },
-  "best_round": "swimwear",
+  "best_round": "hidden",
   "worst_round": "interview",
   "awards": [],
   "looks": {
@@ -1131,7 +1141,7 @@
   "prelim_rank": 15,
   "elim_band": "Выбыла 20→10 (Топ-20)",
   "elim_metric": "semifinal",
-  "total": 7.378,
+  "total": 7.4298,
   "round_avg": {
    "presentation": 8.0211,
    "interview": 6.7244,
@@ -1139,9 +1149,10 @@
    "gown": 8.0193,
    "costume": 6.7608,
    "manifesto": 7.7909,
-   "improv": 6.937
+   "improv": 6.937,
+   "hidden": 8.2929
   },
-  "best_round": "presentation",
+  "best_round": "hidden",
   "worst_round": "interview",
   "awards": [
    "Лучший дебют"
@@ -1229,10 +1240,10 @@
    "final_look": null
   },
   "placement": 14,
-  "prelim_rank": 13,
+  "prelim_rank": 14,
   "elim_band": "Выбыла 20→10 (Топ-20)",
   "elim_metric": "semifinal",
-  "total": 7.3265,
+  "total": 7.3751,
   "round_avg": {
    "presentation": 7.0737,
    "interview": 7.9489,
@@ -1240,9 +1251,10 @@
    "gown": 7.6871,
    "costume": 7.1315,
    "manifesto": 7.4031,
-   "improv": 7.0432
+   "improv": 7.0432,
+   "hidden": 8.2786
   },
-  "best_round": "interview",
+  "best_round": "hidden",
   "worst_round": "presentation",
   "awards": [],
   "looks": {
@@ -1330,7 +1342,7 @@
   "prelim_rank": 19,
   "elim_band": "Выбыла 20→10 (Топ-20)",
   "elim_metric": "semifinal",
-  "total": 7.2355,
+  "total": 7.262,
   "round_avg": {
    "presentation": 7.3395,
    "interview": 7.5531,
@@ -1338,11 +1350,13 @@
    "gown": 7.4748,
    "costume": 6.9535,
    "manifesto": 7.8691,
-   "improv": 6.9047
+   "improv": 6.9047,
+   "hidden": 7.55
   },
   "best_round": "interview",
   "worst_round": "swimwear",
   "awards": [
+   "Главный прорыв конкурса",
    "Мисс Дружелюбие (выбор участниц)"
   ],
   "looks": {
@@ -1429,7 +1443,7 @@
   "prelim_rank": 18,
   "elim_band": "Выбыла 20→10 (Топ-20)",
   "elim_metric": "semifinal",
-  "total": 7.0831,
+  "total": 7.1429,
   "round_avg": {
    "presentation": 6.9135,
    "interview": 7.4409,
@@ -1437,9 +1451,10 @@
    "gown": 7.2754,
    "costume": 7.3495,
    "manifesto": 7.0266,
-   "improv": 7.1501
+   "improv": 7.1501,
+   "hidden": 8.1714
   },
-  "best_round": "interview",
+  "best_round": "hidden",
   "worst_round": "swimwear",
   "awards": [],
   "looks": {
@@ -1528,7 +1543,7 @@
   "prelim_rank": 17,
   "elim_band": "Выбыла 20→10 (Топ-20)",
   "elim_metric": "semifinal",
-  "total": 7.0577,
+  "total": 7.0872,
   "round_avg": {
    "presentation": 6.9822,
    "interview": 6.3053,
@@ -1536,9 +1551,10 @@
    "gown": 6.902,
    "costume": 7.6457,
    "manifesto": 6.517,
-   "improv": 7.4262
+   "improv": 7.4262,
+   "hidden": 7.7071
   },
-  "best_round": "costume",
+  "best_round": "hidden",
   "worst_round": "interview",
   "awards": [],
   "looks": {
@@ -1622,11 +1638,11 @@
    "system_1x1_expected": "data/images/characters/emili-grey-portrait-web.jpg",
    "final_look": null
   },
-  "placement": 19,
+  "placement": 20,
   "prelim_rank": 20,
   "elim_band": "Выбыла 20→10 (Топ-20)",
   "elim_metric": "semifinal",
-  "total": 6.7411,
+  "total": 6.7981,
   "round_avg": {
    "presentation": 6.905,
    "interview": 6.6147,
@@ -1634,9 +1650,10 @@
    "gown": 6.9106,
    "costume": 7.1015,
    "manifesto": 6.2436,
-   "improv": 6.6542
+   "improv": 6.6542,
+   "hidden": 8.0357
   },
-  "best_round": "swimwear",
+  "best_round": "hidden",
   "worst_round": "interview",
   "awards": [],
   "looks": {
@@ -1721,7 +1738,7 @@
   "prelim_rank": 6,
   "elim_band": "Выбыла 10→5 (Топ-10)",
   "elim_metric": "top10",
-  "total": 8.1426,
+  "total": 8.1497,
   "round_avg": {
    "presentation": 7,
    "interview": 7.8571,
@@ -1731,13 +1748,12 @@
    "manifesto": 7.8571,
    "improv": 7.4286,
    "stage_question": 8.4286,
-   "talent": 8.1429
+   "talent": 8.1429,
+   "hidden": 8.5286
   },
   "best_round": "gown",
   "worst_round": "presentation",
-  "awards": [
-   "Главный прорыв конкурса"
-  ],
+  "awards": [],
   "looks": {
    "4": "assets/img/r38/17-4.webp",
    "5": "assets/img/r38/17-5.webp",
@@ -1822,13 +1838,14 @@
   "prelim_rank": 21,
   "elim_band": "Выбыла 38→20",
   "elim_metric": "prelim",
-  "total": 6.934,
+  "total": 6.9677,
   "round_avg": {
    "presentation": 6.9117,
    "interview": 6.7839,
    "swimwear": 6.6503,
    "gown": 7.44,
-   "costume": 6.8187
+   "costume": 6.8187,
+   "hidden": 7.2714
   },
   "best_round": "gown",
   "worst_round": "swimwear",
@@ -1919,15 +1936,16 @@
   "prelim_rank": 22,
   "elim_band": "Выбыла 38→20",
   "elim_metric": "prelim",
-  "total": 6.7783,
+  "total": 6.8647,
   "round_avg": {
    "presentation": 6.559,
    "interview": 6.3875,
    "swimwear": 6.8562,
    "gown": 6.7677,
-   "costume": 7.0345
+   "costume": 7.0345,
+   "hidden": 7.6429
   },
-  "best_round": "costume",
+  "best_round": "hidden",
   "worst_round": "interview",
   "awards": [],
   "looks": {
@@ -2015,15 +2033,16 @@
   "prelim_rank": 23,
   "elim_band": "Выбыла 38→20",
   "elim_metric": "prelim",
-  "total": 6.7631,
+  "total": 6.8346,
   "round_avg": {
    "presentation": 6.888,
    "interview": 6.7329,
    "swimwear": 6.7128,
    "gown": 6.9251,
-   "costume": 6.5573
+   "costume": 6.5573,
+   "hidden": 7.4786
   },
-  "best_round": "gown",
+  "best_round": "hidden",
   "worst_round": "costume",
   "awards": [],
   "looks": {
@@ -2111,13 +2130,14 @@
   "prelim_rank": 24,
   "elim_band": "Выбыла 38→20",
   "elim_metric": "prelim",
-  "total": 6.7186,
+  "total": 6.8218,
   "round_avg": {
    "presentation": 5.8899,
    "interview": 8.0944,
    "swimwear": 5.8697,
    "gown": 6.8494,
-   "costume": 7.7623
+   "costume": 7.7623,
+   "hidden": 7.75
   },
   "best_round": "interview",
   "worst_round": "swimwear",
@@ -2210,15 +2230,16 @@
   "prelim_rank": 25,
   "elim_band": "Выбыла 38→20",
   "elim_metric": "prelim",
-  "total": 6.6648,
+  "total": 6.8112,
   "round_avg": {
    "presentation": 6.2673,
    "interview": 7.7177,
    "swimwear": 5.7259,
    "gown": 7.3226,
-   "costume": 7.0228
+   "costume": 7.0228,
+   "hidden": 8.1286
   },
-  "best_round": "interview",
+  "best_round": "hidden",
   "worst_round": "swimwear",
   "awards": [],
   "looks": {
@@ -2303,19 +2324,20 @@
    "system_1x1_expected": "data/images/characters/emiliya-everett-portrait-web.jpg",
    "final_look": null
   },
-  "placement": 26,
-  "prelim_rank": 26,
+  "placement": 27,
+  "prelim_rank": 27,
   "elim_band": "Выбыла 38→20",
   "elim_metric": "prelim",
-  "total": 6.6494,
+  "total": 6.7259,
   "round_avg": {
    "presentation": 6.2181,
    "interview": 7.3521,
    "swimwear": 5.779,
    "gown": 7.3316,
-   "costume": 7.0742
+   "costume": 7.0742,
+   "hidden": 7.4143
   },
-  "best_round": "interview",
+  "best_round": "hidden",
   "worst_round": "swimwear",
   "awards": [],
   "looks": {
@@ -2400,19 +2422,20 @@
    "system_1x1_expected": "data/images/characters/marina-eleonora-gerrera-portrait-web.jpg",
    "final_look": null
   },
-  "placement": 27,
-  "prelim_rank": 27,
+  "placement": 26,
+  "prelim_rank": 26,
   "elim_band": "Выбыла 38→20",
   "elim_metric": "prelim",
-  "total": 6.6336,
+  "total": 6.7467,
   "round_avg": {
    "presentation": 5.9485,
    "interview": 6.3967,
    "swimwear": 5.9684,
    "gown": 7.0576,
-   "costume": 7.7336
+   "costume": 7.7336,
+   "hidden": 7.7643
   },
-  "best_round": "costume",
+  "best_round": "hidden",
   "worst_round": "presentation",
   "awards": [],
   "looks": {
@@ -2499,15 +2522,16 @@
   "prelim_rank": 28,
   "elim_band": "Выбыла 38→20",
   "elim_metric": "prelim",
-  "total": 6.535,
+  "total": 6.6786,
   "round_avg": {
    "presentation": 7.0844,
    "interview": 5.5528,
    "swimwear": 6.695,
    "gown": 6.7146,
-   "costume": 6.1496
+   "costume": 6.1496,
+   "hidden": 7.9714
   },
-  "best_round": "presentation",
+  "best_round": "hidden",
   "worst_round": "interview",
   "awards": [],
   "looks": {
@@ -2591,19 +2615,20 @@
    "system_1x1_expected": "data/images/characters/emili-karter-portrait-web.jpg",
    "final_look": null
   },
-  "placement": 29,
-  "prelim_rank": 29,
+  "placement": 30,
+  "prelim_rank": 30,
   "elim_band": "Выбыла 38→20",
   "elim_metric": "prelim",
-  "total": 6.3538,
+  "total": 6.442,
   "round_avg": {
    "presentation": 6.6545,
    "interview": 6.5545,
    "swimwear": 5.7847,
    "gown": 6.7949,
-   "costume": 6.3302
+   "costume": 6.3302,
+   "hidden": 7.2357
   },
-  "best_round": "gown",
+  "best_round": "hidden",
   "worst_round": "swimwear",
   "awards": [],
   "looks": {
@@ -2687,19 +2712,20 @@
    "system_1x1_expected": "data/images/characters/abigeyl-li-portrait-web.jpg",
    "final_look": null
   },
-  "placement": 30,
-  "prelim_rank": 30,
+  "placement": 29,
+  "prelim_rank": 29,
   "elim_band": "Выбыла 38→20",
   "elim_metric": "prelim",
-  "total": 6.3104,
+  "total": 6.4572,
   "round_avg": {
    "presentation": 5.2338,
    "interview": 7.7722,
    "swimwear": 5.2084,
    "gown": 6.7232,
-   "costume": 7.524
+   "costume": 7.524,
+   "hidden": 7.7786
   },
-  "best_round": "interview",
+  "best_round": "hidden",
   "worst_round": "swimwear",
   "awards": [],
   "looks": {
@@ -2786,15 +2812,16 @@
   "prelim_rank": 31,
   "elim_band": "Выбыла 38→20",
   "elim_metric": "prelim",
-  "total": 6.2301,
+  "total": 6.3164,
   "round_avg": {
    "presentation": 5.8966,
    "interview": 7.0341,
    "swimwear": 5.5177,
    "gown": 6.7186,
-   "costume": 6.5363
+   "costume": 6.5363,
+   "hidden": 7.0929
   },
-  "best_round": "interview",
+  "best_round": "hidden",
   "worst_round": "swimwear",
   "awards": [],
   "looks": {
@@ -2879,15 +2906,16 @@
   "prelim_rank": 32,
   "elim_band": "Выбыла 38→20",
   "elim_metric": "prelim",
-  "total": 6.1129,
+  "total": 6.2423,
   "round_avg": {
    "presentation": 5.639,
    "interview": 7.2426,
    "swimwear": 5.5214,
    "gown": 6.3821,
-   "costume": 6.454
+   "costume": 6.454,
+   "hidden": 7.4071
   },
-  "best_round": "interview",
+  "best_round": "hidden",
   "worst_round": "swimwear",
   "awards": [],
   "looks": {
@@ -2973,19 +3001,20 @@
    "system_1x1_expected": "data/images/characters/byanka-skardino-portrait-web.jpg",
    "final_look": null
   },
-  "placement": 33,
-  "prelim_rank": 33,
+  "placement": 34,
+  "prelim_rank": 34,
   "elim_band": "Выбыла 38→20",
   "elim_metric": "prelim",
-  "total": 5.9707,
+  "total": 6.1258,
   "round_avg": {
    "presentation": 5.6052,
    "interview": 6.7106,
    "swimwear": 5.4384,
    "gown": 6.2665,
-   "costume": 6.3036
+   "costume": 6.3036,
+   "hidden": 7.5214
   },
-  "best_round": "interview",
+  "best_round": "hidden",
   "worst_round": "swimwear",
   "awards": [],
   "looks": {
@@ -3068,19 +3097,20 @@
    "system_1x1_expected": "data/images/characters/samanta-chen-portrait-web.jpg",
    "final_look": null
   },
-  "placement": 34,
-  "prelim_rank": 34,
+  "placement": 33,
+  "prelim_rank": 33,
   "elim_band": "Выбыла 38→20",
   "elim_metric": "prelim",
-  "total": 5.9576,
+  "total": 6.1397,
   "round_avg": {
    "presentation": 5.8333,
    "interview": 6.4231,
    "swimwear": 5.6086,
    "gown": 6.3241,
-   "costume": 5.8833
+   "costume": 5.8833,
+   "hidden": 7.7786
   },
-  "best_round": "interview",
+  "best_round": "hidden",
   "worst_round": "swimwear",
   "awards": [],
   "looks": {
@@ -3162,19 +3192,20 @@
    "system_1x1_expected": "data/images/characters/mariya-zhdanova-portrait-web.jpg",
    "final_look": null
   },
-  "placement": 35,
-  "prelim_rank": 35,
+  "placement": 37,
+  "prelim_rank": 37,
   "elim_band": "Выбыла 38→20",
   "elim_metric": "prelim",
-  "total": 5.8404,
+  "total": 5.9478,
   "round_avg": {
    "presentation": 5.4683,
    "interview": 6.7571,
    "swimwear": 4.9317,
    "gown": 6.6086,
-   "costume": 6.0639
+   "costume": 6.0639,
+   "hidden": 6.9143
   },
-  "best_round": "interview",
+  "best_round": "hidden",
   "worst_round": "swimwear",
   "awards": [],
   "looks": {
@@ -3262,15 +3293,16 @@
   "prelim_rank": 36,
   "elim_band": "Выбыла 38→20",
   "elim_metric": "prelim",
-  "total": 5.8296,
+  "total": 6.0131,
   "round_avg": {
    "presentation": 5.2035,
    "interview": 7.0979,
    "swimwear": 5.323,
    "gown": 6.155,
-   "costume": 6.0183
+   "costume": 6.0183,
+   "hidden": 7.6643
   },
-  "best_round": "interview",
+  "best_round": "hidden",
   "worst_round": "presentation",
   "awards": [],
   "looks": {
@@ -3353,19 +3385,20 @@
    "system_1x1_expected": "data/images/characters/chen-vey-portrait-web.jpg",
    "final_look": null
   },
-  "placement": 37,
-  "prelim_rank": 37,
+  "placement": 35,
+  "prelim_rank": 35,
   "elim_band": "Выбыла 38→20",
   "elim_metric": "prelim",
-  "total": 5.8068,
+  "total": 6.0561,
   "round_avg": {
    "presentation": 5.2822,
    "interview": 6.6854,
    "swimwear": 5.2325,
    "gown": 6.187,
-   "costume": 6.1471
+   "costume": 6.1471,
+   "hidden": 8.3
   },
-  "best_round": "interview",
+  "best_round": "hidden",
   "worst_round": "swimwear",
   "awards": [],
   "looks": {
@@ -3450,15 +3483,16 @@
   "prelim_rank": 38,
   "elim_band": "Выбыла 38→20",
   "elim_metric": "prelim",
-  "total": 5.7152,
+  "total": 5.8737,
   "round_avg": {
    "presentation": 5.0651,
    "interview": 7.0907,
    "swimwear": 4.9065,
    "gown": 6.1298,
-   "costume": 6.2098
+   "costume": 6.2098,
+   "hidden": 7.3
   },
-  "best_round": "interview",
+  "best_round": "hidden",
   "worst_round": "swimwear",
   "awards": [],
   "looks": {
@@ -3517,7 +3551,9 @@
    "system_1x1_expected": "miss-divided-world-2061/data/images/characters/ayla-abbas-portrait-web.webp",
    "final_look": null
   },
-  "awards": [],
+  "awards": [
+   "Мисс Талант"
+  ],
   "attrs": {
    "beauty": 9,
    "individ": 8,
@@ -3536,11 +3572,11 @@
   "look": "Ликвидатор",
   "soul": "Согласилась проверить, каково это, когда все камеры направлены на неё.",
   "scandal": 3,
-  "prelim_rank": 14,
-  "placement": 20,
+  "prelim_rank": 13,
+  "placement": 19,
   "elim_band": "Выбыла 20→10 (Топ-20)",
   "elim_metric": "semifinal",
-  "total": 6.7368,
+  "total": 6.8291,
   "round_avg": {
    "presentation": 6.4286,
    "interview": 5.7143,
@@ -3548,9 +3584,10 @@
    "gown": 7.7143,
    "costume": 7.1429,
    "manifesto": 5.5714,
-   "improv": 6.4286
+   "improv": 6.4286,
+   "hidden": 9.0571
   },
-  "best_round": "swimwear",
+  "best_round": "hidden",
   "worst_round": "interview",
   "motive": "Узнать, выдержит ли она целый вечер в центре внимания по собственной воле.",
   "appear": "Тёмные волосы, прямая осанка. Прежде чем повернуться, Айла всегда смотрит в сторону свободного прохода.",
@@ -3636,7 +3673,7 @@
   "placement": 10,
   "elim_band": "Выбыла 10→5 (Топ-10)",
   "elim_metric": "top10",
-  "total": 7.6482,
+  "total": 7.6594,
   "round_avg": {
    "presentation": 7.8571,
    "interview": 8.2857,
@@ -3646,7 +3683,8 @@
    "manifesto": 8,
    "improv": 7.7143,
    "stage_question": 7.8571,
-   "talent": 7.2857
+   "talent": 7.2857,
+   "hidden": 8.1429
   },
   "best_round": "interview",
   "worst_round": "swimwear",
@@ -3736,7 +3774,7 @@
   "placement": 16,
   "elim_band": "Выбыла 20→10 (Топ-20)",
   "elim_metric": "semifinal",
-  "total": 7.0903,
+  "total": 7.1493,
   "round_avg": {
    "presentation": 6.8571,
    "interview": 6,
@@ -3744,9 +3782,10 @@
    "gown": 8.1429,
    "costume": 7.2857,
    "manifesto": 6.5714,
-   "improv": 7.1429
+   "improv": 7.1429,
+   "hidden": 8.3786
   },
-  "best_round": "gown",
+  "best_round": "hidden",
   "worst_round": "interview",
   "motive": "Провести хотя бы один вечер в платье, которое выбрала сама.",
   "appear": "Высокая, коротко стриженная, с ясными голубыми глазами. Улыбка появляется за секунду до шутки.",

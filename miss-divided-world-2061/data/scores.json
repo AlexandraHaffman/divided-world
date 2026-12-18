@@ -1,220 +1,40 @@
 {
  "presentation": {
-  "абигейл-ли": {
+  "нимфея-эленис": {
    "judges": {
-    "j_gilbert": 5.182,
-    "j_osterman": 5.8361,
-    "j_walsh": 5.6692,
-    "j_sorel": 4.8183,
-    "j_wistner": 5.3403,
-    "j_dorn": 5.0861,
-    "j_grey": 4.7049
+    "j_gilbert": 9.1551,
+    "j_osterman": 9.1355,
+    "j_walsh": 9.4301,
+    "j_sorel": 9.6644,
+    "j_wistner": 7.4857,
+    "j_dorn": 8.8188,
+    "j_grey": 8.996
    },
-   "avg": 5.2338
+   "avg": 8.9551
   },
-  "айша-хан": {
+  "ульяна-спасская": {
    "judges": {
-    "j_gilbert": 6.5489,
-    "j_osterman": 7.1199,
-    "j_walsh": 7.0591,
-    "j_sorel": 6.7439,
-    "j_wistner": 6.955,
-    "j_dorn": 6.8696,
-    "j_grey": 6.9197
+    "j_gilbert": 9.87,
+    "j_osterman": 7.9173,
+    "j_walsh": 10,
+    "j_sorel": 9.8161,
+    "j_wistner": 9.3142,
+    "j_dorn": 9.8432,
+    "j_grey": 9.4236
    },
-   "avg": 6.888
-  },
-  "александра-вегас": {
-   "judges": {
-    "j_gilbert": 7.0755,
-    "j_osterman": 6.0649,
-    "j_walsh": 7.0324,
-    "j_sorel": 7.1876,
-    "j_wistner": 7.2882,
-    "j_dorn": 7.1446,
-    "j_grey": 7.0819
-   },
-   "avg": 6.9822
-  },
-  "амели-бертран": {
-   "judges": {
-    "j_gilbert": 6.8618,
-    "j_osterman": 7.8292,
-    "j_walsh": 7.2133,
-    "j_sorel": 7.4449,
-    "j_wistner": 7.0932,
-    "j_dorn": 7.0292,
-    "j_grey": 6.9757
-   },
-   "avg": 7.2068
-  },
-  "анаиса-аскирион": {
-   "judges": {
-    "j_gilbert": 7.8907,
-    "j_osterman": 8.672,
-    "j_walsh": 7.8201,
-    "j_sorel": 7.2886,
-    "j_wistner": 8.0947,
-    "j_dorn": 7.5943,
-    "j_grey": 7.3733
-   },
-   "avg": 7.8191
-  },
-  "аша-наир": {
-   "judges": {
-    "j_gilbert": 8.1085,
-    "j_osterman": 5.5597,
-    "j_walsh": 8.9651,
-    "j_sorel": 9.1778,
-    "j_wistner": 8.036,
-    "j_dorn": 8.0507,
-    "j_grey": 8.5834
-   },
-   "avg": 8.0687
-  },
-  "бьянка-скардино": {
-   "judges": {
-    "j_gilbert": 5.2894,
-    "j_osterman": 6.8205,
-    "j_walsh": 5.5905,
-    "j_sorel": 5.4976,
-    "j_wistner": 5.439,
-    "j_dorn": 5.4968,
-    "j_grey": 5.1025
-   },
-   "avg": 5.6052
+   "avg": 9.4549
   },
   "валентина-блажек": {
    "judges": {
     "j_gilbert": 8.9448,
     "j_osterman": 7.8169,
     "j_walsh": 9.9499,
-    "j_sorel": 10.0,
+    "j_sorel": 10,
     "j_wistner": 8.6029,
     "j_dorn": 9.0006,
     "j_grey": 9.1341
    },
    "avg": 9.0642
-  },
-  "вероника-рин": {
-   "judges": {
-    "j_gilbert": 6.4223,
-    "j_osterman": 5.9718,
-    "j_walsh": 6.2275,
-    "j_sorel": 6.6436,
-    "j_wistner": 7.2973,
-    "j_dorn": 6.7549,
-    "j_grey": 6.5954
-   },
-   "avg": 6.559
-  },
-  "вивиан-мерсер": {
-   "judges": {
-    "j_gilbert": 7.1753,
-    "j_osterman": 6.2123,
-    "j_walsh": 6.6033,
-    "j_sorel": 7.2844,
-    "j_wistner": 8.0223,
-    "j_dorn": 6.883,
-    "j_grey": 7.4101
-   },
-   "avg": 7.0844
-  },
-  "изабелла-родригес": {
-   "judges": {
-    "j_gilbert": 7.3511,
-    "j_osterman": 7.9007,
-    "j_walsh": 8.1559,
-    "j_sorel": 7.2089,
-    "j_wistner": 6.1754,
-    "j_dorn": 7.4622,
-    "j_grey": 7.1222
-   },
-   "avg": 7.3395
-  },
-  "ирэн-штайнер": {
-   "judges": {
-    "j_gilbert": 5.2662,
-    "j_osterman": 7.3264,
-    "j_walsh": 5.4745,
-    "j_sorel": 5.0735,
-    "j_wistner": 5.6377,
-    "j_dorn": 5.1687,
-    "j_grey": 5.5262
-   },
-   "avg": 5.639
-  },
-  "кавита-рао": {
-   "judges": {
-    "j_gilbert": 7.3581,
-    "j_osterman": 5.1418,
-    "j_walsh": 7.8235,
-    "j_sorel": 7.9076,
-    "j_wistner": 6.3549,
-    "j_dorn": 7.6497,
-    "j_grey": 7.2806
-   },
-   "avg": 7.0737
-  },
-  "кассандра-стерлинг": {
-   "judges": {
-    "j_gilbert": 5.1712,
-    "j_osterman": 9.7368,
-    "j_walsh": 4.7172,
-    "j_sorel": 4.7415,
-    "j_wistner": 6.3293,
-    "j_dorn": 5.3035,
-    "j_grey": 5.2295
-   },
-   "avg": 5.8899
-  },
-  "катарина-меланье": {
-   "judges": {
-    "j_gilbert": 5.7693,
-    "j_osterman": 7.3455,
-    "j_walsh": 5.7889,
-    "j_sorel": 5.1368,
-    "j_wistner": 5.6149,
-    "j_dorn": 5.7239,
-    "j_grey": 5.8972
-   },
-   "avg": 5.8966
-  },
-  "клара-уолш": {
-   "judges": {
-    "j_gilbert": 4.6676,
-    "j_osterman": 5.8626,
-    "j_walsh": 5.7721,
-    "j_sorel": 4.9296,
-    "j_wistner": 4.5772,
-    "j_dorn": 4.6778,
-    "j_grey": 4.9686
-   },
-   "avg": 5.0651
-  },
-  "кристина-новак": {
-   "judges": {
-    "j_gilbert": 6.3751,
-    "j_osterman": 7.5794,
-    "j_walsh": 6.6198,
-    "j_sorel": 5.9504,
-    "j_wistner": 5.6847,
-    "j_dorn": 6.1376,
-    "j_grey": 6.0833
-   },
-   "avg": 6.3472
-  },
-  "лилит-блэквуд": {
-   "judges": {
-    "j_gilbert": 6.8561,
-    "j_osterman": 8.7876,
-    "j_walsh": 7.1181,
-    "j_sorel": 6.1388,
-    "j_wistner": 6.3337,
-    "j_dorn": 6.8379,
-    "j_grey": 6.3223
-   },
-   "avg": 6.9135
   },
   "лилия-спасская": {
    "judges": {
@@ -228,6 +48,234 @@
    },
    "avg": 8.1785
   },
+  "тенебриа": {
+   "judges": {
+    "j_gilbert": 8.1584,
+    "j_osterman": 9.7838,
+    "j_walsh": 8.9164,
+    "j_sorel": 7.9628,
+    "j_wistner": 7.881,
+    "j_dorn": 8.3159,
+    "j_grey": 8.0206
+   },
+   "avg": 8.4341
+  },
+  "анаиса-аскирион": {
+   "judges": {
+    "j_gilbert": 7.8907,
+    "j_osterman": 8.672,
+    "j_walsh": 7.8201,
+    "j_sorel": 7.2886,
+    "j_wistner": 8.0947,
+    "j_dorn": 7.5943,
+    "j_grey": 7.3733
+   },
+   "avg": 7.8191
+  },
+  "амели-бертран": {
+   "judges": {
+    "j_gilbert": 6.8618,
+    "j_osterman": 7.8292,
+    "j_walsh": 7.2133,
+    "j_sorel": 7.4449,
+    "j_wistner": 7.0932,
+    "j_dorn": 7.0292,
+    "j_grey": 6.9757
+   },
+   "avg": 7.2068
+  },
+  "ольга-гончарова": {
+   "judges": {
+    "j_gilbert": 7.4804,
+    "j_osterman": 8.6914,
+    "j_walsh": 7.5716,
+    "j_sorel": 7.3933,
+    "j_wistner": 8.5993,
+    "j_dorn": 8.0849,
+    "j_grey": 8.2014
+   },
+   "avg": 8.0032
+  },
+  "эва-найт": {
+   "judges": {
+    "j_gilbert": 7.7729,
+    "j_osterman": 6.6911,
+    "j_walsh": 6.9958,
+    "j_sorel": 7.6512,
+    "j_wistner": 9.2071,
+    "j_dorn": 7.4101,
+    "j_grey": 7.5212
+   },
+   "avg": 7.6071
+  },
+  "аша-наир": {
+   "judges": {
+    "j_gilbert": 8.1085,
+    "j_osterman": 5.5597,
+    "j_walsh": 8.9651,
+    "j_sorel": 9.1778,
+    "j_wistner": 8.036,
+    "j_dorn": 8.0507,
+    "j_grey": 8.5834
+   },
+   "avg": 8.0687
+  },
+  "харпер-вэнс": {
+   "judges": {
+    "j_gilbert": 8.4796,
+    "j_osterman": 8.0586,
+    "j_walsh": 8.4409,
+    "j_sorel": 8.2017,
+    "j_wistner": 6.9612,
+    "j_dorn": 8.027,
+    "j_grey": 7.9789
+   },
+   "avg": 8.0211
+  },
+  "кавита-рао": {
+   "judges": {
+    "j_gilbert": 7.3581,
+    "j_osterman": 5.1418,
+    "j_walsh": 7.8235,
+    "j_sorel": 7.9076,
+    "j_wistner": 6.3549,
+    "j_dorn": 7.6497,
+    "j_grey": 7.2806
+   },
+   "avg": 7.0737
+  },
+  "изабелла-родригес": {
+   "judges": {
+    "j_gilbert": 7.3511,
+    "j_osterman": 7.9007,
+    "j_walsh": 8.1559,
+    "j_sorel": 7.2089,
+    "j_wistner": 6.1754,
+    "j_dorn": 7.4622,
+    "j_grey": 7.1222
+   },
+   "avg": 7.3395
+  },
+  "лилит-блэквуд": {
+   "judges": {
+    "j_gilbert": 6.8561,
+    "j_osterman": 8.7876,
+    "j_walsh": 7.1181,
+    "j_sorel": 6.1388,
+    "j_wistner": 6.3337,
+    "j_dorn": 6.8379,
+    "j_grey": 6.3223
+   },
+   "avg": 6.9135
+  },
+  "александра-вегас": {
+   "judges": {
+    "j_gilbert": 7.0755,
+    "j_osterman": 6.0649,
+    "j_walsh": 7.0324,
+    "j_sorel": 7.1876,
+    "j_wistner": 7.2882,
+    "j_dorn": 7.1446,
+    "j_grey": 7.0819
+   },
+   "avg": 6.9822
+  },
+  "эмили-грей": {
+   "judges": {
+    "j_gilbert": 6.5449,
+    "j_osterman": 5.7323,
+    "j_walsh": 6.5675,
+    "j_sorel": 6.8433,
+    "j_wistner": 7.9065,
+    "j_dorn": 7.1176,
+    "j_grey": 7.6227
+   },
+   "avg": 6.905
+  },
+  "кристина-новак": {
+   "judges": {
+    "j_gilbert": 7,
+    "j_osterman": 6,
+    "j_walsh": 8,
+    "j_sorel": 6,
+    "j_wistner": 7,
+    "j_dorn": 7,
+    "j_grey": 8
+   },
+   "avg": 7
+  },
+  "элари-уолш": {
+   "judges": {
+    "j_gilbert": 7.1108,
+    "j_osterman": 5.2932,
+    "j_walsh": 8.7263,
+    "j_sorel": 6.8049,
+    "j_wistner": 6.2223,
+    "j_dorn": 7.0504,
+    "j_grey": 7.1739
+   },
+   "avg": 6.9117
+  },
+  "вероника-рин": {
+   "judges": {
+    "j_gilbert": 6.4223,
+    "j_osterman": 5.9718,
+    "j_walsh": 6.2275,
+    "j_sorel": 6.6436,
+    "j_wistner": 7.2973,
+    "j_dorn": 6.7549,
+    "j_grey": 6.5954
+   },
+   "avg": 6.559
+  },
+  "айша-хан": {
+   "judges": {
+    "j_gilbert": 6.5489,
+    "j_osterman": 7.1199,
+    "j_walsh": 7.0591,
+    "j_sorel": 6.7439,
+    "j_wistner": 6.955,
+    "j_dorn": 6.8696,
+    "j_grey": 6.9197
+   },
+   "avg": 6.888
+  },
+  "кассандра-стерлинг": {
+   "judges": {
+    "j_gilbert": 5.1712,
+    "j_osterman": 9.7368,
+    "j_walsh": 4.7172,
+    "j_sorel": 4.7415,
+    "j_wistner": 6.3293,
+    "j_dorn": 5.3035,
+    "j_grey": 5.2295
+   },
+   "avg": 5.8899
+  },
+  "селеста-орсини": {
+   "judges": {
+    "j_gilbert": 5.8549,
+    "j_osterman": 8.4546,
+    "j_walsh": 6.012,
+    "j_sorel": 5.4663,
+    "j_wistner": 5.8035,
+    "j_dorn": 6.4777,
+    "j_grey": 5.802
+   },
+   "avg": 6.2673
+  },
+  "эмилия-эверетт": {
+   "judges": {
+    "j_gilbert": 5.9983,
+    "j_osterman": 7.9627,
+    "j_walsh": 5.9322,
+    "j_sorel": 5.7143,
+    "j_wistner": 5.5536,
+    "j_dorn": 6.0359,
+    "j_grey": 6.3294
+   },
+   "avg": 6.2181
+  },
   "марина-элеонора-геррера": {
    "judges": {
     "j_gilbert": 5.6581,
@@ -239,6 +287,90 @@
     "j_grey": 5.5585
    },
    "avg": 5.9485
+  },
+  "вивиан-мерсер": {
+   "judges": {
+    "j_gilbert": 7.1753,
+    "j_osterman": 6.2123,
+    "j_walsh": 6.6033,
+    "j_sorel": 7.2844,
+    "j_wistner": 8.0223,
+    "j_dorn": 6.883,
+    "j_grey": 7.4101
+   },
+   "avg": 7.0844
+  },
+  "эмили-картер": {
+   "judges": {
+    "j_gilbert": 6.7385,
+    "j_osterman": 7.2034,
+    "j_walsh": 6.9081,
+    "j_sorel": 6.5983,
+    "j_wistner": 6.0284,
+    "j_dorn": 6.6797,
+    "j_grey": 6.4251
+   },
+   "avg": 6.6545
+  },
+  "абигейл-ли": {
+   "judges": {
+    "j_gilbert": 5.182,
+    "j_osterman": 5.8361,
+    "j_walsh": 5.6692,
+    "j_sorel": 4.8183,
+    "j_wistner": 5.3403,
+    "j_dorn": 5.0861,
+    "j_grey": 4.7049
+   },
+   "avg": 5.2338
+  },
+  "катарина-меланье": {
+   "judges": {
+    "j_gilbert": 5.7693,
+    "j_osterman": 7.3455,
+    "j_walsh": 5.7889,
+    "j_sorel": 5.1368,
+    "j_wistner": 5.6149,
+    "j_dorn": 5.7239,
+    "j_grey": 5.8972
+   },
+   "avg": 5.8966
+  },
+  "ирэн-штайнер": {
+   "judges": {
+    "j_gilbert": 5.2662,
+    "j_osterman": 7.3264,
+    "j_walsh": 5.4745,
+    "j_sorel": 5.0735,
+    "j_wistner": 5.6377,
+    "j_dorn": 5.1687,
+    "j_grey": 5.5262
+   },
+   "avg": 5.639
+  },
+  "бьянка-скардино": {
+   "judges": {
+    "j_gilbert": 5.2894,
+    "j_osterman": 6.8205,
+    "j_walsh": 5.5905,
+    "j_sorel": 5.4976,
+    "j_wistner": 5.439,
+    "j_dorn": 5.4968,
+    "j_grey": 5.1025
+   },
+   "avg": 5.6052
+  },
+  "саманта-чен": {
+   "judges": {
+    "j_gilbert": 6.1194,
+    "j_osterman": 6.2494,
+    "j_walsh": 6.5005,
+    "j_sorel": 5.5058,
+    "j_wistner": 5.0358,
+    "j_dorn": 5.6844,
+    "j_grey": 5.738
+   },
+   "avg": 5.8333
   },
   "мария-жданова": {
    "judges": {
@@ -264,90 +396,6 @@
    },
    "avg": 5.2035
   },
-  "нимфея-эленис": {
-   "judges": {
-    "j_gilbert": 9.1551,
-    "j_osterman": 9.1355,
-    "j_walsh": 9.4301,
-    "j_sorel": 9.6644,
-    "j_wistner": 7.4857,
-    "j_dorn": 8.8188,
-    "j_grey": 8.996
-   },
-   "avg": 8.9551
-  },
-  "ольга-гончарова": {
-   "judges": {
-    "j_gilbert": 7.4804,
-    "j_osterman": 8.6914,
-    "j_walsh": 7.5716,
-    "j_sorel": 7.3933,
-    "j_wistner": 8.5993,
-    "j_dorn": 8.0849,
-    "j_grey": 8.2014
-   },
-   "avg": 8.0032
-  },
-  "саманта-чен": {
-   "judges": {
-    "j_gilbert": 6.1194,
-    "j_osterman": 6.2494,
-    "j_walsh": 6.5005,
-    "j_sorel": 5.5058,
-    "j_wistner": 5.0358,
-    "j_dorn": 5.6844,
-    "j_grey": 5.738
-   },
-   "avg": 5.8333
-  },
-  "селеста-орсини": {
-   "judges": {
-    "j_gilbert": 5.8549,
-    "j_osterman": 8.4546,
-    "j_walsh": 6.012,
-    "j_sorel": 5.4663,
-    "j_wistner": 5.8035,
-    "j_dorn": 6.4777,
-    "j_grey": 5.802
-   },
-   "avg": 6.2673
-  },
-  "тенебриа": {
-   "judges": {
-    "j_gilbert": 8.1584,
-    "j_osterman": 9.7838,
-    "j_walsh": 8.9164,
-    "j_sorel": 7.9628,
-    "j_wistner": 7.881,
-    "j_dorn": 8.3159,
-    "j_grey": 8.0206
-   },
-   "avg": 8.4341
-  },
-  "ульяна-спасская": {
-   "judges": {
-    "j_gilbert": 9.87,
-    "j_osterman": 7.9173,
-    "j_walsh": 10.0,
-    "j_sorel": 9.8161,
-    "j_wistner": 9.3142,
-    "j_dorn": 9.8432,
-    "j_grey": 9.4236
-   },
-   "avg": 9.4549
-  },
-  "харпер-вэнс": {
-   "judges": {
-    "j_gilbert": 8.4796,
-    "j_osterman": 8.0586,
-    "j_walsh": 8.4409,
-    "j_sorel": 8.2017,
-    "j_wistner": 6.9612,
-    "j_dorn": 8.027,
-    "j_grey": 7.9789
-   },
-   "avg": 8.0211
-  },
   "чэнь-вэй": {
    "judges": {
     "j_gilbert": 5.398,
@@ -360,151 +408,79 @@
    },
    "avg": 5.2822
   },
-  "эва-найт": {
+  "клара-уолш": {
    "judges": {
-    "j_gilbert": 7.7729,
-    "j_osterman": 6.6911,
-    "j_walsh": 6.9958,
-    "j_sorel": 7.6512,
-    "j_wistner": 9.2071,
-    "j_dorn": 7.4101,
-    "j_grey": 7.5212
+    "j_gilbert": 4.6676,
+    "j_osterman": 5.8626,
+    "j_walsh": 5.7721,
+    "j_sorel": 4.9296,
+    "j_wistner": 4.5772,
+    "j_dorn": 4.6778,
+    "j_grey": 4.9686
    },
-   "avg": 7.6071
+   "avg": 5.0651
   },
-  "элари-уолш": {
+  "айла-аббас": {
    "judges": {
-    "j_gilbert": 7.1108,
-    "j_osterman": 5.2932,
-    "j_walsh": 8.7263,
-    "j_sorel": 6.8049,
-    "j_wistner": 6.2223,
-    "j_dorn": 7.0504,
-    "j_grey": 7.1739
+    "j_gilbert": 7,
+    "j_osterman": 6,
+    "j_walsh": 6,
+    "j_sorel": 7,
+    "j_wistner": 6,
+    "j_dorn": 6,
+    "j_grey": 7
    },
-   "avg": 6.9117
+   "avg": 6.4286
   },
-  "эмили-грей": {
+  "амина-аль-нар": {
    "judges": {
-    "j_gilbert": 6.5449,
-    "j_osterman": 5.7323,
-    "j_walsh": 6.5675,
-    "j_sorel": 6.8433,
-    "j_wistner": 7.9065,
-    "j_dorn": 7.1176,
-    "j_grey": 7.6227
+    "j_gilbert": 8,
+    "j_osterman": 8,
+    "j_walsh": 8,
+    "j_sorel": 8,
+    "j_wistner": 7,
+    "j_dorn": 8,
+    "j_grey": 8
    },
-   "avg": 6.905
+   "avg": 7.8571
   },
-  "эмили-картер": {
+  "виталия-ленская": {
    "judges": {
-    "j_gilbert": 6.7385,
-    "j_osterman": 7.2034,
-    "j_walsh": 6.9081,
-    "j_sorel": 6.5983,
-    "j_wistner": 6.0284,
-    "j_dorn": 6.6797,
-    "j_grey": 6.4251
+    "j_gilbert": 7,
+    "j_osterman": 6,
+    "j_walsh": 7,
+    "j_sorel": 7,
+    "j_wistner": 6,
+    "j_dorn": 7,
+    "j_grey": 8
    },
-   "avg": 6.6545
-  },
-  "эмилия-эверетт": {
-   "judges": {
-    "j_gilbert": 5.9983,
-    "j_osterman": 7.9627,
-    "j_walsh": 5.9322,
-    "j_sorel": 5.7143,
-    "j_wistner": 5.5536,
-    "j_dorn": 6.0359,
-    "j_grey": 6.3294
-   },
-   "avg": 6.2181
+   "avg": 6.8571
   }
  },
  "interview": {
-  "абигейл-ли": {
+  "нимфея-эленис": {
    "judges": {
-    "j_gilbert": 6.9656,
-    "j_osterman": 8.0595,
-    "j_walsh": 8.6053,
-    "j_sorel": 7.1381,
-    "j_wistner": 8.4132,
-    "j_dorn": 7.6426,
-    "j_grey": 7.5812
+    "j_gilbert": 9.8093,
+    "j_osterman": 9.7215,
+    "j_walsh": 9.26,
+    "j_sorel": 10,
+    "j_wistner": 9.6739,
+    "j_dorn": 9.7067,
+    "j_grey": 10
    },
-   "avg": 7.7722
+   "avg": 9.7388
   },
-  "айша-хан": {
+  "ульяна-спасская": {
    "judges": {
-    "j_gilbert": 6.792,
-    "j_osterman": 6.5172,
-    "j_walsh": 7.6276,
-    "j_sorel": 6.4397,
-    "j_wistner": 6.5603,
-    "j_dorn": 6.6853,
-    "j_grey": 6.5082
+    "j_gilbert": 7.4929,
+    "j_osterman": 7.9179,
+    "j_walsh": 8.1664,
+    "j_sorel": 7.9547,
+    "j_wistner": 7.7719,
+    "j_dorn": 7.6314,
+    "j_grey": 8.14
    },
-   "avg": 6.7329
-  },
-  "александра-вегас": {
-   "judges": {
-    "j_gilbert": 5.928,
-    "j_osterman": 6.1156,
-    "j_walsh": 7.8203,
-    "j_sorel": 5.888,
-    "j_wistner": 5.7797,
-    "j_dorn": 6.511,
-    "j_grey": 6.0946
-   },
-   "avg": 6.3053
-  },
-  "амели-бертран": {
-   "judges": {
-    "j_gilbert": 6.9167,
-    "j_osterman": 6.913,
-    "j_walsh": 9.3488,
-    "j_sorel": 7.2332,
-    "j_wistner": 7.1223,
-    "j_dorn": 7.1279,
-    "j_grey": 7.1359
-   },
-   "avg": 7.3997
-  },
-  "анаиса-аскирион": {
-   "judges": {
-    "j_gilbert": 5.7185,
-    "j_osterman": 6.2263,
-    "j_walsh": 9.0437,
-    "j_sorel": 5.8968,
-    "j_wistner": 6.3474,
-    "j_dorn": 5.7,
-    "j_grey": 6.1934
-   },
-   "avg": 6.4466
-  },
-  "аша-наир": {
-   "judges": {
-    "j_gilbert": 5.2437,
-    "j_osterman": 4.4391,
-    "j_walsh": 6.6536,
-    "j_sorel": 5.842,
-    "j_wistner": 4.7409,
-    "j_dorn": 5.2601,
-    "j_grey": 5.4595
-   },
-   "avg": 5.377
-  },
-  "бьянка-скардино": {
-   "judges": {
-    "j_gilbert": 6.71,
-    "j_osterman": 6.7829,
-    "j_walsh": 6.8495,
-    "j_sorel": 6.4729,
-    "j_wistner": 6.95,
-    "j_dorn": 6.7139,
-    "j_grey": 6.495
-   },
-   "avg": 6.7106
+   "avg": 7.8679
   },
   "валентина-блажек": {
    "judges": {
@@ -518,53 +494,101 @@
    },
    "avg": 6.369
   },
-  "вероника-рин": {
+  "лилия-спасская": {
    "judges": {
-    "j_gilbert": 6.434,
-    "j_osterman": 6.5635,
-    "j_walsh": 7.3946,
-    "j_sorel": 5.7765,
-    "j_wistner": 6.1557,
-    "j_dorn": 6.3206,
-    "j_grey": 6.0674
+    "j_gilbert": 6.0501,
+    "j_osterman": 5.1492,
+    "j_walsh": 9.3091,
+    "j_sorel": 5.6574,
+    "j_wistner": 5.4419,
+    "j_dorn": 6.0158,
+    "j_grey": 5.7588
    },
-   "avg": 6.3875
+   "avg": 6.1975
   },
-  "вивиан-мерсер": {
+  "тенебриа": {
    "judges": {
-    "j_gilbert": 5.5326,
-    "j_osterman": 5.4963,
-    "j_walsh": 6.236,
-    "j_sorel": 5.4972,
-    "j_wistner": 5.3935,
-    "j_dorn": 5.3743,
-    "j_grey": 5.3397
+    "j_gilbert": 5.6819,
+    "j_osterman": 6.0042,
+    "j_walsh": 8.9201,
+    "j_sorel": 5.6257,
+    "j_wistner": 5.1427,
+    "j_dorn": 6.0415,
+    "j_grey": 5.4766
    },
-   "avg": 5.5528
+   "avg": 6.1275
   },
-  "изабелла-родригес": {
+  "анаиса-аскирион": {
    "judges": {
-    "j_gilbert": 7.7495,
-    "j_osterman": 7.5436,
-    "j_walsh": 6.8142,
-    "j_sorel": 7.7689,
-    "j_wistner": 7.2129,
-    "j_dorn": 8.1893,
-    "j_grey": 7.5933
+    "j_gilbert": 5.7185,
+    "j_osterman": 6.2263,
+    "j_walsh": 9.0437,
+    "j_sorel": 5.8968,
+    "j_wistner": 6.3474,
+    "j_dorn": 5.7,
+    "j_grey": 6.1934
    },
-   "avg": 7.5531
+   "avg": 6.4466
   },
-  "ирэн-штайнер": {
+  "амели-бертран": {
    "judges": {
-    "j_gilbert": 6.8091,
-    "j_osterman": 8.5109,
-    "j_walsh": 6.8326,
-    "j_sorel": 7.1692,
-    "j_wistner": 7.3334,
-    "j_dorn": 6.853,
-    "j_grey": 7.1899
+    "j_gilbert": 6.9167,
+    "j_osterman": 6.913,
+    "j_walsh": 9.3488,
+    "j_sorel": 7.2332,
+    "j_wistner": 7.1223,
+    "j_dorn": 7.1279,
+    "j_grey": 7.1359
    },
-   "avg": 7.2426
+   "avg": 7.3997
+  },
+  "ольга-гончарова": {
+   "judges": {
+    "j_gilbert": 6.824,
+    "j_osterman": 7.8833,
+    "j_walsh": 8.429,
+    "j_sorel": 7.3434,
+    "j_wistner": 7.4616,
+    "j_dorn": 6.8481,
+    "j_grey": 6.9402
+   },
+   "avg": 7.3899
+  },
+  "эва-найт": {
+   "judges": {
+    "j_gilbert": 6.3269,
+    "j_osterman": 6.9022,
+    "j_walsh": 8.2135,
+    "j_sorel": 6.4057,
+    "j_wistner": 6.8402,
+    "j_dorn": 6.5678,
+    "j_grey": 6.5398
+   },
+   "avg": 6.828
+  },
+  "аша-наир": {
+   "judges": {
+    "j_gilbert": 5.2437,
+    "j_osterman": 4.4391,
+    "j_walsh": 6.6536,
+    "j_sorel": 5.842,
+    "j_wistner": 4.7409,
+    "j_dorn": 5.2601,
+    "j_grey": 5.4595
+   },
+   "avg": 5.377
+  },
+  "харпер-вэнс": {
+   "judges": {
+    "j_gilbert": 7.1936,
+    "j_osterman": 7.0012,
+    "j_walsh": 5.7136,
+    "j_sorel": 7.0261,
+    "j_wistner": 6.617,
+    "j_dorn": 6.6957,
+    "j_grey": 6.8239
+   },
+   "avg": 6.7244
   },
   "кавита-рао": {
    "judges": {
@@ -578,53 +602,17 @@
    },
    "avg": 7.9489
   },
-  "кассандра-стерлинг": {
+  "изабелла-родригес": {
    "judges": {
-    "j_gilbert": 7.5184,
-    "j_osterman": 8.33,
-    "j_walsh": 8.9194,
-    "j_sorel": 7.8605,
-    "j_wistner": 7.9475,
-    "j_dorn": 8.0129,
-    "j_grey": 8.072
+    "j_gilbert": 7.7495,
+    "j_osterman": 7.5436,
+    "j_walsh": 6.8142,
+    "j_sorel": 7.7689,
+    "j_wistner": 7.2129,
+    "j_dorn": 8.1893,
+    "j_grey": 7.5933
    },
-   "avg": 8.0944
-  },
-  "катарина-меланье": {
-   "judges": {
-    "j_gilbert": 6.9295,
-    "j_osterman": 7.6741,
-    "j_walsh": 7.1454,
-    "j_sorel": 6.7634,
-    "j_wistner": 7.1995,
-    "j_dorn": 6.6177,
-    "j_grey": 6.9089
-   },
-   "avg": 7.0341
-  },
-  "клара-уолш": {
-   "judges": {
-    "j_gilbert": 6.8994,
-    "j_osterman": 7.0006,
-    "j_walsh": 8.2389,
-    "j_sorel": 6.6352,
-    "j_wistner": 6.6975,
-    "j_dorn": 7.1241,
-    "j_grey": 7.0391
-   },
-   "avg": 7.0907
-  },
-  "кристина-новак": {
-   "judges": {
-    "j_gilbert": 7.1146,
-    "j_osterman": 7.5916,
-    "j_walsh": 7.6174,
-    "j_sorel": 6.9676,
-    "j_wistner": 7.1108,
-    "j_dorn": 6.9206,
-    "j_grey": 7.3336
-   },
-   "avg": 7.2366
+   "avg": 7.5531
   },
   "лилит-блэквуд": {
    "judges": {
@@ -638,17 +626,113 @@
    },
    "avg": 7.4409
   },
-  "лилия-спасская": {
+  "александра-вегас": {
    "judges": {
-    "j_gilbert": 6.0501,
-    "j_osterman": 5.1492,
-    "j_walsh": 9.3091,
-    "j_sorel": 5.6574,
-    "j_wistner": 5.4419,
-    "j_dorn": 6.0158,
-    "j_grey": 5.7588
+    "j_gilbert": 5.928,
+    "j_osterman": 6.1156,
+    "j_walsh": 7.8203,
+    "j_sorel": 5.888,
+    "j_wistner": 5.7797,
+    "j_dorn": 6.511,
+    "j_grey": 6.0946
    },
-   "avg": 6.1975
+   "avg": 6.3053
+  },
+  "эмили-грей": {
+   "judges": {
+    "j_gilbert": 6.0205,
+    "j_osterman": 6.2179,
+    "j_walsh": 7.8302,
+    "j_sorel": 6.2617,
+    "j_wistner": 6.8153,
+    "j_dorn": 6.4276,
+    "j_grey": 6.73
+   },
+   "avg": 6.6147
+  },
+  "кристина-новак": {
+   "judges": {
+    "j_gilbert": 7,
+    "j_osterman": 8,
+    "j_walsh": 8,
+    "j_sorel": 7,
+    "j_wistner": 9,
+    "j_dorn": 8,
+    "j_grey": 8
+   },
+   "avg": 7.8571
+  },
+  "элари-уолш": {
+   "judges": {
+    "j_gilbert": 6.8155,
+    "j_osterman": 6.6628,
+    "j_walsh": 8.2666,
+    "j_sorel": 6.3627,
+    "j_wistner": 6.6011,
+    "j_dorn": 6.155,
+    "j_grey": 6.6237
+   },
+   "avg": 6.7839
+  },
+  "вероника-рин": {
+   "judges": {
+    "j_gilbert": 6.434,
+    "j_osterman": 6.5635,
+    "j_walsh": 7.3946,
+    "j_sorel": 5.7765,
+    "j_wistner": 6.1557,
+    "j_dorn": 6.3206,
+    "j_grey": 6.0674
+   },
+   "avg": 6.3875
+  },
+  "айша-хан": {
+   "judges": {
+    "j_gilbert": 6.792,
+    "j_osterman": 6.5172,
+    "j_walsh": 7.6276,
+    "j_sorel": 6.4397,
+    "j_wistner": 6.5603,
+    "j_dorn": 6.6853,
+    "j_grey": 6.5082
+   },
+   "avg": 6.7329
+  },
+  "кассандра-стерлинг": {
+   "judges": {
+    "j_gilbert": 7.5184,
+    "j_osterman": 8.33,
+    "j_walsh": 8.9194,
+    "j_sorel": 7.8605,
+    "j_wistner": 7.9475,
+    "j_dorn": 8.0129,
+    "j_grey": 8.072
+   },
+   "avg": 8.0944
+  },
+  "селеста-орсини": {
+   "judges": {
+    "j_gilbert": 8.0285,
+    "j_osterman": 7.9534,
+    "j_walsh": 7.4348,
+    "j_sorel": 7.4585,
+    "j_wistner": 7.4408,
+    "j_dorn": 7.7986,
+    "j_grey": 7.9093
+   },
+   "avg": 7.7177
+  },
+  "эмилия-эверетт": {
+   "judges": {
+    "j_gilbert": 7.3531,
+    "j_osterman": 7.183,
+    "j_walsh": 7.6648,
+    "j_sorel": 6.9229,
+    "j_wistner": 7.5965,
+    "j_dorn": 7.2836,
+    "j_grey": 7.4608
+   },
+   "avg": 7.3521
   },
   "марина-элеонора-геррера": {
    "judges": {
@@ -661,6 +745,90 @@
     "j_grey": 6.1913
    },
    "avg": 6.3967
+  },
+  "вивиан-мерсер": {
+   "judges": {
+    "j_gilbert": 5.5326,
+    "j_osterman": 5.4963,
+    "j_walsh": 6.236,
+    "j_sorel": 5.4972,
+    "j_wistner": 5.3935,
+    "j_dorn": 5.3743,
+    "j_grey": 5.3397
+   },
+   "avg": 5.5528
+  },
+  "эмили-картер": {
+   "judges": {
+    "j_gilbert": 6.4246,
+    "j_osterman": 6.981,
+    "j_walsh": 5.736,
+    "j_sorel": 6.7975,
+    "j_wistner": 6.9099,
+    "j_dorn": 6.5424,
+    "j_grey": 6.4903
+   },
+   "avg": 6.5545
+  },
+  "абигейл-ли": {
+   "judges": {
+    "j_gilbert": 6.9656,
+    "j_osterman": 8.0595,
+    "j_walsh": 8.6053,
+    "j_sorel": 7.1381,
+    "j_wistner": 8.4132,
+    "j_dorn": 7.6426,
+    "j_grey": 7.5812
+   },
+   "avg": 7.7722
+  },
+  "катарина-меланье": {
+   "judges": {
+    "j_gilbert": 6.9295,
+    "j_osterman": 7.6741,
+    "j_walsh": 7.1454,
+    "j_sorel": 6.7634,
+    "j_wistner": 7.1995,
+    "j_dorn": 6.6177,
+    "j_grey": 6.9089
+   },
+   "avg": 7.0341
+  },
+  "ирэн-штайнер": {
+   "judges": {
+    "j_gilbert": 6.8091,
+    "j_osterman": 8.5109,
+    "j_walsh": 6.8326,
+    "j_sorel": 7.1692,
+    "j_wistner": 7.3334,
+    "j_dorn": 6.853,
+    "j_grey": 7.1899
+   },
+   "avg": 7.2426
+  },
+  "бьянка-скардино": {
+   "judges": {
+    "j_gilbert": 6.71,
+    "j_osterman": 6.7829,
+    "j_walsh": 6.8495,
+    "j_sorel": 6.4729,
+    "j_wistner": 6.95,
+    "j_dorn": 6.7139,
+    "j_grey": 6.495
+   },
+   "avg": 6.7106
+  },
+  "саманта-чен": {
+   "judges": {
+    "j_gilbert": 6.2822,
+    "j_osterman": 6.4159,
+    "j_walsh": 6.3206,
+    "j_sorel": 6.1931,
+    "j_wistner": 6.6958,
+    "j_dorn": 6.5614,
+    "j_grey": 6.4926
+   },
+   "avg": 6.4231
   },
   "мария-жданова": {
    "judges": {
@@ -686,90 +854,6 @@
    },
    "avg": 7.0979
   },
-  "нимфея-эленис": {
-   "judges": {
-    "j_gilbert": 9.8093,
-    "j_osterman": 9.7215,
-    "j_walsh": 9.26,
-    "j_sorel": 10.0,
-    "j_wistner": 9.6739,
-    "j_dorn": 9.7067,
-    "j_grey": 10.0
-   },
-   "avg": 9.7388
-  },
-  "ольга-гончарова": {
-   "judges": {
-    "j_gilbert": 6.824,
-    "j_osterman": 7.8833,
-    "j_walsh": 8.429,
-    "j_sorel": 7.3434,
-    "j_wistner": 7.4616,
-    "j_dorn": 6.8481,
-    "j_grey": 6.9402
-   },
-   "avg": 7.3899
-  },
-  "саманта-чен": {
-   "judges": {
-    "j_gilbert": 6.2822,
-    "j_osterman": 6.4159,
-    "j_walsh": 6.3206,
-    "j_sorel": 6.1931,
-    "j_wistner": 6.6958,
-    "j_dorn": 6.5614,
-    "j_grey": 6.4926
-   },
-   "avg": 6.4231
-  },
-  "селеста-орсини": {
-   "judges": {
-    "j_gilbert": 8.0285,
-    "j_osterman": 7.9534,
-    "j_walsh": 7.4348,
-    "j_sorel": 7.4585,
-    "j_wistner": 7.4408,
-    "j_dorn": 7.7986,
-    "j_grey": 7.9093
-   },
-   "avg": 7.7177
-  },
-  "тенебриа": {
-   "judges": {
-    "j_gilbert": 5.6819,
-    "j_osterman": 6.0042,
-    "j_walsh": 8.9201,
-    "j_sorel": 5.6257,
-    "j_wistner": 5.1427,
-    "j_dorn": 6.0415,
-    "j_grey": 5.4766
-   },
-   "avg": 6.1275
-  },
-  "ульяна-спасская": {
-   "judges": {
-    "j_gilbert": 7.4929,
-    "j_osterman": 7.9179,
-    "j_walsh": 8.1664,
-    "j_sorel": 7.9547,
-    "j_wistner": 7.7719,
-    "j_dorn": 7.6314,
-    "j_grey": 8.14
-   },
-   "avg": 7.8679
-  },
-  "харпер-вэнс": {
-   "judges": {
-    "j_gilbert": 7.1936,
-    "j_osterman": 7.0012,
-    "j_walsh": 5.7136,
-    "j_sorel": 7.0261,
-    "j_wistner": 6.617,
-    "j_dorn": 6.6957,
-    "j_grey": 6.8239
-   },
-   "avg": 6.7244
-  },
   "чэнь-вэй": {
    "judges": {
     "j_gilbert": 6.5073,
@@ -782,283 +866,91 @@
    },
    "avg": 6.6854
   },
-  "эва-найт": {
+  "клара-уолш": {
    "judges": {
-    "j_gilbert": 6.3269,
-    "j_osterman": 6.9022,
-    "j_walsh": 8.2135,
-    "j_sorel": 6.4057,
-    "j_wistner": 6.8402,
-    "j_dorn": 6.5678,
-    "j_grey": 6.5398
+    "j_gilbert": 6.8994,
+    "j_osterman": 7.0006,
+    "j_walsh": 8.2389,
+    "j_sorel": 6.6352,
+    "j_wistner": 6.6975,
+    "j_dorn": 7.1241,
+    "j_grey": 7.0391
    },
-   "avg": 6.828
+   "avg": 7.0907
   },
-  "элари-уолш": {
+  "айла-аббас": {
    "judges": {
-    "j_gilbert": 6.8155,
-    "j_osterman": 6.6628,
-    "j_walsh": 8.2666,
-    "j_sorel": 6.3627,
-    "j_wistner": 6.6011,
-    "j_dorn": 6.155,
-    "j_grey": 6.6237
+    "j_gilbert": 6,
+    "j_osterman": 5,
+    "j_walsh": 5,
+    "j_sorel": 7,
+    "j_wistner": 6,
+    "j_dorn": 5,
+    "j_grey": 6
    },
-   "avg": 6.7839
+   "avg": 5.7143
   },
-  "эмили-грей": {
+  "амина-аль-нар": {
    "judges": {
-    "j_gilbert": 6.0205,
-    "j_osterman": 6.2179,
-    "j_walsh": 7.8302,
-    "j_sorel": 6.2617,
-    "j_wistner": 6.8153,
-    "j_dorn": 6.4276,
-    "j_grey": 6.73
+    "j_gilbert": 8,
+    "j_osterman": 9,
+    "j_walsh": 8,
+    "j_sorel": 7,
+    "j_wistner": 9,
+    "j_dorn": 9,
+    "j_grey": 8
    },
-   "avg": 6.6147
+   "avg": 8.2857
   },
-  "эмили-картер": {
+  "виталия-ленская": {
    "judges": {
-    "j_gilbert": 6.4246,
-    "j_osterman": 6.981,
-    "j_walsh": 5.736,
-    "j_sorel": 6.7975,
-    "j_wistner": 6.9099,
-    "j_dorn": 6.5424,
-    "j_grey": 6.4903
+    "j_gilbert": 6,
+    "j_osterman": 6,
+    "j_walsh": 5,
+    "j_sorel": 6,
+    "j_wistner": 7,
+    "j_dorn": 6,
+    "j_grey": 6
    },
-   "avg": 6.5545
-  },
-  "эмилия-эверетт": {
-   "judges": {
-    "j_gilbert": 7.3531,
-    "j_osterman": 7.183,
-    "j_walsh": 7.6648,
-    "j_sorel": 6.9229,
-    "j_wistner": 7.5965,
-    "j_dorn": 7.2836,
-    "j_grey": 7.4608
-   },
-   "avg": 7.3521
+   "avg": 6
   }
  },
  "swimwear": {
-  "абигейл-ли": {
+  "нимфея-эленис": {
    "judges": {
-    "j_gilbert": 4.3064,
-    "j_osterman": 7.141,
-    "j_walsh": 4.2084,
-    "j_sorel": 3.6321,
-    "j_wistner": 5.3842,
-    "j_dorn": 7.8613,
-    "j_grey": 3.9254
+    "j_gilbert": 8.8394,
+    "j_osterman": 8.7426,
+    "j_walsh": 9.5925,
+    "j_sorel": 8.9568,
+    "j_wistner": 7.1019,
+    "j_dorn": 8.1586,
+    "j_grey": 8.9154
    },
-   "avg": 5.2084
+   "avg": 8.6153
   },
-  "айша-хан": {
+  "ульяна-спасская": {
    "judges": {
-    "j_gilbert": 6.7282,
-    "j_osterman": 6.8392,
-    "j_walsh": 6.9089,
-    "j_sorel": 6.7207,
-    "j_wistner": 6.9568,
-    "j_dorn": 6.2074,
-    "j_grey": 6.6281
+    "j_gilbert": 9.272,
+    "j_osterman": 7.8882,
+    "j_walsh": 9.5929,
+    "j_sorel": 9.8173,
+    "j_wistner": 8.4494,
+    "j_dorn": 7.9089,
+    "j_grey": 9.1834
    },
-   "avg": 6.7128
-  },
-  "александра-вегас": {
-   "judges": {
-    "j_gilbert": 6.8106,
-    "j_osterman": 7.496,
-    "j_walsh": 6.9928,
-    "j_sorel": 7.035,
-    "j_wistner": 7.5147,
-    "j_dorn": 9.4593,
-    "j_grey": 6.8847
-   },
-   "avg": 7.4562
-  },
-  "амели-бертран": {
-   "judges": {
-    "j_gilbert": 6.3163,
-    "j_osterman": 7.9649,
-    "j_walsh": 5.6468,
-    "j_sorel": 6.0241,
-    "j_wistner": 7.0958,
-    "j_dorn": 8.893,
-    "j_grey": 5.5722
-   },
-   "avg": 6.7876
-  },
-  "анаиса-аскирион": {
-   "judges": {
-    "j_gilbert": 6.9025,
-    "j_osterman": 8.9073,
-    "j_walsh": 6.8703,
-    "j_sorel": 6.7337,
-    "j_wistner": 8.5263,
-    "j_dorn": 8.9868,
-    "j_grey": 7.0674
-   },
-   "avg": 7.7135
-  },
-  "аша-наир": {
-   "judges": {
-    "j_gilbert": 8.6981,
-    "j_osterman": 5.9532,
-    "j_walsh": 9.1211,
-    "j_sorel": 10.0,
-    "j_wistner": 7.5701,
-    "j_dorn": 7.0857,
-    "j_grey": 8.3976
-   },
-   "avg": 8.118
-  },
-  "бьянка-скардино": {
-   "judges": {
-    "j_gilbert": 5.3105,
-    "j_osterman": 6.643,
-    "j_walsh": 4.8025,
-    "j_sorel": 4.7472,
-    "j_wistner": 5.55,
-    "j_dorn": 5.6938,
-    "j_grey": 5.3219
-   },
-   "avg": 5.4384
+   "avg": 8.8732
   },
   "валентина-блажек": {
    "judges": {
     "j_gilbert": 8.9525,
     "j_osterman": 7.4622,
     "j_walsh": 9.9255,
-    "j_sorel": 10.0,
+    "j_sorel": 10,
     "j_wistner": 8.134,
     "j_dorn": 7.8203,
     "j_grey": 9.2908
    },
    "avg": 8.7979
-  },
-  "вероника-рин": {
-   "judges": {
-    "j_gilbert": 6.5896,
-    "j_osterman": 6.3548,
-    "j_walsh": 6.2692,
-    "j_sorel": 6.6418,
-    "j_wistner": 7.7253,
-    "j_dorn": 7.2686,
-    "j_grey": 7.1441
-   },
-   "avg": 6.8562
-  },
-  "вивиан-мерсер": {
-   "judges": {
-    "j_gilbert": 6.9252,
-    "j_osterman": 5.7497,
-    "j_walsh": 6.1766,
-    "j_sorel": 7.3756,
-    "j_wistner": 8.0351,
-    "j_dorn": 5.0951,
-    "j_grey": 7.5074
-   },
-   "avg": 6.695
-  },
-  "изабелла-родригес": {
-   "judges": {
-    "j_gilbert": 6.5169,
-    "j_osterman": 6.8856,
-    "j_walsh": 7.1283,
-    "j_sorel": 6.4683,
-    "j_wistner": 5.6795,
-    "j_dorn": 6.1022,
-    "j_grey": 6.7683
-   },
-   "avg": 6.507
-  },
-  "ирэн-штайнер": {
-   "judges": {
-    "j_gilbert": 5.3134,
-    "j_osterman": 6.997,
-    "j_walsh": 4.9122,
-    "j_sorel": 4.9897,
-    "j_wistner": 5.5883,
-    "j_dorn": 5.9866,
-    "j_grey": 4.8624
-   },
-   "avg": 5.5214
-  },
-  "кавита-рао": {
-   "judges": {
-    "j_gilbert": 7.731,
-    "j_osterman": 5.8969,
-    "j_walsh": 8.4036,
-    "j_sorel": 8.2058,
-    "j_wistner": 6.6057,
-    "j_dorn": 7.0296,
-    "j_grey": 7.2435
-   },
-   "avg": 7.3023
-  },
-  "кассандра-стерлинг": {
-   "judges": {
-    "j_gilbert": 4.3533,
-    "j_osterman": 9.5051,
-    "j_walsh": 4.0194,
-    "j_sorel": 3.7124,
-    "j_wistner": 5.7824,
-    "j_dorn": 9.3171,
-    "j_grey": 4.3979
-   },
-   "avg": 5.8697
-  },
-  "катарина-меланье": {
-   "judges": {
-    "j_gilbert": 5.401,
-    "j_osterman": 7.465,
-    "j_walsh": 4.8485,
-    "j_sorel": 4.5025,
-    "j_wistner": 5.0088,
-    "j_dorn": 6.2853,
-    "j_grey": 5.1128
-   },
-   "avg": 5.5177
-  },
-  "клара-уолш": {
-   "judges": {
-    "j_gilbert": 4.166,
-    "j_osterman": 6.1854,
-    "j_walsh": 5.288,
-    "j_sorel": 3.9461,
-    "j_wistner": 4.3544,
-    "j_dorn": 5.7878,
-    "j_grey": 4.6178
-   },
-   "avg": 4.9065
-  },
-  "кристина-новак": {
-   "judges": {
-    "j_gilbert": 6.1076,
-    "j_osterman": 7.295,
-    "j_walsh": 6.545,
-    "j_sorel": 6.1492,
-    "j_wistner": 5.9161,
-    "j_dorn": 5.6722,
-    "j_grey": 6.4933
-   },
-   "avg": 6.3112
-  },
-  "лилит-блэквуд": {
-   "judges": {
-    "j_gilbert": 6.528,
-    "j_osterman": 8.2729,
-    "j_walsh": 6.2269,
-    "j_sorel": 5.965,
-    "j_wistner": 5.9992,
-    "j_dorn": 7.3135,
-    "j_grey": 6.6994
-   },
-   "avg": 6.715
   },
   "лилия-спасская": {
    "judges": {
@@ -1072,6 +964,234 @@
    },
    "avg": 8.8258
   },
+  "тенебриа": {
+   "judges": {
+    "j_gilbert": 7.501,
+    "j_osterman": 10,
+    "j_walsh": 7.084,
+    "j_sorel": 6.6295,
+    "j_wistner": 7.9602,
+    "j_dorn": 10,
+    "j_grey": 6.4486
+   },
+   "avg": 7.9462
+  },
+  "анаиса-аскирион": {
+   "judges": {
+    "j_gilbert": 6.9025,
+    "j_osterman": 8.9073,
+    "j_walsh": 6.8703,
+    "j_sorel": 6.7337,
+    "j_wistner": 8.5263,
+    "j_dorn": 8.9868,
+    "j_grey": 7.0674
+   },
+   "avg": 7.7135
+  },
+  "амели-бертран": {
+   "judges": {
+    "j_gilbert": 6.3163,
+    "j_osterman": 7.9649,
+    "j_walsh": 5.6468,
+    "j_sorel": 6.0241,
+    "j_wistner": 7.0958,
+    "j_dorn": 8.893,
+    "j_grey": 5.5722
+   },
+   "avg": 6.7876
+  },
+  "ольга-гончарова": {
+   "judges": {
+    "j_gilbert": 8.2048,
+    "j_osterman": 8.2942,
+    "j_walsh": 7.8589,
+    "j_sorel": 8.04,
+    "j_wistner": 8.4867,
+    "j_dorn": 7.8264,
+    "j_grey": 8.1348
+   },
+   "avg": 8.1208
+  },
+  "эва-найт": {
+   "judges": {
+    "j_gilbert": 8.1092,
+    "j_osterman": 7.2296,
+    "j_walsh": 7.4767,
+    "j_sorel": 8.2414,
+    "j_wistner": 9.3914,
+    "j_dorn": 7.9663,
+    "j_grey": 8.2521
+   },
+   "avg": 8.0952
+  },
+  "аша-наир": {
+   "judges": {
+    "j_gilbert": 8.6981,
+    "j_osterman": 5.9532,
+    "j_walsh": 9.1211,
+    "j_sorel": 10,
+    "j_wistner": 7.5701,
+    "j_dorn": 7.0857,
+    "j_grey": 8.3976
+   },
+   "avg": 8.118
+  },
+  "харпер-вэнс": {
+   "judges": {
+    "j_gilbert": 7.5281,
+    "j_osterman": 6.8836,
+    "j_walsh": 7.8661,
+    "j_sorel": 8.3511,
+    "j_wistner": 6.4167,
+    "j_dorn": 4.7194,
+    "j_grey": 7.6579
+   },
+   "avg": 7.0604
+  },
+  "кавита-рао": {
+   "judges": {
+    "j_gilbert": 7.731,
+    "j_osterman": 5.8969,
+    "j_walsh": 8.4036,
+    "j_sorel": 8.2058,
+    "j_wistner": 6.6057,
+    "j_dorn": 7.0296,
+    "j_grey": 7.2435
+   },
+   "avg": 7.3023
+  },
+  "изабелла-родригес": {
+   "judges": {
+    "j_gilbert": 6.5169,
+    "j_osterman": 6.8856,
+    "j_walsh": 7.1283,
+    "j_sorel": 6.4683,
+    "j_wistner": 5.6795,
+    "j_dorn": 6.1022,
+    "j_grey": 6.7683
+   },
+   "avg": 6.507
+  },
+  "лилит-блэквуд": {
+   "judges": {
+    "j_gilbert": 6.528,
+    "j_osterman": 8.2729,
+    "j_walsh": 6.2269,
+    "j_sorel": 5.965,
+    "j_wistner": 5.9992,
+    "j_dorn": 7.3135,
+    "j_grey": 6.6994
+   },
+   "avg": 6.715
+  },
+  "александра-вегас": {
+   "judges": {
+    "j_gilbert": 6.8106,
+    "j_osterman": 7.496,
+    "j_walsh": 6.9928,
+    "j_sorel": 7.035,
+    "j_wistner": 7.5147,
+    "j_dorn": 9.4593,
+    "j_grey": 6.8847
+   },
+   "avg": 7.4562
+  },
+  "эмили-грей": {
+   "judges": {
+    "j_gilbert": 6.892,
+    "j_osterman": 6.2968,
+    "j_walsh": 6.3262,
+    "j_sorel": 7,
+    "j_wistner": 8.5948,
+    "j_dorn": 7.2768,
+    "j_grey": 7.8652
+   },
+   "avg": 7.1788
+  },
+  "кристина-новак": {
+   "judges": {
+    "j_gilbert": 8,
+    "j_osterman": 9,
+    "j_walsh": 9,
+    "j_sorel": 9,
+    "j_wistner": 8,
+    "j_dorn": 8,
+    "j_grey": 9
+   },
+   "avg": 8.5714
+  },
+  "элари-уолш": {
+   "judges": {
+    "j_gilbert": 6.4208,
+    "j_osterman": 5.6765,
+    "j_walsh": 8.3707,
+    "j_sorel": 7.1528,
+    "j_wistner": 6.1154,
+    "j_dorn": 5.9415,
+    "j_grey": 6.8742
+   },
+   "avg": 6.6503
+  },
+  "вероника-рин": {
+   "judges": {
+    "j_gilbert": 6.5896,
+    "j_osterman": 6.3548,
+    "j_walsh": 6.2692,
+    "j_sorel": 6.6418,
+    "j_wistner": 7.7253,
+    "j_dorn": 7.2686,
+    "j_grey": 7.1441
+   },
+   "avg": 6.8562
+  },
+  "айша-хан": {
+   "judges": {
+    "j_gilbert": 6.7282,
+    "j_osterman": 6.8392,
+    "j_walsh": 6.9089,
+    "j_sorel": 6.7207,
+    "j_wistner": 6.9568,
+    "j_dorn": 6.2074,
+    "j_grey": 6.6281
+   },
+   "avg": 6.7128
+  },
+  "кассандра-стерлинг": {
+   "judges": {
+    "j_gilbert": 4.3533,
+    "j_osterman": 9.5051,
+    "j_walsh": 4.0194,
+    "j_sorel": 3.7124,
+    "j_wistner": 5.7824,
+    "j_dorn": 9.3171,
+    "j_grey": 4.3979
+   },
+   "avg": 5.8697
+  },
+  "селеста-орсини": {
+   "judges": {
+    "j_gilbert": 5.2974,
+    "j_osterman": 7.5705,
+    "j_walsh": 5.6055,
+    "j_sorel": 4.8805,
+    "j_wistner": 5.3532,
+    "j_dorn": 6.0832,
+    "j_grey": 5.2908
+   },
+   "avg": 5.7259
+  },
+  "эмилия-эверетт": {
+   "judges": {
+    "j_gilbert": 5.7436,
+    "j_osterman": 7.1716,
+    "j_walsh": 5.3202,
+    "j_sorel": 5.0144,
+    "j_wistner": 5.7199,
+    "j_dorn": 5.9987,
+    "j_grey": 5.4844
+   },
+   "avg": 5.779
+  },
   "марина-элеонора-геррера": {
    "judges": {
     "j_gilbert": 5.2779,
@@ -1083,6 +1203,90 @@
     "j_grey": 5.0657
    },
    "avg": 5.9684
+  },
+  "вивиан-мерсер": {
+   "judges": {
+    "j_gilbert": 6.9252,
+    "j_osterman": 5.7497,
+    "j_walsh": 6.1766,
+    "j_sorel": 7.3756,
+    "j_wistner": 8.0351,
+    "j_dorn": 5.0951,
+    "j_grey": 7.5074
+   },
+   "avg": 6.695
+  },
+  "эмили-картер": {
+   "judges": {
+    "j_gilbert": 5.8701,
+    "j_osterman": 5.9308,
+    "j_walsh": 6.0811,
+    "j_sorel": 5.9185,
+    "j_wistner": 5.8186,
+    "j_dorn": 4.8244,
+    "j_grey": 6.0491
+   },
+   "avg": 5.7847
+  },
+  "абигейл-ли": {
+   "judges": {
+    "j_gilbert": 4.3064,
+    "j_osterman": 7.141,
+    "j_walsh": 4.2084,
+    "j_sorel": 3.6321,
+    "j_wistner": 5.3842,
+    "j_dorn": 7.8613,
+    "j_grey": 3.9254
+   },
+   "avg": 5.2084
+  },
+  "катарина-меланье": {
+   "judges": {
+    "j_gilbert": 5.401,
+    "j_osterman": 7.465,
+    "j_walsh": 4.8485,
+    "j_sorel": 4.5025,
+    "j_wistner": 5.0088,
+    "j_dorn": 6.2853,
+    "j_grey": 5.1128
+   },
+   "avg": 5.5177
+  },
+  "ирэн-штайнер": {
+   "judges": {
+    "j_gilbert": 5.3134,
+    "j_osterman": 6.997,
+    "j_walsh": 4.9122,
+    "j_sorel": 4.9897,
+    "j_wistner": 5.5883,
+    "j_dorn": 5.9866,
+    "j_grey": 4.8624
+   },
+   "avg": 5.5214
+  },
+  "бьянка-скардино": {
+   "judges": {
+    "j_gilbert": 5.3105,
+    "j_osterman": 6.643,
+    "j_walsh": 4.8025,
+    "j_sorel": 4.7472,
+    "j_wistner": 5.55,
+    "j_dorn": 5.6938,
+    "j_grey": 5.3219
+   },
+   "avg": 5.4384
+  },
+  "саманта-чен": {
+   "judges": {
+    "j_gilbert": 5.5164,
+    "j_osterman": 5.2259,
+    "j_walsh": 6.4201,
+    "j_sorel": 5.9105,
+    "j_wistner": 5.2417,
+    "j_dorn": 5.302,
+    "j_grey": 5.6435
+   },
+   "avg": 5.6086
   },
   "мария-жданова": {
    "judges": {
@@ -1108,90 +1312,6 @@
    },
    "avg": 5.323
   },
-  "нимфея-эленис": {
-   "judges": {
-    "j_gilbert": 8.8394,
-    "j_osterman": 8.7426,
-    "j_walsh": 9.5925,
-    "j_sorel": 8.9568,
-    "j_wistner": 7.1019,
-    "j_dorn": 8.1586,
-    "j_grey": 8.9154
-   },
-   "avg": 8.6153
-  },
-  "ольга-гончарова": {
-   "judges": {
-    "j_gilbert": 8.2048,
-    "j_osterman": 8.2942,
-    "j_walsh": 7.8589,
-    "j_sorel": 8.04,
-    "j_wistner": 8.4867,
-    "j_dorn": 7.8264,
-    "j_grey": 8.1348
-   },
-   "avg": 8.1208
-  },
-  "саманта-чен": {
-   "judges": {
-    "j_gilbert": 5.5164,
-    "j_osterman": 5.2259,
-    "j_walsh": 6.4201,
-    "j_sorel": 5.9105,
-    "j_wistner": 5.2417,
-    "j_dorn": 5.302,
-    "j_grey": 5.6435
-   },
-   "avg": 5.6086
-  },
-  "селеста-орсини": {
-   "judges": {
-    "j_gilbert": 5.2974,
-    "j_osterman": 7.5705,
-    "j_walsh": 5.6055,
-    "j_sorel": 4.8805,
-    "j_wistner": 5.3532,
-    "j_dorn": 6.0832,
-    "j_grey": 5.2908
-   },
-   "avg": 5.7259
-  },
-  "тенебриа": {
-   "judges": {
-    "j_gilbert": 7.501,
-    "j_osterman": 10.0,
-    "j_walsh": 7.084,
-    "j_sorel": 6.6295,
-    "j_wistner": 7.9602,
-    "j_dorn": 10.0,
-    "j_grey": 6.4486
-   },
-   "avg": 7.9462
-  },
-  "ульяна-спасская": {
-   "judges": {
-    "j_gilbert": 9.272,
-    "j_osterman": 7.8882,
-    "j_walsh": 9.5929,
-    "j_sorel": 9.8173,
-    "j_wistner": 8.4494,
-    "j_dorn": 7.9089,
-    "j_grey": 9.1834
-   },
-   "avg": 8.8732
-  },
-  "харпер-вэнс": {
-   "judges": {
-    "j_gilbert": 7.5281,
-    "j_osterman": 6.8836,
-    "j_walsh": 7.8661,
-    "j_sorel": 8.3511,
-    "j_wistner": 6.4167,
-    "j_dorn": 4.7194,
-    "j_grey": 7.6579
-   },
-   "avg": 7.0604
-  },
   "чэнь-вэй": {
    "judges": {
     "j_gilbert": 4.4006,
@@ -1204,283 +1324,91 @@
    },
    "avg": 5.2325
   },
-  "эва-найт": {
+  "клара-уолш": {
    "judges": {
-    "j_gilbert": 8.1092,
-    "j_osterman": 7.2296,
-    "j_walsh": 7.4767,
-    "j_sorel": 8.2414,
-    "j_wistner": 9.3914,
-    "j_dorn": 7.9663,
-    "j_grey": 8.2521
+    "j_gilbert": 4.166,
+    "j_osterman": 6.1854,
+    "j_walsh": 5.288,
+    "j_sorel": 3.9461,
+    "j_wistner": 4.3544,
+    "j_dorn": 5.7878,
+    "j_grey": 4.6178
    },
-   "avg": 8.0952
+   "avg": 4.9065
   },
-  "элари-уолш": {
+  "айла-аббас": {
    "judges": {
-    "j_gilbert": 6.4208,
-    "j_osterman": 5.6765,
-    "j_walsh": 8.3707,
-    "j_sorel": 7.1528,
-    "j_wistner": 6.1154,
-    "j_dorn": 5.9415,
-    "j_grey": 6.8742
+    "j_gilbert": 8,
+    "j_osterman": 8,
+    "j_walsh": 8,
+    "j_sorel": 9,
+    "j_wistner": 8,
+    "j_dorn": 8,
+    "j_grey": 9
    },
-   "avg": 6.6503
+   "avg": 8.2857
   },
-  "эмили-грей": {
+  "амина-аль-нар": {
    "judges": {
-    "j_gilbert": 6.892,
-    "j_osterman": 6.2968,
-    "j_walsh": 6.3262,
-    "j_sorel": 7.0,
-    "j_wistner": 8.5948,
-    "j_dorn": 7.2768,
-    "j_grey": 7.8652
+    "j_gilbert": 7,
+    "j_osterman": 7,
+    "j_walsh": 7,
+    "j_sorel": 8,
+    "j_wistner": 7,
+    "j_dorn": 7,
+    "j_grey": 8
    },
-   "avg": 7.1788
+   "avg": 7.2857
   },
-  "эмили-картер": {
+  "виталия-ленская": {
    "judges": {
-    "j_gilbert": 5.8701,
-    "j_osterman": 5.9308,
-    "j_walsh": 6.0811,
-    "j_sorel": 5.9185,
-    "j_wistner": 5.8186,
-    "j_dorn": 4.8244,
-    "j_grey": 6.0491
+    "j_gilbert": 7,
+    "j_osterman": 7,
+    "j_walsh": 8,
+    "j_sorel": 8,
+    "j_wistner": 6,
+    "j_dorn": 7,
+    "j_grey": 8
    },
-   "avg": 5.7847
-  },
-  "эмилия-эверетт": {
-   "judges": {
-    "j_gilbert": 5.7436,
-    "j_osterman": 7.1716,
-    "j_walsh": 5.3202,
-    "j_sorel": 5.0144,
-    "j_wistner": 5.7199,
-    "j_dorn": 5.9987,
-    "j_grey": 5.4844
-   },
-   "avg": 5.779
+   "avg": 7.2857
   }
  },
  "gown": {
-  "абигейл-ли": {
+  "нимфея-эленис": {
    "judges": {
-    "j_gilbert": 5.6552,
-    "j_osterman": 7.1696,
-    "j_walsh": 6.2132,
-    "j_sorel": 5.3245,
-    "j_wistner": 8.3454,
-    "j_dorn": 8.8849,
-    "j_grey": 5.4695
+    "j_gilbert": 9.4172,
+    "j_osterman": 9.5081,
+    "j_walsh": 9.4491,
+    "j_sorel": 9.6078,
+    "j_wistner": 9.2288,
+    "j_dorn": 10,
+    "j_grey": 9.2908
    },
-   "avg": 6.7232
+   "avg": 9.5003
   },
-  "айша-хан": {
+  "ульяна-спасская": {
    "judges": {
-    "j_gilbert": 6.6917,
-    "j_osterman": 7.2326,
-    "j_walsh": 6.6493,
-    "j_sorel": 6.2451,
-    "j_wistner": 7.0818,
-    "j_dorn": 7.868,
-    "j_grey": 6.7071
+    "j_gilbert": 9.6611,
+    "j_osterman": 8.3257,
+    "j_walsh": 9.62,
+    "j_sorel": 9.8554,
+    "j_wistner": 9.0844,
+    "j_dorn": 8.8047,
+    "j_grey": 9.5621
    },
-   "avg": 6.9251
-  },
-  "александра-вегас": {
-   "judges": {
-    "j_gilbert": 6.6338,
-    "j_osterman": 6.4816,
-    "j_walsh": 7.0829,
-    "j_sorel": 6.5671,
-    "j_wistner": 7.307,
-    "j_dorn": 7.4495,
-    "j_grey": 6.7918
-   },
-   "avg": 6.902
-  },
-  "амели-бертран": {
-   "judges": {
-    "j_gilbert": 7.8983,
-    "j_osterman": 8.1539,
-    "j_walsh": 8.0716,
-    "j_sorel": 7.8936,
-    "j_wistner": 9.3132,
-    "j_dorn": 8.895,
-    "j_grey": 7.7195
-   },
-   "avg": 8.2779
-  },
-  "анаиса-аскирион": {
-   "judges": {
-    "j_gilbert": 7.7113,
-    "j_osterman": 9.2491,
-    "j_walsh": 7.8107,
-    "j_sorel": 7.2821,
-    "j_wistner": 8.9697,
-    "j_dorn": 8.7759,
-    "j_grey": 7.7583
-   },
-   "avg": 8.2224
-  },
-  "аша-наир": {
-   "judges": {
-    "j_gilbert": 7.9144,
-    "j_osterman": 5.4681,
-    "j_walsh": 8.1456,
-    "j_sorel": 9.6646,
-    "j_wistner": 7.0684,
-    "j_dorn": 5.9809,
-    "j_grey": 8.2524
-   },
-   "avg": 7.4992
-  },
-  "бьянка-скардино": {
-   "judges": {
-    "j_gilbert": 5.7029,
-    "j_osterman": 7.6209,
-    "j_walsh": 5.7519,
-    "j_sorel": 4.9451,
-    "j_wistner": 6.8409,
-    "j_dorn": 7.8365,
-    "j_grey": 5.1676
-   },
-   "avg": 6.2665
+   "avg": 9.2733
   },
   "валентина-блажек": {
    "judges": {
     "j_gilbert": 9.2587,
     "j_osterman": 7.034,
     "j_walsh": 9.3497,
-    "j_sorel": 10.0,
+    "j_sorel": 10,
     "j_wistner": 7.9384,
     "j_dorn": 6.7538,
     "j_grey": 9.5664
    },
    "avg": 8.5573
-  },
-  "вероника-рин": {
-   "judges": {
-    "j_gilbert": 6.5659,
-    "j_osterman": 7.0406,
-    "j_walsh": 6.843,
-    "j_sorel": 6.1207,
-    "j_wistner": 6.865,
-    "j_dorn": 7.961,
-    "j_grey": 5.978
-   },
-   "avg": 6.7677
-  },
-  "вивиан-мерсер": {
-   "judges": {
-    "j_gilbert": 6.4248,
-    "j_osterman": 6.257,
-    "j_walsh": 7.0785,
-    "j_sorel": 6.982,
-    "j_wistner": 6.3604,
-    "j_dorn": 7.1404,
-    "j_grey": 6.7591
-   },
-   "avg": 6.7146
-  },
-  "изабелла-родригес": {
-   "judges": {
-    "j_gilbert": 7.5734,
-    "j_osterman": 7.8158,
-    "j_walsh": 7.6754,
-    "j_sorel": 7.6112,
-    "j_wistner": 6.9783,
-    "j_dorn": 7.3032,
-    "j_grey": 7.3664
-   },
-   "avg": 7.4748
-  },
-  "ирэн-штайнер": {
-   "judges": {
-    "j_gilbert": 5.5132,
-    "j_osterman": 7.8588,
-    "j_walsh": 5.7726,
-    "j_sorel": 5.2846,
-    "j_wistner": 6.7599,
-    "j_dorn": 8.0188,
-    "j_grey": 5.4666
-   },
-   "avg": 6.3821
-  },
-  "кавита-рао": {
-   "judges": {
-    "j_gilbert": 7.4187,
-    "j_osterman": 6.4583,
-    "j_walsh": 7.6767,
-    "j_sorel": 8.7237,
-    "j_wistner": 7.5451,
-    "j_dorn": 8.2896,
-    "j_grey": 7.6976
-   },
-   "avg": 7.6871
-  },
-  "кассандра-стерлинг": {
-   "judges": {
-    "j_gilbert": 5.5612,
-    "j_osterman": 9.2064,
-    "j_walsh": 5.1764,
-    "j_sorel": 4.8243,
-    "j_wistner": 8.9509,
-    "j_dorn": 9.345,
-    "j_grey": 4.8818
-   },
-   "avg": 6.8494
-  },
-  "катарина-меланье": {
-   "judges": {
-    "j_gilbert": 6.4354,
-    "j_osterman": 7.7895,
-    "j_walsh": 6.1848,
-    "j_sorel": 5.5567,
-    "j_wistner": 6.8948,
-    "j_dorn": 7.9934,
-    "j_grey": 6.1753
-   },
-   "avg": 6.7186
-  },
-  "клара-уолш": {
-   "judges": {
-    "j_gilbert": 5.4357,
-    "j_osterman": 6.6371,
-    "j_walsh": 6.5114,
-    "j_sorel": 4.8171,
-    "j_wistner": 6.8127,
-    "j_dorn": 7.9972,
-    "j_grey": 4.6974
-   },
-   "avg": 6.1298
-  },
-  "кристина-новак": {
-   "judges": {
-    "j_gilbert": 6.6753,
-    "j_osterman": 8.5765,
-    "j_walsh": 7.0229,
-    "j_sorel": 6.1819,
-    "j_wistner": 7.5553,
-    "j_dorn": 9.0122,
-    "j_grey": 6.3134
-   },
-   "avg": 7.3339
-  },
-  "лилит-блэквуд": {
-   "judges": {
-    "j_gilbert": 6.8704,
-    "j_osterman": 8.7549,
-    "j_walsh": 7.1963,
-    "j_sorel": 6.3127,
-    "j_wistner": 7.2536,
-    "j_dorn": 7.696,
-    "j_grey": 6.8436
-   },
-   "avg": 7.2754
   },
   "лилия-спасская": {
    "judges": {
@@ -1494,6 +1422,234 @@
    },
    "avg": 8.171
   },
+  "тенебриа": {
+   "judges": {
+    "j_gilbert": 8.7447,
+    "j_osterman": 9.4693,
+    "j_walsh": 8.5763,
+    "j_sorel": 8.1112,
+    "j_wistner": 8.778,
+    "j_dorn": 7.8896,
+    "j_grey": 8.4682
+   },
+   "avg": 8.5768
+  },
+  "анаиса-аскирион": {
+   "judges": {
+    "j_gilbert": 7.7113,
+    "j_osterman": 9.2491,
+    "j_walsh": 7.8107,
+    "j_sorel": 7.2821,
+    "j_wistner": 8.9697,
+    "j_dorn": 8.7759,
+    "j_grey": 7.7583
+   },
+   "avg": 8.2224
+  },
+  "амели-бертран": {
+   "judges": {
+    "j_gilbert": 7.8983,
+    "j_osterman": 8.1539,
+    "j_walsh": 8.0716,
+    "j_sorel": 7.8936,
+    "j_wistner": 9.3132,
+    "j_dorn": 8.895,
+    "j_grey": 7.7195
+   },
+   "avg": 8.2779
+  },
+  "ольга-гончарова": {
+   "judges": {
+    "j_gilbert": 7.9712,
+    "j_osterman": 9.3445,
+    "j_walsh": 7.2775,
+    "j_sorel": 7.383,
+    "j_wistner": 8.2607,
+    "j_dorn": 8.9926,
+    "j_grey": 7.702
+   },
+   "avg": 8.1331
+  },
+  "эва-найт": {
+   "judges": {
+    "j_gilbert": 7.1546,
+    "j_osterman": 7.8041,
+    "j_walsh": 6.9429,
+    "j_sorel": 7.0026,
+    "j_wistner": 7.8544,
+    "j_dorn": 7.8129,
+    "j_grey": 6.9411
+   },
+   "avg": 7.3589
+  },
+  "аша-наир": {
+   "judges": {
+    "j_gilbert": 7.9144,
+    "j_osterman": 5.4681,
+    "j_walsh": 8.1456,
+    "j_sorel": 9.6646,
+    "j_wistner": 7.0684,
+    "j_dorn": 5.9809,
+    "j_grey": 8.2524
+   },
+   "avg": 7.4992
+  },
+  "харпер-вэнс": {
+   "judges": {
+    "j_gilbert": 8.2654,
+    "j_osterman": 7.859,
+    "j_walsh": 8.7191,
+    "j_sorel": 8.6271,
+    "j_wistner": 6.7033,
+    "j_dorn": 7.0168,
+    "j_grey": 8.9443
+   },
+   "avg": 8.0193
+  },
+  "кавита-рао": {
+   "judges": {
+    "j_gilbert": 7.4187,
+    "j_osterman": 6.4583,
+    "j_walsh": 7.6767,
+    "j_sorel": 8.7237,
+    "j_wistner": 7.5451,
+    "j_dorn": 8.2896,
+    "j_grey": 7.6976
+   },
+   "avg": 7.6871
+  },
+  "изабелла-родригес": {
+   "judges": {
+    "j_gilbert": 7.5734,
+    "j_osterman": 7.8158,
+    "j_walsh": 7.6754,
+    "j_sorel": 7.6112,
+    "j_wistner": 6.9783,
+    "j_dorn": 7.3032,
+    "j_grey": 7.3664
+   },
+   "avg": 7.4748
+  },
+  "лилит-блэквуд": {
+   "judges": {
+    "j_gilbert": 6.8704,
+    "j_osterman": 8.7549,
+    "j_walsh": 7.1963,
+    "j_sorel": 6.3127,
+    "j_wistner": 7.2536,
+    "j_dorn": 7.696,
+    "j_grey": 6.8436
+   },
+   "avg": 7.2754
+  },
+  "александра-вегас": {
+   "judges": {
+    "j_gilbert": 6.6338,
+    "j_osterman": 6.4816,
+    "j_walsh": 7.0829,
+    "j_sorel": 6.5671,
+    "j_wistner": 7.307,
+    "j_dorn": 7.4495,
+    "j_grey": 6.7918
+   },
+   "avg": 6.902
+  },
+  "эмили-грей": {
+   "judges": {
+    "j_gilbert": 6.1871,
+    "j_osterman": 6.9096,
+    "j_walsh": 6.2985,
+    "j_sorel": 6.2112,
+    "j_wistner": 7.4524,
+    "j_dorn": 8.2319,
+    "j_grey": 7.0838
+   },
+   "avg": 6.9106
+  },
+  "кристина-новак": {
+   "judges": {
+    "j_gilbert": 8,
+    "j_osterman": 9,
+    "j_walsh": 9,
+    "j_sorel": 9,
+    "j_wistner": 9,
+    "j_dorn": 8,
+    "j_grey": 9
+   },
+   "avg": 8.7143
+  },
+  "элари-уолш": {
+   "judges": {
+    "j_gilbert": 7.0317,
+    "j_osterman": 6.7378,
+    "j_walsh": 8.7706,
+    "j_sorel": 7.3529,
+    "j_wistner": 7.2639,
+    "j_dorn": 7.7396,
+    "j_grey": 7.1833
+   },
+   "avg": 7.44
+  },
+  "вероника-рин": {
+   "judges": {
+    "j_gilbert": 6.5659,
+    "j_osterman": 7.0406,
+    "j_walsh": 6.843,
+    "j_sorel": 6.1207,
+    "j_wistner": 6.865,
+    "j_dorn": 7.961,
+    "j_grey": 5.978
+   },
+   "avg": 6.7677
+  },
+  "айша-хан": {
+   "judges": {
+    "j_gilbert": 6.6917,
+    "j_osterman": 7.2326,
+    "j_walsh": 6.6493,
+    "j_sorel": 6.2451,
+    "j_wistner": 7.0818,
+    "j_dorn": 7.868,
+    "j_grey": 6.7071
+   },
+   "avg": 6.9251
+  },
+  "кассандра-стерлинг": {
+   "judges": {
+    "j_gilbert": 5.5612,
+    "j_osterman": 9.2064,
+    "j_walsh": 5.1764,
+    "j_sorel": 4.8243,
+    "j_wistner": 8.9509,
+    "j_dorn": 9.345,
+    "j_grey": 4.8818
+   },
+   "avg": 6.8494
+  },
+  "селеста-орсини": {
+   "judges": {
+    "j_gilbert": 6.9803,
+    "j_osterman": 8.7329,
+    "j_walsh": 6.6374,
+    "j_sorel": 5.7439,
+    "j_wistner": 7.7828,
+    "j_dorn": 9.114,
+    "j_grey": 6.2667
+   },
+   "avg": 7.3226
+  },
+  "эмилия-эверетт": {
+   "judges": {
+    "j_gilbert": 6.5819,
+    "j_osterman": 8.837,
+    "j_walsh": 6.669,
+    "j_sorel": 5.9958,
+    "j_wistner": 7.3191,
+    "j_dorn": 9.1561,
+    "j_grey": 6.7625
+   },
+   "avg": 7.3316
+  },
   "марина-элеонора-геррера": {
    "judges": {
     "j_gilbert": 6.8251,
@@ -1505,6 +1661,90 @@
     "j_grey": 6.0236
    },
    "avg": 7.0576
+  },
+  "вивиан-мерсер": {
+   "judges": {
+    "j_gilbert": 6.4248,
+    "j_osterman": 6.257,
+    "j_walsh": 7.0785,
+    "j_sorel": 6.982,
+    "j_wistner": 6.3604,
+    "j_dorn": 7.1404,
+    "j_grey": 6.7591
+   },
+   "avg": 6.7146
+  },
+  "эмили-картер": {
+   "judges": {
+    "j_gilbert": 6.9274,
+    "j_osterman": 6.9578,
+    "j_walsh": 7.1904,
+    "j_sorel": 6.3731,
+    "j_wistner": 6.2185,
+    "j_dorn": 7.0175,
+    "j_grey": 6.8795
+   },
+   "avg": 6.7949
+  },
+  "абигейл-ли": {
+   "judges": {
+    "j_gilbert": 5.6552,
+    "j_osterman": 7.1696,
+    "j_walsh": 6.2132,
+    "j_sorel": 5.3245,
+    "j_wistner": 8.3454,
+    "j_dorn": 8.8849,
+    "j_grey": 5.4695
+   },
+   "avg": 6.7232
+  },
+  "катарина-меланье": {
+   "judges": {
+    "j_gilbert": 6.4354,
+    "j_osterman": 7.7895,
+    "j_walsh": 6.1848,
+    "j_sorel": 5.5567,
+    "j_wistner": 6.8948,
+    "j_dorn": 7.9934,
+    "j_grey": 6.1753
+   },
+   "avg": 6.7186
+  },
+  "ирэн-штайнер": {
+   "judges": {
+    "j_gilbert": 5.5132,
+    "j_osterman": 7.8588,
+    "j_walsh": 5.7726,
+    "j_sorel": 5.2846,
+    "j_wistner": 6.7599,
+    "j_dorn": 8.0188,
+    "j_grey": 5.4666
+   },
+   "avg": 6.3821
+  },
+  "бьянка-скардино": {
+   "judges": {
+    "j_gilbert": 5.7029,
+    "j_osterman": 7.6209,
+    "j_walsh": 5.7519,
+    "j_sorel": 4.9451,
+    "j_wistner": 6.8409,
+    "j_dorn": 7.8365,
+    "j_grey": 5.1676
+   },
+   "avg": 6.2665
+  },
+  "саманта-чен": {
+   "judges": {
+    "j_gilbert": 6.1964,
+    "j_osterman": 6.3758,
+    "j_walsh": 6.3487,
+    "j_sorel": 5.9071,
+    "j_wistner": 5.9034,
+    "j_dorn": 7.1905,
+    "j_grey": 6.3471
+   },
+   "avg": 6.3241
   },
   "мария-жданова": {
    "judges": {
@@ -1530,90 +1770,6 @@
    },
    "avg": 6.155
   },
-  "нимфея-эленис": {
-   "judges": {
-    "j_gilbert": 9.4172,
-    "j_osterman": 9.5081,
-    "j_walsh": 9.4491,
-    "j_sorel": 9.6078,
-    "j_wistner": 9.2288,
-    "j_dorn": 10.0,
-    "j_grey": 9.2908
-   },
-   "avg": 9.5003
-  },
-  "ольга-гончарова": {
-   "judges": {
-    "j_gilbert": 7.9712,
-    "j_osterman": 9.3445,
-    "j_walsh": 7.2775,
-    "j_sorel": 7.383,
-    "j_wistner": 8.2607,
-    "j_dorn": 8.9926,
-    "j_grey": 7.702
-   },
-   "avg": 8.1331
-  },
-  "саманта-чен": {
-   "judges": {
-    "j_gilbert": 6.1964,
-    "j_osterman": 6.3758,
-    "j_walsh": 6.3487,
-    "j_sorel": 5.9071,
-    "j_wistner": 5.9034,
-    "j_dorn": 7.1905,
-    "j_grey": 6.3471
-   },
-   "avg": 6.3241
-  },
-  "селеста-орсини": {
-   "judges": {
-    "j_gilbert": 6.9803,
-    "j_osterman": 8.7329,
-    "j_walsh": 6.6374,
-    "j_sorel": 5.7439,
-    "j_wistner": 7.7828,
-    "j_dorn": 9.114,
-    "j_grey": 6.2667
-   },
-   "avg": 7.3226
-  },
-  "тенебриа": {
-   "judges": {
-    "j_gilbert": 8.7447,
-    "j_osterman": 9.4693,
-    "j_walsh": 8.5763,
-    "j_sorel": 8.1112,
-    "j_wistner": 8.778,
-    "j_dorn": 7.8896,
-    "j_grey": 8.4682
-   },
-   "avg": 8.5768
-  },
-  "ульяна-спасская": {
-   "judges": {
-    "j_gilbert": 9.6611,
-    "j_osterman": 8.3257,
-    "j_walsh": 9.62,
-    "j_sorel": 9.8554,
-    "j_wistner": 9.0844,
-    "j_dorn": 8.8047,
-    "j_grey": 9.5621
-   },
-   "avg": 9.2733
-  },
-  "харпер-вэнс": {
-   "judges": {
-    "j_gilbert": 8.2654,
-    "j_osterman": 7.859,
-    "j_walsh": 8.7191,
-    "j_sorel": 8.6271,
-    "j_wistner": 6.7033,
-    "j_dorn": 7.0168,
-    "j_grey": 8.9443
-   },
-   "avg": 8.0193
-  },
   "чэнь-вэй": {
    "judges": {
     "j_gilbert": 5.147,
@@ -1626,283 +1782,91 @@
    },
    "avg": 6.187
   },
-  "эва-найт": {
+  "клара-уолш": {
    "judges": {
-    "j_gilbert": 7.1546,
-    "j_osterman": 7.8041,
-    "j_walsh": 6.9429,
-    "j_sorel": 7.0026,
-    "j_wistner": 7.8544,
-    "j_dorn": 7.8129,
-    "j_grey": 6.9411
+    "j_gilbert": 5.4357,
+    "j_osterman": 6.6371,
+    "j_walsh": 6.5114,
+    "j_sorel": 4.8171,
+    "j_wistner": 6.8127,
+    "j_dorn": 7.9972,
+    "j_grey": 4.6974
    },
-   "avg": 7.3589
+   "avg": 6.1298
   },
-  "элари-уолш": {
+  "айла-аббас": {
    "judges": {
-    "j_gilbert": 7.0317,
-    "j_osterman": 6.7378,
-    "j_walsh": 8.7706,
-    "j_sorel": 7.3529,
-    "j_wistner": 7.2639,
-    "j_dorn": 7.7396,
-    "j_grey": 7.1833
+    "j_gilbert": 7,
+    "j_osterman": 8,
+    "j_walsh": 8,
+    "j_sorel": 8,
+    "j_wistner": 7,
+    "j_dorn": 8,
+    "j_grey": 8
    },
-   "avg": 7.44
+   "avg": 7.7143
   },
-  "эмили-грей": {
+  "амина-аль-нар": {
    "judges": {
-    "j_gilbert": 6.1871,
-    "j_osterman": 6.9096,
-    "j_walsh": 6.2985,
-    "j_sorel": 6.2112,
-    "j_wistner": 7.4524,
-    "j_dorn": 8.2319,
-    "j_grey": 7.0838
+    "j_gilbert": 7,
+    "j_osterman": 8,
+    "j_walsh": 8,
+    "j_sorel": 8,
+    "j_wistner": 7,
+    "j_dorn": 8,
+    "j_grey": 8
    },
-   "avg": 6.9106
+   "avg": 7.7143
   },
-  "эмили-картер": {
+  "виталия-ленская": {
    "judges": {
-    "j_gilbert": 6.9274,
-    "j_osterman": 6.9578,
-    "j_walsh": 7.1904,
-    "j_sorel": 6.3731,
-    "j_wistner": 6.2185,
-    "j_dorn": 7.0175,
-    "j_grey": 6.8795
+    "j_gilbert": 8,
+    "j_osterman": 8,
+    "j_walsh": 8,
+    "j_sorel": 9,
+    "j_wistner": 7,
+    "j_dorn": 8,
+    "j_grey": 9
    },
-   "avg": 6.7949
-  },
-  "эмилия-эверетт": {
-   "judges": {
-    "j_gilbert": 6.5819,
-    "j_osterman": 8.837,
-    "j_walsh": 6.669,
-    "j_sorel": 5.9958,
-    "j_wistner": 7.3191,
-    "j_dorn": 9.1561,
-    "j_grey": 6.7625
-   },
-   "avg": 7.3316
+   "avg": 8.1429
   }
  },
  "costume": {
-  "абигейл-ли": {
+  "нимфея-эленис": {
    "judges": {
-    "j_gilbert": 7.2966,
-    "j_osterman": 8.0082,
-    "j_walsh": 7.6291,
-    "j_sorel": 6.7083,
-    "j_wistner": 8.0852,
-    "j_dorn": 8.4473,
-    "j_grey": 6.493
+    "j_gilbert": 9.0131,
+    "j_osterman": 8.7291,
+    "j_walsh": 8.9309,
+    "j_sorel": 9.3423,
+    "j_wistner": 8.2201,
+    "j_dorn": 8.681,
+    "j_grey": 8.8099
    },
-   "avg": 7.524
+   "avg": 8.8181
   },
-  "айша-хан": {
+  "ульяна-спасская": {
    "judges": {
-    "j_gilbert": 6.7213,
-    "j_osterman": 6.6579,
-    "j_walsh": 6.7873,
-    "j_sorel": 6.22,
-    "j_wistner": 6.8092,
-    "j_dorn": 6.5258,
-    "j_grey": 6.1799
+    "j_gilbert": 9.1347,
+    "j_osterman": 8.6555,
+    "j_walsh": 9.2136,
+    "j_sorel": 9.4043,
+    "j_wistner": 8.78,
+    "j_dorn": 8.4324,
+    "j_grey": 9.713
    },
-   "avg": 6.5573
-  },
-  "александра-вегас": {
-   "judges": {
-    "j_gilbert": 7.8778,
-    "j_osterman": 7.8296,
-    "j_walsh": 7.6294,
-    "j_sorel": 7.3153,
-    "j_wistner": 7.8882,
-    "j_dorn": 8.3255,
-    "j_grey": 6.6543
-   },
-   "avg": 7.6457
-  },
-  "амели-бертран": {
-   "judges": {
-    "j_gilbert": 8.7789,
-    "j_osterman": 9.2284,
-    "j_walsh": 8.9366,
-    "j_sorel": 9.9517,
-    "j_wistner": 8.8331,
-    "j_dorn": 9.3111,
-    "j_grey": 8.985
-   },
-   "avg": 9.1464
-  },
-  "анаиса-аскирион": {
-   "judges": {
-    "j_gilbert": 8.9146,
-    "j_osterman": 9.345,
-    "j_walsh": 9.0809,
-    "j_sorel": 8.3711,
-    "j_wistner": 8.7655,
-    "j_dorn": 8.8813,
-    "j_grey": 8.428
-   },
-   "avg": 8.8266
-  },
-  "аша-наир": {
-   "judges": {
-    "j_gilbert": 7.4501,
-    "j_osterman": 6.8349,
-    "j_walsh": 7.1793,
-    "j_sorel": 9.2473,
-    "j_wistner": 7.0783,
-    "j_dorn": 7.017,
-    "j_grey": 7.8716
-   },
-   "avg": 7.5255
-  },
-  "бьянка-скардино": {
-   "judges": {
-    "j_gilbert": 6.483,
-    "j_osterman": 6.9537,
-    "j_walsh": 6.4679,
-    "j_sorel": 5.788,
-    "j_wistner": 6.6588,
-    "j_dorn": 6.6015,
-    "j_grey": 5.1725
-   },
-   "avg": 6.3036
+   "avg": 9.0476
   },
   "валентина-блажек": {
    "judges": {
     "j_gilbert": 8.6958,
     "j_osterman": 7.717,
     "j_walsh": 8.3569,
-    "j_sorel": 10.0,
+    "j_sorel": 10,
     "j_wistner": 7.62,
     "j_dorn": 7.992,
     "j_grey": 9.8113
    },
    "avg": 8.599
-  },
-  "вероника-рин": {
-   "judges": {
-    "j_gilbert": 7.103,
-    "j_osterman": 7.6637,
-    "j_walsh": 6.8224,
-    "j_sorel": 6.6227,
-    "j_wistner": 7.0356,
-    "j_dorn": 7.4263,
-    "j_grey": 6.5676
-   },
-   "avg": 7.0345
-  },
-  "вивиан-мерсер": {
-   "judges": {
-    "j_gilbert": 6.3372,
-    "j_osterman": 6.0036,
-    "j_walsh": 6.0646,
-    "j_sorel": 6.9205,
-    "j_wistner": 5.8002,
-    "j_dorn": 5.4758,
-    "j_grey": 6.4456
-   },
-   "avg": 6.1496
-  },
-  "изабелла-родригес": {
-   "judges": {
-    "j_gilbert": 7.1204,
-    "j_osterman": 6.6669,
-    "j_walsh": 7.5297,
-    "j_sorel": 7.0319,
-    "j_wistner": 6.6158,
-    "j_dorn": 6.4307,
-    "j_grey": 7.2788
-   },
-   "avg": 6.9535
-  },
-  "ирэн-штайнер": {
-   "judges": {
-    "j_gilbert": 6.1563,
-    "j_osterman": 7.717,
-    "j_walsh": 6.1132,
-    "j_sorel": 5.6526,
-    "j_wistner": 6.604,
-    "j_dorn": 6.6327,
-    "j_grey": 6.3025
-   },
-   "avg": 6.454
-  },
-  "кавита-рао": {
-   "judges": {
-    "j_gilbert": 7.1461,
-    "j_osterman": 6.9475,
-    "j_walsh": 7.464,
-    "j_sorel": 7.3214,
-    "j_wistner": 7.0132,
-    "j_dorn": 7.1949,
-    "j_grey": 6.8332
-   },
-   "avg": 7.1315
-  },
-  "кассандра-стерлинг": {
-   "judges": {
-    "j_gilbert": 7.9729,
-    "j_osterman": 8.9174,
-    "j_walsh": 7.5032,
-    "j_sorel": 6.6024,
-    "j_wistner": 8.5934,
-    "j_dorn": 8.9405,
-    "j_grey": 5.8062
-   },
-   "avg": 7.7623
-  },
-  "катарина-меланье": {
-   "judges": {
-    "j_gilbert": 6.557,
-    "j_osterman": 7.0469,
-    "j_walsh": 6.3792,
-    "j_sorel": 6.0092,
-    "j_wistner": 6.7789,
-    "j_dorn": 6.3588,
-    "j_grey": 6.6239
-   },
-   "avg": 6.5363
-  },
-  "клара-уолш": {
-   "judges": {
-    "j_gilbert": 5.8846,
-    "j_osterman": 6.4362,
-    "j_walsh": 6.9718,
-    "j_sorel": 5.3624,
-    "j_wistner": 6.8803,
-    "j_dorn": 6.5364,
-    "j_grey": 5.3967
-   },
-   "avg": 6.2098
-  },
-  "кристина-новак": {
-   "judges": {
-    "j_gilbert": 6.6154,
-    "j_osterman": 7.8734,
-    "j_walsh": 6.4647,
-    "j_sorel": 6.2559,
-    "j_wistner": 6.7746,
-    "j_dorn": 6.785,
-    "j_grey": 6.3597
-   },
-   "avg": 6.7327
-  },
-  "лилит-блэквуд": {
-   "judges": {
-    "j_gilbert": 7.0379,
-    "j_osterman": 7.8035,
-    "j_walsh": 7.2881,
-    "j_sorel": 7.3406,
-    "j_wistner": 7.2838,
-    "j_dorn": 7.2493,
-    "j_grey": 7.4435
-   },
-   "avg": 7.3495
   },
   "лилия-спасская": {
    "judges": {
@@ -1916,6 +1880,234 @@
    },
    "avg": 8.9658
   },
+  "тенебриа": {
+   "judges": {
+    "j_gilbert": 9.6766,
+    "j_osterman": 10,
+    "j_walsh": 9.5699,
+    "j_sorel": 9.6416,
+    "j_wistner": 9.5341,
+    "j_dorn": 9.2169,
+    "j_grey": 9.654
+   },
+   "avg": 9.6133
+  },
+  "анаиса-аскирион": {
+   "judges": {
+    "j_gilbert": 8.9146,
+    "j_osterman": 9.345,
+    "j_walsh": 9.0809,
+    "j_sorel": 8.3711,
+    "j_wistner": 8.7655,
+    "j_dorn": 8.8813,
+    "j_grey": 8.428
+   },
+   "avg": 8.8266
+  },
+  "амели-бертран": {
+   "judges": {
+    "j_gilbert": 8.7789,
+    "j_osterman": 9.2284,
+    "j_walsh": 8.9366,
+    "j_sorel": 9.9517,
+    "j_wistner": 8.8331,
+    "j_dorn": 9.3111,
+    "j_grey": 8.985
+   },
+   "avg": 9.1464
+  },
+  "ольга-гончарова": {
+   "judges": {
+    "j_gilbert": 7.9797,
+    "j_osterman": 8.6532,
+    "j_walsh": 7.9439,
+    "j_sorel": 7.4067,
+    "j_wistner": 8.5631,
+    "j_dorn": 8.4885,
+    "j_grey": 7.2009
+   },
+   "avg": 8.0337
+  },
+  "эва-найт": {
+   "judges": {
+    "j_gilbert": 7.998,
+    "j_osterman": 8.4152,
+    "j_walsh": 7.4172,
+    "j_sorel": 7.6024,
+    "j_wistner": 7.9592,
+    "j_dorn": 8.2119,
+    "j_grey": 7.2214
+   },
+   "avg": 7.8322
+  },
+  "аша-наир": {
+   "judges": {
+    "j_gilbert": 7.4501,
+    "j_osterman": 6.8349,
+    "j_walsh": 7.1793,
+    "j_sorel": 9.2473,
+    "j_wistner": 7.0783,
+    "j_dorn": 7.017,
+    "j_grey": 7.8716
+   },
+   "avg": 7.5255
+  },
+  "харпер-вэнс": {
+   "judges": {
+    "j_gilbert": 7.1689,
+    "j_osterman": 5.6372,
+    "j_walsh": 7.0852,
+    "j_sorel": 7.6771,
+    "j_wistner": 5.8057,
+    "j_dorn": 5.9801,
+    "j_grey": 7.9715
+   },
+   "avg": 6.7608
+  },
+  "кавита-рао": {
+   "judges": {
+    "j_gilbert": 7.1461,
+    "j_osterman": 6.9475,
+    "j_walsh": 7.464,
+    "j_sorel": 7.3214,
+    "j_wistner": 7.0132,
+    "j_dorn": 7.1949,
+    "j_grey": 6.8332
+   },
+   "avg": 7.1315
+  },
+  "изабелла-родригес": {
+   "judges": {
+    "j_gilbert": 7.1204,
+    "j_osterman": 6.6669,
+    "j_walsh": 7.5297,
+    "j_sorel": 7.0319,
+    "j_wistner": 6.6158,
+    "j_dorn": 6.4307,
+    "j_grey": 7.2788
+   },
+   "avg": 6.9535
+  },
+  "лилит-блэквуд": {
+   "judges": {
+    "j_gilbert": 7.0379,
+    "j_osterman": 7.8035,
+    "j_walsh": 7.2881,
+    "j_sorel": 7.3406,
+    "j_wistner": 7.2838,
+    "j_dorn": 7.2493,
+    "j_grey": 7.4435
+   },
+   "avg": 7.3495
+  },
+  "александра-вегас": {
+   "judges": {
+    "j_gilbert": 7.8778,
+    "j_osterman": 7.8296,
+    "j_walsh": 7.6294,
+    "j_sorel": 7.3153,
+    "j_wistner": 7.8882,
+    "j_dorn": 8.3255,
+    "j_grey": 6.6543
+   },
+   "avg": 7.6457
+  },
+  "эмили-грей": {
+   "judges": {
+    "j_gilbert": 6.6916,
+    "j_osterman": 7.5989,
+    "j_walsh": 6.7608,
+    "j_sorel": 6.1748,
+    "j_wistner": 7.6753,
+    "j_dorn": 7.7027,
+    "j_grey": 7.1065
+   },
+   "avg": 7.1015
+  },
+  "кристина-новак": {
+   "judges": {
+    "j_gilbert": 8,
+    "j_osterman": 9,
+    "j_walsh": 9,
+    "j_sorel": 8,
+    "j_wistner": 8,
+    "j_dorn": 8,
+    "j_grey": 8
+   },
+   "avg": 8.2857
+  },
+  "элари-уолш": {
+   "judges": {
+    "j_gilbert": 6.4621,
+    "j_osterman": 6.2369,
+    "j_walsh": 7.8812,
+    "j_sorel": 6.675,
+    "j_wistner": 6.5371,
+    "j_dorn": 6.9447,
+    "j_grey": 6.9939
+   },
+   "avg": 6.8187
+  },
+  "вероника-рин": {
+   "judges": {
+    "j_gilbert": 7.103,
+    "j_osterman": 7.6637,
+    "j_walsh": 6.8224,
+    "j_sorel": 6.6227,
+    "j_wistner": 7.0356,
+    "j_dorn": 7.4263,
+    "j_grey": 6.5676
+   },
+   "avg": 7.0345
+  },
+  "айша-хан": {
+   "judges": {
+    "j_gilbert": 6.7213,
+    "j_osterman": 6.6579,
+    "j_walsh": 6.7873,
+    "j_sorel": 6.22,
+    "j_wistner": 6.8092,
+    "j_dorn": 6.5258,
+    "j_grey": 6.1799
+   },
+   "avg": 6.5573
+  },
+  "кассандра-стерлинг": {
+   "judges": {
+    "j_gilbert": 7.9729,
+    "j_osterman": 8.9174,
+    "j_walsh": 7.5032,
+    "j_sorel": 6.6024,
+    "j_wistner": 8.5934,
+    "j_dorn": 8.9405,
+    "j_grey": 5.8062
+   },
+   "avg": 7.7623
+  },
+  "селеста-орсини": {
+   "judges": {
+    "j_gilbert": 6.6983,
+    "j_osterman": 7.9283,
+    "j_walsh": 6.9487,
+    "j_sorel": 6.6517,
+    "j_wistner": 7.371,
+    "j_dorn": 6.6982,
+    "j_grey": 6.8636
+   },
+   "avg": 7.0228
+  },
+  "эмилия-эверетт": {
+   "judges": {
+    "j_gilbert": 6.7005,
+    "j_osterman": 7.1449,
+    "j_walsh": 7.4251,
+    "j_sorel": 7.1229,
+    "j_wistner": 7.1886,
+    "j_dorn": 6.7951,
+    "j_grey": 7.1422
+   },
+   "avg": 7.0742
+  },
   "марина-элеонора-геррера": {
    "judges": {
     "j_gilbert": 7.6329,
@@ -1927,6 +2119,90 @@
     "j_grey": 7.2947
    },
    "avg": 7.7336
+  },
+  "вивиан-мерсер": {
+   "judges": {
+    "j_gilbert": 6.3372,
+    "j_osterman": 6.0036,
+    "j_walsh": 6.0646,
+    "j_sorel": 6.9205,
+    "j_wistner": 5.8002,
+    "j_dorn": 5.4758,
+    "j_grey": 6.4456
+   },
+   "avg": 6.1496
+  },
+  "эмили-картер": {
+   "judges": {
+    "j_gilbert": 6.1391,
+    "j_osterman": 5.7709,
+    "j_walsh": 6.5664,
+    "j_sorel": 6.7619,
+    "j_wistner": 6.1211,
+    "j_dorn": 5.6583,
+    "j_grey": 7.2935
+   },
+   "avg": 6.3302
+  },
+  "абигейл-ли": {
+   "judges": {
+    "j_gilbert": 7.2966,
+    "j_osterman": 8.0082,
+    "j_walsh": 7.6291,
+    "j_sorel": 6.7083,
+    "j_wistner": 8.0852,
+    "j_dorn": 8.4473,
+    "j_grey": 6.493
+   },
+   "avg": 7.524
+  },
+  "катарина-меланье": {
+   "judges": {
+    "j_gilbert": 6.557,
+    "j_osterman": 7.0469,
+    "j_walsh": 6.3792,
+    "j_sorel": 6.0092,
+    "j_wistner": 6.7789,
+    "j_dorn": 6.3588,
+    "j_grey": 6.6239
+   },
+   "avg": 6.5363
+  },
+  "ирэн-штайнер": {
+   "judges": {
+    "j_gilbert": 6.1563,
+    "j_osterman": 7.717,
+    "j_walsh": 6.1132,
+    "j_sorel": 5.6526,
+    "j_wistner": 6.604,
+    "j_dorn": 6.6327,
+    "j_grey": 6.3025
+   },
+   "avg": 6.454
+  },
+  "бьянка-скардино": {
+   "judges": {
+    "j_gilbert": 6.483,
+    "j_osterman": 6.9537,
+    "j_walsh": 6.4679,
+    "j_sorel": 5.788,
+    "j_wistner": 6.6588,
+    "j_dorn": 6.6015,
+    "j_grey": 5.1725
+   },
+   "avg": 6.3036
+  },
+  "саманта-чен": {
+   "judges": {
+    "j_gilbert": 5.8586,
+    "j_osterman": 5.9705,
+    "j_walsh": 6.159,
+    "j_sorel": 5.7991,
+    "j_wistner": 5.3922,
+    "j_dorn": 5.757,
+    "j_grey": 6.2466
+   },
+   "avg": 5.8833
   },
   "мария-жданова": {
    "judges": {
@@ -1952,90 +2228,6 @@
    },
    "avg": 6.0183
   },
-  "нимфея-эленис": {
-   "judges": {
-    "j_gilbert": 9.0131,
-    "j_osterman": 8.7291,
-    "j_walsh": 8.9309,
-    "j_sorel": 9.3423,
-    "j_wistner": 8.2201,
-    "j_dorn": 8.681,
-    "j_grey": 8.8099
-   },
-   "avg": 8.8181
-  },
-  "ольга-гончарова": {
-   "judges": {
-    "j_gilbert": 7.9797,
-    "j_osterman": 8.6532,
-    "j_walsh": 7.9439,
-    "j_sorel": 7.4067,
-    "j_wistner": 8.5631,
-    "j_dorn": 8.4885,
-    "j_grey": 7.2009
-   },
-   "avg": 8.0337
-  },
-  "саманта-чен": {
-   "judges": {
-    "j_gilbert": 5.8586,
-    "j_osterman": 5.9705,
-    "j_walsh": 6.159,
-    "j_sorel": 5.7991,
-    "j_wistner": 5.3922,
-    "j_dorn": 5.757,
-    "j_grey": 6.2466
-   },
-   "avg": 5.8833
-  },
-  "селеста-орсини": {
-   "judges": {
-    "j_gilbert": 6.6983,
-    "j_osterman": 7.9283,
-    "j_walsh": 6.9487,
-    "j_sorel": 6.6517,
-    "j_wistner": 7.371,
-    "j_dorn": 6.6982,
-    "j_grey": 6.8636
-   },
-   "avg": 7.0228
-  },
-  "тенебриа": {
-   "judges": {
-    "j_gilbert": 9.6766,
-    "j_osterman": 10.0,
-    "j_walsh": 9.5699,
-    "j_sorel": 9.6416,
-    "j_wistner": 9.5341,
-    "j_dorn": 9.2169,
-    "j_grey": 9.654
-   },
-   "avg": 9.6133
-  },
-  "ульяна-спасская": {
-   "judges": {
-    "j_gilbert": 9.1347,
-    "j_osterman": 8.6555,
-    "j_walsh": 9.2136,
-    "j_sorel": 9.4043,
-    "j_wistner": 8.78,
-    "j_dorn": 8.4324,
-    "j_grey": 9.713
-   },
-   "avg": 9.0476
-  },
-  "харпер-вэнс": {
-   "judges": {
-    "j_gilbert": 7.1689,
-    "j_osterman": 5.6372,
-    "j_walsh": 7.0852,
-    "j_sorel": 7.6771,
-    "j_wistner": 5.8057,
-    "j_dorn": 5.9801,
-    "j_grey": 7.9715
-   },
-   "avg": 6.7608
-  },
   "чэнь-вэй": {
    "judges": {
     "j_gilbert": 6.1566,
@@ -2048,65 +2240,53 @@
    },
    "avg": 6.1471
   },
-  "эва-найт": {
+  "клара-уолш": {
    "judges": {
-    "j_gilbert": 7.998,
-    "j_osterman": 8.4152,
-    "j_walsh": 7.4172,
-    "j_sorel": 7.6024,
-    "j_wistner": 7.9592,
-    "j_dorn": 8.2119,
-    "j_grey": 7.2214
+    "j_gilbert": 5.8846,
+    "j_osterman": 6.4362,
+    "j_walsh": 6.9718,
+    "j_sorel": 5.3624,
+    "j_wistner": 6.8803,
+    "j_dorn": 6.5364,
+    "j_grey": 5.3967
    },
-   "avg": 7.8322
+   "avg": 6.2098
   },
-  "элари-уолш": {
+  "айла-аббас": {
    "judges": {
-    "j_gilbert": 6.4621,
-    "j_osterman": 6.2369,
-    "j_walsh": 7.8812,
-    "j_sorel": 6.675,
-    "j_wistner": 6.5371,
-    "j_dorn": 6.9447,
-    "j_grey": 6.9939
+    "j_gilbert": 7,
+    "j_osterman": 7,
+    "j_walsh": 7,
+    "j_sorel": 8,
+    "j_wistner": 7,
+    "j_dorn": 6,
+    "j_grey": 8
    },
-   "avg": 6.8187
+   "avg": 7.1429
   },
-  "эмили-грей": {
+  "амина-аль-нар": {
    "judges": {
-    "j_gilbert": 6.6916,
-    "j_osterman": 7.5989,
-    "j_walsh": 6.7608,
-    "j_sorel": 6.1748,
-    "j_wistner": 7.6753,
-    "j_dorn": 7.7027,
-    "j_grey": 7.1065
+    "j_gilbert": 8,
+    "j_osterman": 8,
+    "j_walsh": 8,
+    "j_sorel": 7,
+    "j_wistner": 8,
+    "j_dorn": 8,
+    "j_grey": 8
    },
-   "avg": 7.1015
+   "avg": 7.8571
   },
-  "эмили-картер": {
+  "виталия-ленская": {
    "judges": {
-    "j_gilbert": 6.1391,
-    "j_osterman": 5.7709,
-    "j_walsh": 6.5664,
-    "j_sorel": 6.7619,
-    "j_wistner": 6.1211,
-    "j_dorn": 5.6583,
-    "j_grey": 7.2935
+    "j_gilbert": 7,
+    "j_osterman": 7,
+    "j_walsh": 7,
+    "j_sorel": 8,
+    "j_wistner": 7,
+    "j_dorn": 7,
+    "j_grey": 8
    },
-   "avg": 6.3302
-  },
-  "эмилия-эверетт": {
-   "judges": {
-    "j_gilbert": 6.7005,
-    "j_osterman": 7.1449,
-    "j_walsh": 7.4251,
-    "j_sorel": 7.1229,
-    "j_wistner": 7.1886,
-    "j_dorn": 6.7951,
-    "j_grey": 7.1422
-   },
-   "avg": 7.0742
+   "avg": 7.2857
   }
  },
  "manifesto": {
@@ -2117,7 +2297,7 @@
     "j_walsh": 9.3266,
     "j_sorel": 9.4532,
     "j_wistner": 9.3808,
-    "j_dorn": 10.0,
+    "j_dorn": 10,
     "j_grey": 8.7523
    },
    "avg": 9.3282
@@ -2138,8 +2318,8 @@
    "judges": {
     "j_gilbert": 8.2401,
     "j_osterman": 6.5376,
-    "j_walsh": 10.0,
-    "j_sorel": 10.0,
+    "j_walsh": 10,
+    "j_sorel": 10,
     "j_wistner": 5.8764,
     "j_dorn": 5.3205,
     "j_grey": 9.5397
@@ -2169,6 +2349,18 @@
     "j_grey": 8.7366
    },
    "avg": 7.4253
+  },
+  "кристина-новак": {
+   "judges": {
+    "j_gilbert": 7,
+    "j_osterman": 8,
+    "j_walsh": 8,
+    "j_sorel": 7,
+    "j_wistner": 9,
+    "j_dorn": 8,
+    "j_grey": 8
+   },
+   "avg": 7.8571
   },
   "ольга-гончарова": {
    "judges": {
@@ -2206,6 +2398,18 @@
    },
    "avg": 7.0797
   },
+  "амина-аль-нар": {
+   "judges": {
+    "j_gilbert": 8,
+    "j_osterman": 9,
+    "j_walsh": 8,
+    "j_sorel": 7,
+    "j_wistner": 8,
+    "j_dorn": 8,
+    "j_grey": 8
+   },
+   "avg": 8
+  },
   "эва-найт": {
    "judges": {
     "j_gilbert": 7.4388,
@@ -2242,6 +2446,18 @@
    },
    "avg": 7.4031
   },
+  "айла-аббас": {
+   "judges": {
+    "j_gilbert": 6,
+    "j_osterman": 5,
+    "j_walsh": 5,
+    "j_sorel": 6,
+    "j_wistner": 6,
+    "j_dorn": 5,
+    "j_grey": 6
+   },
+   "avg": 5.5714
+  },
   "харпер-вэнс": {
    "judges": {
     "j_gilbert": 7.5638,
@@ -2253,6 +2469,18 @@
     "j_grey": 7.7808
    },
    "avg": 7.7909
+  },
+  "виталия-ленская": {
+   "judges": {
+    "j_gilbert": 6,
+    "j_osterman": 7,
+    "j_walsh": 7,
+    "j_sorel": 6,
+    "j_wistner": 7,
+    "j_dorn": 6,
+    "j_grey": 7
+   },
+   "avg": 6.5714
   },
   "александра-вегас": {
    "judges": {
@@ -2301,54 +2529,6 @@
     "j_grey": 7.4711
    },
    "avg": 6.2436
-  },
-  "элари-уолш": {
-   "judges": {
-    "j_gilbert": 6.3349,
-    "j_osterman": 5.3326,
-    "j_walsh": 9.0298,
-    "j_sorel": 6.4837,
-    "j_wistner": 5.6829,
-    "j_dorn": 6.2402,
-    "j_grey": 5.8318
-   },
-   "avg": 6.4194
-  },
-  "вероника-рин": {
-   "judges": {
-    "j_gilbert": 6.2141,
-    "j_osterman": 6.5329,
-    "j_walsh": 6.627,
-    "j_sorel": 6.8536,
-    "j_wistner": 5.8162,
-    "j_dorn": 6.0161,
-    "j_grey": 6.6279
-   },
-   "avg": 6.384
-  },
-  "айша-хан": {
-   "judges": {
-    "j_gilbert": 6.3122,
-    "j_osterman": 6.4111,
-    "j_walsh": 6.6785,
-    "j_sorel": 6.5916,
-    "j_wistner": 5.8011,
-    "j_dorn": 6.0296,
-    "j_grey": 6.2398
-   },
-   "avg": 6.2948
-  },
-  "кристина-новак": {
-   "judges": {
-    "j_gilbert": 6.4497,
-    "j_osterman": 7.3235,
-    "j_walsh": 7.1514,
-    "j_sorel": 6.7154,
-    "j_wistner": 6.6168,
-    "j_dorn": 7.0122,
-    "j_grey": 6.5233
-   },
-   "avg": 6.8275
   }
  },
  "improv": {
@@ -2381,7 +2561,7 @@
     "j_gilbert": 8.3457,
     "j_osterman": 7.1184,
     "j_walsh": 9.0919,
-    "j_sorel": 10.0,
+    "j_sorel": 10,
     "j_wistner": 7.3501,
     "j_dorn": 7.3795,
     "j_grey": 9.7878
@@ -2411,6 +2591,18 @@
     "j_grey": 8.4215
    },
    "avg": 8.5829
+  },
+  "кристина-новак": {
+   "judges": {
+    "j_gilbert": 7,
+    "j_osterman": 7,
+    "j_walsh": 8,
+    "j_sorel": 7,
+    "j_wistner": 8,
+    "j_dorn": 7,
+    "j_grey": 8
+   },
+   "avg": 7.4286
   },
   "ольга-гончарова": {
    "judges": {
@@ -2448,6 +2640,18 @@
    },
    "avg": 7.8523
   },
+  "амина-аль-нар": {
+   "judges": {
+    "j_gilbert": 7,
+    "j_osterman": 8,
+    "j_walsh": 8,
+    "j_sorel": 7,
+    "j_wistner": 9,
+    "j_dorn": 8,
+    "j_grey": 7
+   },
+   "avg": 7.7143
+  },
   "эва-найт": {
    "judges": {
     "j_gilbert": 7.0927,
@@ -2484,6 +2688,18 @@
    },
    "avg": 7.0432
   },
+  "айла-аббас": {
+   "judges": {
+    "j_gilbert": 7,
+    "j_osterman": 6,
+    "j_walsh": 7,
+    "j_sorel": 6,
+    "j_wistner": 6,
+    "j_dorn": 6,
+    "j_grey": 7
+   },
+   "avg": 6.4286
+  },
   "харпер-вэнс": {
    "judges": {
     "j_gilbert": 6.8408,
@@ -2495,6 +2711,18 @@
     "j_grey": 7.3805
    },
    "avg": 6.937
+  },
+  "виталия-ленская": {
+   "judges": {
+    "j_gilbert": 7,
+    "j_osterman": 7,
+    "j_walsh": 7,
+    "j_sorel": 7,
+    "j_wistner": 8,
+    "j_dorn": 7,
+    "j_grey": 7
+   },
+   "avg": 7.1429
   },
   "александра-вегас": {
    "judges": {
@@ -2543,54 +2771,6 @@
     "j_grey": 7.4827
    },
    "avg": 6.6542
-  },
-  "элари-уолш": {
-   "judges": {
-    "j_gilbert": 6.0927,
-    "j_osterman": 5.5283,
-    "j_walsh": 7.2914,
-    "j_sorel": 6.1305,
-    "j_wistner": 5.8552,
-    "j_dorn": 6.1413,
-    "j_grey": 6.2725
-   },
-   "avg": 6.1874
-  },
-  "вероника-рин": {
-   "judges": {
-    "j_gilbert": 6.5863,
-    "j_osterman": 6.4815,
-    "j_walsh": 6.3791,
-    "j_sorel": 6.676,
-    "j_wistner": 6.2082,
-    "j_dorn": 6.0129,
-    "j_grey": 6.7209
-   },
-   "avg": 6.4378
-  },
-  "айша-хан": {
-   "judges": {
-    "j_gilbert": 6.1679,
-    "j_osterman": 5.9598,
-    "j_walsh": 6.4024,
-    "j_sorel": 6.4761,
-    "j_wistner": 6.1363,
-    "j_dorn": 5.9696,
-    "j_grey": 6.5223
-   },
-   "avg": 6.2335
-  },
-  "кристина-новак": {
-   "judges": {
-    "j_gilbert": 6.4469,
-    "j_osterman": 7.0554,
-    "j_walsh": 6.1142,
-    "j_sorel": 5.8385,
-    "j_wistner": 6.2962,
-    "j_dorn": 6.9636,
-    "j_grey": 6.4872
-   },
-   "avg": 6.4574
   }
  },
  "stage_question": {
@@ -2598,11 +2778,11 @@
    "judges": {
     "j_gilbert": 9.8462,
     "j_osterman": 9.6965,
-    "j_walsh": 10.0,
-    "j_sorel": 10.0,
+    "j_walsh": 10,
+    "j_sorel": 10,
     "j_wistner": 9.9372,
     "j_dorn": 9.6626,
-    "j_grey": 10.0
+    "j_grey": 10
    },
    "avg": 9.8775
   },
@@ -2611,10 +2791,10 @@
     "j_gilbert": 8.2179,
     "j_osterman": 7.626,
     "j_walsh": 9.5445,
-    "j_sorel": 10.0,
+    "j_sorel": 10,
     "j_wistner": 7.7821,
     "j_dorn": 8.0963,
-    "j_grey": 10.0
+    "j_grey": 10
    },
    "avg": 8.7524
   },
@@ -2623,10 +2803,10 @@
     "j_gilbert": 6.8906,
     "j_osterman": 5.7683,
     "j_walsh": 8.1987,
-    "j_sorel": 10.0,
+    "j_sorel": 10,
     "j_wistner": 5.7808,
     "j_dorn": 6.065,
-    "j_grey": 10.0
+    "j_grey": 10
    },
    "avg": 7.5291
   },
@@ -2635,7 +2815,7 @@
     "j_gilbert": 7.1057,
     "j_osterman": 6.4849,
     "j_walsh": 9.1451,
-    "j_sorel": 10.0,
+    "j_sorel": 10,
     "j_wistner": 5.9141,
     "j_dorn": 6.3993,
     "j_grey": 9.7976
@@ -2653,6 +2833,30 @@
     "j_grey": 8.6691
    },
    "avg": 7.2787
+  },
+  "кристина-новак": {
+   "judges": {
+    "j_gilbert": 8,
+    "j_osterman": 8,
+    "j_walsh": 9,
+    "j_sorel": 8,
+    "j_wistner": 9,
+    "j_dorn": 9,
+    "j_grey": 8
+   },
+   "avg": 8.4286
+  },
+  "амина-аль-нар": {
+   "judges": {
+    "j_gilbert": 7,
+    "j_osterman": 8,
+    "j_walsh": 8,
+    "j_sorel": 7,
+    "j_wistner": 8,
+    "j_dorn": 9,
+    "j_grey": 8
+   },
+   "avg": 7.8571
   },
   "ольга-гончарова": {
    "judges": {
@@ -2689,30 +2893,6 @@
     "j_grey": 6.9273
    },
    "avg": 7.6461
-  },
-  "эва-найт": {
-   "judges": {
-    "j_gilbert": 7.1269,
-    "j_osterman": 7.3179,
-    "j_walsh": 8.1571,
-    "j_sorel": 8.2856,
-    "j_wistner": 7.06,
-    "j_dorn": 6.5472,
-    "j_grey": 8.1558
-   },
-   "avg": 7.5215
-  },
-  "аша-наир": {
-   "judges": {
-    "j_gilbert": 6.3545,
-    "j_osterman": 5.1176,
-    "j_walsh": 7.7408,
-    "j_sorel": 10.0,
-    "j_wistner": 5.5098,
-    "j_dorn": 5.6525,
-    "j_grey": 9.9001
-   },
-   "avg": 7.1822
   }
  },
  "talent": {
@@ -2745,7 +2925,7 @@
     "j_gilbert": 8.7864,
     "j_osterman": 8.4384,
     "j_walsh": 8.542,
-    "j_sorel": 10.0,
+    "j_sorel": 10,
     "j_wistner": 8.5779,
     "j_dorn": 8.1066,
     "j_grey": 8.7043
@@ -2755,11 +2935,11 @@
   "тенебриа": {
    "judges": {
     "j_gilbert": 9.182,
-    "j_osterman": 10.0,
+    "j_osterman": 10,
     "j_walsh": 9.2008,
     "j_sorel": 8.2774,
     "j_wistner": 9.555,
-    "j_dorn": 10.0,
+    "j_dorn": 10,
     "j_grey": 8.3812
    },
    "avg": 9.2281
@@ -2775,6 +2955,30 @@
     "j_grey": 8.4414
    },
    "avg": 9.2694
+  },
+  "кристина-новак": {
+   "judges": {
+    "j_gilbert": 8,
+    "j_osterman": 9,
+    "j_walsh": 8,
+    "j_sorel": 8,
+    "j_wistner": 8,
+    "j_dorn": 8,
+    "j_grey": 8
+   },
+   "avg": 8.1429
+  },
+  "амина-аль-нар": {
+   "judges": {
+    "j_gilbert": 7,
+    "j_osterman": 8,
+    "j_walsh": 7,
+    "j_sorel": 8,
+    "j_wistner": 7,
+    "j_dorn": 7,
+    "j_grey": 7
+   },
+   "avg": 7.2857
   },
   "ольга-гончарова": {
    "judges": {
@@ -2811,30 +3015,6 @@
     "j_grey": 7.4601
    },
    "avg": 8.3773
-  },
-  "эва-найт": {
-   "judges": {
-    "j_gilbert": 8.0248,
-    "j_osterman": 7.9941,
-    "j_walsh": 7.5528,
-    "j_sorel": 8.441,
-    "j_wistner": 8.7592,
-    "j_dorn": 7.8257,
-    "j_grey": 8.1749
-   },
-   "avg": 8.1104
-  },
-  "аша-наир": {
-   "judges": {
-    "j_gilbert": 7.737,
-    "j_osterman": 7.0718,
-    "j_walsh": 7.4593,
-    "j_sorel": 9.1929,
-    "j_wistner": 7.5271,
-    "j_dorn": 6.8608,
-    "j_grey": 7.9668
-   },
-   "avg": 7.688
   }
  },
  "final_look": {
@@ -2854,7 +3034,7 @@
    "judges": {
     "j_gilbert": 9.7594,
     "j_osterman": 7.9926,
-    "j_walsh": 10.0,
+    "j_walsh": 10,
     "j_sorel": 9.5263,
     "j_wistner": 9.2165,
     "j_dorn": 9.9172,
@@ -2865,10 +3045,10 @@
   "тенебриа": {
    "judges": {
     "j_gilbert": 8.0234,
-    "j_osterman": 10.0,
+    "j_osterman": 10,
     "j_walsh": 8.6592,
     "j_sorel": 7.6925,
-    "j_wistner": 10.0,
+    "j_wistner": 10,
     "j_dorn": 8.2712,
     "j_grey": 7.9102
    },
@@ -2879,7 +3059,7 @@
     "j_gilbert": 9.5725,
     "j_osterman": 7.7777,
     "j_walsh": 9.9019,
-    "j_sorel": 10.0,
+    "j_sorel": 10,
     "j_wistner": 9.1242,
     "j_dorn": 9.6405,
     "j_grey": 9.4388
@@ -2892,7 +3072,7 @@
     "j_osterman": 6.9339,
     "j_walsh": 8.1907,
     "j_sorel": 8.3466,
-    "j_wistner": 10.0,
+    "j_wistner": 10,
     "j_dorn": 8.5137,
     "j_grey": 7.6642
    },
@@ -2914,7 +3094,7 @@
   },
   "ульяна-спасская": {
    "judges": {
-    "j_gilbert": 10.0,
+    "j_gilbert": 10,
     "j_osterman": 9.553,
     "j_walsh": 9.5705,
     "j_sorel": 9.5413,
@@ -2941,7 +3121,7 @@
     "j_gilbert": 9.3074,
     "j_osterman": 9.1591,
     "j_walsh": 9.5125,
-    "j_sorel": 10.0,
+    "j_sorel": 10,
     "j_wistner": 8.423,
     "j_dorn": 9.2694,
     "j_grey": 9.5399
@@ -2965,9 +3145,9 @@
   "нимфея-эленис": {
    "judges": {
     "j_gilbert": 9.4285,
-    "j_osterman": 10.0,
+    "j_osterman": 10,
     "j_walsh": 9.9809,
-    "j_sorel": 10.0,
+    "j_sorel": 10,
     "j_wistner": 9.4076,
     "j_dorn": 9.6531,
     "j_grey": 9.8921
@@ -2979,7 +3159,7 @@
     "j_gilbert": 8.2437,
     "j_osterman": 7.8715,
     "j_walsh": 9.283,
-    "j_sorel": 10.0,
+    "j_sorel": 10,
     "j_wistner": 7.7084,
     "j_dorn": 7.8967,
     "j_grey": 9.8401
@@ -3003,7 +3183,7 @@
     "j_gilbert": 7.8911,
     "j_osterman": 5.7942,
     "j_walsh": 8.5331,
-    "j_sorel": 10.0,
+    "j_sorel": 10,
     "j_wistner": 6.4536,
     "j_dorn": 6.6704,
     "j_grey": 9.9605
@@ -3043,7 +3223,7 @@
     "j_walsh": 9.7502,
     "j_sorel": 9.0185,
     "j_wistner": 8.8572,
-    "j_dorn": 10.0,
+    "j_dorn": 10,
     "j_grey": 9.0359
    },
    "avg": 9.2493
@@ -3053,12 +3233,2408 @@
     "j_gilbert": 8.7802,
     "j_osterman": 7.0305,
     "j_walsh": 9.4855,
-    "j_sorel": 10.0,
+    "j_sorel": 10,
     "j_wistner": 6.8669,
     "j_dorn": 4.8807,
     "j_grey": 9.3431
    },
    "avg": 8.0553
+  }
+ },
+ "hidden": {
+  "нимфея-эленис": {
+   "judges": {
+    "j_gilbert": 7.8,
+    "j_osterman": 7.9,
+    "j_walsh": 7.7,
+    "j_sorel": 8.0,
+    "j_wistner": 7.9,
+    "j_dorn": 7.9,
+    "j_grey": 7.6
+   },
+   "marks": {
+    "j_gilbert": [
+     8.1,
+     7.0,
+     9.0,
+     6.8,
+     8.0
+    ],
+    "j_osterman": [
+     8.1,
+     7.3,
+     9.1,
+     7.1,
+     7.6
+    ],
+    "j_walsh": [
+     7.9,
+     6.8,
+     9.1,
+     6.8,
+     7.9
+    ],
+    "j_sorel": [
+     8.1,
+     7.4,
+     9.1,
+     7.2,
+     8.2
+    ],
+    "j_wistner": [
+     8.1,
+     6.9,
+     9.3,
+     7.1,
+     8.2
+    ],
+    "j_dorn": [
+     8.1,
+     7.1,
+     9.2,
+     6.7,
+     8.5
+    ],
+    "j_grey": [
+     7.9,
+     6.7,
+     8.7,
+     6.9,
+     7.8
+    ]
+   },
+   "avg": 7.8286
+  },
+  "ульяна-спасская": {
+   "judges": {
+    "j_gilbert": 7.9,
+    "j_osterman": 7.8,
+    "j_walsh": 7.9,
+    "j_sorel": 7.8,
+    "j_wistner": 7.7,
+    "j_dorn": 7.8,
+    "j_grey": 8.1
+   },
+   "marks": {
+    "j_gilbert": [
+     8.2,
+     8.1,
+     7.1,
+     7.9,
+     8.1
+    ],
+    "j_osterman": [
+     8.0,
+     8.2,
+     7.0,
+     8.0,
+     7.5
+    ],
+    "j_walsh": [
+     8.1,
+     8.0,
+     7.3,
+     8.0,
+     8.1
+    ],
+    "j_sorel": [
+     7.9,
+     8.2,
+     6.9,
+     8.0,
+     8.0
+    ],
+    "j_wistner": [
+     7.9,
+     7.7,
+     7.1,
+     7.9,
+     8.0
+    ],
+    "j_dorn": [
+     8.0,
+     8.0,
+     7.1,
+     7.6,
+     8.4
+    ],
+    "j_grey": [
+     8.4,
+     8.2,
+     7.2,
+     8.4,
+     8.3
+    ]
+   },
+   "avg": 7.8571
+  },
+  "валентина-блажек": {
+   "judges": {
+    "j_gilbert": 8.0,
+    "j_osterman": 8.2,
+    "j_walsh": 8.0,
+    "j_sorel": 7.9,
+    "j_wistner": 8.1,
+    "j_dorn": 8.2,
+    "j_grey": 7.9
+   },
+   "marks": {
+    "j_gilbert": [
+     8.1,
+     9.0,
+     7.0,
+     6.8,
+     9.0
+    ],
+    "j_osterman": [
+     8.2,
+     9.4,
+     7.2,
+     7.2,
+     8.7
+    ],
+    "j_walsh": [
+     8.0,
+     8.9,
+     7.2,
+     6.9,
+     9.0
+    ],
+    "j_sorel": [
+     7.8,
+     9.1,
+     6.8,
+     6.9,
+     8.9
+    ],
+    "j_wistner": [
+     8.1,
+     8.9,
+     7.3,
+     7.1,
+     9.2
+    ],
+    "j_dorn": [
+     8.2,
+     9.2,
+     7.3,
+     6.8,
+     9.6
+    ],
+    "j_grey": [
+     8.0,
+     8.8,
+     6.8,
+     7.0,
+     8.9
+    ]
+   },
+   "avg": 8.0429
+  },
+  "лилия-спасская": {
+   "judges": {
+    "j_gilbert": 8.55,
+    "j_osterman": 8.55,
+    "j_walsh": 8.65,
+    "j_sorel": 8.65,
+    "j_wistner": 8.75,
+    "j_dorn": 8.55,
+    "j_grey": 8.55
+   },
+   "marks": {
+    "j_gilbert": [
+     8.2,
+     9.1,
+     9.1,
+     7.9,
+     8.1
+    ],
+    "j_osterman": [
+     8.1,
+     9.3,
+     9.1,
+     8.1,
+     7.6
+    ],
+    "j_walsh": [
+     8.2,
+     9.1,
+     9.4,
+     8.1,
+     8.2
+    ],
+    "j_sorel": [
+     8.1,
+     9.4,
+     9.1,
+     8.2,
+     8.2
+    ],
+    "j_wistner": [
+     8.3,
+     9.1,
+     9.5,
+     8.3,
+     8.4
+    ],
+    "j_dorn": [
+     8.1,
+     9.1,
+     9.2,
+     7.7,
+     8.5
+    ],
+    "j_grey": [
+     8.2,
+     9.0,
+     9.0,
+     8.2,
+     8.1
+    ]
+   },
+   "avg": 8.6071
+  },
+  "тенебриа": {
+   "judges": {
+    "j_gilbert": 8.9,
+    "j_osterman": 9.0,
+    "j_walsh": 9.2,
+    "j_sorel": 8.8,
+    "j_wistner": 9.0,
+    "j_dorn": 9.2,
+    "j_grey": 9.2
+   },
+   "marks": {
+    "j_gilbert": [
+     9.2,
+     9.1,
+     8.1,
+     8.9,
+     9.1
+    ],
+    "j_osterman": [
+     9.2,
+     9.4,
+     8.2,
+     9.2,
+     8.7
+    ],
+    "j_walsh": [
+     9.4,
+     9.3,
+     8.6,
+     9.3,
+     9.4
+    ],
+    "j_sorel": [
+     8.9,
+     9.2,
+     7.9,
+     9.0,
+     9.0
+    ],
+    "j_wistner": [
+     9.2,
+     9.0,
+     8.4,
+     9.2,
+     9.3
+    ],
+    "j_dorn": [
+     9.4,
+     9.4,
+     8.5,
+     9.0,
+     9.8
+    ],
+    "j_grey": [
+     9.5,
+     9.3,
+     8.3,
+     9.5,
+     9.4
+    ]
+   },
+   "avg": 9.0429
+  },
+  "анаиса-аскирион": {
+   "judges": {
+    "j_gilbert": 8.45,
+    "j_osterman": 8.25,
+    "j_walsh": 8.25,
+    "j_sorel": 8.45,
+    "j_wistner": 8.25,
+    "j_dorn": 8.15,
+    "j_grey": 8.55
+   },
+   "marks": {
+    "j_gilbert": [
+     9.3,
+     8.2,
+     7.2,
+     9.0,
+     8.2
+    ],
+    "j_osterman": [
+     9.0,
+     8.2,
+     7.0,
+     9.0,
+     7.5
+    ],
+    "j_walsh": [
+     9.0,
+     7.9,
+     7.2,
+     8.9,
+     8.0
+    ],
+    "j_sorel": [
+     9.1,
+     8.4,
+     7.1,
+     9.2,
+     8.2
+    ],
+    "j_wistner": [
+     9.0,
+     7.8,
+     7.2,
+     9.0,
+     8.1
+    ],
+    "j_dorn": [
+     8.9,
+     7.9,
+     7.0,
+     8.5,
+     8.3
+    ],
+    "j_grey": [
+     9.4,
+     8.2,
+     7.2,
+     9.4,
+     8.3
+    ]
+   },
+   "avg": 8.3357
+  },
+  "амели-бертран": {
+   "judges": {
+    "j_gilbert": 8.25,
+    "j_osterman": 8.45,
+    "j_walsh": 8.45,
+    "j_sorel": 8.55,
+    "j_wistner": 8.35,
+    "j_dorn": 8.15,
+    "j_grey": 8.65
+   },
+   "marks": {
+    "j_gilbert": [
+     8.1,
+     9.0,
+     8.0,
+     7.8,
+     8.0
+    ],
+    "j_osterman": [
+     8.2,
+     9.4,
+     8.2,
+     8.2,
+     7.7
+    ],
+    "j_walsh": [
+     8.2,
+     9.1,
+     8.4,
+     8.1,
+     8.2
+    ],
+    "j_sorel": [
+     8.2,
+     9.5,
+     8.2,
+     8.3,
+     8.3
+    ],
+    "j_wistner": [
+     8.1,
+     8.9,
+     8.3,
+     8.1,
+     8.2
+    ],
+    "j_dorn": [
+     7.9,
+     8.9,
+     8.0,
+     7.5,
+     8.3
+    ],
+    "j_grey": [
+     8.5,
+     9.3,
+     8.3,
+     8.5,
+     8.4
+    ]
+   },
+   "avg": 8.4071
+  },
+  "ольга-гончарова": {
+   "judges": {
+    "j_gilbert": 8.2,
+    "j_osterman": 8.4,
+    "j_walsh": 8.1,
+    "j_sorel": 8.4,
+    "j_wistner": 8.4,
+    "j_dorn": 8.6,
+    "j_grey": 8.3
+   },
+   "marks": {
+    "j_gilbert": [
+     8.1,
+     9.0,
+     8.0,
+     6.8,
+     9.0
+    ],
+    "j_osterman": [
+     8.2,
+     9.4,
+     8.2,
+     7.2,
+     8.7
+    ],
+    "j_walsh": [
+     7.9,
+     8.8,
+     8.1,
+     6.8,
+     8.9
+    ],
+    "j_sorel": [
+     8.1,
+     9.4,
+     8.1,
+     7.2,
+     9.2
+    ],
+    "j_wistner": [
+     8.2,
+     9.0,
+     8.4,
+     7.2,
+     9.3
+    ],
+    "j_dorn": [
+     8.4,
+     9.4,
+     8.5,
+     7.0,
+     9.8
+    ],
+    "j_grey": [
+     8.2,
+     9.0,
+     8.0,
+     7.2,
+     9.1
+    ]
+   },
+   "avg": 8.3429
+  },
+  "эва-найт": {
+   "judges": {
+    "j_gilbert": 8.3,
+    "j_osterman": 8.2,
+    "j_walsh": 8.5,
+    "j_sorel": 8.5,
+    "j_wistner": 8.2,
+    "j_dorn": 8.2,
+    "j_grey": 8.6
+   },
+   "marks": {
+    "j_gilbert": [
+     9.2,
+     7.1,
+     8.1,
+     8.9,
+     8.1
+    ],
+    "j_osterman": [
+     9.0,
+     7.2,
+     8.0,
+     9.0,
+     7.5
+    ],
+    "j_walsh": [
+     9.3,
+     7.2,
+     8.5,
+     9.2,
+     8.3
+    ],
+    "j_sorel": [
+     9.2,
+     7.5,
+     8.2,
+     9.3,
+     8.3
+    ],
+    "j_wistner": [
+     9.0,
+     6.8,
+     8.2,
+     9.0,
+     8.1
+    ],
+    "j_dorn": [
+     9.0,
+     7.0,
+     8.1,
+     8.6,
+     8.4
+    ],
+    "j_grey": [
+     9.5,
+     7.3,
+     8.3,
+     9.5,
+     8.4
+    ]
+   },
+   "avg": 8.3571
+  },
+  "аша-наир": {
+   "judges": {
+    "j_gilbert": 8.45,
+    "j_osterman": 8.65,
+    "j_walsh": 8.75,
+    "j_sorel": 8.55,
+    "j_wistner": 8.55,
+    "j_dorn": 8.55,
+    "j_grey": 8.75
+   },
+   "marks": {
+    "j_gilbert": [
+     9.1,
+     8.0,
+     8.0,
+     8.8,
+     8.0
+    ],
+    "j_osterman": [
+     9.2,
+     8.4,
+     8.2,
+     9.2,
+     7.7
+    ],
+    "j_walsh": [
+     9.3,
+     8.2,
+     8.5,
+     9.2,
+     8.3
+    ],
+    "j_sorel": [
+     9.0,
+     8.3,
+     8.0,
+     9.1,
+     8.1
+    ],
+    "j_wistner": [
+     9.1,
+     7.9,
+     8.3,
+     9.1,
+     8.2
+    ],
+    "j_dorn": [
+     9.1,
+     8.1,
+     8.2,
+     8.7,
+     8.5
+    ],
+    "j_grey": [
+     9.4,
+     8.2,
+     8.2,
+     9.4,
+     8.3
+    ]
+   },
+   "avg": 8.6071
+  },
+  "харпер-вэнс": {
+   "judges": {
+    "j_gilbert": 8.35,
+    "j_osterman": 8.55,
+    "j_walsh": 8.25,
+    "j_sorel": 8.15,
+    "j_wistner": 8.35,
+    "j_dorn": 8.25,
+    "j_grey": 8.15
+   },
+   "marks": {
+    "j_gilbert": [
+     8.2,
+     9.1,
+     8.1,
+     7.9,
+     8.1
+    ],
+    "j_osterman": [
+     8.3,
+     9.5,
+     8.3,
+     8.3,
+     7.8
+    ],
+    "j_walsh": [
+     8.0,
+     8.9,
+     8.2,
+     7.9,
+     8.0
+    ],
+    "j_sorel": [
+     7.8,
+     9.1,
+     7.8,
+     7.9,
+     7.9
+    ],
+    "j_wistner": [
+     8.1,
+     8.9,
+     8.3,
+     8.1,
+     8.2
+    ],
+    "j_dorn": [
+     8.0,
+     9.0,
+     8.1,
+     7.6,
+     8.4
+    ],
+    "j_grey": [
+     8.0,
+     8.8,
+     7.8,
+     8.0,
+     7.9
+    ]
+   },
+   "avg": 8.2929
+  },
+  "кавита-рао": {
+   "judges": {
+    "j_gilbert": 8.15,
+    "j_osterman": 8.15,
+    "j_walsh": 8.45,
+    "j_sorel": 8.25,
+    "j_wistner": 8.25,
+    "j_dorn": 8.55,
+    "j_grey": 8.15
+   },
+   "marks": {
+    "j_gilbert": [
+     8.1,
+     8.0,
+     9.0,
+     6.8,
+     9.0
+    ],
+    "j_osterman": [
+     8.0,
+     8.2,
+     9.0,
+     7.0,
+     8.5
+    ],
+    "j_walsh": [
+     8.3,
+     8.2,
+     9.5,
+     7.2,
+     9.3
+    ],
+    "j_sorel": [
+     8.0,
+     8.3,
+     9.0,
+     7.1,
+     9.1
+    ],
+    "j_wistner": [
+     8.1,
+     7.9,
+     9.3,
+     7.1,
+     9.2
+    ],
+    "j_dorn": [
+     8.4,
+     8.4,
+     9.5,
+     7.0,
+     9.8
+    ],
+    "j_grey": [
+     8.1,
+     7.9,
+     8.9,
+     7.1,
+     9.0
+    ]
+   },
+   "avg": 8.2786
+  },
+  "изабелла-родригес": {
+   "judges": {
+    "j_gilbert": 7.35,
+    "j_osterman": 7.55,
+    "j_walsh": 7.55,
+    "j_sorel": 7.75,
+    "j_wistner": 7.45,
+    "j_dorn": 7.45,
+    "j_grey": 7.75
+   },
+   "marks": {
+    "j_gilbert": [
+     7.0,
+     7.9,
+     7.9,
+     6.7,
+     6.9
+    ],
+    "j_osterman": [
+     7.1,
+     8.3,
+     8.1,
+     7.1,
+     6.6
+    ],
+    "j_walsh": [
+     7.1,
+     8.0,
+     8.3,
+     7.0,
+     7.1
+    ],
+    "j_sorel": [
+     7.2,
+     8.5,
+     8.2,
+     7.3,
+     7.3
+    ],
+    "j_wistner": [
+     7.0,
+     7.8,
+     8.2,
+     7.0,
+     7.1
+    ],
+    "j_dorn": [
+     7.0,
+     8.0,
+     8.1,
+     6.6,
+     7.4
+    ],
+    "j_grey": [
+     7.4,
+     8.2,
+     8.2,
+     7.4,
+     7.3
+    ]
+   },
+   "avg": 7.55
+  },
+  "лилит-блэквуд": {
+   "judges": {
+    "j_gilbert": 8.2,
+    "j_osterman": 8.1,
+    "j_walsh": 8.1,
+    "j_sorel": 7.9,
+    "j_wistner": 8.4,
+    "j_dorn": 8.2,
+    "j_grey": 8.3
+   },
+   "marks": {
+    "j_gilbert": [
+     9.2,
+     7.1,
+     8.1,
+     8.9,
+     7.1
+    ],
+    "j_osterman": [
+     9.0,
+     7.2,
+     8.0,
+     9.0,
+     6.5
+    ],
+    "j_walsh": [
+     9.0,
+     6.9,
+     8.2,
+     8.9,
+     7.0
+    ],
+    "j_sorel": [
+     8.7,
+     7.0,
+     7.7,
+     8.8,
+     6.8
+    ],
+    "j_wistner": [
+     9.3,
+     7.1,
+     8.5,
+     9.3,
+     7.4
+    ],
+    "j_dorn": [
+     9.1,
+     7.1,
+     8.2,
+     8.7,
+     7.5
+    ],
+    "j_grey": [
+     9.3,
+     7.1,
+     8.1,
+     9.3,
+     7.2
+    ]
+   },
+   "avg": 8.1714
+  },
+  "александра-вегас": {
+   "judges": {
+    "j_gilbert": 7.55,
+    "j_osterman": 7.85,
+    "j_walsh": 7.75,
+    "j_sorel": 7.75,
+    "j_wistner": 7.75,
+    "j_dorn": 7.55,
+    "j_grey": 7.75
+   },
+   "marks": {
+    "j_gilbert": [
+     8.0,
+     7.9,
+     6.9,
+     6.7,
+     7.9
+    ],
+    "j_osterman": [
+     8.2,
+     8.4,
+     7.2,
+     7.2,
+     7.7
+    ],
+    "j_walsh": [
+     8.1,
+     8.0,
+     7.3,
+     7.0,
+     8.1
+    ],
+    "j_sorel": [
+     8.0,
+     8.3,
+     7.0,
+     7.1,
+     8.1
+    ],
+    "j_wistner": [
+     8.1,
+     7.9,
+     7.3,
+     7.1,
+     8.2
+    ],
+    "j_dorn": [
+     7.9,
+     7.9,
+     7.0,
+     6.5,
+     8.3
+    ],
+    "j_grey": [
+     8.2,
+     8.0,
+     7.0,
+     7.2,
+     8.1
+    ]
+   },
+   "avg": 7.7071
+  },
+  "эмили-грей": {
+   "judges": {
+    "j_gilbert": 8.15,
+    "j_osterman": 7.95,
+    "j_walsh": 8.05,
+    "j_sorel": 7.85,
+    "j_wistner": 7.95,
+    "j_dorn": 7.95,
+    "j_grey": 8.35
+   },
+   "marks": {
+    "j_gilbert": [
+     8.3,
+     8.2,
+     7.2,
+     9.0,
+     8.2
+    ],
+    "j_osterman": [
+     8.0,
+     8.2,
+     7.0,
+     9.0,
+     7.5
+    ],
+    "j_walsh": [
+     8.1,
+     8.0,
+     7.3,
+     9.0,
+     8.1
+    ],
+    "j_sorel": [
+     7.8,
+     8.1,
+     6.8,
+     8.9,
+     7.9
+    ],
+    "j_wistner": [
+     8.0,
+     7.8,
+     7.2,
+     9.0,
+     8.1
+    ],
+    "j_dorn": [
+     8.0,
+     8.0,
+     7.1,
+     8.6,
+     8.4
+    ],
+    "j_grey": [
+     8.5,
+     8.3,
+     7.3,
+     9.5,
+     8.4
+    ]
+   },
+   "avg": 8.0357
+  },
+  "кристина-новак": {
+   "judges": {
+    "j_gilbert": 8.5,
+    "j_osterman": 8.7,
+    "j_walsh": 8.5,
+    "j_sorel": 8.3,
+    "j_wistner": 8.6,
+    "j_dorn": 8.6,
+    "j_grey": 8.5
+   },
+   "marks": {
+    "j_gilbert": [
+     8.2,
+     9.1,
+     9.1,
+     6.9,
+     9.1
+    ],
+    "j_osterman": [
+     8.3,
+     9.5,
+     9.3,
+     7.3,
+     8.8
+    ],
+    "j_walsh": [
+     8.1,
+     9.0,
+     9.3,
+     7.0,
+     9.1
+    ],
+    "j_sorel": [
+     7.8,
+     9.1,
+     8.8,
+     6.9,
+     8.9
+    ],
+    "j_wistner": [
+     8.2,
+     9.0,
+     9.4,
+     7.2,
+     9.3
+    ],
+    "j_dorn": [
+     8.2,
+     9.2,
+     9.3,
+     6.8,
+     9.6
+    ],
+    "j_grey": [
+     8.2,
+     9.0,
+     9.0,
+     7.2,
+     9.1
+    ]
+   },
+   "avg": 8.5286
+  },
+  "элари-уолш": {
+   "judges": {
+    "j_gilbert": 7.1,
+    "j_osterman": 7.3,
+    "j_walsh": 7.6,
+    "j_sorel": 7.1,
+    "j_wistner": 7.4,
+    "j_dorn": 7.2,
+    "j_grey": 7.2
+   },
+   "marks": {
+    "j_gilbert": [
+     7.0,
+     6.9,
+     7.9,
+     6.7,
+     6.9
+    ],
+    "j_osterman": [
+     7.1,
+     7.3,
+     8.1,
+     7.1,
+     6.6
+    ],
+    "j_walsh": [
+     7.4,
+     7.3,
+     8.6,
+     7.3,
+     7.4
+    ],
+    "j_sorel": [
+     6.8,
+     7.1,
+     7.8,
+     6.9,
+     6.9
+    ],
+    "j_wistner": [
+     7.2,
+     7.0,
+     8.4,
+     7.2,
+     7.3
+    ],
+    "j_dorn": [
+     7.0,
+     7.0,
+     8.1,
+     6.6,
+     7.4
+    ],
+    "j_grey": [
+     7.1,
+     6.9,
+     7.9,
+     7.1,
+     7.0
+    ]
+   },
+   "avg": 7.2714
+  },
+  "вероника-рин": {
+   "judges": {
+    "j_gilbert": 7.6,
+    "j_osterman": 7.5,
+    "j_walsh": 7.7,
+    "j_sorel": 7.6,
+    "j_wistner": 7.6,
+    "j_dorn": 7.7,
+    "j_grey": 7.8
+   },
+   "marks": {
+    "j_gilbert": [
+     7.1,
+     8.0,
+     8.0,
+     7.8,
+     7.0
+    ],
+    "j_osterman": [
+     6.9,
+     8.1,
+     7.9,
+     7.9,
+     6.4
+    ],
+    "j_walsh": [
+     7.1,
+     8.0,
+     8.3,
+     8.0,
+     7.1
+    ],
+    "j_sorel": [
+     6.9,
+     8.2,
+     7.9,
+     8.0,
+     7.0
+    ],
+    "j_wistner": [
+     7.0,
+     7.8,
+     8.2,
+     8.0,
+     7.1
+    ],
+    "j_dorn": [
+     7.1,
+     8.1,
+     8.2,
+     7.7,
+     7.5
+    ],
+    "j_grey": [
+     7.3,
+     8.1,
+     8.1,
+     8.3,
+     7.2
+    ]
+   },
+   "avg": 7.6429
+  },
+  "айша-хан": {
+   "judges": {
+    "j_gilbert": 7.35,
+    "j_osterman": 7.65,
+    "j_walsh": 7.55,
+    "j_sorel": 7.45,
+    "j_wistner": 7.45,
+    "j_dorn": 7.55,
+    "j_grey": 7.35
+   },
+   "marks": {
+    "j_gilbert": [
+     7.1,
+     8.0,
+     7.0,
+     6.8,
+     8.0
+    ],
+    "j_osterman": [
+     7.3,
+     8.5,
+     7.3,
+     7.3,
+     7.8
+    ],
+    "j_walsh": [
+     7.2,
+     8.1,
+     7.4,
+     7.1,
+     8.2
+    ],
+    "j_sorel": [
+     7.0,
+     8.3,
+     7.0,
+     7.1,
+     8.1
+    ],
+    "j_wistner": [
+     7.1,
+     7.9,
+     7.3,
+     7.1,
+     8.2
+    ],
+    "j_dorn": [
+     7.2,
+     8.2,
+     7.3,
+     6.8,
+     8.6
+    ],
+    "j_grey": [
+     7.1,
+     7.9,
+     6.9,
+     7.1,
+     8.0
+    ]
+   },
+   "avg": 7.4786
+  },
+  "кассандра-стерлинг": {
+   "judges": {
+    "j_gilbert": 7.85,
+    "j_osterman": 7.95,
+    "j_walsh": 7.75,
+    "j_sorel": 7.55,
+    "j_wistner": 7.65,
+    "j_dorn": 7.85,
+    "j_grey": 7.65
+   },
+   "marks": {
+    "j_gilbert": [
+     8.3,
+     8.2,
+     7.2,
+     7.0,
+     8.2
+    ],
+    "j_osterman": [
+     8.3,
+     8.5,
+     7.3,
+     7.3,
+     7.8
+    ],
+    "j_walsh": [
+     8.1,
+     8.0,
+     7.3,
+     7.0,
+     8.1
+    ],
+    "j_sorel": [
+     7.8,
+     8.1,
+     6.8,
+     6.9,
+     7.9
+    ],
+    "j_wistner": [
+     8.0,
+     7.8,
+     7.2,
+     7.0,
+     8.1
+    ],
+    "j_dorn": [
+     8.2,
+     8.2,
+     7.3,
+     6.8,
+     8.6
+    ],
+    "j_grey": [
+     8.1,
+     7.9,
+     6.9,
+     7.1,
+     8.0
+    ]
+   },
+   "avg": 7.75
+  },
+  "селеста-орсини": {
+   "judges": {
+    "j_gilbert": 8.1,
+    "j_osterman": 8.2,
+    "j_walsh": 8.1,
+    "j_sorel": 8.1,
+    "j_wistner": 8.1,
+    "j_dorn": 8.3,
+    "j_grey": 8.0
+   },
+   "marks": {
+    "j_gilbert": [
+     9.2,
+     7.1,
+     7.1,
+     8.9,
+     8.1
+    ],
+    "j_osterman": [
+     9.2,
+     7.4,
+     7.2,
+     9.2,
+     7.7
+    ],
+    "j_walsh": [
+     9.1,
+     7.0,
+     7.3,
+     9.0,
+     8.1
+    ],
+    "j_sorel": [
+     9.0,
+     7.3,
+     7.0,
+     9.1,
+     8.1
+    ],
+    "j_wistner": [
+     9.1,
+     6.9,
+     7.3,
+     9.1,
+     8.2
+    ],
+    "j_dorn": [
+     9.3,
+     7.3,
+     7.4,
+     8.9,
+     8.7
+    ],
+    "j_grey": [
+     9.1,
+     6.9,
+     6.9,
+     9.1,
+     8.0
+    ]
+   },
+   "avg": 8.1286
+  },
+  "эмилия-эверетт": {
+   "judges": {
+    "j_gilbert": 7.4,
+    "j_osterman": 7.4,
+    "j_walsh": 7.3,
+    "j_sorel": 7.4,
+    "j_wistner": 7.5,
+    "j_dorn": 7.4,
+    "j_grey": 7.5
+   },
+   "marks": {
+    "j_gilbert": [
+     7.1,
+     8.0,
+     7.0,
+     7.8,
+     7.0
+    ],
+    "j_osterman": [
+     7.0,
+     8.2,
+     7.0,
+     8.0,
+     6.5
+    ],
+    "j_walsh": [
+     6.9,
+     7.8,
+     7.1,
+     7.8,
+     6.9
+    ],
+    "j_sorel": [
+     6.9,
+     8.2,
+     6.9,
+     8.0,
+     7.0
+    ],
+    "j_wistner": [
+     7.1,
+     7.9,
+     7.3,
+     8.1,
+     7.2
+    ],
+    "j_dorn": [
+     7.0,
+     8.0,
+     7.1,
+     7.6,
+     7.4
+    ],
+    "j_grey": [
+     7.2,
+     8.0,
+     7.0,
+     8.2,
+     7.1
+    ]
+   },
+   "avg": 7.4143
+  },
+  "марина-элеонора-геррера": {
+   "judges": {
+    "j_gilbert": 7.65,
+    "j_osterman": 7.75,
+    "j_walsh": 8.05,
+    "j_sorel": 7.65,
+    "j_wistner": 7.85,
+    "j_dorn": 7.75,
+    "j_grey": 7.65
+   },
+   "marks": {
+    "j_gilbert": [
+     8.1,
+     7.0,
+     8.0,
+     7.8,
+     7.0
+    ],
+    "j_osterman": [
+     8.1,
+     7.3,
+     8.1,
+     8.1,
+     6.6
+    ],
+    "j_walsh": [
+     8.4,
+     7.3,
+     8.6,
+     8.3,
+     7.4
+    ],
+    "j_sorel": [
+     7.9,
+     7.2,
+     7.9,
+     8.0,
+     7.0
+    ],
+    "j_wistner": [
+     8.2,
+     7.0,
+     8.4,
+     8.2,
+     7.3
+    ],
+    "j_dorn": [
+     8.1,
+     7.1,
+     8.2,
+     7.7,
+     7.5
+    ],
+    "j_grey": [
+     8.1,
+     6.9,
+     7.9,
+     8.1,
+     7.0
+    ]
+   },
+   "avg": 7.7643
+  },
+  "вивиан-мерсер": {
+   "judges": {
+    "j_gilbert": 8.0,
+    "j_osterman": 8.0,
+    "j_walsh": 8.2,
+    "j_sorel": 7.9,
+    "j_wistner": 7.8,
+    "j_dorn": 7.7,
+    "j_grey": 8.2
+   },
+   "marks": {
+    "j_gilbert": [
+     9.2,
+     7.1,
+     7.1,
+     8.9,
+     7.1
+    ],
+    "j_osterman": [
+     9.1,
+     7.3,
+     7.1,
+     9.1,
+     6.6
+    ],
+    "j_walsh": [
+     9.3,
+     7.2,
+     7.5,
+     9.2,
+     7.3
+    ],
+    "j_sorel": [
+     8.9,
+     7.2,
+     6.9,
+     9.0,
+     7.0
+    ],
+    "j_wistner": [
+     8.9,
+     6.7,
+     7.1,
+     8.9,
+     7.0
+    ],
+    "j_dorn": [
+     8.8,
+     6.8,
+     6.9,
+     8.4,
+     7.2
+    ],
+    "j_grey": [
+     9.4,
+     7.2,
+     7.2,
+     9.4,
+     7.3
+    ]
+   },
+   "avg": 7.9714
+  },
+  "эмили-картер": {
+   "judges": {
+    "j_gilbert": 7.25,
+    "j_osterman": 7.45,
+    "j_walsh": 7.25,
+    "j_sorel": 7.35,
+    "j_wistner": 7.05,
+    "j_dorn": 7.15,
+    "j_grey": 7.15
+   },
+   "marks": {
+    "j_gilbert": [
+     7.1,
+     8.0,
+     7.0,
+     6.8,
+     7.0
+    ],
+    "j_osterman": [
+     7.2,
+     8.4,
+     7.2,
+     7.2,
+     6.7
+    ],
+    "j_walsh": [
+     7.0,
+     7.9,
+     7.2,
+     6.9,
+     7.0
+    ],
+    "j_sorel": [
+     7.0,
+     8.3,
+     7.0,
+     7.1,
+     7.1
+    ],
+    "j_wistner": [
+     6.8,
+     7.6,
+     7.0,
+     6.8,
+     6.9
+    ],
+    "j_dorn": [
+     6.9,
+     7.9,
+     7.0,
+     6.5,
+     7.3
+    ],
+    "j_grey": [
+     7.0,
+     7.8,
+     6.8,
+     7.0,
+     6.9
+    ]
+   },
+   "avg": 7.2357
+  },
+  "абигейл-ли": {
+   "judges": {
+    "j_gilbert": 7.65,
+    "j_osterman": 7.95,
+    "j_walsh": 7.75,
+    "j_sorel": 7.75,
+    "j_wistner": 7.85,
+    "j_dorn": 8.05,
+    "j_grey": 7.45
+   },
+   "marks": {
+    "j_gilbert": [
+     7.1,
+     8.0,
+     9.0,
+     6.8,
+     7.0
+    ],
+    "j_osterman": [
+     7.3,
+     8.5,
+     9.3,
+     7.3,
+     6.8
+    ],
+    "j_walsh": [
+     7.1,
+     8.0,
+     9.3,
+     7.0,
+     7.1
+    ],
+    "j_sorel": [
+     7.0,
+     8.3,
+     9.0,
+     7.1,
+     7.1
+    ],
+    "j_wistner": [
+     7.2,
+     8.0,
+     9.4,
+     7.2,
+     7.3
+    ],
+    "j_dorn": [
+     7.4,
+     8.4,
+     9.5,
+     7.0,
+     7.8
+    ],
+    "j_grey": [
+     6.9,
+     7.7,
+     8.7,
+     6.9,
+     6.8
+    ]
+   },
+   "avg": 7.7786
+  },
+  "катарина-меланье": {
+   "judges": {
+    "j_gilbert": 7.15,
+    "j_osterman": 7.05,
+    "j_walsh": 7.15,
+    "j_sorel": 7.05,
+    "j_wistner": 6.95,
+    "j_dorn": 7.05,
+    "j_grey": 7.25
+   },
+   "marks": {
+    "j_gilbert": [
+     7.1,
+     7.0,
+     7.0,
+     7.8,
+     7.0
+    ],
+    "j_osterman": [
+     6.9,
+     7.1,
+     6.9,
+     7.9,
+     6.4
+    ],
+    "j_walsh": [
+     7.0,
+     6.9,
+     7.2,
+     7.9,
+     7.0
+    ],
+    "j_sorel": [
+     6.8,
+     7.1,
+     6.8,
+     7.9,
+     6.9
+    ],
+    "j_wistner": [
+     6.8,
+     6.6,
+     7.0,
+     7.8,
+     6.9
+    ],
+    "j_dorn": [
+     6.9,
+     6.9,
+     7.0,
+     7.5,
+     7.3
+    ],
+    "j_grey": [
+     7.2,
+     7.0,
+     7.0,
+     8.2,
+     7.1
+    ]
+   },
+   "avg": 7.0929
+  },
+  "ирэн-штайнер": {
+   "judges": {
+    "j_gilbert": 7.45,
+    "j_osterman": 7.35,
+    "j_walsh": 7.15,
+    "j_sorel": 7.45,
+    "j_wistner": 7.65,
+    "j_dorn": 7.35,
+    "j_grey": 7.45
+   },
+   "marks": {
+    "j_gilbert": [
+     7.2,
+     7.1,
+     8.1,
+     7.9,
+     7.1
+    ],
+    "j_osterman": [
+     7.0,
+     7.2,
+     8.0,
+     8.0,
+     6.5
+    ],
+    "j_walsh": [
+     6.8,
+     6.7,
+     8.0,
+     7.7,
+     6.8
+    ],
+    "j_sorel": [
+     7.0,
+     7.3,
+     8.0,
+     8.1,
+     7.1
+    ],
+    "j_wistner": [
+     7.3,
+     7.1,
+     8.5,
+     8.3,
+     7.4
+    ],
+    "j_dorn": [
+     7.0,
+     7.0,
+     8.1,
+     7.6,
+     7.4
+    ],
+    "j_grey": [
+     7.2,
+     7.0,
+     8.0,
+     8.2,
+     7.1
+    ]
+   },
+   "avg": 7.4071
+  },
+  "бьянка-скардино": {
+   "judges": {
+    "j_gilbert": 7.35,
+    "j_osterman": 7.45,
+    "j_walsh": 7.55,
+    "j_sorel": 7.65,
+    "j_wistner": 7.55,
+    "j_dorn": 7.65,
+    "j_grey": 7.45
+   },
+   "marks": {
+    "j_gilbert": [
+     7.0,
+     7.9,
+     7.9,
+     6.7,
+     6.9
+    ],
+    "j_osterman": [
+     7.0,
+     8.2,
+     8.0,
+     7.0,
+     6.5
+    ],
+    "j_walsh": [
+     7.1,
+     8.0,
+     8.3,
+     7.0,
+     7.1
+    ],
+    "j_sorel": [
+     7.1,
+     8.4,
+     8.1,
+     7.2,
+     7.2
+    ],
+    "j_wistner": [
+     7.1,
+     7.9,
+     8.3,
+     7.1,
+     7.2
+    ],
+    "j_dorn": [
+     7.2,
+     8.2,
+     8.3,
+     6.8,
+     7.6
+    ],
+    "j_grey": [
+     7.1,
+     7.9,
+     7.9,
+     7.1,
+     7.0
+    ]
+   },
+   "avg": 7.5214
+  },
+  "саманта-чен": {
+   "judges": {
+    "j_gilbert": 7.65,
+    "j_osterman": 7.85,
+    "j_walsh": 7.85,
+    "j_sorel": 7.65,
+    "j_wistner": 7.95,
+    "j_dorn": 7.85,
+    "j_grey": 7.65
+   },
+   "marks": {
+    "j_gilbert": [
+     8.1,
+     7.0,
+     8.0,
+     7.8,
+     7.0
+    ],
+    "j_osterman": [
+     8.2,
+     7.4,
+     8.2,
+     8.2,
+     6.7
+    ],
+    "j_walsh": [
+     8.2,
+     7.1,
+     8.4,
+     8.1,
+     7.2
+    ],
+    "j_sorel": [
+     7.9,
+     7.2,
+     7.9,
+     8.0,
+     7.0
+    ],
+    "j_wistner": [
+     8.3,
+     7.1,
+     8.5,
+     8.3,
+     7.4
+    ],
+    "j_dorn": [
+     8.2,
+     7.2,
+     8.3,
+     7.8,
+     7.6
+    ],
+    "j_grey": [
+     8.1,
+     6.9,
+     7.9,
+     8.1,
+     7.0
+    ]
+   },
+   "avg": 7.7786
+  },
+  "мария-жданова": {
+   "judges": {
+    "j_gilbert": 6.8,
+    "j_osterman": 7.0,
+    "j_walsh": 6.8,
+    "j_sorel": 6.7,
+    "j_wistner": 7.1,
+    "j_dorn": 7.2,
+    "j_grey": 6.8
+   },
+   "marks": {
+    "j_gilbert": [
+     6.0,
+     7.9,
+     6.9,
+     5.7,
+     7.9
+    ],
+    "j_osterman": [
+     6.1,
+     8.3,
+     7.1,
+     6.1,
+     7.6
+    ],
+    "j_walsh": [
+     5.9,
+     7.8,
+     7.1,
+     5.8,
+     7.9
+    ],
+    "j_sorel": [
+     5.7,
+     8.0,
+     6.7,
+     5.8,
+     7.8
+    ],
+    "j_wistner": [
+     6.2,
+     8.0,
+     7.4,
+     6.2,
+     8.3
+    ],
+    "j_dorn": [
+     6.3,
+     8.3,
+     7.4,
+     5.9,
+     8.7
+    ],
+    "j_grey": [
+     6.0,
+     7.8,
+     6.8,
+     6.0,
+     7.9
+    ]
+   },
+   "avg": 6.9143
+  },
+  "мириам-блум": {
+   "judges": {
+    "j_gilbert": 7.65,
+    "j_osterman": 7.55,
+    "j_walsh": 7.55,
+    "j_sorel": 7.65,
+    "j_wistner": 7.85,
+    "j_dorn": 7.55,
+    "j_grey": 7.85
+   },
+   "marks": {
+    "j_gilbert": [
+     8.2,
+     7.1,
+     7.1,
+     7.9,
+     8.1
+    ],
+    "j_osterman": [
+     8.0,
+     7.2,
+     7.0,
+     8.0,
+     7.5
+    ],
+    "j_walsh": [
+     8.0,
+     6.9,
+     7.2,
+     7.9,
+     8.0
+    ],
+    "j_sorel": [
+     8.0,
+     7.3,
+     7.0,
+     8.1,
+     8.1
+    ],
+    "j_wistner": [
+     8.3,
+     7.1,
+     7.5,
+     8.3,
+     8.4
+    ],
+    "j_dorn": [
+     8.0,
+     7.0,
+     7.1,
+     7.6,
+     8.4
+    ],
+    "j_grey": [
+     8.4,
+     7.2,
+     7.2,
+     8.4,
+     8.3
+    ]
+   },
+   "avg": 7.6643
+  },
+  "чэнь-вэй": {
+   "judges": {
+    "j_gilbert": 8.2,
+    "j_osterman": 8.4,
+    "j_walsh": 8.4,
+    "j_sorel": 8.1,
+    "j_wistner": 8.4,
+    "j_dorn": 8.4,
+    "j_grey": 8.2
+   },
+   "marks": {
+    "j_gilbert": [
+     8.2,
+     9.1,
+     8.1,
+     6.9,
+     8.1
+    ],
+    "j_osterman": [
+     8.3,
+     9.5,
+     8.3,
+     7.3,
+     7.8
+    ],
+    "j_walsh": [
+     8.3,
+     9.2,
+     8.5,
+     7.2,
+     8.3
+    ],
+    "j_sorel": [
+     7.9,
+     9.2,
+     7.9,
+     7.0,
+     8.0
+    ],
+    "j_wistner": [
+     8.3,
+     9.1,
+     8.5,
+     7.3,
+     8.4
+    ],
+    "j_dorn": [
+     8.3,
+     9.3,
+     8.4,
+     6.9,
+     8.7
+    ],
+    "j_grey": [
+     8.2,
+     9.0,
+     8.0,
+     7.2,
+     8.1
+    ]
+   },
+   "avg": 8.3
+  },
+  "клара-уолш": {
+   "judges": {
+    "j_gilbert": 7.2,
+    "j_osterman": 7.4,
+    "j_walsh": 7.4,
+    "j_sorel": 7.2,
+    "j_wistner": 7.3,
+    "j_dorn": 7.4,
+    "j_grey": 7.2
+   },
+   "marks": {
+    "j_gilbert": [
+     7.1,
+     8.0,
+     7.0,
+     5.8,
+     8.0
+    ],
+    "j_osterman": [
+     7.2,
+     8.4,
+     7.2,
+     6.2,
+     7.7
+    ],
+    "j_walsh": [
+     7.2,
+     8.1,
+     7.4,
+     6.1,
+     8.2
+    ],
+    "j_sorel": [
+     6.9,
+     8.2,
+     6.9,
+     6.0,
+     8.0
+    ],
+    "j_wistner": [
+     7.1,
+     7.9,
+     7.3,
+     6.1,
+     8.2
+    ],
+    "j_dorn": [
+     7.2,
+     8.2,
+     7.3,
+     5.8,
+     8.6
+    ],
+    "j_grey": [
+     7.1,
+     7.9,
+     6.9,
+     6.1,
+     8.0
+    ]
+   },
+   "avg": 7.3
+  },
+  "айла-аббас": {
+   "judges": {
+    "j_gilbert": 9.1,
+    "j_osterman": 8.8,
+    "j_walsh": 9.2,
+    "j_sorel": 9.2,
+    "j_wistner": 8.7,
+    "j_dorn": 9.2,
+    "j_grey": 9.2
+   },
+   "marks": {
+    "j_gilbert": [
+     9.4,
+     9.3,
+     8.3,
+     9.1,
+     9.3
+    ],
+    "j_osterman": [
+     9.0,
+     9.2,
+     8.0,
+     9.0,
+     8.5
+    ],
+    "j_walsh": [
+     9.4,
+     9.3,
+     8.6,
+     9.3,
+     9.4
+    ],
+    "j_sorel": [
+     9.3,
+     9.6,
+     8.3,
+     9.4,
+     9.4
+    ],
+    "j_wistner": [
+     8.9,
+     8.7,
+     8.1,
+     8.9,
+     9.0
+    ],
+    "j_dorn": [
+     9.4,
+     9.4,
+     8.5,
+     9.0,
+     9.8
+    ],
+    "j_grey": [
+     9.5,
+     9.3,
+     8.3,
+     9.5,
+     9.4
+    ]
+   },
+   "avg": 9.0571
+  },
+  "амина-аль-нар": {
+   "judges": {
+    "j_gilbert": 8.1,
+    "j_osterman": 8.3,
+    "j_walsh": 8.2,
+    "j_sorel": 8.0,
+    "j_wistner": 8.1,
+    "j_dorn": 8.3,
+    "j_grey": 8.0
+   },
+   "marks": {
+    "j_gilbert": [
+     8.2,
+     8.1,
+     8.1,
+     7.9,
+     8.1
+    ],
+    "j_osterman": [
+     8.3,
+     8.5,
+     8.3,
+     8.3,
+     7.8
+    ],
+    "j_walsh": [
+     8.2,
+     8.1,
+     8.4,
+     8.1,
+     8.2
+    ],
+    "j_sorel": [
+     7.9,
+     8.2,
+     7.9,
+     8.0,
+     8.0
+    ],
+    "j_wistner": [
+     8.1,
+     7.9,
+     8.3,
+     8.1,
+     8.2
+    ],
+    "j_dorn": [
+     8.3,
+     8.3,
+     8.4,
+     7.9,
+     8.7
+    ],
+    "j_grey": [
+     8.1,
+     7.9,
+     7.9,
+     8.1,
+     8.0
+    ]
+   },
+   "avg": 8.1429
+  },
+  "виталия-ленская": {
+   "judges": {
+    "j_gilbert": 8.25,
+    "j_osterman": 8.35,
+    "j_walsh": 8.45,
+    "j_sorel": 8.35,
+    "j_wistner": 8.45,
+    "j_dorn": 8.45,
+    "j_grey": 8.35
+   },
+   "marks": {
+    "j_gilbert": [
+     8.1,
+     9.0,
+     8.0,
+     7.8,
+     8.0
+    ],
+    "j_osterman": [
+     8.1,
+     9.3,
+     8.1,
+     8.1,
+     7.6
+    ],
+    "j_walsh": [
+     8.2,
+     9.1,
+     8.4,
+     8.1,
+     8.2
+    ],
+    "j_sorel": [
+     8.0,
+     9.3,
+     8.0,
+     8.1,
+     8.1
+    ],
+    "j_wistner": [
+     8.2,
+     9.0,
+     8.4,
+     8.2,
+     8.3
+    ],
+    "j_dorn": [
+     8.2,
+     9.2,
+     8.3,
+     7.8,
+     8.6
+    ],
+    "j_grey": [
+     8.2,
+     9.0,
+     8.0,
+     8.2,
+     8.1
+    ]
+   },
+   "avg": 8.3786
   }
  }
 }

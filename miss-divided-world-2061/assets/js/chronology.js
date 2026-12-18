@@ -9,15 +9,15 @@ const CB = window.DWH.CB;
 const perf = s => (DW.performances||{})[s]||{};
 const by = window.DWby;
 
-const PRELIM = ["presentation","interview","swimwear","gown","costume"];
+const PRELIM = ["presentation","interview","swimwear","gown","costume","hidden"];
 const ROUND_TITLE = {
   presentation:"Представление",interview:"Закрытое интервью",swimwear:"Выход в купальнике",
   gown:"Вечернее платье",costume:"Фракционный костюм",manifesto:"Манифест",
-  improv:"Импровизация",stage_question:"Персональный вопрос",talent:"Конкурс талантов",final_look:"Финальный образ",
+  improv:"Импровизация",stage_question:"Персональный вопрос",hidden:"Скрытые таланты",talent:"Без границ",final_look:"Финальный образ",
   photo:"Фотосессия",final_question:"Общий финальный вопрос",last_word:"Последнее слово"
 };
 const SECTION = {presentation:"opening",interview:"interview",swimwear:"swimwear",gown:"gown",
-  costume:"costume",manifesto:"manifesto",improv:"improv",stage_question:"stage_question",talent:"talent",
+  costume:"costume",manifesto:"manifesto",improv:"improv",stage_question:"stage_question",hidden:"hidden",talent:"talent",
   final_look:"final_look",photo:"photo",final_question:"final_answer",last_word:"last_word"};
 
 /* участницы, участвовавшие в раунде (есть балл), в порядке убывания балла */
@@ -26,7 +26,7 @@ function poolFor(rk){
   return Object.keys(sc).sort((a,b)=>sc[b].avg-sc[a].avg);
 }
 function roundRank(rk){
-  const pool = poolFor(rk); const m={}; pool.forEach((s,i)=>m[s]=i+1); return m;
+  const pool = poolFor(rk); const m={}; pool.forEach((s,i)=>m[s]=i && DW.scores[rk][s].avg===DW.scores[rk][pool[i-1]].avg?m[pool[i-1]]:i+1); return m;
 }
 
 /* бегущие места по предварительным раундам (нарастающий взвешенный тотал) */
@@ -119,10 +119,10 @@ function perfBlock(rk,slug,rr){
       (q.crowd?`<p><b>Зал.</b> ${esc(q.crowd)}</p>`:"")+
       (q.jury?`<p class="muted">${esc(q.jury)}</p>`:"")+
       `</div><div>${window.DWprotocol(rk,slug,"Протокол · Импровизация")}</div></div>`;
-  } else if(rk==="talent"){
-    const tl=p.talent||{};
+  } else if(rk==="talent"||rk==="hidden"){
+    const tl=p[rk]||{};
     body = `<div class="cols"><div class="chron talent-chron">`+
-      (tl.act?`<p class="lead">${esc(tl.act)}</p>`:"")+
+      (tl.genre?`<p class="muted">${esc(tl.genre)}</p>`:"")+(tl.act?`<p class="lead">${esc(tl.act)}</p>`:"")+
       (tl.staging?`<p><b>Постановка.</b> ${esc(tl.staging)}</p>`:"")+
       (tl.climax?`<p class="climax-line"><b>Кульминация.</b> ${esc(tl.climax)}</p>`:"")+
       (tl.crowd?`<p><b>Зал.</b> ${esc(tl.crowd)}</p>`:"")+
@@ -173,7 +173,7 @@ window.DWrenderRound = function(cfg){
     `<div class="round-hero"><div class="rn">${esc(t.date||"")} · осталось ${pool.length}</div>`+
     `<h1>${esc(title)}</h1><div class="sub">${esc(subtitle||"")}</div>`+
     window.DWprogress(key)+`</div>`+
-    scene + (roundKey==='costume'&&window.DWcostumes?DWcostumes.shelf((slug,t)=>`<a href="#p-${slug}">${t}</a>`):'') + index + note +
+    scene + DWtalentResults(roundKey) + (roundKey==='costume'&&window.DWcostumes?DWcostumes.shelf((slug,t)=>`<a href="#p-${slug}">${t}</a>`):'') + index + note +
     disp.map(s=>{let h=perfBlock(roundKey,s,rr);if(['swimwear','gown'].includes(roundKey))h=h.replace('<div class="pbody">','<div class="pbody"><img class="look61" loading="lazy" alt="'+esc(by(s).name)+'" src="../'+by(s).looks[roundKey==='gown'?5:4]+'">');return h}).join("")+
     window.DWchapnav(key);
 };

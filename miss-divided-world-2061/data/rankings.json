@@ -3,333 +3,351 @@
   {
    "slug": "нимфея-эленис",
    "name": "Нимфея Эленис",
-   "total": 9.0404,
+   "total": 8.9192,
    "rank": 1
   },
   {
    "slug": "ульяна-спасская",
    "name": "Ульяна Спасская",
-   "total": 8.9948,
+   "total": 8.8811,
    "rank": 2
   },
   {
    "slug": "валентина-блажек",
    "name": "Валентина Блажек",
-   "total": 8.495,
+   "total": 8.4498,
    "rank": 3
-  },
-  {
-   "slug": "лилия-спасская",
-   "name": "Лилия Спасская",
-   "total": 8.3302,
-   "rank": 4
   },
   {
    "slug": "тенебриа",
    "name": "Тенебриа",
-   "total": 8.3286,
+   "total": 8.4,
+   "rank": 4
+  },
+  {
+   "slug": "лилия-спасская",
+   "name": "Лилия Спасская",
+   "total": 8.3579,
    "rank": 5
-  },
-  {
-   "slug": "ольга-гончарова",
-   "name": "Ольга Гончарова",
-   "total": 8.0157,
-   "rank": 6
-  },
-  {
-   "slug": "анаиса-аскирион",
-   "name": "Анаиса Аскирион",
-   "total": 7.9525,
-   "rank": 7
-  },
-  {
-   "slug": "амели-бертран",
-   "name": "Амели Бертран",
-   "total": 7.756,
-   "rank": 8
-  },
-  {
-   "slug": "эва-найт",
-   "name": "Эва Найт",
-   "total": 7.6586,
-   "rank": 9
-  },
-  {
-   "slug": "аша-наир",
-   "name": "Аша Наир",
-   "total": 7.5633,
-   "rank": 10
-  },
-  {
-   "slug": "кавита-рао",
-   "name": "Кавита Рао",
-   "total": 7.3947,
-   "rank": 11
-  },
-  {
-   "slug": "харпер-вэнс",
-   "name": "Харпер Вэнс",
-   "total": 7.3507,
-   "rank": 12
-  },
-  {
-   "slug": "александра-вегас",
-   "name": "Александра Вегас",
-   "total": 7.1694,
-   "rank": 13
-  },
-  {
-   "slug": "лилит-блэквуд",
-   "name": "Лилит Блэквуд",
-   "total": 7.0844,
-   "rank": 14
-  },
-  {
-   "slug": "изабелла-родригес",
-   "name": "Изабелла Родригес",
-   "total": 7.0677,
-   "rank": 15
-  },
-  {
-   "slug": "эмили-грей",
-   "name": "Эмили Грей",
-   "total": 6.9988,
-   "rank": 16
-  },
-  {
-   "slug": "элари-уолш",
-   "name": "Элари Уолш",
-   "total": 6.934,
-   "rank": 17
-  },
-  {
-   "slug": "вероника-рин",
-   "name": "Вероника Рин",
-   "total": 6.7783,
-   "rank": 18
-  },
-  {
-   "slug": "айша-хан",
-   "name": "Айша Хан",
-   "total": 6.7631,
-   "rank": 19
   },
   {
    "slug": "кристина-новак",
    "name": "Кристина Новак",
-   "total": 6.7491,
+   "total": 8.2714,
+   "rank": 6
+  },
+  {
+   "slug": "ольга-гончарова",
+   "name": "Ольга Гончарова",
+   "total": 8.0484,
+   "rank": 7
+  },
+  {
+   "slug": "анаиса-аскирион",
+   "name": "Анаиса Аскирион",
+   "total": 7.9908,
+   "rank": 8
+  },
+  {
+   "slug": "амели-бертран",
+   "name": "Амели Бертран",
+   "total": 7.8211,
+   "rank": 9
+  },
+  {
+   "slug": "амина-аль-нар",
+   "name": "Амина Аль-Нар",
+   "total": 7.7378,
+   "rank": 10
+  },
+  {
+   "slug": "эва-найт",
+   "name": "Эва Найт",
+   "total": 7.7284,
+   "rank": 11
+  },
+  {
+   "slug": "аша-наир",
+   "name": "Аша Наир",
+   "total": 7.6677,
+   "rank": 12
+  },
+  {
+   "slug": "айла-аббас",
+   "name": "Айла Аббас",
+   "total": 7.5464,
+   "rank": 13
+  },
+  {
+   "slug": "кавита-рао",
+   "name": "Кавита Рао",
+   "total": 7.4831,
+   "rank": 14
+  },
+  {
+   "slug": "харпер-вэнс",
+   "name": "Харпер Вэнс",
+   "total": 7.4449,
+   "rank": 15
+  },
+  {
+   "slug": "виталия-ленская",
+   "name": "Виталия Ленская",
+   "total": 7.4143,
+   "rank": 16
+  },
+  {
+   "slug": "александра-вегас",
+   "name": "Александра Вегас",
+   "total": 7.2231,
+   "rank": 17
+  },
+  {
+   "slug": "лилит-блэквуд",
+   "name": "Лилит Блэквуд",
+   "total": 7.1931,
+   "rank": 18
+  },
+  {
+   "slug": "изабелла-родригес",
+   "name": "Изабелла Родригес",
+   "total": 7.116,
+   "rank": 19
+  },
+  {
+   "slug": "эмили-грей",
+   "name": "Эмили Грей",
+   "total": 7.1025,
    "rank": 20
+  },
+  {
+   "slug": "элари-уолш",
+   "name": "Элари Уолш",
+   "total": 6.9677,
+   "rank": 21
+  },
+  {
+   "slug": "вероника-рин",
+   "name": "Вероника Рин",
+   "total": 6.8647,
+   "rank": 22
+  },
+  {
+   "slug": "айша-хан",
+   "name": "Айша Хан",
+   "total": 6.8346,
+   "rank": 23
   },
   {
    "slug": "кассандра-стерлинг",
    "name": "Кассандра Стерлинг",
-   "total": 6.7186,
-   "rank": 21
+   "total": 6.8218,
+   "rank": 24
   },
   {
    "slug": "селеста-орсини",
    "name": "Селеста Орсини",
-   "total": 6.6648,
-   "rank": 22
-  },
-  {
-   "slug": "эмилия-эверетт",
-   "name": "Эмилия Эверетт",
-   "total": 6.6494,
-   "rank": 23
+   "total": 6.8112,
+   "rank": 25
   },
   {
    "slug": "марина-элеонора-геррера",
    "name": "Марина Элеонора Геррера",
-   "total": 6.6336,
-   "rank": 24
+   "total": 6.7467,
+   "rank": 26
+  },
+  {
+   "slug": "эмилия-эверетт",
+   "name": "Эмилия Эверетт",
+   "total": 6.7259,
+   "rank": 27
   },
   {
    "slug": "вивиан-мерсер",
    "name": "Вивиан Мерсер",
-   "total": 6.535,
-   "rank": 25
-  },
-  {
-   "slug": "эмили-картер",
-   "name": "Эмили Картер",
-   "total": 6.3538,
-   "rank": 26
+   "total": 6.6786,
+   "rank": 28
   },
   {
    "slug": "абигейл-ли",
    "name": "Абигейл Ли",
-   "total": 6.3104,
-   "rank": 27
+   "total": 6.4572,
+   "rank": 29
+  },
+  {
+   "slug": "эмили-картер",
+   "name": "Эмили Картер",
+   "total": 6.442,
+   "rank": 30
   },
   {
    "slug": "катарина-меланье",
    "name": "Катарина Меланье",
-   "total": 6.2301,
-   "rank": 28
+   "total": 6.3164,
+   "rank": 31
   },
   {
    "slug": "ирэн-штайнер",
    "name": "Ирэн Штайнер",
-   "total": 6.1129,
-   "rank": 29
-  },
-  {
-   "slug": "бьянка-скардино",
-   "name": "Бьянка Скардино",
-   "total": 5.9707,
-   "rank": 30
+   "total": 6.2423,
+   "rank": 32
   },
   {
    "slug": "саманта-чен",
    "name": "Саманта Чен",
-   "total": 5.9576,
-   "rank": 31
-  },
-  {
-   "slug": "мария-жданова",
-   "name": "Мария Жданова",
-   "total": 5.8404,
-   "rank": 32
-  },
-  {
-   "slug": "мириам-блум",
-   "name": "Мириам Блум",
-   "total": 5.8296,
+   "total": 6.1397,
    "rank": 33
+  },
+  {
+   "slug": "бьянка-скардино",
+   "name": "Бьянка Скардино",
+   "total": 6.1258,
+   "rank": 34
   },
   {
    "slug": "чэнь-вэй",
    "name": "Чэнь Вэй",
-   "total": 5.8068,
-   "rank": 34
+   "total": 6.0561,
+   "rank": 35
+  },
+  {
+   "slug": "мириам-блум",
+   "name": "Мириам Блум",
+   "total": 6.0131,
+   "rank": 36
+  },
+  {
+   "slug": "мария-жданова",
+   "name": "Мария Жданова",
+   "total": 5.9478,
+   "rank": 37
   },
   {
    "slug": "клара-уолш",
    "name": "Клара Уолш",
-   "total": 5.7152,
-   "rank": 35
+   "total": 5.8737,
+   "rank": 38
   }
  ],
  "semifinal": [
   {
    "slug": "нимфея-эленис",
    "name": "Нимфея Эленис",
-   "total": 9.0746,
+   "total": 9.008,
    "rank": 1
   },
   {
    "slug": "ульяна-спасская",
    "name": "Ульяна Спасская",
-   "total": 8.7488,
+   "total": 8.6863,
    "rank": 2
   },
   {
    "slug": "валентина-блажек",
    "name": "Валентина Блажек",
-   "total": 8.3427,
+   "total": 8.3179,
    "rank": 3
   },
   {
    "slug": "тенебриа",
    "name": "Тенебриа",
-   "total": 8.1536,
+   "total": 8.1929,
    "rank": 4
   },
   {
    "slug": "лилия-спасская",
    "name": "Лилия Спасская",
-   "total": 8.1038,
+   "total": 8.119,
    "rank": 5
-  },
-  {
-   "slug": "ольга-гончарова",
-   "name": "Ольга Гончарова",
-   "total": 7.737,
-   "rank": 6
-  },
-  {
-   "slug": "анаиса-аскирион",
-   "name": "Анаиса Аскирион",
-   "total": 7.6871,
-   "rank": 7
-  },
-  {
-   "slug": "амели-бертран",
-   "name": "Амели Бертран",
-   "total": 7.6062,
-   "rank": 8
-  },
-  {
-   "slug": "эва-найт",
-   "name": "Эва Найт",
-   "total": 7.4332,
-   "rank": 9
-  },
-  {
-   "slug": "аша-наир",
-   "name": "Аша Наир",
-   "total": 7.427,
-   "rank": 10
-  },
-  {
-   "slug": "харпер-вэнс",
-   "name": "Харпер Вэнс",
-   "total": 7.378,
-   "rank": 11
-  },
-  {
-   "slug": "кавита-рао",
-   "name": "Кавита Рао",
-   "total": 7.3265,
-   "rank": 12
-  },
-  {
-   "slug": "изабелла-родригес",
-   "name": "Изабелла Родригес",
-   "total": 7.2355,
-   "rank": 13
-  },
-  {
-   "slug": "лилит-блэквуд",
-   "name": "Лилит Блэквуд",
-   "total": 7.0831,
-   "rank": 14
-  },
-  {
-   "slug": "александра-вегас",
-   "name": "Александра Вегас",
-   "total": 7.0577,
-   "rank": 15
-  },
-  {
-   "slug": "эмили-грей",
-   "name": "Эмили Грей",
-   "total": 6.7411,
-   "rank": 16
   },
   {
    "slug": "кристина-новак",
    "name": "Кристина Новак",
-   "total": 6.7104,
+   "total": 7.9993,
+   "rank": 6
+  },
+  {
+   "slug": "амина-аль-нар",
+   "name": "Амина Аль-Нар",
+   "total": 7.7987,
+   "rank": 7
+  },
+  {
+   "slug": "ольга-гончарова",
+   "name": "Ольга Гончарова",
+   "total": 7.755,
+   "rank": 8
+  },
+  {
+   "slug": "анаиса-аскирион",
+   "name": "Анаиса Аскирион",
+   "total": 7.7082,
+   "rank": 9
+  },
+  {
+   "slug": "амели-бертран",
+   "name": "Амели Бертран",
+   "total": 7.642,
+   "rank": 10
+  },
+  {
+   "slug": "аша-наир",
+   "name": "Аша Наир",
+   "total": 7.4844,
+   "rank": 11
+  },
+  {
+   "slug": "эва-найт",
+   "name": "Эва Найт",
+   "total": 7.4715,
+   "rank": 12
+  },
+  {
+   "slug": "харпер-вэнс",
+   "name": "Харпер Вэнс",
+   "total": 7.4298,
+   "rank": 13
+  },
+  {
+   "slug": "кавита-рао",
+   "name": "Кавита Рао",
+   "total": 7.3751,
+   "rank": 14
+  },
+  {
+   "slug": "изабелла-родригес",
+   "name": "Изабелла Родригес",
+   "total": 7.262,
+   "rank": 15
+  },
+  {
+   "slug": "виталия-ленская",
+   "name": "Виталия Ленская",
+   "total": 7.1493,
+   "rank": 16
+  },
+  {
+   "slug": "лилит-блэквуд",
+   "name": "Лилит Блэквуд",
+   "total": 7.1429,
    "rank": 17
   },
   {
-   "slug": "элари-уолш",
-   "name": "Элари Уолш",
-   "total": 6.656,
+   "slug": "александра-вегас",
+   "name": "Александра Вегас",
+   "total": 7.0872,
    "rank": 18
   },
   {
-   "slug": "вероника-рин",
-   "name": "Вероника Рин",
-   "total": 6.6116,
+   "slug": "айла-аббас",
+   "name": "Айла Аббас",
+   "total": 6.8291,
    "rank": 19
   },
   {
-   "slug": "айша-хан",
-   "name": "Айша Хан",
-   "total": 6.5401,
+   "slug": "эмили-грей",
+   "name": "Эмили Грей",
+   "total": 6.7981,
    "rank": 20
   }
  ],
@@ -337,61 +355,61 @@
   {
    "slug": "нимфея-эленис",
    "name": "Нимфея Эленис",
-   "total": 9.0108,
+   "total": 8.9808,
    "rank": 1
   },
   {
    "slug": "ульяна-спасская",
    "name": "Ульяна Спасская",
-   "total": 8.7624,
+   "total": 8.7343,
    "rank": 2
   },
   {
    "slug": "тенебриа",
    "name": "Тенебриа",
-   "total": 8.3963,
+   "total": 8.414,
    "rank": 3
-  },
-  {
-   "slug": "валентина-блажек",
-   "name": "Валентина Блажек",
-   "total": 8.2574,
-   "rank": 4
   },
   {
    "slug": "лилия-спасская",
    "name": "Лилия Спасская",
-   "total": 8.2472,
+   "total": 8.254,
+   "rank": 4
+  },
+  {
+   "slug": "валентина-блажек",
+   "name": "Валентина Блажек",
+   "total": 8.2463,
    "rank": 5
   },
   {
-   "slug": "анаиса-аскирион",
-   "name": "Анаиса Аскирион",
-   "total": 7.8512,
+   "slug": "кристина-новак",
+   "name": "Кристина Новак",
+   "total": 8.1497,
    "rank": 6
   },
   {
    "slug": "амели-бертран",
    "name": "Амели Бертран",
-   "total": 7.8475,
+   "total": 7.8636,
    "rank": 7
+  },
+  {
+   "slug": "анаиса-аскирион",
+   "name": "Анаиса Аскирион",
+   "total": 7.8607,
+   "rank": 8
   },
   {
    "slug": "ольга-гончарова",
    "name": "Ольга Гончарова",
-   "total": 7.8445,
-   "rank": 8
-  },
-  {
-   "slug": "эва-найт",
-   "name": "Эва Найт",
-   "total": 7.6584,
+   "total": 7.8526,
    "rank": 9
   },
   {
-   "slug": "аша-наир",
-   "name": "Аша Наир",
-   "total": 7.4441,
+   "slug": "амина-аль-нар",
+   "name": "Амина Аль-Нар",
+   "total": 7.6594,
    "rank": 10
   }
  ],
@@ -458,7 +476,7 @@
    "band": "Победительница",
    "total": 9.3488,
    "best_round": "interview",
-   "worst_round": "swimwear"
+   "worst_round": "hidden"
   },
   {
    "slug": "ульяна-спасская",
@@ -470,7 +488,7 @@
    "band": "1-я вице-мисс",
    "total": 8.9357,
    "best_round": "presentation",
-   "worst_round": "interview"
+   "worst_round": "hidden"
   },
   {
    "slug": "валентина-блажек",
@@ -509,363 +527,399 @@
    "worst_round": "interview"
   },
   {
-   "slug": "анаиса-аскирион",
-   "name": "Анаиса Аскирион",
-   "faction": "Тенебрион",
-   "faction_id": "tenebrion",
-   "faction_color": "#ff9d00",
    "place": 6,
    "band": "Выбыла 10→5 (Топ-10)",
-   "total": 7.8512,
-   "best_round": "costume",
-   "worst_round": "interview"
-  },
-  {
-   "slug": "амели-бертран",
-   "name": "Амели Бертран",
-   "faction": "Ракшасы",
-   "faction_id": "rakshasy",
-   "faction_color": "#a55eea",
-   "place": 7,
-   "band": "Выбыла 10→5 (Топ-10)",
-   "total": 7.8475,
-   "best_round": "costume",
-   "worst_round": "swimwear"
-  },
-  {
-   "slug": "ольга-гончарова",
-   "name": "Ольга Гончарова",
-   "faction": "Тенебрион",
-   "faction_id": "tenebrion",
-   "faction_color": "#ff9d00",
-   "place": 8,
-   "band": "Выбыла 10→5 (Топ-10)",
-   "total": 7.8445,
-   "best_round": "gown",
-   "worst_round": "interview"
-  },
-  {
-   "slug": "эва-найт",
-   "name": "Эва Найт",
-   "faction": "Независимые",
-   "faction_id": "independent",
-   "faction_color": "#c0c8d4",
-   "place": 9,
-   "band": "Выбыла 10→5 (Топ-10)",
-   "total": 7.6584,
-   "best_round": "swimwear",
-   "worst_round": "interview"
-  },
-  {
-   "slug": "аша-наир",
-   "name": "Аша Наир",
-   "faction": "Ракшасы",
-   "faction_id": "rakshasy",
-   "faction_color": "#a55eea",
-   "place": 10,
-   "band": "Выбыла 10→5 (Топ-10)",
-   "total": 7.4441,
-   "best_round": "swimwear",
-   "worst_round": "interview"
-  },
-  {
-   "slug": "харпер-вэнс",
-   "name": "Харпер Вэнс",
-   "faction": "Единая Америка",
-   "faction_id": "america",
-   "faction_color": "#4a9eff",
-   "place": 11,
-   "band": "Выбыла 20→10 (Топ-20)",
-   "total": 7.378,
-   "best_round": "presentation",
-   "worst_round": "interview"
-  },
-  {
-   "slug": "кавита-рао",
-   "name": "Кавита Рао",
-   "faction": "Ракшасы",
-   "faction_id": "rakshasy",
-   "faction_color": "#a55eea",
-   "place": 12,
-   "band": "Выбыла 20→10 (Топ-20)",
-   "total": 7.3265,
-   "best_round": "interview",
-   "worst_round": "presentation"
-  },
-  {
-   "slug": "изабелла-родригес",
-   "name": "Изабелла Родригес",
-   "faction": "Forge",
-   "faction_id": "forge",
-   "faction_color": "#a8d8ff",
-   "place": 13,
-   "band": "Выбыла 20→10 (Топ-20)",
-   "total": 7.2355,
-   "best_round": "interview",
-   "worst_round": "swimwear"
-  },
-  {
-   "slug": "лилит-блэквуд",
-   "name": "Лилит Блэквуд",
-   "faction": "Тенебрион",
-   "faction_id": "tenebrion",
-   "faction_color": "#ff9d00",
-   "place": 14,
-   "band": "Выбыла 20→10 (Топ-20)",
-   "total": 7.0831,
-   "best_round": "interview",
-   "worst_round": "swimwear"
-  },
-  {
-   "slug": "александра-вегас",
-   "name": "Александра Вегас",
-   "faction": "Единая Америка",
-   "faction_id": "america",
-   "faction_color": "#4a9eff",
-   "place": 15,
-   "band": "Выбыла 20→10 (Топ-20)",
-   "total": 7.0577,
-   "best_round": "costume",
-   "worst_round": "interview"
-  },
-  {
-   "slug": "эмили-грей",
-   "name": "Эмили Грей",
-   "faction": "Аркадия",
-   "faction_id": "arcadia",
-   "faction_color": "#2ecc71",
-   "place": 16,
-   "band": "Выбыла 20→10 (Топ-20)",
-   "total": 6.7411,
-   "best_round": "swimwear",
-   "worst_round": "interview"
-  },
-  {
    "slug": "кристина-новак",
    "name": "Кристина Новак",
    "faction": "Тенебрион",
    "faction_id": "tenebrion",
    "faction_color": "#ff9d00",
-   "place": 17,
-   "band": "Выбыла 20→10 (Топ-20)",
-   "total": 6.7104,
+   "total": 8.1497,
    "best_round": "gown",
+   "worst_round": "presentation"
+  },
+  {
+   "place": 7,
+   "band": "Выбыла 10→5 (Топ-10)",
+   "slug": "амели-бертран",
+   "name": "Амели Бертран",
+   "faction": "Ракшасы",
+   "faction_id": "rakshasy",
+   "faction_color": "#a55eea",
+   "total": 7.8636,
+   "best_round": "costume",
    "worst_round": "swimwear"
   },
   {
+   "place": 8,
+   "band": "Выбыла 10→5 (Топ-10)",
+   "slug": "анаиса-аскирион",
+   "name": "Анаиса Аскирион",
+   "faction": "Тенебрион",
+   "faction_id": "tenebrion",
+   "faction_color": "#ff9d00",
+   "total": 7.8607,
+   "best_round": "costume",
+   "worst_round": "interview"
+  },
+  {
+   "place": 9,
+   "band": "Выбыла 10→5 (Топ-10)",
+   "slug": "ольга-гончарова",
+   "name": "Ольга Гончарова",
+   "faction": "Тенебрион",
+   "faction_id": "tenebrion",
+   "faction_color": "#ff9d00",
+   "total": 7.8526,
+   "best_round": "hidden",
+   "worst_round": "interview"
+  },
+  {
+   "place": 10,
+   "band": "Выбыла 10→5 (Топ-10)",
+   "slug": "амина-аль-нар",
+   "name": "Амина Аль-Нар",
+   "faction": "Джамахирия Нар",
+   "faction_id": "nar",
+   "faction_color": "#B8540A",
+   "total": 7.6594,
+   "best_round": "interview",
+   "worst_round": "swimwear"
+  },
+  {
+   "place": 11,
+   "band": "Выбыла 20→10 (Топ-20)",
+   "slug": "аша-наир",
+   "name": "Аша Наир",
+   "faction": "Ракшасы",
+   "faction_id": "rakshasy",
+   "faction_color": "#a55eea",
+   "total": 7.4844,
+   "best_round": "hidden",
+   "worst_round": "interview"
+  },
+  {
+   "place": 12,
+   "band": "Выбыла 20→10 (Топ-20)",
+   "slug": "эва-найт",
+   "name": "Эва Найт",
+   "faction": "Независимые",
+   "faction_id": "independent",
+   "faction_color": "#c0c8d4",
+   "total": 7.4715,
+   "best_round": "hidden",
+   "worst_round": "interview"
+  },
+  {
+   "place": 13,
+   "band": "Выбыла 20→10 (Топ-20)",
+   "slug": "харпер-вэнс",
+   "name": "Харпер Вэнс",
+   "faction": "Единая Америка",
+   "faction_id": "america",
+   "faction_color": "#4a9eff",
+   "total": 7.4298,
+   "best_round": "hidden",
+   "worst_round": "interview"
+  },
+  {
+   "place": 14,
+   "band": "Выбыла 20→10 (Топ-20)",
+   "slug": "кавита-рао",
+   "name": "Кавита Рао",
+   "faction": "Ракшасы",
+   "faction_id": "rakshasy",
+   "faction_color": "#a55eea",
+   "total": 7.3751,
+   "best_round": "hidden",
+   "worst_round": "presentation"
+  },
+  {
+   "place": 15,
+   "band": "Выбыла 20→10 (Топ-20)",
+   "slug": "изабелла-родригес",
+   "name": "Изабелла Родригес",
+   "faction": "Forge",
+   "faction_id": "forge",
+   "faction_color": "#a8d8ff",
+   "total": 7.262,
+   "best_round": "interview",
+   "worst_round": "swimwear"
+  },
+  {
+   "place": 16,
+   "band": "Выбыла 20→10 (Топ-20)",
+   "slug": "виталия-ленская",
+   "name": "Виталия Ленская",
+   "faction": "Тенебрион",
+   "faction_id": "tenebrion",
+   "faction_color": "#ff9d00",
+   "total": 7.1493,
+   "best_round": "hidden",
+   "worst_round": "interview"
+  },
+  {
+   "place": 17,
+   "band": "Выбыла 20→10 (Топ-20)",
+   "slug": "лилит-блэквуд",
+   "name": "Лилит Блэквуд",
+   "faction": "Тенебрион",
+   "faction_id": "tenebrion",
+   "faction_color": "#ff9d00",
+   "total": 7.1429,
+   "best_round": "hidden",
+   "worst_round": "swimwear"
+  },
+  {
+   "place": 18,
+   "band": "Выбыла 20→10 (Топ-20)",
+   "slug": "александра-вегас",
+   "name": "Александра Вегас",
+   "faction": "Единая Америка",
+   "faction_id": "america",
+   "faction_color": "#4a9eff",
+   "total": 7.0872,
+   "best_round": "hidden",
+   "worst_round": "interview"
+  },
+  {
+   "place": 19,
+   "band": "Выбыла 20→10 (Топ-20)",
+   "slug": "айла-аббас",
+   "name": "Айла Аббас",
+   "faction": "Единая Америка",
+   "faction_id": "america",
+   "faction_color": "#4a9eff",
+   "total": 6.8291,
+   "best_round": "hidden",
+   "worst_round": "interview"
+  },
+  {
+   "place": 20,
+   "band": "Выбыла 20→10 (Топ-20)",
+   "slug": "эмили-грей",
+   "name": "Эмили Грей",
+   "faction": "Аркадия",
+   "faction_id": "arcadia",
+   "faction_color": "#2ecc71",
+   "total": 6.7981,
+   "best_round": "hidden",
+   "worst_round": "interview"
+  },
+  {
+   "place": 21,
+   "band": "Выбыла 38→20",
    "slug": "элари-уолш",
    "name": "Элари Уолш",
    "faction": "Forge",
    "faction_id": "forge",
    "faction_color": "#a8d8ff",
-   "place": 18,
-   "band": "Выбыла 20→10 (Топ-20)",
-   "total": 6.656,
+   "total": 6.9677,
    "best_round": "gown",
    "worst_round": "swimwear"
   },
   {
+   "place": 22,
+   "band": "Выбыла 38→20",
    "slug": "вероника-рин",
    "name": "Вероника Рин",
    "faction": "Наемники",
    "faction_id": "mercs",
    "faction_color": "#b8860b",
-   "place": 19,
-   "band": "Выбыла 20→10 (Топ-20)",
-   "total": 6.6116,
-   "best_round": "costume",
+   "total": 6.8647,
+   "best_round": "hidden",
    "worst_round": "interview"
   },
   {
+   "place": 23,
+   "band": "Выбыла 38→20",
    "slug": "айша-хан",
    "name": "Айша Хан",
    "faction": "Forge",
    "faction_id": "forge",
    "faction_color": "#a8d8ff",
-   "place": 20,
-   "band": "Выбыла 20→10 (Топ-20)",
-   "total": 6.5401,
-   "best_round": "gown",
+   "total": 6.8346,
+   "best_round": "hidden",
    "worst_round": "costume"
   },
   {
+   "place": 24,
+   "band": "Выбыла 38→20",
    "slug": "кассандра-стерлинг",
    "name": "Кассандра Стерлинг",
    "faction": "Единая Америка",
    "faction_id": "america",
    "faction_color": "#4a9eff",
-   "place": 21,
-   "band": "Выбыла 35→20",
-   "total": 6.7186,
+   "total": 6.8218,
    "best_round": "interview",
    "worst_round": "swimwear"
   },
   {
+   "place": 25,
+   "band": "Выбыла 38→20",
    "slug": "селеста-орсини",
    "name": "Селеста Орсини",
    "faction": "Тенебрион",
    "faction_id": "tenebrion",
    "faction_color": "#ff9d00",
-   "place": 22,
-   "band": "Выбыла 35→20",
-   "total": 6.6648,
-   "best_round": "interview",
+   "total": 6.8112,
+   "best_round": "hidden",
    "worst_round": "swimwear"
   },
   {
-   "slug": "эмилия-эверетт",
-   "name": "Эмилия Эверетт",
-   "faction": "Единая Америка",
-   "faction_id": "america",
-   "faction_color": "#4a9eff",
-   "place": 23,
-   "band": "Выбыла 35→20",
-   "total": 6.6494,
-   "best_round": "interview",
-   "worst_round": "swimwear"
-  },
-  {
+   "place": 26,
+   "band": "Выбыла 38→20",
    "slug": "марина-элеонора-геррера",
    "name": "Марина Элеонора Геррера",
    "faction": "Тенебрион",
    "faction_id": "tenebrion",
    "faction_color": "#ff9d00",
-   "place": 24,
-   "band": "Выбыла 35→20",
-   "total": 6.6336,
-   "best_round": "costume",
+   "total": 6.7467,
+   "best_round": "hidden",
    "worst_round": "presentation"
   },
   {
+   "place": 27,
+   "band": "Выбыла 38→20",
+   "slug": "эмилия-эверетт",
+   "name": "Эмилия Эверетт",
+   "faction": "Единая Америка",
+   "faction_id": "america",
+   "faction_color": "#4a9eff",
+   "total": 6.7259,
+   "best_round": "hidden",
+   "worst_round": "swimwear"
+  },
+  {
+   "place": 28,
+   "band": "Выбыла 38→20",
    "slug": "вивиан-мерсер",
    "name": "Вивиан Мерсер",
    "faction": "Единая Америка",
    "faction_id": "america",
    "faction_color": "#4a9eff",
-   "place": 25,
-   "band": "Выбыла 35→20",
-   "total": 6.535,
-   "best_round": "presentation",
+   "total": 6.6786,
+   "best_round": "hidden",
    "worst_round": "interview"
   },
   {
-   "slug": "эмили-картер",
-   "name": "Эмили Картер",
-   "faction": "Единая Америка",
-   "faction_id": "america",
-   "faction_color": "#4a9eff",
-   "place": 26,
-   "band": "Выбыла 35→20",
-   "total": 6.3538,
-   "best_round": "gown",
-   "worst_round": "swimwear"
-  },
-  {
+   "place": 29,
+   "band": "Выбыла 38→20",
    "slug": "абигейл-ли",
    "name": "Абигейл Ли",
    "faction": "Единая Америка",
    "faction_id": "america",
    "faction_color": "#4a9eff",
-   "place": 27,
-   "band": "Выбыла 35→20",
-   "total": 6.3104,
-   "best_round": "interview",
+   "total": 6.4572,
+   "best_round": "hidden",
    "worst_round": "swimwear"
   },
   {
+   "place": 30,
+   "band": "Выбыла 38→20",
+   "slug": "эмили-картер",
+   "name": "Эмили Картер",
+   "faction": "Единая Америка",
+   "faction_id": "america",
+   "faction_color": "#4a9eff",
+   "total": 6.442,
+   "best_round": "hidden",
+   "worst_round": "swimwear"
+  },
+  {
+   "place": 31,
+   "band": "Выбыла 38→20",
    "slug": "катарина-меланье",
    "name": "Катарина Меланье",
    "faction": "Тенебрион",
    "faction_id": "tenebrion",
    "faction_color": "#ff9d00",
-   "place": 28,
-   "band": "Выбыла 35→20",
-   "total": 6.2301,
-   "best_round": "interview",
+   "total": 6.3164,
+   "best_round": "hidden",
    "worst_round": "swimwear"
   },
   {
+   "place": 32,
+   "band": "Выбыла 38→20",
    "slug": "ирэн-штайнер",
    "name": "Ирэн Штайнер",
    "faction": "Тенебрион",
    "faction_id": "tenebrion",
    "faction_color": "#ff9d00",
-   "place": 29,
-   "band": "Выбыла 35→20",
-   "total": 6.1129,
-   "best_round": "interview",
+   "total": 6.2423,
+   "best_round": "hidden",
    "worst_round": "swimwear"
   },
   {
-   "slug": "бьянка-скардино",
-   "name": "Бьянка Скардино",
-   "faction": "Гарнизон",
-   "faction_id": "garrison",
-   "faction_color": "#aaaaaa",
-   "place": 30,
-   "band": "Выбыла 35→20",
-   "total": 5.9707,
-   "best_round": "interview",
-   "worst_round": "swimwear"
-  },
-  {
+   "place": 33,
+   "band": "Выбыла 38→20",
    "slug": "саманта-чен",
    "name": "Саманта Чен",
    "faction": "Forge",
    "faction_id": "forge",
    "faction_color": "#a8d8ff",
-   "place": 31,
-   "band": "Выбыла 35→20",
-   "total": 5.9576,
-   "best_round": "interview",
+   "total": 6.1397,
+   "best_round": "hidden",
    "worst_round": "swimwear"
   },
   {
-   "slug": "мария-жданова",
-   "name": "Мария Жданова",
-   "faction": "Ковчег",
-   "faction_id": "ark",
-   "faction_color": "#8899bb",
-   "place": 32,
-   "band": "Выбыла 35→20",
-   "total": 5.8404,
-   "best_round": "interview",
+   "place": 34,
+   "band": "Выбыла 38→20",
+   "slug": "бьянка-скардино",
+   "name": "Бьянка Скардино",
+   "faction": "Гарнизон",
+   "faction_id": "garrison",
+   "faction_color": "#aaaaaa",
+   "total": 6.1258,
+   "best_round": "hidden",
    "worst_round": "swimwear"
   },
   {
-   "slug": "мириам-блум",
-   "name": "Мириам Блум",
-   "faction": "Единая Америка",
-   "faction_id": "america",
-   "faction_color": "#4a9eff",
-   "place": 33,
-   "band": "Выбыла 35→20",
-   "total": 5.8296,
-   "best_round": "interview",
-   "worst_round": "presentation"
-  },
-  {
+   "place": 35,
+   "band": "Выбыла 38→20",
    "slug": "чэнь-вэй",
    "name": "Чэнь Вэй",
    "faction": "Forge",
    "faction_id": "forge",
    "faction_color": "#a8d8ff",
-   "place": 34,
-   "band": "Выбыла 35→20",
-   "total": 5.8068,
-   "best_round": "interview",
+   "total": 6.0561,
+   "best_round": "hidden",
    "worst_round": "swimwear"
   },
   {
+   "place": 36,
+   "band": "Выбыла 38→20",
+   "slug": "мириам-блум",
+   "name": "Мириам Блум",
+   "faction": "Единая Америка",
+   "faction_id": "america",
+   "faction_color": "#4a9eff",
+   "total": 6.0131,
+   "best_round": "hidden",
+   "worst_round": "presentation"
+  },
+  {
+   "place": 37,
+   "band": "Выбыла 38→20",
+   "slug": "мария-жданова",
+   "name": "Мария Жданова",
+   "faction": "Ковчег",
+   "faction_id": "ark",
+   "faction_color": "#8899bb",
+   "total": 5.9478,
+   "best_round": "hidden",
+   "worst_round": "swimwear"
+  },
+  {
+   "place": 38,
+   "band": "Выбыла 38→20",
    "slug": "клара-уолш",
    "name": "Клара Уолш",
    "faction": "Forge",
    "faction_id": "forge",
    "faction_color": "#a8d8ff",
-   "place": 35,
-   "band": "Выбыла 35→20",
-   "total": 5.7152,
-   "best_round": "interview",
+   "total": 5.8737,
+   "best_round": "hidden",
    "worst_round": "swimwear"
   }
  ]

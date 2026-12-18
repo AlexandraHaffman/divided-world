@@ -32,6 +32,12 @@ for(const [slug,[pose,hot,climax]] of Object.entries(closeups)){
 window.DWget = () => DW;
 const titles=[["До эфира","До открытия остаётся неделя. Делегации всё ещё спорят, кто будет управлять трансляцией.","12 октября"],["На причале","У трапа встречают первый паром. За поворотом дорожки уже ждут фотографы. До выхода на сцену ещё несколько часов.","13 октября"],["Первый выход","Выйти на свет, найти свою камеру и успеть представиться. Судьи уже ставят оценки.","13 октября"],["За закрытой дверью","В комнате семь судей и один стул. В коридоре ждут своей очереди и пытаются расслышать вопросы.","14 октября"],["Купальники","На подиуме над лагуной особенно хорошо видно, как каждая из участниц держится и двигается.","15 октября"],["Вечерние платья","На повороте у самой воды свет падает снизу. Только здесь видно, что происходит с тканью в движении.","15 октября"],["Цвета фракций","За кулисами собрались делегации. Сегодня на сцене покажут, как каждая из участниц видит свой дом.","16 октября"],["После отбоя","В полночь в номере Бьянки Скардино закипает бульон. К часу ночи на запах приходит богиня.","16 октября"],["Первые двадцать","На куполе над лагуной загораются имена. Восемнадцать участниц своего так и не увидят.","16 октября"],["Манифест","У каждой из двадцати есть время у микрофона. Кому она хочет сказать самое важное, решает сама.","17 октября"],["Тридцать секунд","Вытянуть задание из ящика, прочитать вслух и выкрутиться. Отсчёт уже идёт.","17 октября"],["Десять имён","Манифест и импровизация меняют расстановку сил. Впереди десять личных вопросов.","17 октября"],["Личный вопрос","Каждой приготовили свой вопрос. Иногда самое интересное происходит в паузе перед ответом.","18 октября"],["Пять минут на сцене","Сегодня участницы сами решают, чем занять сцену. У жюри есть пять минут на каждую.","18 октября"],["Кто выходит в финал","Десять участниц ждут на сцене. К завтрашнему выходу будут готовиться пятеро.","18 октября"],["Ужин у бассейна","Пять финалисток впервые собираются за одним столом. Кто-то произносит тост, не выходя из воды.","18 октября"],["Последний выход","Пять финальных нарядов. От этого выхода зависит сорок процентов оценки за корону.","19 октября"],["Перед объективом","Сцена переходит к фотографу. Время на целый выход сжимается до одного кадра.","19 октября"],["Один вопрос на всех","Почему именно вы должны стать лицом Разделённого мира в 2061 году? Соперницы не слышат ответов друг друга.","19 октября"],["Три места","Жюри сводит оценки за выход, фотосессию и ответ. Слово дадут только троим.","19 октября"],["Минута у микрофона","На этот раз никто не задаёт вопросов. После третьей речи судьи закроют протокол.","19 октября"],["Корона «Разлом»","Семнадцать специальных наград уже розданы. У ведущего осталось одно имя.","19 октября"]];
 const arrivals=Object.fromEntries(DW.contestants.map(c=>[c.slug,DW.performances[c.slug].arrival.mode]));
+// Keep chapter IDs stable for saved reading progress.
+titles[13]=['Без границ','Пять минут на сцене. У всех десяти участниц одинаковый бюджет. Разрешены мета-силы, сценические эффекты и приглашённые артисты.','18 октября'];
+titles[22]=['Скрытые таланты','Каждая из 38 участниц выходит на сцену одна. Мета-силы запрещены. За лучший номер жюри вручит титул «Мисс Талант».','16 октября'];
+const order=titles.map((_,i)=>i);
+order.splice(7,0,order.pop());
+window.DWorder=order;
 DW.timeline.forEach((t,i)=>t.title=titles[i][0]);
 DW.agg.prelim_weights=Object.fromEntries(Object.entries(DW.rounds).filter(([k,r])=>r.weight).map(([k,r])=>[k,r.weight]));
 window.edition={titles,arrivals};
@@ -71,9 +77,9 @@ function markChapter(){
 }
 window.DWcanRead=()=>DWspoilers()||(chapterID>=0?progress().seen.includes(chapterID):sessionStorage.getItem('opened:'+location.pathname)==='yes');
 window.DWreveal=()=>{if(chapterID>=0)markChapter();else sessionStorage.setItem('opened:'+location.pathname,'yes');location.reload()};
-window.DWreadRound=r=>progress().seen.includes(({presentation:2,interview:3,swimwear:4,gown:5,costume:6,manifesto:9,improv:10,stage_question:12,talent:13,final_look:16,photo:17,final_question:18,last_word:20})[r]);
+window.DWreadRound=r=>progress().seen.includes(({presentation:2,interview:3,swimwear:4,gown:5,costume:6,hidden:22,manifesto:9,improv:10,stage_question:12,talent:13,final_look:16,photo:17,final_question:18,last_word:20})[r]);
 window.DWcheckRound=el=>{
- if(chapterID<9||DWcanRead()||[8,11,14,19].filter(n=>n<chapterID).every(n=>progress().seen.includes(n))){markChapter();return true}
+ if(chapterID===22||chapterID<9||DWcanRead()||[8,11,14,19].filter(n=>n<chapterID).every(n=>progress().seen.includes(n))){markChapter();return true}
  el.innerHTML='<div class="spoiler-shield"><h2>В этой главе видны результаты отбора</h2><button class="btn" onclick="DWreveal()">Открыть главу</button></div>'+DWchapnav(DW.timeline[chapterID].key);return false
 };
 if(!document.getElementById('app')){
@@ -252,6 +258,29 @@ window.DWdossier = function(d, fc, photo){
 };
 
 /* протокол баллов раунда (7 судей) */
+window.DWtalentResults = rk=>{
+ if(!['hidden','talent'].includes(rk))return '';
+ let last,rank;
+ const rows=Object.entries(DW.scores[rk]).sort((a,b)=>b[1].avg-a[1].avg).map(([slug,score],i)=>{
+  if(score.avg!==last)rank=i+1;
+  last=score.avg;
+  const c=DWby(slug),act=DW.performances[slug][rk].act;
+  const dest=document.getElementById('app')?'onclick="go(\'perf\','+DW.contestants.indexOf(c)+','+(rk==='hidden'?22:13)+')"':'href="#p-'+slug+'"';
+  const tag=document.getElementById('app')?'button':'a';
+  return '<'+tag+' '+dest+' style="display:grid;width:100%;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;align-items:center;text-align:left;padding:13px 0;border-bottom:1px solid #ffffff20;color:inherit"><span style="color:var(--gold)">'+rank+'</span><span>'+esc(c.name)+'<small style="display:block;opacity:.76">'+esc(act)+'</small></span><b>'+fmt(score.avg)+'</b></'+tag+'>';
+ }).join('');
+ return '<details style="margin:12px 0 20px"><summary style="cursor:pointer;color:var(--gold);padding:12px 0">'+(rk==='hidden'?'Итоги и «Мисс Талант»':'Итоги шоу «Без границ»')+'</summary>'+rows+'</details>';
+};
+window.DWtalentInfo = rk=>{
+ const r=DW.rounds[rk];
+ if(!r?.criteria)return '';
+ return '<details class="talentRules"><summary style="cursor:pointer;padding:14px 0;color:var(--gold)">Критерии и вес оценок</summary>'+Object.entries(r.criteria).map(([name,value])=>'<div style="display:flex;justify-content:space-between;gap:12px;padding:7px 0"><span>'+name+'</span><b>'+value+'%</b></div>').join('')+'<p>'+(rk==='hidden'?'10 % предварительного балла.':'30 % балла при отборе в пятёрку.')+'</p></details>';
+};
+window.DWmarks=(rk,slug,id)=>{
+ const marks=DW.scores[rk][slug].marks?.[id];
+ if(!marks)return '';
+ return '<details><summary style="cursor:pointer;padding:10px 0">По критериям</summary>'+Object.keys(DW.rounds[rk].criteria).map((label,i)=>'<div style="display:flex;gap:12px;justify-content:space-between;font-size:14px;padding:5px 0"><span>'+label+'</span><b>'+marks[i].toFixed(1).replace('.',',')+'</b></div>').join('')+'</details>';
+};
 window.DWprotocol = function(rk, slug, title){
   const sc = (DW.scores[rk]||{})[slug]; if(!sc) return "";
   const remarks=rk==="swimwear" && DW.performances[slug].swimwear.comments;
@@ -259,9 +288,9 @@ window.DWprotocol = function(rk, slug, title){
   const rows = Object.entries(sc.judges).map(([jid,val])=>{
     const j=jmap[jid]||{name:jid,role:""};
     return `<div class="jrow"><div class="jn"><b>${esc(j.name)}</b><span>${esc(j.role)}</span></div>`+
-      `<div class="bar"><i style="width:${val*10}%"></i></div><div class="sc">${fmt(val)}</div></div>`+(remarks?.[jid]?`<p data-judge="${jid}" style="margin:0 0 1rem;line-height:1.55">${esc(remarks[jid])}</p>`:"");
+      `<div class="bar"><i style="width:${val*10}%"></i></div><div class="sc">${fmt(val)}</div></div>`+DWmarks(rk,slug,jid)+(remarks?.[jid]?`<p data-judge="${jid}" style="margin:0 0 1rem;line-height:1.55">${esc(remarks[jid])}</p>`:"");
   }).join("");
-  return `<div class="protocol"><div class="ph"><span class="ttl">${esc(title||'Официальный протокол')}</span>`+
+  return DWtalentInfo(rk)+`<div class="protocol"><div class="ph"><span class="ttl">${esc(title||'Официальный протокол')}</span>`+
     `<span class="avg">${fmt(sc.avg)}</span></div>${remarks?`<details><summary style="cursor:pointer;padding:.85rem 0">Оценки и комментарии семи судей</summary>${rows}</details>`:rows}</div>`;
 };
 
@@ -306,7 +335,7 @@ window.DWattrs = function(attrs, fc){
 
 /* глава: навигация prev/next по хронологии */
 window.DWchapnav = function(currentKey){
-  const tl = DW.timeline||[];
+  const tl = order.map(i=>DW.timeline[i]);
   const i = tl.findIndex(t=>t.key===currentKey);
   const prev = i>0?tl[i-1]:null, next = i>=0&&i<tl.length-1?tl[i+1]:{href:"epilogue.html",title:"Эпилог"};
   const link = (t,dir,cls)=> t
@@ -317,7 +346,7 @@ window.DWchapnav = function(currentKey){
 
 /* индикатор прогресса конкурса */
 window.DWprogress = function(currentKey){
-  const tl=DW.timeline||[]; const i=tl.findIndex(t=>t.key===currentKey);
+  const tl=order.map(i=>DW.timeline[i]); const i=tl.findIndex(t=>t.key===currentKey);
   return `<div class="progress">`+tl.map((t,j)=>`<i class="${j<i?'done':j===i?'here':''}"></i>`).join("")+`</div>`;
 };
 
