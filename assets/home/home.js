@@ -4,10 +4,10 @@ const wordmark="M167 95V33H197.06C218.15 33 218.15 73.92 197.06 73.92H175.08V95H
 // Each public link in the track is a complete registry entry and a working no-script link.
 // Keep stable keys and fragment IDs when the display order changes.
 const track=document.querySelector('.track')
-const factions=Array.from(track.querySelectorAll('a[data-key]:not([hidden])'),link=>({
- teaser:link.hasAttribute("data-teaser"),key:link.dataset.key, fragment:link.id, link:link.getAttribute('href'),
- name:link.textContent.trim(), tone:link.style.getPropertyValue('--c').trim(),
- font:link.style.getPropertyValue('--f').trim(), src:link.querySelector('img').getAttribute('src')
+const factions=Array.from(track.querySelectorAll('.slide[data-key]:not([hidden])'),link=>({
+ teaser:link.hasAttribute("data-teaser"),key:link.dataset.key, fragment:link.id, link:link.dataset.link,
+ name:link.querySelector("strong").textContent.trim(), tone:link.style.getPropertyValue('--c').trim(),
+ font:link.style.getPropertyValue('--f').trim(), src:link.dataset.art
 }))
 const locked=j=>factions[j].teaser
 const count=factions.length
@@ -31,58 +31,6 @@ function initialIndex(){
   if(old>=0)return old
  }catch{}
  return Math.max(0,keys.indexOf(track.dataset.start))
-}
-// Restore the same swipeable, linked fallback while the canvas assets load.
-function buildBackup(start){
- const positions=[
-  [41.915,16.501,13.166,16.487],[26.694,23.659,10.433,22.498],[12.212,41.347,23.355,40.624],
-  [50,57.399,55,62.133],[87.788,41.347,23.355,40.624],[73.306,23.659,10.433,22.498],[58.085,16.501,13.166,16.487]
- ]
- function node(parent,tag,cls){
-  const el=document.createElement(tag)
-  if(cls)el.className=cls
-  parent.append(el)
-  return el
- }
- function link(parent,item,dossier=false){
-  const a=node(parent,'a')
-  if(dossier&&item.teaser){a.setAttribute("aria-disabled","true");a.dataset.teaser="true";return a}
-  a.href=dossier?item.link:'#'+item.fragment
-  a.setAttribute('aria-label',(dossier?'Открыть досье — ':'')+item.name)
-  return a
- }
- const content=document.createDocumentFragment()
- for(let n=0;n<count;n++){
-  const idx=wrap(start+n),item=factions[idx],slide=node(content,'article','slide')
-  slide.id=item.fragment
-  slide.style.setProperty('--c',item.tone)
-  slide.style.setProperty('--f',item.font||'5vw')
-  const deck=node(slide,'div','deck')
-  for(const d of [...sides,0]){
-   const row=factions[wrap(idx+d)],el=link(deck,row,d===0)
-   const [x,y,w,h]=positions[radius+d]
-   Object.assign(el.style,{left:x+'%',top:y+'%',width:w+'%',height:h+'%'})
-   const img=node(el,'img')
-   if(row.teaser)img.style.opacity='.49';img.alt='';img.width=img.height=720
-   if(n)img.loading='lazy'
-   img.src=row.src
-  }
-  const choice=node(slide,'div','choice')
-  link(choice,factions[wrap(idx-1)])
-  node(choice,'strong').textContent=item.name
-  link(choice,factions[wrap(idx+1)])
-  const open=link(slide,item,true)
-  open.className='entry';open.textContent='Открыть досье '
-  if(item.teaser)open.textContent='Скоро'
-  else node(open,'b').textContent='→'
-  const dots=node(slide,'div','dots')
-  for(let k=0;k<count;k++){
-   const target=count<=slots?wrap(start+k):dotIndex(idx,k)
-   const a=link(dots,factions[target])
-   if(idx===target)a.setAttribute('aria-current','true')
-  }
- }
- track.replaceChildren(content)
 }
 const menu=['Введение','Персонажи','Карта','Хронология'];
 const paths=['briefing/index.html','characters/index.html','map/index.html','timeline/cinematic.html'].map(p=>''+p);
@@ -261,15 +209,15 @@ function exitFrame(c,W,H,key,p,o){
 
 const pitch=tau/visible
 function geometry(W,H){
- const mobile=H>W*1.09||W<650&&H>W*.9,diam=Math.min(mobile?.55*W:.285*W,(mobile?.292:.327)*H)
- const ray=mobile?Math.min(.648*W,diam*1.39):Math.min(.535*W,diam*3.22)
+ const mobile=H>W*1.09||W<650&&H>W*.9,diam=Math.min(mobile?.527*W:.285*W,(mobile?.292:.327)*H)
+ const ray=mobile?Math.min(.606*W,diam*1.32):Math.min(.535*W,diam*3.22)
  return {mobile,W,H,diam,ray,cx:W/2,cy:H*(mobile?.428:.429),depth:H*.251}
 }
 function smooth(a,b,x){const q=clamp((x-a)/(b-a),0,1);return q*q*(3-2*q)}
 function pose(g,n){
  const a=n*pitch,u=Math.cos(a),z=1-u,p=1/(1+.85*z),f=1/(1+1.2*z),s=p*(.56+.44*f)
  const d=g.diam*s,x=g.cx+g.ray*Math.sin(a)*p*(1-.236*smooth(.38,1.23,z)),y=g.cy-g.depth*z*p
- const yaw=(g.mobile?1.193:1.015)*Math.sin(a),face=Math.cos(yaw),sin=Math.sin(yaw)
+ const yaw=(g.mobile?1.05:.98)*Math.sin(a),face=Math.cos(yaw),sin=Math.sin(yaw)
  return {n,x,y,z,d,p,face,sin,yaw,w:d*(face+.067*Math.abs(sin)),v:.26+.74*Math.pow(p,1.76)}
 }
 function aura(c,x,y,w,h,color,p){
@@ -300,62 +248,83 @@ function turntable(c,g){
 const wire=[]
 let birth=-2
 function prepare(j,img){
- const n=360,small=make(n,n),a=small.getContext('2d')
- a.drawImage(img,0,0,n,n)
- const c=(wire[j]=make(n,n)).getContext('2d'),im=a.getImageData(0,0,n,n),p=im.data
- const lum=new Float32Array(n*n)
- for(let k=0;k<lum.length;k++)lum[k]=p[k*4]*.3+p[k*4+1]*.56+p[k*4+2]*.14
- const rgb=tones[j].slice(1).match(/../g).map(x=>parseInt(x,16))
- for(let k=n;k<lum.length-n;k++){
- let w=Math.min(1,(Math.abs(lum[k-1]-lum[k+1])+Math.abs(lum[k-n]-lum[k+n]))*.007+lum[k]*.00135)
- for(let m=0;m<3;m++)p[k*4+m]=w*(rgb[m]*.8+55)
+ const n=512,plate=make(n,n),c=plate.getContext('2d')
+ c.drawImage(img,0,0,n,n)
+ const im=c.getImageData(0,0,n,n),p=im.data
+ for(let k=0;k<p.length;k+=4){
+ const x=(k/4%n)/n-.5,y=Math.floor(k/4/n)/n-.5,r=Math.hypot(x,y)
+ const l=p[k]*.29+p[k+1]*.59+p[k+2]*.12,h=Math.max(p[k],p[k+1],p[k+2])
+ const alpha=smooth(9,43,l*.79+h*.21)*(1-smooth(.304,.322,r))
+ for(let m=0;m<3;m++)p[k+m]=(l*.44+p[k+m]*.56)*.89+5
+ p[k+3]=255*alpha
  }
  c.putImageData(im,0,0)
+ if(j===1||j===3){
+ c.clearRect(0,0,n,n)
+ if(j===1){c.translate(21,26);c.scale(.93,.93)}
+ const coords=j===1?[[175,112],[395,112],[343,172],[192,172],[192,199],[320,199],[266,258],[192,258],[192,326],[145,378],[145,144]]:[[256,76],[294,215],[430,256],[294,293],[256,432],[218,293],[82,256],[218,215]]
+ function path(pts){c.beginPath();pts.forEach(([x,y])=>c.lineTo(x,y));c.closePath()}
+ if(j===1){
+ const g=c.createLinearGradient(90,100,330,340)
+ ;['#445361','#b6c1ca','#566473','#93a4b3','#3c444e'].forEach((v,i)=>g.addColorStop(i/4,v))
+ path(coords);c.fillStyle=g;c.fill();c.strokeStyle='#c1d1da';c.lineWidth=2;c.stroke()
+ c.clip();for(let i=0;i<512;i++){c.fillStyle='rgba(10,18,26,'+(.03+.06*Math.sin(i*i))+')';c.fillRect(0,i,n,1)}
+ }else{
+ coords.forEach((v,i)=>{path([v,coords[(i+1)%8],[256,256]]);c.fillStyle=['#090812','#3a3647','#0e0e16','#24202e','#04060b','#353240','#10101b','#555360'][i];c.fill()})
+ path(coords);c.strokeStyle='#9e94ad';c.lineWidth=1.6;c.stroke()
+ }
+ }
+ const rim=make(n,n),b=rim.getContext('2d');b.drawImage(plate,0,0);b.globalCompositeOperation='source-in';b.fillStyle='#070a10';b.fillRect(0,0,n,n)
+ wire[j]={plate,rim}
 }
 function medal(c,a,face,tone,illum,hover){
- const {x,y,idx:j}=a,k=keys[j],front=1-smooth(.04,.97,Math.abs(a.n)),d=a.d*(1+.035*hover)
- const age=moving?time-birth:100,scan=smooth(.03,.81,age),v=(locked(j)?(.68-.21*front):1)*a.fade*(.57+.43*front+hover*.18)
- c.save();c.translate(x,y);c.transform(a.face,0,0,1,0,0);c.scale(d,d)
- aura(c,0,.55,.49,.038,tone,.36*a.fade)
- aura(c,0,0,.72,.72,tone,.14*front)
- c.beginPath();c.arc(0,0,.53,0,tau);c.clip()
- c.fillStyle='#030610';c.globalAlpha=.92*a.fade;c.fill()
- c.globalCompositeOperation='screen'
- const render=(pic,opacity)=>{if(opacity>.001){c.globalAlpha=clamp(v*opacity,0,1);c.drawImage(pic,-.61,-.61,1.22,1.22)}}
- let reveal=!locked(j)&&scan<1&&front>.01
- render(wire[j],reveal?1:1-front)
- if(front>0){
- if(reveal){c.save();c.beginPath();c.rect(-.55,-.55,1.1,scan*1.1);c.clip()}
- if(k==='nusantara'&&moving&&age<1.6){
- c.save();c.beginPath();c.arc(0,0,.423,0,tau);c.rect(-.6,-.6,1.2,1.2);c.clip('evenodd');render(face,front);c.restore()
- c.save();c.beginPath();c.arc(0,0,.423,0,tau);c.clip();c.translate(0,-.018);c.rotate(-.16*Math.sin(6*age)*Math.pow(1-age/1.6,2));c.translate(0,.018);render(face,front);c.restore()
- }else render(face,front)
- if(reveal){
+ const j=a.idx,focus=1-smooth(.02,1.14,Math.abs(a.n)),d=a.d*(1+.025*hover),{rim,plate}=wire[j]
+ const yaw=-a.yaw+focus*(.26+.17*illum),tilt=-.125,sy=Math.sin(yaw),cy=Math.cos(yaw),st=Math.sin(tilt),ct=Math.cos(tilt)
+ // Project the circular cross sections along the local spindle. The Z axis points toward the viewer.
+ const dx=sy/cy,dy=-st/(ct*cy),len=Math.hypot(dx,dy),theta=Math.atan2(dy,dx)
+ c.save();c.translate(a.x,a.y);c.scale(d,d)
+ aura(c,0,.50,.42,.056,'#000000',.8*a.fade)
+ c.transform(cy,sy*st,0,ct,0,0)
+ const alpha=a.fade*(locked(j)?.5:1)
+ c.globalAlpha=alpha
+ function disc(r,z,fill){c.beginPath();c.arc(dx*z,dy*z,r,0,tau);c.fillStyle=fill;c.fill()}
+ function steel(angle,colors){const g=c.createConicGradient(angle,dx*.062,dy*.062);colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g}
+ function barrel(r,z0,z1){
+ c.save();c.rotate(theta)
+ const g=c.createLinearGradient(0,-r,0,r)
+ ;['#10131b','#737f8b','#3a444f','#10151d','#36404c','#151a23','#131923','#565f6b','#171e28','#090e15'].forEach((v,i)=>g.addColorStop(i/9,v))
+ c.fillStyle=g;c.beginPath();c.arc(z0*len,0,r,-Math.PI/2,Math.PI/2,true);c.arc(z1*len,0,r,Math.PI/2,-Math.PI/2);c.closePath();c.fill()
+ for(let k=-15;k<=15;k++){
+ const ang=k*.098,y=r*Math.sin(ang),x=-r*Math.cos(ang)
+ c.fillStyle='#03060b99';c.fillRect(x+len*(z0+.01),y,(z1-z0-.02)*len,.005)}
  c.restore()
- const sy=scan*1.1-.55;c.globalAlpha=front
- for(let h=0;h<9;h++){c.fillStyle=alpha(tone,.45-h*.05);c.fillRect(-.53,sy-.009*h,1.06,.002)}
- aura(c,0,sy,.55,.03,tone,.78*front);aura(c,0,sy,.52,.005,'#ffffff',front)
  }
+ const l=illum*.33+.14
+ const edge=steel(l,['#485363','#10161f','#606e7b','#c0c6c8','#39414b','#111720','#556471','#eef0e9','#626e78','#1e2732','#485363'])
+ const bevel=steel(l+.15,['#111923','#54606c','#18202b','#090d15','#343e48','#7e8993','#202932','#464f5a','#101721','#111923'])
+ disc(.493,-.087,edge);barrel(.49,-.079,.024)
+ disc(.497,.022,edge);disc(.488,.029,'#080d14');disc(.483,.047,bevel);disc(.474,.056,edge);disc(.469,.057,'#10151d')
+ disc(.463,.06,bevel);disc(.439,.061,'#050810');disc(.429,.057,edge);disc(.425,.054,'#090d14')
+ const g=c.createLinearGradient(-.26,-.37,.25,.37)
+ ;['#313a45','#151c26','#0a0e16','#141b25'].forEach((s,i)=>g.addColorStop(i/3,s))
+ disc(.412,.028,g)
+ c.save();c.translate(dx*.062,dy*.062)
+ for(let k=0;k<2;k++){
+ c.rotate(Math.PI)
+ c.beginPath();c.arc(0,0,.451,-.74,2.29);c.lineTo(-.315,.378);c.lineTo(-.276,.299);c.arc(0,0,.443,2.27,-.74,true);c.closePath()
+ c.fillStyle=focus>.1?tone:'#818994';c.globalAlpha=alpha*(.36+.4*focus);c.fill()
  }
- if(moving&&front>.1&&!locked(j)){
- const pulse=(Math.sin(time*1.9)+1)/2
- function light(x,y,w,h,t,col=tone){c.globalAlpha=front;aura(c,x,y,w,h,col,front*t)}
- const points={tenebrion:[[0,-.24],[0,-.12]],america:[[0,-.31],[0,.04]],forge:[[-.1,-.23],[.04,-.05]],arcadia:[[0,-.02]],rakshasy:[[0,-.35],[0,.35],[-.35,0],[.35,0]],'quiet-harbor':[[0,.015]],'white-zone':[[0,-.18],[0,.16]],japan:[[0,-.33]],jamahiriya:[[0,-.18],[-.115,.04],[.115,.04]],australia:[[0,-.05],[-.15,.049],[.15,.049],[.075,.13],[0,.26]],ekvatornaya:[[-.17,-.16],[-.07,-.2],[-.01,-.13],[.01,-.02],[.07,.03],[.04,.13],[.04,.20]]}
- if(k==='shumery')for(let m=0;m<9;m++)light((m%3-1)*.14,(Math.floor(m/3)-1)*.19-.02,.055,.092,.8*Math.exp(-((age-.37-m*.09)**2)/.025)+.13*pulse)
- if(k==='ekvatornaya'){
- const nodes=[[-.17,-.16],[-.07,-.2],[-.01,-.13],[.088,-.076],[.006,-.02],[.07,.03],[.04,.13],[.04,.20]]
- let u=(age*3.1)%7,m=Math.floor(u),f=u-m
- light(...nodes[m].map((v,l)=>v*(1-f)+nodes[m+1][l]*f),.031,.031,.94,'#fff5b4')
- }
- if(k==='japan')light(.15*Math.sin(time*.8),.142,.3,.018,.28,'#edf5ff')
- if(k==='nusantara')light(0,-.21,.028,.14,.56*pulse)
- if(k==='ekvatornaya')for(let b of [time*.74,time*.74+Math.PI])light(.344*Math.cos(b),.34*Math.sin(b),.08,.08,.54)
- ;(points[k]||[]).forEach(([X,Y],m)=>light(X,Y,k==='japan'?.16:.09,k==='japan'?.032:.09,.1+.19*pulse+.65*Math.exp(-((age-.56-m*.084)**2)/.023)))
- for(let b of [.97,4.11]){const angle=b+Math.sin(time*.65)*.64;light(.496*Math.cos(angle),.496*Math.sin(angle),.055,.052,.65,b>2?'#ffffff':tone)}
- }
+ c.restore()
+ c.save();c.translate(dx*.032,dy*.032)
+ c.beginPath();c.arc(0,0,.409,0,tau);c.clip()
+ const draw=(m,z,x=0,y=0)=>c.drawImage(m,-.6+dx*z+x,-.6+dy*z+y,1.2,1.2)
+ c.globalAlpha=.73*alpha;draw(rim,0,.013,.022)
+ c.globalAlpha=alpha;for(let h=0;h<5;h++)draw(rim,.009*h)
+ c.globalAlpha=alpha*(.44+.56*focus+.12*hover);draw(plate,.046)
+ c.restore()
+ if(focus<1||locked(j)){c.globalAlpha=a.fade*(locked(j)?.42:.31*(1-focus));disc(.498,.045,'#050911')}
  c.restore()
 }
-
 function orbitPositions(g,pos){
  const center=Math.round(pos)
  return offsets.map(offset=>{
@@ -376,7 +345,7 @@ function ringFrame(c,g,faces,pos,t=0,hot='',px=0){
 }
 function smoothMove(from,to,speed=0){
  const diff=to-from
- const ms=clamp(360+145*Math.abs(diff)-Math.abs(speed)*27,220,850)
+ const ms=clamp(530+145*Math.abs(diff)-Math.abs(speed)*27,220,850)
  const slope=clamp(speed*ms/(diff||1),0,2.6)
  return {to,ms,sample(t){
  const u=clamp(t/ms,0,1)
@@ -521,7 +490,7 @@ function frame(t){
  ringFrame(c,view.g,faces,pos,time,hot,pt[0]*pt[2])
  
  
- if(moving)introShine(c,view,time)
+ 
  if(leaving)exitFrame(c,W,H,leaving.id,clamp((t-leaving.start)/322,0,1),view)
  if((moving||leaving)&&!panel.open)schedule()
 }
@@ -621,7 +590,7 @@ function fallback(error){
  el.hidden=true;$('#backup').hidden=false
 }
 async function start(){
- buildBackup(i)
+ if(i)track.scrollLeft=track.clientWidth*i
  const logo=$('#brandIcon')
  retained=nearby(i,radius)
  await Promise.all([

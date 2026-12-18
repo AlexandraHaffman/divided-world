@@ -70,10 +70,6 @@ canvas{pointer-events:none}
 #backup .intro svg{width:1.7em;stroke:#f3cc90}
 #backup .intro b{font:1.4em Arial;color:#f3cc90}
 
-/* Direct links also work when scripting is disabled. */
-.track:has(>a[data-key]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,45vw),1fr));gap:1rem;overflow-y:auto;align-items:center;padding:1rem}
-.track>a[data-key]{font-size:clamp(11px,3vw,14px);letter-spacing:.05em}
-.track>a[data-key] img{display:block;margin:0 auto .5rem;width:min(110px,25vw);aspect-ratio:1;border-radius:50%}
 dialog{width:min(90vw,495px);max-height:85dvh;padding:32px 26px;background:linear-gradient(140deg,#172231,#060b14 75%);color:white;border:1px solid var(--t);box-shadow:0 10px 60px #000b}
 dialog::backdrop{background:#010610d9}
 dialog button{position:absolute;right:5px;top:3px;background:none;border:none;color:white;font-size:30px;width:46px;height:46px;cursor:pointer}
@@ -83,5 +79,5 @@ dialog p{font:400 16px/1.55 system-ui;color:#d0dbe8;margin:18px 0 26px}
 dialog strong{font-size:14px;color:var(--t)}
 
 #controls [aria-disabled=true],#backup [aria-disabled=true]{cursor:default}
-.track>a[data-teaser] img{opacity:.48}
-.track>a[data-teaser]::after{content:" · скоро"}
+
+.deck{max-height:100%;width:auto;height:100%}.deck img{object-fit:contain}.choice strong{font-size:min(3.75vw,3.8vh,30px);text-align:center;white-space:normal}
