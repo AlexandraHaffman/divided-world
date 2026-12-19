@@ -162,3 +162,58 @@ body:has(.a3),body:has(.a13),body:has(.a9){background:#160a0d}
  .a34 .solo,.a28 .solo,.a38 .solo{flex-direction:column-reverse;padding-top:32px}
  .a34 .solo .title,.a28 .solo .title,.a38 .solo .title{padding-bottom:0}
 }
+/* Photo programme and evening dispatches */
+.start.read{margin-left:clamp(18px,3vw,48px);color:var(--ink)}
+.modes{display:flex;justify-content:center;gap:26px;margin:20px auto 0;font:14px M,sans-serif}
+.modes a{padding:14px 5px;color:#c1c2c4;border-bottom:1px solid #ffffff32}
+.modes a[aria-current],.modes a:hover{color:var(--ink);border-color:currentColor}
+#program .modes{justify-content:start;margin:0 0 24px}
+#program{scroll-margin-top:var(--head)}
+.reading .title{padding:clamp(30px,5vw,68px) 0}
+.reading .title svg{margin:0 auto 15px}
+.copy,.call,.verdict{max-width:680px;margin:0 auto}
+.copy,.call{font-size:clamp(18px,1.52vw,23px);line-height:1.64;text-wrap:pretty}
+.call{font-style:italic;color:var(--ink);margin-block:1.1em}
+.title+.call{margin-top:0}
+.reading .spread,.reading .compare{margin-block:clamp(30px,4.6vw,78px)}
+.reading h3{max-width:880px;margin:48px auto 0;text-align:center;padding-bottom:0}
+.reading h3+.spread{margin-top:24px}
+.reading .spread:has(figure:only-child){justify-content:center}
+.reading .spread:has(.portrait:only-child) figure{max-width:540px}
+.reading .spread:has(.wide:only-child) figure{max-width:1140px}
+.reading .still{margin-block:40px}
+.reading.a1 .copy,.reading.a1 .call{max-width:585px}
+.verdict{margin-top:clamp(52px,8vw,108px)}
+.verdict>small{display:block;padding-bottom:16px}
+.verdict details{border-top:1px solid #ffffff36;scroll-margin-top:calc(var(--head) + 10px)}
+.verdict summary,.standing,blockquote div{display:flex;gap:14px;align-items:center}
+.verdict summary{cursor:pointer;list-style:none;padding:20px 0;font:clamp(19px,2vw,26px) P,serif}
+.verdict summary::-webkit-details-marker{display:none}
+.verdict summary span,.standing b,blockquote strong{margin-left:auto;color:var(--ink);font:14px M,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.verdict summary:after{content:'+';color:var(--ink);font:21px M,sans-serif}
+.verdict details[open] summary:after{content:'−'}
+blockquote{margin:0 0 26px}
+blockquote div{font-size:14px;color:var(--ink);margin-bottom:6px}
+blockquote p{font-size:clamp(17px,1.55vw,21px);line-height:1.55}
+.note{font:14px/1.6 M,sans-serif;color:#c0c3c6;margin:0 0 22px}
+.standing{padding:13px 0;border-top:1px solid #ffffff1c}
+.standing span:first-child{color:#aeafb2;font-size:12px}
+.standing:hover,.standing[aria-current]{color:var(--ink)}
+.winner{font-size:clamp(36px,5vw,60px);color:var(--ink);font-style:italic;margin-bottom:20px}
+@media(max-width:760px){
+ .headline{padding-top:32svh}
+ .start{font-size:14px}
+ .start.read{margin-left:14px}
+ .modes{margin-top:8px}
+ .reading .spread:has(.portrait:only-child){align-items:center}
+ .reading .spread:has(.portrait:only-child) figure{max-width:92%}
+ .reading .spread:has(.portrait+.portrait) figcaption{overflow-wrap:anywhere}
+ .verdict summary{gap:9px}
+ .verdict summary span{font-size:12px}
+ .copy,.call{line-height:1.57}
+}
+@media(max-width:385px){
+ .start,.start.read{display:table;margin-left:0;padding:11px 0}
+ .verdict summary{font-size:17px}
+}
+
