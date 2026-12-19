@@ -106,7 +106,36 @@ body:not(.live) footer{visibility:hidden}body:not(.live) header{position:relativ
 #picfoot{bottom:env(safe-area-inset-bottom);background:linear-gradient(transparent,#000a);text-align:center}
 #lightbox button{font:normal 35px Arial;color:#fff4db;text-shadow:0 1px 5px #000}
 @media(orientation:landscape) and (max-height:560px){#bar,#picfoot{padding:0 5px}#pictureTitle{font-size:12px}}
-#sheetTop #index{max-width:calc(100% - 46px);white-space:normal;text-align:left;letter-spacing:.08em;line-height:1.35;font-size:12px}#content .also,#reader .also{font:13px Arial;color:#cab695;margin:24px 0 8px;letter-spacing:.1em;text-transform:uppercase}</style></head>
+#sheetTop #index{max-width:calc(100% - 46px);white-space:normal;text-align:left;letter-spacing:.08em;line-height:1.35;font-size:12px}#content .also,#reader .also{font:13px Arial;color:#cab695;margin:24px 0 8px;letter-spacing:.1em;text-transform:uppercase}</style><style>
+#sheetTop{position:relative}
+#sheetTop button[hidden],.normal[hidden]{display:none!important}
+#sheetTop #index{max-width:calc(100% - 134px);overflow-wrap:anywhere;letter-spacing:.045em;font-size:11px}
+#sheetTop #glass{margin-left:0}
+#expand{margin-left:auto;color:#e3cda4}
+#expand[aria-pressed=true]{color:#ffda8b;background:#ffdd9812;border-radius:50%}
+#ruler{position:absolute;height:1px;left:0;right:0;bottom:0;background:#f2ca84;transform-origin:left;pointer-events:none}
+#sheet #content{min-height:0;flex:1}
+.menu #sheet #content{flex:auto}
+body.longread:not(.inspect) #sheet{height:100dvh;top:0;width:100%;max-height:none;bottom:0;border:0;border-radius:0;background:radial-gradient(ellipse at 30% 0%,#28272a,#101318 60%)}
+body.longread #sheetTop{padding-top:calc(9px + env(safe-area-inset-top))}
+body.longread #sheetTop,body.longread #content{width:100%;max-width:760px;margin:auto}
+body.longread #content{padding-top:16px}
+body.longread #content p{font-size:18px;line-height:1.62}
+body.longread #content h2{font-size:clamp(32px,8vw,48px)}
+body.longread #content .person p{font-size:16px}
+.chapterName{display:flex;justify-content:flex-start;letter-spacing:.14em;color:#d9b677;text-transform:uppercase;font-size:10px;text-align:left;min-height:44px}
+.chapterName:before{content:'';width:5px;height:5px;transform:rotate(45deg);background:#d9b677}
+.lookup label{display:flex;align-items:center;gap:12px;border-bottom:1px solid #caaa6d88;padding:0 2px;color:#dcbb80;margin:0 0 17px}
+.seek{background:none;border:0;color:#ffefcf;font:16px -apple-system,BlinkMacSystemFont,Arial,sans-serif;flex:1;min-width:0;height:46px;color-scheme:dark;outline:none;user-select:text;-webkit-user-select:text}
+.lookup label:focus-within{border-color:#ffdc95}
+.seek::placeholder{color:#cbc5bb}
+.count{font:14px -apple-system,BlinkMacSystemFont,Arial,sans-serif;color:#d1be9e;margin-bottom:12px}
+.matches .row{padding:14px 0}
+.matches .row em{font:normal 23px/1.18 var(--serif);color:#fff3dc}
+.matches .row .sample{display:block;color:#c5c7cf;font:15px/1.47 -apple-system,BlinkMacSystemFont,Arial,sans-serif;margin-top:6px;overflow-wrap:anywhere}
+mark{color:#ffdb91;background:#cb9b4f1c}
+.seek{width:100%;display:block;border-bottom:1px solid #caaa6d88;padding:0 12px 0 32px;margin:0 0 16px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' fill='none' stroke='%23dabc89' stroke-width='1.6'%3E%3Ccircle cx='9' cy='9' r='6.5'/%3E%3Cpath d='M14 14l6 6'/%3E%3C/svg%3E") left center no-repeat}.seek:focus{border-color:white}</style>
+</head>
 <body>
 <div id="hall"></div><div id="aura"></div><canvas id="view" aria-label="Архитектурная модель Тенебриона"></canvas><img hidden id="fallback" alt="Герб Тенебриона" src="019155e7822d.webp">
 <header><img class="mark" alt="Герб Тенебриона" src="019155e7822d.webp"><h1>ТЕНЕБРИОН</h1></header>
@@ -191,4 +220,4 @@ body:not(.live) footer{visibility:hidden}body:not(.live) header{position:relativ
 </main>
 <button id="artlist" aria-label="Иллюстрации"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="9" r="1.7"/><path d="m3 18 5-5 3 3 5-6 6 7"/></svg></button>
 <dialog id="lightbox" aria-label="Галерея"><div id="bar"><span id="counter"></span><button aria-label="Закрыть иллюстрацию" id="return">×</button></div><img id="picture" alt=""><div id="picfoot"><button id="behind" aria-label="Назад">‹</button><span id="pictureTitle" aria-live="polite"></span><button id="ahead" aria-label="Далее">›</button></div></dialog><script src="three.min.js"></script>
-<script src="tenebrion.js?v=98639325"></script></body></html>
+<script src="tenebrion.js?v=fa74b504"></script></body></html>
