@@ -1122,8 +1122,14 @@ function loadSeals(){
  const loader=new T.TextureLoader()
  ;['america','forge','arcadia','nusantara'].forEach((key,i)=>{
  loader.load('../../assets/home/orbit13/'+key+'.webp',map=>{
- map.colorSpace=T.SRGBColorSpace
- const mark=new T.Sprite(new T.SpriteMaterial({map,transparent:true,depthWrite:false}))
+ const disc=document.createElement('canvas');disc.width=disc.height=192
+ const ctx=disc.getContext('2d')
+ ctx.beginPath();ctx.arc(96,96,94,0,tau);ctx.clip()
+ ctx.drawImage(map.image,-10,-10,212,212)
+ ctx.strokeStyle='#c0995c';ctx.lineWidth=4;ctx.stroke()
+ map.dispose()
+ const crest=new T.CanvasTexture(disc);crest.colorSpace=T.SRGBColorSpace
+ const mark=new T.Sprite(new T.SpriteMaterial({map:crest,transparent:true,depthWrite:false}))
  let a=pi*.5*i+.74
  mark.position.set(1.307*cos(a),1.307*sin(a),.045)
  mark.scale.set(.306,.306,1);seals.add(mark);request()
