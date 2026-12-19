@@ -880,10 +880,7 @@ for(let d of [-1,1]){
  let x=d*(1.70+.161*j),y=-1.805+.182*j
  hoop(4,x,y,.47,.168,.026);hoop(5,x,y,.47,.103,.012)
  stone(5,x,y,.47,.067,.073,.052)
- for(let i=0;i<12;i++){
- let a=i*tau/12
- box(6,x+.169*sin(a),y+.169*cos(a),.47,.045,.071,.042,0,0,-a)
- }
+
  }
 }
 tier=6
@@ -962,7 +959,7 @@ for(let i of [1,2,4,5]){
  lights.push([tiers[i].children.at(-1),a*4.12,i])
  })
 }
-// XIII — telescopic movement. Each wheel is a single indexed profile with pierced spokes.
+// XIII — telescopic supports
 const metal=new T.ShaderMaterial({
  vertexShader:`varying vec3 v;varying vec3 tint;attribute vec3 color;void main(){tint=color;v=normalMatrix*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
  fragmentShader:`varying vec3 v;varying vec3 tint;void main(){vec3 n=normalize(v);float a=dot(n,normalize(vec3(-.5,.75,.49)));gl_FragColor=vec4(tint*(.39+.44*max(0.,a))+.45*pow(max(0.,dot(n,normalize(vec3(-.3,.4,.87)))),12.),1.);}`
@@ -988,22 +985,6 @@ function cast(make){
  g.computeVertexNormals();return g
 }
 const gilt=[.94,.691,.332],edgeGold=[1,.857,.564],iron=[.174,.158,.17],bronze=[.57,.344,.159]
-function wheel(n){
- return cast(add=>{
- let profile=new T.Shape()
- for(let i=0;i<n;i++)for(let [u,h] of [[-.5,-2.5],[-.27,-2.5],[-.17,1.9],[.17,1.9],[.27,-2.5]]){
- let a=tau*(i+u)/n,r=1+h/n
- profile[i===0&&u===-.5?'moveTo':'lineTo'](cos(a)*r,sin(a)*r)
- }
- let hole=new T.Path();hole.absarc(0,0,1-5/n,0,tau,true);profile.holes.push(hole)
- add(new T.ExtrudeGeometry(profile,{depth:.115,bevelEnabled:false,curveSegments:18}),gilt,0,0,0)
- add(new T.TorusGeometry(1-4/n,.022,4,36),edgeGold,0,0,.115)
- const spoke=new T.BoxGeometry(.83,.069,.074)
- circle(n/4,(a,x,z)=>add(spoke,gilt,.49*z,.49*x,.065,a))
- for(let [r,c,b] of [[.285,bronze,.09],[.221,edgeGold,.155],[.136,iron,.21],[.077,gilt,.258]])add(new T.CylinderGeometry(r,r,.073,16),c,0,0,b,0,pi/2)
- })
-}
-const crown=wheel(32),pinion=wheel(16)
 const shaft=cast(add=>{
  for(let d of [-1,0,1]){
  let r=d?.049:.107
@@ -1014,27 +995,18 @@ const shaft=cast(add=>{
 const links=[]
 for(let j=0;j<6;j++){
  const unit=new T.Group();root.add(unit)
- const hub=new T.Group();unit.add(hub)
  const ax=brass(shaft,unit,-1,0,0,-.17),barrel=brass(shaft,unit,-1,0,0,-.17)
- let big=brass(crown,hub,-1,0,0,0),small=[]
- for(let d of [-1,1]){
- let b=brass(pinion,hub,-1,d*1.5,0,0);b.scale.setScalar(.5);small.push(b)
- }
- links.push({unit,ax,barrel,big,small,hub})
+ links.push({unit,ax,barrel})
 }
-function drive(ex,z,t,seq){
- links.forEach(({unit,ax,barrel,big,small,hub},j)=>{
+function drive(ex,z,seq){
+ links.forEach(({unit,ax,barrel},j)=>{
  let up=tiers[seq[j]],down=tiers[seq[j+1]],h=up.position.y-down.position.y
  unit.visible=z<.32&&h>.05
  if(!unit.visible)return
- let q=1-z/.32, r=Math.min(.46,h*[.156,.132,.148,.132,.155,.137][j])*q
+ let q=(1-z/.32)*(1-.48*ex), r=Math.min(.46,h*[.156,.132,.148,.132,.155,.137][j])*q
  unit.position.set(0,(up.position.y+down.position.y)/2,-.48*(1-ex)-.14*ex)
  ax.scale.set(r,h*.74,r);ax.position.y=h*.13
  barrel.scale.set(1.6*r,h*.51,1.6*r);barrel.position.y=-h*.245
- hub.scale.setScalar(r);hub.rotation.z=(j%2?-.23:.20)*ex;hub.position.y=(j===0?-.035:j===1?.018:j===5?.08:0)*h
- let a=(j%2?1:-1)*(.18*t+ex*2.85+j*.38)
- big.rotation.z=a
- for(let b of small)b.rotation.z=-2*a+pi/16
  })
 }
 
@@ -1533,7 +1505,7 @@ function run(){
  micro[i].visible=(focused===i&&z>.25)||(pixels>(micro[i].visible?92:100)&&ex<.08)
  g.visible=Math.abs(away)<14.99;shades[i].value=1
  })
- drive(ex,z,elapsed,order);works(elapsed,ex,z,focused,sel,dt,motion)
+ drive(ex,z,order);works(elapsed,ex,z,focused,sel,dt,motion)
  if(split&&level===-1){
  pins.forEach((p,i)=>{
  const reveal=ease(Math.min(1,Math.max(0,(ex*(1-z)-.43-i*.046)/.29)))
