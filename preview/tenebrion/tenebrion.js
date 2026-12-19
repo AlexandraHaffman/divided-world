@@ -1383,6 +1383,98 @@ $('closer').onclick=()=>{zoom=Math.min(3.6,zoom*1.26);request()}
 
 let sel=-2,level=-1,stack=[],last,split=false,webgl=false
 let yaw=-.09,tilt=.125,zoom=1,request=()=>{},refresh=()=>{}
+const shelf=$('sheet'),page=$('content'),topbar=$('sheetTop')
+const fold=s=>s.toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim()
+const subjects=Array.from(document.querySelectorAll('#reader article[id^="part"]')).map(el=>{
+ const key=Number(el.id.slice(4)),title=el.querySelector('h2').textContent
+ const text=Array.from(el.querySelectorAll('h3,p,.sub,figcaption')).map(n=>n.textContent.trim()).join(' ').replace(/\s+/g,' ')
+ return {key,title,text,name:fold(title),body:fold(text)}
+}).filter(x=>x.key>=0)
+let term='',large=false
+function lookup(host,offline=false){
+ const wrap=document.createElement('div')
+ wrap.className='lookup'
+ wrap.innerHTML='<label><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg><input type="search" aria-label="Поиск по Тенебриону" placeholder="Поиск по Тенебриону" autocomplete="off" spellcheck="false"></label><div class="count" aria-live="polite"></div><div class="matches"></div>'
+ const input=wrap.querySelector('input'),out=wrap.lastChild,count=out.previousSibling
+ const normal=document.createElement('div')
+ normal.className='normal'
+ while(host.children.length>1)normal.appendChild(host.children[1])
+ input.className='seek';host.append(input,wrap,normal);wrap.firstChild.remove()
+ if(!offline)input.value=term
+ function render(){
+ if(!offline)term=input.value
+ const q=fold(input.value)
+ normal.hidden=!!q;out.replaceChildren();count.textContent=''
+ if(!q)return
+ const hits=subjects.filter(x=>x.name.includes(q)||x.body.includes(q))
+ hits.sort((a,b)=>Number(b.name===q)-Number(a.name===q)||Number(b.name.includes(q))-Number(a.name.includes(q)))
+ count.textContent=hits.length?'Найдено · '+hits.length:'Совпадений нет. Попробуйте часть слова.'
+ for(const x of hits){
+ const b=document.createElement(offline?'a':'button')
+ if(offline)b.href='#part'+x.key;else b.dataset.k=x.key
+ b.className='row'
+ const span=document.createElement('span')
+ const tag=document.createElement('em')
+ tag.textContent=x.title;span.append(tag)
+ const i=x.body.indexOf(q)
+ if(i>=0){
+ const sample=document.createElement('span'),start=Math.max(0,i-34),end=i+q.length+60
+ sample.className='sample'
+ const mark=document.createElement('mark')
+ mark.textContent=x.text.slice(i,i+q.length)
+ sample.append((start?'…':'')+x.text.slice(start,i),mark,x.text.slice(i+q.length,end)+(end<x.text.length?'…':''))
+ span.append(sample)
+ }
+ b.append(span);b.insertAdjacentHTML('beforeend',arrow);out.append(b)
+ }
+ }
+ input.oninput=()=>{render();if(!offline)page.scrollTop=0}
+ input.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();input.blur();if(out.childElementCount===1)out.firstChild.click()}else if(e.key==='Escape'){e.preventDefault();input.value='';render();input.blur()}}
+ render()
+}
+const expand=document.createElement('button')
+expand.id='expand'
+glass.before(expand)
+expand.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>'
+const ruler=document.createElement('div')
+ruler.id='ruler';topbar.append(ruler)
+function measure(){
+ let d=page.scrollHeight-page.clientHeight
+ ruler.style.transform='scaleX('+(d>4?Math.min(1,Math.max(0,page.scrollTop/d)):0)+')'
+}
+page.addEventListener('scroll',measure,{passive:true})
+page.addEventListener('load',measure,true)
+new ResizeObserver(measure).observe(page)
+function reading(value){
+ large=value
+ document.body.classList.toggle('longread',large)
+ expand.setAttribute('aria-pressed',String(large))
+ expand.title=large?'Вернуть модель':'Читать на весь экран'
+ expand.setAttribute('aria-label',expand.title)
+ measure()
+}
+expand.onclick=()=>reading(!large)
+reading(false)
+function navigation(k,prev){
+ expand.hidden=k<0
+ if(k<0)reading(false)
+ if(k===-1)lookup(page)
+ if(k===-2)term=''
+ if(k>=0){
+ const chapter=mainKeys[order.indexOf(level)]
+ if(chapter!==undefined&&chapter!==k){
+ const el=document.createElement('button')
+ el.className='chapterName'
+ el.textContent=book[chapter]?.title??titles[chapter]
+ el.onclick=()=>go(chapter)
+ page.prepend(el)
+ }
+ if(prev===-1&&fold(term))$('index').textContent='← К результатам'
+ }
+ measure()
+}
+lookup($('part-1'),true)
+
 const scrollAt=new Map();function go(k,back=false){if(inspecting)inspect(false);if(sel===-2)scrollAt.clear();else scrollAt.set(sel,$('content').scrollTop);
  if(sel===-2){last=document.activeElement;stack=[]}
  else if(!back&&sel!==k){if(stack.includes(k))stack.length=stack.indexOf(k);else stack.push(sel)}
@@ -1393,8 +1485,8 @@ const scrollAt=new Map();function go(k,back=false){if(inspecting)inspect(false);
  if(k!==-2){
  let prev=stack.at(-1);$('index').textContent=k===-1?'Разделы':'← '+(prev!=null&&prev!==-1?(book[prev]?.title??titles[prev]??R[prev-10]?.name??'Назад'):'Разделы')
  $('index').disabled=k===-1
- $('content').innerHTML=article(k);$('content').scrollTop=back?(scrollAt.get(k)||0):0;$('close').focus({preventScroll:true})
- }else{last?.focus?.({preventScroll:true});stack=[]}
+ $('content').innerHTML=article(k);navigation(k,prev);$('content').scrollTop=back?(scrollAt.get(k)||0):0;$('close').focus({preventScroll:true})
+ }else{navigation(-2);last?.focus?.({preventScroll:true});stack=[]}
  zoom=1;tilt=level===2?.41:level===5?.46:level===6?.47:.14
  if(k>=10&&k<=26){
  const sector=-(k-10)*Math.PI*2/17;yaw=sector+Math.round((yaw-sector)/(Math.PI*2))*Math.PI*2
@@ -1407,7 +1499,7 @@ $('toc').onclick=()=>go(-1)
 $('close').onclick=$('veil').onclick=()=>go(-2)
 let sy
 $('sheetTop').onpointerdown=e=>{sy=e.clientY;$('sheetTop').setPointerCapture(e.pointerId);if(e.target.closest('button'))$('sheetTop').releasePointerCapture(e.pointerId)}
-$('sheetTop').onpointerup=e=>{if(e.clientY-sy>50)go(-2)}
+$('sheetTop').onpointerup=e=>{if(e.target.closest('button'))return;if(e.clientY-sy>50){if(large)reading(false);else go(-2)}else if(sy-e.clientY>42&&sel>=0)reading(true)}
 function toggle(value){
  if(!webgl){go(-1);return}
  split=value;zoom=1;tilt=.125;document.body.classList.toggle('separated',value);$('split').setAttribute('aria-pressed',value);$('split').querySelector('span').textContent=value?'Общий вид':'Выбрать раздел'
@@ -1418,7 +1510,7 @@ $('minus').onclick=()=>{zoom=Math.max(.68,zoom/1.26);request()}
 $('plus').onclick=()=>{zoom=Math.min(inspecting?3.6:2.4,zoom*1.26);request()}
 $('reset').onclick=()=>{zoom=1;yaw=-.09;tilt=.125;toggle(false)}
 document.onkeydown=e=>{if(lightbox.open)return; if(inspecting&&e.key==="Escape"){inspect(false);return}
- if(e.key==='Escape'){if(sel!==-2)go(-2);else if(split)toggle(false)}
+ if(e.key==='Escape'){if(large){reading(false);return}if(sel!==-2)go(-2);else if(split)toggle(false)}
  if(e.key==='ArrowLeft')yaw-=.27;if(e.key==='ArrowRight')yaw+=.27
  if(e.key==='+')$('plus').click();if(e.key==='-')$('minus').click();request()
 }
@@ -1555,7 +1647,7 @@ function run(){
  active.delete(e.pointerId)
  }
  cv.onclick=e=>{
- if(drag||active.size||inspecting)return
+ if(drag||active.size||inspecting||large)return
  if(level>=0&&level!==2){go(-2);return}
  let ray=new T.Raycaster();ray.setFromCamera(new T.Vector2(e.clientX/W*2-1,1-e.clientY/H*2),camera)
  if(split&&level<0&&vals[4]>=.6&&e.clientX<W/2){let i=Math.round((e.clientY-CY)/step+3);if(i>=0&&i<7)go(mainKeys[i]);return}
