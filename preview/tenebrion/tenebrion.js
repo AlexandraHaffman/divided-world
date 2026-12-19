@@ -4,12 +4,12 @@ const T=THREE,pi=Math.PI,tau=2*pi,sin=Math.sin,cos=Math.cos
 let root=new T.Group();scene.add(root)
 let tiers=Array.from({length:7},()=>new T.Group());root.add(...tiers)
 const materials=[
- [0x747377,0.12],[0x4c4844,0.22],[0x252631,0.48],[0x191b21,0.36],[0xb58a52,0.90],[0xefcd89,0.82],[0x815323,0.83],[0xe9a856,0.0,1],[0xbdb6a4,0.16],[0xffe6ae,0.1,1],[0x3e613e,.18],[0x75502e,.71],[0xffe6bd,.14,.41],[0xb5987a,.08],[0xae776f,.09]
+ [0x747377,0.12],[0x4c4844,0.22],[0x252631,0.48],[0x191b21,0.36],[0xb58a52,0.90],[0xefcd89,0.82],[0x815323,0.83],[0xe9a856,0.0,1],[0xbdb6a4,0.16],[0xffe6ae,0.1,1],[0x3e613e,.18],[0x75502e,.71],[0xffe6bd,.14,.41],[0xb5987a,.08],[0xae776f,.09],[0x74905b,.07],[0xe4b89d,.13],[0x548498,.42,.49],[0xb64834,.24,.68],[0xb5e0ec,.2,.77]
 ]
 const vertexShader='varying vec2 vane;varying vec3 N,P,Q;void main(){vane=uv;Q=(instanceMatrix*vec4(position,1.)).xyz;vec4 p=modelMatrix*instanceMatrix*vec4(position,1.);P=p.xyz;mat3 sm=mat3(instanceMatrix);vec3 n=normal/vec3(dot(sm[0],sm[0]),dot(sm[1],sm[1]),dot(sm[2],sm[2]));N=normalize(mat3(modelMatrix)*sm*n);gl_Position=projectionMatrix*viewMatrix*p;}'
 const fragmentShader=`
 varying vec2 vane;varying vec3 P,N,Q;
-uniform vec3 col;uniform float metal,lit,fade,isWing;
+uniform float day;uniform vec3 col;uniform float metal,lit,fade,isWing;
 uniform mat4 sunVP;uniform sampler2D depthMap;
 float hash(vec3 p){
  p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);
@@ -26,7 +26,7 @@ void main(){
  vec3 q=(sunVP*vec4(P+n*.009,1.)).xyz*.5+.5;
  float visibility=0.;
  for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){
- visibility+=step(q.z-.00018,texture2D(depthMap,q.xy+vec2(float(i),float(j))*.00058).r)/9.;
+ visibility+=step(q.z-.00018,texture2D(depthMap,q.xy+vec2(float(i),float(j))/ 1536.).r)/9.;
  }
  if(sunVP[3][3]==0. || max(abs(q.x-.5),abs(q.y-.5))>.5)visibility=1.;
  float m=smoothstep(.55,.8,metal);
@@ -49,6 +49,10 @@ void main(){
  c+=vec3(.44,.295,.116)*exp(-edgeDist*21.);
  }
  c=c/(1.+max(0.,max(c.x,max(c.y,c.z))-.81)*.78);c=mix(c,col*1.08,lit);
+ if(day>0. && lit>.95 && Q.y<.53 && length(Q.xz)>2.0){
+ float seed=hash(floor(Q*vec3(3.,7.,3.)));
+ c*=.47+.53*smoothstep(-.86,-.51,sin(day*.53+seed*48.));
+ }
  gl_FragColor=vec4(c*fade,1.);
 }`
 let tier=0,batches=tiers.map(()=>new Map),cache={},o=new T.Object3D()
@@ -87,7 +91,7 @@ function spire(x,z,y,r,h,detail=1){
 }
 let seed=47
 const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
-function tree(x,y,z,h,m=10){
+const grove=[];function tree(x,y,z,h,m=10){if(h>.132&&batches[tier]!==undefined&&tier!==5 || h>.184&&tier===5)grove.push([tier,x,y,z,h,m]);
  const geo=cache.leaf??=new T.DodecahedronGeometry(1,0)
  cyl(6,y+h*.24,h*.055,h*.46,h*.025,5,x,z)
  for(let i=0;i<5;i++){
@@ -408,14 +412,14 @@ const yardParts=batches[5];batches[5]=yards
 tier=3
 // Forged vanes. Faceted spine, two curved faces and a bevel along each edge.
 {
-const streams=new Map()
+let sideSign;const streams=new Map()
 function quad(m,a,b,c,d,flip){
- if(!streams.has(m))streams.set(m,[])
+ m*=sideSign;if(!streams.has(m))streams.set(m,[])
  const list=streams.get(m)
  for(let p of flip?[a,c,b,a,d,c]:[a,b,c,a,c,d])list.push(...p)
 }
 for(let side of [-1,1]){
- for(let row=0;row<3;row++){
+ sideSign=side;for(let row=0;row<3;row++){
  const count=[12,10,8][row]
  for(let j=0;j<count;j++){
  let u=j/(count-1),rx=1.48+.65*(1-u)-.21*row,ry=-2.35+.19*row+(1-u)**1.9*(4.28-.95*row)
@@ -444,7 +448,7 @@ for(let [m,points] of streams){
  const geo=new T.BufferGeometry()
  const xyz=[],uv=[];for(let i=0;i<points.length;i+=5){xyz.push(points[i],points[i+1],points[i+2]);uv.push(points[i+3],points[i+4])}
  geo.setAttribute("uv",new T.Float32BufferAttribute(uv,2));geo.setAttribute("position",new T.Float32BufferAttribute(xyz,3));geo.computeVertexNormals()
- geo.userData.feather=true;put('plumes',geo,m,0,0,0,1,1,1)
+ geo.userData.feather=Math.sign(m);put('plumes'+Math.sign(m),geo,Math.abs(m),0,0,0,1,1,1)
 }
 }
 tier=1
@@ -566,10 +570,336 @@ circle(12,(a,x,z,i)=>{
 })
 for(let d of [-1,1])cyl(5,1.087*d,.075,.32,.022,8)
 
-let shades=[]
+// The second pass is batched per section. Hidden groups cost no draw calls.
+const micro=tiers.map(()=>new T.Group())
+const details=tiers.map(()=>new Map())
+const first=batches;batches=details
+const jewel=new T.OctahedronGeometry(1), sphere=new T.IcosahedronGeometry(1,0)
+function stone(m,x,y,z,w,h=w,d=w,a=0,c=0){
+ put('jewel',jewel,m,x,y,z,w,h,d,a,0,c)
+}
+function pillar(x,y,z,r,h){
+ cyl(8,y,r,h,r*.83,8,x,z)
+ for(let d of [-1,1]){
+ cyl(4,y+d*.46*h,r*1.35,h*.062,r*1.35,8,x,z)
+ cyl(5,y+d*.386*h,r*1.08,h*.022,r*1.08,8,x,z)
+ }
+}
+function lamp(x,y,z,h){
+ cyl(6,y+.37*h,h*.041,h*.74,h*.022,5,x,z)
+ cyl(5,y+.05*h,h*.102,h*.093,h*.079,6,x,z)
+ cyl(4,y+.755*h,h*.083,h*.052,h*.11,5,x,z)
+ stone(9,x,y+.858*h,z,h*.102,h*.17,h*.102)
+ cyl(4,y+1.01*h,h*.11,h*.16,.001,5,x,z)
+}
+function tracery(x,y,z,r,count){
+ const g=cache.petal??=new T.TorusGeometry(1,.096,5,20)
+ circle(count,(a,s,c,i)=>{
+  put('petal',g,5,x+s*.613*r,y+c*.613*r,z,r*.122,r*.345,r*.125,0,0,-a)
+  stone(i%2?7:9,x+s*.6*r,y+c*.6*r,z-.003,.083*r,.27*r,.031*r,0,-a)
+  stone(5,x+s*r,y+c*r,z,.029*r,.091*r,.04*r,0,-a)
+ })
+ hoop(5,x,y,z,r,.026*r);hoop(4,x,y,z,.265*r,.035*r)
+ stone(9,x,y,z,.19*r,.19*r,.055*r)
+}
+tier=1
+tracery(0,.387,1.091,.238,16)
+for(const d of [-1,1]){
+ for(let j=0;j<4;j++){
+  const dx=d*(.177+j*.026)
+  pillar(dx,-.133,1.051,.012,.51)
+  for(let k=0;k<8;k++){
+   let f=(k+.5)/8
+   box(k%2?4:8,dx*(1-f),.102+(1-(1-f)**1.4)*(.123+j*.018),1.051-j*.004,.02,.046,.023,0,0,d*.8)
+  }
+ }
+ for(let j=0;j<5;j++)box(6,d*(.016+.029*j),-.174,1.023,.024,.401,.015)
+ for(let j of [-.295,-.242,-.109,-.055])box(4,d*.075,j,1.037,.126,.008,.014)
+ stone(5,d*.042,-.193,1.053,.014,.028,.012)
+ lamp(d*.253,-.367,1.19,.259)
+ for(let k=0;k<5;k++){
+  const z=-.67+.33*k
+  let points=[]
+  for(let j=0;j<=12;j++){
+   let t=j/12;points.push(new T.Vector3(d*(.45+.91*t),.77-.92*t-.24*sin(t*pi),z))
+  }
+  put('rib'+d+'_'+k,new T.TubeGeometry(new T.CatmullRomCurve3(points),12,.022,5),8,0,0,0,1,1,1)
+  pillar(d*1.348,-.172,z,.047,.438)
+  cyl(4,.158,.058,.278,.001,6,d*1.348,z)
+ }
+}
+for(let [x,z,r,h,y] of [[0,0,.42,2,.175],[-.49,.754,.211,2.256,-.398],[.49,.754,.211,2.256,-.398],[0,-.655,.243,1.46,.13],[-1.017,0,.201,1.46,-.4],[1.017,0,.201,1.46,-.4]]){
+ for(let f of [.135,.187,.435,.486,.563,.655,.765]){
+  let radius=(f<.52?1.036:1.04*(.93-f)/.405)*r
+  cyl(4,y+f*h,radius,.012,radius,8,x,z)
+ }
+ circle(8,(a,s,c)=>{
+  const X=x+s*r*.914,Z=z+c*r*.914
+  arc(5,X,y+.434*h,Z,r*.19,.095,a)
+  for(let sign of [-1,1]){
+   box(4,X+sign*c*r*.161,y+.32*h,Z-sign*s*r*.161,.009,h*.234,.01,a)
+   box(7,X+sign*c*r*.086,y+.32*h,Z-sign*s*r*.086,.009,h*.216,.009,a)
+  }
+  for(let f of [.237,.367])box(4,X,y+f*h,Z,.39*r,.009,.009,a)
+  stone(5,X,y+.487*h,Z,.019,.045,.019,a)
+ },pi/8)
+}
+circle(24,(a,x,z,i)=>{if(i%6!==0)lamp(x*1.537,-.418,z*1.537,.174)})
+tier=0
+circle(4,(a,x,z)=>{
+ const B=radial(.755,a)
+ for(let i of [-1,1]){
+  pillar(x*.739+z*i*.1,2.865,z*.739-x*i*.1,.015,.245)
+  lamp(x*.92+z*i*.129,2.727,z*.92-x*i*.129,.185)
+  B(4,.044*i,3.019,-.023,.014,.174,.022,0,i*.68)
+  for(let j=1;j<=3;j++){
+   let dx=i*(.156*j)
+   B(4,dx,2.815,-.053,.006,.183,.008)
+   B(4,dx,2.861,-.052,.087,.007,.01)
+   B(5,dx,2.991,-.073,.012,.124,.019)
+  }
+ }
+ for(let j=0;j<6;j++){
+  let f=(j+.5)/6
+  B(5,0,2.72+f*1.02,.669*(1-f)-.753,.043*(1-f),.19,.015,-.578)
+ }
+})
+circle(96,(a,x,z,i)=>{
+ const B=radial(1.088,a)
+ B(i%2?5:6,0,2.67,.008,.018,.052,.025)
+ if(i%24>1&&i%24<23){
+ B(4,0,2.759,0,.009,.081,.009)
+ B(5,0,2.8,0,.076,.008,.008)
+ }
+})
+cyl(5,3.798,.011,.158,.002,6)
+stone(9,0,3.787,0,.036,.058,.036)
+tier=4
+for(let f of [.18,.43,.70,.9]){
+ let r=.79*Math.sqrt(1-f*f)
+ rim(4,.38+f*.79*.79,r,.009)
+}
+circle(32,(a,x,z,i)=>{
+ const B=radial(1.318,a)
+ B(4,0,.164,0,.023,.082,.022)
+ B(5,0,.218,.019,.074,.022,.035)
+ B(6,0,-.227,.001,.012,.123,.015)
+ B(5,0,.317,-.157,.022,.12,.021,.994)
+ if(i%8===2||i%8===6)lamp(1.287*x,-.29,1.287*z,.314)
+})
+circle(4,(a,x,z)=>{
+ const B=radial(1.461,a)
+ for(let d of [-1,1]){
+  pillar(1.453*x+z*d*.203,-.087,1.453*z-x*d*.203,.032,.408)
+  B(6,.062*d,-.091,.002,.096,.292,.018)
+  for(let j=0;j<3;j++)B(4,.062*d,-.207+j*.116,.016,.088,.012,.015)
+ }
+ stone(5,x*1.518,.19,z*1.518,.046,.046,.013,a)
+})
+tier=2
+circle(17,(a,x,z,i)=>{
+ const B=radial(1.947,a)
+ for(let j=-2;j<=2;j++){
+ B(5,j*.112,-.928,.005,.056,.022,.062)
+ B(5,j*.112,-1.173,.005,.055,.018,.058)
+ }
+ B(4,0,-.848,.003,.218,.046,.016)
+ stone(9,x*1.966,-.852,z*1.966,.028,.041,.013,a)
+ for(let d of [-1,1])lamp(x*2.016+z*d*.116,-1.225,z*2.016-x*d*.116,.171)
+})
+tier=5
+circle(44,(a,x,z,i)=>{
+ const B=radial(2.24,a)
+ for(let d of [-1,1]){
+ B(8,d*.139,.067,.153,.018,.294,.023)
+ B(4,d*.138,.061,.17,.022,.014,.014)
+ }
+ if(i%2===0){
+ B(0,0,.085,.185,.236,.012,.077)
+ B(4,0,.138,.222,.242,.009,.008)
+ for(let j=-4;j<=4;j++)B(6,j*.028,.111,.222,.006,.052,.006)
+ }
+ B(6,0,-.045,.16,.053,.094,.013)
+ B(5,0,.008,.177,.067,.007,.032)
+ if(i%2)lamp(2.533*x,-.092,2.533*z,.208)
+ const t=a+pi/44
+ for(let d of [-1,1])stone(9,sin(t)*2.68,-.076+d*.021,cos(t)*2.68,.016,.016,.016)
+})
+tier=3
+circle(32,(a,x,z,i)=>{
+ let B=radial(1.515,a)
+ B(4,0,-2.368,0,.041,1.263,.08,1.076)
+ for(let j=0;j<4;j++){
+ let t=1.114+j*.234
+ stone(j%2?4:5,x*t,-2.648+.499*(t-1.11),z*t,.036,.07,.041,a)
+ }
+})
+tier=6
+circle(120,(a,x,z,i)=>{
+ let prominent=i%10===0
+ box(prominent?5:4,x*1.345,0,z*1.345,.012,.022,prominent?.133:.048,a)
+ if(prominent)stone(5,x*1.345,0,z*1.345,.044,.121,.049,a)
+})
+for(let d of [-1,1]){
+ cyl(4,d*1.18,.098,.038,.098,12)
+ stone(5,0,d*1.298,0,.068,.123,.068)
+}
+for(const [k,x,y,z,h,m] of grove){
+ tier=k
+ for(let j=0;j<21;j++){
+ const t=j/21,a=j*2.39996,l=Math.sqrt(1-t*t)
+ let r=h*(.138+.052*rand())
+ put('floret',sphere,j%4?m:m===10?15:16,x+h*.405*l*sin(a),y+h*(.545+.57*t),z+h*.405*l*cos(a),r,r*.935,r,a,a*.46)
+ }
+}
+tier=1
+for(let d of [-1,1]){
+ for(let j=0;j<3;j++){
+  const X=d*(.49+j*.118)
+  pillar(X,-.147,1.008,.021,.488)
+  cyl(4,.155,.034,.177,.002,5,X,1.008)
+ }
+ for(let j=0;j<6;j++){
+ const a=.27+j*.35
+ for(let k=0;k<4;k++){
+  const h=-.316+k*.084
+  box(k===1?4:8,d*.486,h,a-.866,.012,.008,.313)
+ }
+ }
+}
+circle(64,(a,x,z,i)=>{
+ const B=radial(1.619,a)
+ B(4,0,-.389,.009,.014,.091,.012)
+ B(5,0,-.342,.009,.165,.009,.012)
+})
+for(let [x,z,r,h,y] of [[0,0,.42,2,.175],[-.49,.754,.211,2.256,-.398],[.49,.754,.211,2.256,-.398]]){
+ circle(8,(a,s,c)=>{
+ let X=x+s*.933*r,Z=z+c*.933*r
+ box(7,X,y+.328*h,Z,.119*r,h*.173,.016,a)
+ for(let sign of [-1,1]){
+  box(4,X+sign*c*r*.085,y+.324*h,Z-sign*s*r*.085,.011,h*.211,.022,a)
+  box(5,X+sign*c*r*.043,y+.439*h,Z-sign*s*r*.043,.008,.092,.012,a,0,sign*.314)
+ }
+ for(let f of [.252,.312,.369,.412])box(6,X,y+h*f,Z,.21*r,.009,.027,a)
+ })
+}
+
+// Details at inspection scale
+tier=0
+circle(36,(a,x,z,i)=>{
+ if(i%9===0)return
+ let len=.05+.27*(.5+.5*cos(a*8))
+ for(let k=0;k<6;k++){
+ let r=1.094+.043*sin(pi*k/6)
+ stone((i+k)%3?10:15,x*r,2.69-len*k/6,z*r,.022,.042,.023,a)
+ }
+ stone(5,x*1.1,2.691,z*1.1,.017,.024,.017)
+})
+circle(4,(a,x,z)=>{
+ const B=radial(.695,a)
+ for(let i=0;i<6;i++)for(let d of [-1,1]){
+ let f=(i+.5)/6
+ B(5,.16*d*(1-f),3.037+.57*f,-f*.399-.182,.007,.107,.008,-.608,d*-.219)
+ }
+})
+tier=4
+circle(32,(a,x,z,i)=>{
+ let B=radial(1.193,a)
+ for(let d of [-1,1]){
+ B(4,.05*d,.063,0,.022,.049,.12,0,0,d*.33)
+ for(let j=0;j<4;j++)B(4,d*.029,-.094+j*.058,.033,.005,.051,.007)
+ }
+ B(6,0,.149,.136,.092,.044,.009)
+ B(5,0,.151,.146,.025,.025,.01,0,0,pi/4)
+})
+circle(4,(a,x,z)=>{
+ const B=radial(1.46,a)
+ for(let d of [-1,1]){
+ for(let j=0;j<6;j++){
+ B(5,d*(.04+j*.034),.20-j*.016,.088,.028,.052,.014,0,0,-.34*d)
+ B(8,d*.263,-.374-j*.017,.036+.042*j,.042,.085,.046)
+ }
+ B(4,d*.263,-.332,.138,.016,.018,.32,.38)
+ lamp(x*1.569+d*z*.267,-.421,z*1.569-d*x*.267,.253)
+ }
+})
+tier=1
+circle(24,(a,x,z,i)=>{
+ stone([17,7,18,9][i%4],x*.205,.387+z*.205,1.087,.021,.025,.013,0,-a)
+ box(4,x*.195,.387+z*.195,1.101,.004,.087,.007,0,-a)
+})
+for(let d of [-1,1]){
+ for(let i=-2;i<=2;i++){
+ let z=i*.318
+ for(let j=0;j<9;j++){
+ let f=(j+.5)/9,dx=.519+.64*f,y=.497-.521*f**.55
+ box(j%3?8:4,d*dx,y,z,.092,.037,.031,0,0,-d*Math.atan(.448/Math.sqrt(f)))
+ box(4,d*dx,y+.022,z,.092,.009,.038,0,0,-d*Math.atan(.448/Math.sqrt(f)))
+ }
+ pillar(d*1.156,-.201,z,.034,.39)
+ cyl(4,.075,.039,.175,.002,6,d*1.156,z)
+ for(let j=0;j<5;j++)box(j%2?17:18,.529*d,.013+.076*j,z+.078,.013,.065,.037)
+ }
+ for(let i=0;i<7;i++){
+ box(5,d*(.195+i*.022),.058+.021*i,1.092,.014,.122-i*.009,.019,0,0,-d*(.41+.067*i))
+ }
+}
+tier=2
+circle(17,(a,x,z,i)=>{
+ let B=radial(1.74,a),n=3+i%5
+ B(5,0,-1.196,.237,.402,.022,.089)
+ B(8,0,-1.219,.281,.466,.025,.096)
+ for(let j=0;j<n;j++){
+ let u=(j-(n-1)/2)*.061
+ B(j%2?5:8,u,-.787,.146,.018,.07+.044*cos(u*18),.023)
+ }
+ for(let d of [-1,1]) {
+ let h=.057+.036*((i+2)%4),X=x*1.77+d*z*.236,Z=z*1.77-d*x*.236
+ cyl(2,-.81+.5*h,.049,h,.046,6,X,Z)
+ cyl(4,-.81+1.5*h,.055,h,.002,6,X,Z)
+ }
+})
+tier=5
+circle(8,(a,x,z,i)=>{
+ const B=radial(.72,a)
+ for(let k=0;k<5;k++)for(let d of [-1,1]){
+ B(8,d*.054,.415,k*.247,.014,.039,.149)
+ B(4,d*.052,.438,k*.247,.016,.008,.153)
+ }
+ let X=x*1.437,Z=z*1.437
+ cyl(5,.421,.081,.013,.081,12,X,Z)
+ cyl(17,.43,.067,.007,.067,12,X,Z)
+ for(let j=0;j<6;j++)for(let k=1;k<6;k++){
+ let u=j*tau/6
+ stone(19,X+.011*k*sin(u),.436+.068*sin(k*pi/6),Z+.011*k*cos(u),.004,.012,.004)
+ }
+})
+tier=3
+for(let d of [-1,1]){
+ for(let j=0;j<3;j++){
+ let x=d*(1.70+.161*j),y=-1.805+.182*j
+ hoop(4,x,y,.47,.168,.026);hoop(5,x,y,.47,.103,.012)
+ stone(5,x,y,.47,.067,.073,.052)
+ for(let i=0;i<12;i++){
+ let a=i*tau/12
+ box(6,x+.169*sin(a),y+.169*cos(a),.47,.045,.071,.042,0,0,-a)
+ }
+ }
+}
+tier=6
+for(let j=-2;j<=2;j++)rim(6,.289*j,Math.sqrt(.848**2-(.289*j)**2),.0028)
+
+batches=first
+
+const wings=[];const day={value:0};let shades=[]
 batches.forEach((list,k)=>{
  let fade={value:1};shades.push(fade)
- let mats=materials.map(([hex,m,lit=0])=>new T.ShaderMaterial({vertexShader,fragmentShader,uniforms:{...shadow,isWing:{value:0},col:{value:new T.Color(hex).convertLinearToSRGB()},metal:{value:m},lit:{value:lit},fade}}))
+ let mats=materials.map(([hex,m,lit=0])=>new T.ShaderMaterial({vertexShader,fragmentShader,uniforms:{...shadow,day,isWing:{value:0},col:{value:new T.Color(hex).convertLinearToSRGB()},metal:{value:m},lit:{value:lit},fade}}))
+ tiers[k].add(micro[k])
+ for(let {geo,m,mm} of details[k].values()){
+ const obj=new T.InstancedMesh(geo,mats[m],mm.length)
+ mm.forEach((v,i)=>obj.setMatrixAt(i,v));obj.userData.tier=k;micro[k].add(obj)
+ }
  if(k===3)for(let {geo,m,mm} of badgeParts.values()){
  let badge=new T.InstancedMesh(geo,mats[m],mm.length);mm.forEach((mat,i)=>badge.setMatrixAt(i,mat));badge.position.y=2.14;badge.userData.tier=3;insignia.add(badge)
  }
@@ -586,7 +916,7 @@ batches.forEach((list,k)=>{
  if(geo.userData.feather){
    mat=new T.ShaderMaterial({vertexShader,fragmentShader,uniforms:{...mat.uniforms,isWing:{value:1}}})
  }
- let obj=new T.InstancedMesh(geo,mat,mm.length);mm.forEach((mat,i)=>obj.setMatrixAt(i,mat));obj.userData.tier=k;tiers[k].add(obj)
+ let obj=new T.InstancedMesh(geo,mat,mm.length);mm.forEach((mat,i)=>obj.setMatrixAt(i,mat));obj.userData.tier=k;tiers[k].add(obj);if(geo.userData.feather)wings.push([obj,geo.userData.feather])
  }
 })
 let canvas=document.createElement('canvas');canvas.width=canvas.height=128
@@ -632,7 +962,208 @@ for(let i of [1,2,4,5]){
  lights.push([tiers[i].children.at(-1),a*4.12,i])
  })
 }
-function animate(t){
+// XIII — telescopic movement. Each wheel is a single indexed profile with pierced spokes.
+const metal=new T.ShaderMaterial({
+ vertexShader:`varying vec3 v;varying vec3 tint;attribute vec3 color;void main(){tint=color;v=normalMatrix*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`varying vec3 v;varying vec3 tint;void main(){vec3 n=normalize(v);float a=dot(n,normalize(vec3(-.5,.75,.49)));gl_FragColor=vec4(tint*(.39+.44*max(0.,a))+.45*pow(max(0.,dot(n,normalize(vec3(-.3,.4,.87)))),12.),1.);}`
+})
+function brass(geo,parent,k,x,y,z){
+ let mesh=new T.Mesh(geo,metal);parent.add(mesh);mesh.position.set(x,y,z)
+ if(k>=0)mesh.userData.tier=k
+ return mesh
+}
+function cast(make){
+ let xyz=[],rgb=[],mat=new T.Matrix4(),v=new T.Vector3()
+ function fuse(g,c,x,y,z,rz=0,rx=0){
+  mat.makeRotationFromEuler(new T.Euler(rx,0,rz,'ZXY'));mat.setPosition(x,y,z)
+  let p=g.attributes.position,id=g.index
+  for(let i=0;i<(id?id.count:p.count);i++){
+   v.fromBufferAttribute(p,id?id.getX(i):i).applyMatrix4(mat)
+   xyz.push(v.x,v.y,v.z);rgb.push(...c)
+  }
+ }
+ make(fuse)
+ const g=new T.BufferGeometry()
+ for(let [key,arr] of [['position',xyz],['color',rgb]])g.setAttribute(key,new T.Float32BufferAttribute(arr,3))
+ g.computeVertexNormals();return g
+}
+const gilt=[.94,.691,.332],edgeGold=[1,.857,.564],iron=[.174,.158,.17],bronze=[.57,.344,.159]
+function wheel(n){
+ return cast(add=>{
+ let profile=new T.Shape()
+ for(let i=0;i<n;i++)for(let [u,h] of [[-.5,-2.5],[-.27,-2.5],[-.17,1.9],[.17,1.9],[.27,-2.5]]){
+ let a=tau*(i+u)/n,r=1+h/n
+ profile[i===0&&u===-.5?'moveTo':'lineTo'](cos(a)*r,sin(a)*r)
+ }
+ let hole=new T.Path();hole.absarc(0,0,1-5/n,0,tau,true);profile.holes.push(hole)
+ add(new T.ExtrudeGeometry(profile,{depth:.115,bevelEnabled:false,curveSegments:18}),gilt,0,0,0)
+ add(new T.TorusGeometry(1-4/n,.022,4,36),edgeGold,0,0,.115)
+ const spoke=new T.BoxGeometry(.83,.069,.074)
+ circle(n/4,(a,x,z)=>add(spoke,gilt,.49*z,.49*x,.065,a))
+ for(let [r,c,b] of [[.285,bronze,.09],[.221,edgeGold,.155],[.136,iron,.21],[.077,gilt,.258]])add(new T.CylinderGeometry(r,r,.073,16),c,0,0,b,0,pi/2)
+ })
+}
+const crown=wheel(32),pinion=wheel(16)
+const shaft=cast(add=>{
+ for(let d of [-1,0,1]){
+ let r=d?.049:.107
+ add(new T.CylinderGeometry(r,r,1,10),d?gilt:iron,d*.262,0,0)
+ for(let y of [-.42,-.34,.34,.42])add(new T.CylinderGeometry(r*1.52,r*1.52,.04,10),y>0?gilt:bronze,d*.262,y,0)
+ }
+})
+const links=[]
+for(let j=0;j<6;j++){
+ const unit=new T.Group();root.add(unit)
+ const hub=new T.Group();unit.add(hub)
+ const ax=brass(shaft,unit,-1,0,0,-.17),barrel=brass(shaft,unit,-1,0,0,-.17)
+ let big=brass(crown,hub,-1,0,0,0),small=[]
+ for(let d of [-1,1]){
+ let b=brass(pinion,hub,-1,d*1.5,0,0);b.scale.setScalar(.5);small.push(b)
+ }
+ links.push({unit,ax,barrel,big,small,hub})
+}
+function drive(ex,z,t,seq){
+ links.forEach(({unit,ax,barrel,big,small,hub},j)=>{
+ let up=tiers[seq[j]],down=tiers[seq[j+1]],h=up.position.y-down.position.y
+ unit.visible=z<.32&&h>.05
+ if(!unit.visible)return
+ let q=1-z/.32, r=Math.min(.46,h*[.156,.132,.148,.132,.155,.137][j])*q
+ unit.position.set(0,(up.position.y+down.position.y)/2,-.48*(1-ex)-.14*ex)
+ ax.scale.set(r,h*.74,r);ax.position.y=h*.13
+ barrel.scale.set(1.6*r,h*.51,1.6*r);barrel.position.y=-h*.245
+ hub.scale.setScalar(r);hub.rotation.z=(j%2?-.23:.20)*ex;hub.position.y=(j===0?-.035:j===1?.018:j===5?.08:0)*h
+ let a=(j%2?1:-1)*(.18*t+ex*2.85+j*.38)
+ big.rotation.z=a
+ for(let b of small)b.rotation.z=-2*a+pi/16
+ })
+}
+
+const halos=[]
+for(let j=0;j<2;j++){
+ let radius=1.09+j*.106
+ let band=cast(add=>{
+ add(new T.TorusGeometry(radius,.007,4,96),gilt,0,0,0)
+ let notch=new T.BoxGeometry(.012,.051,.011)
+ circle(36,(a,x,y,i)=>add(notch,i%3?bronze:edgeGold,x*radius,y*radius,0,-a))
+ })
+ let m=brass(band,tiers[0],0,0,3.124,-.28)
+ m.rotation.y=(j?1:-1)*.52;halos.push(m)
+}
+const relief=new T.SphereGeometry(.83,180,90)
+const raster=brush.getImageData(0,0,1536,768).data
+for(let j=0;j<relief.attributes.position.count;j++){
+ let p=relief.attributes.position,uv=relief.attributes.uv
+ let row=Math.min(767,Math.floor((1-uv.getY(j))*768)),col=Math.max(0,Math.min(1535,Math.floor(uv.getX(j)*1536)))
+ if(raster[(row*1536+col)*4]>154)p.setXYZ(j,p.getX(j)*1.018,p.getY(j)*1.018,p.getZ(j)*1.018)
+}
+relief.computeVertexNormals()
+const basic=planet.geometry
+const route=new T.Group();planet.add(route)
+const beads=[]
+function globePoint(lat,lon){
+ let a=lat*pi/180,b=lon*pi/180
+ return new T.Vector3(cos(b)*cos(a),sin(a),-sin(b)*cos(a))
+}
+const beadG=new T.OctahedronGeometry(.021),beadM=new T.MeshBasicMaterial({color:0xffe6aa})
+for(let [la,lo] of [[40,-74],[31,121],[-6,106],[25,55],[1,17],[53,-6]]){
+ const start=globePoint(48,16),end=globePoint(la,lo)
+ const points=Array.from({length:41},(_,i)=>start.clone().lerp(end,i/40).normalize().multiplyScalar(.843+.23*sin(pi*i/40)))
+ let path=new T.CatmullRomCurve3(points)
+ let m=new T.Mesh(new T.TubeGeometry(path,36,.004,4,false),beadM)
+ route.add(m);let b=new T.Mesh(beadG,beadM);route.add(b);beads.push([path,b])
+ let mark=new T.Mesh(beadG,beadM);mark.position.copy(points[40]);route.add(mark)
+}
+const road=cast(add=>{
+ let car=new T.BoxGeometry(.019,.011,.062)
+ circle(17,(a,x,y,j)=>add(car,j%3?edgeGold:gilt,x*1.847,0,y*1.847,-a,pi/2))
+})
+let traffic=brass(road,tiers[5],5,0,.373,0)
+const selectedParts=Array.from({length:17},()=>[])
+tiers[2].traverse(m=>{
+ if(!m.isInstancedMesh)return
+ let mat=new T.Matrix4()
+ for(let j=0;j<m.count;j++){
+ m.getMatrixAt(j,mat)
+ let [x,y,z]=mat.elements.slice(12,15),r=Math.hypot(x,z)
+ if(r>1.536&&r<2.04&&y>-1.21){
+ let k=(Math.round(Math.atan2(x,z)*17/tau)+17)%17
+ selectedParts[k].push([m,j,y])
+ }
+ }
+})
+let lifts=Array(17).fill(0)
+const pennants=[]
+const embroidery=new T.ShaderMaterial({
+ side:T.DoubleSide,uniforms:{beat:{value:0}},
+ vertexShader:`varying vec2 p;uniform float beat;void main(){p=uv;vec3 q=position;q.z+=.023*(1.-uv.y)*sin(beat*1.36+uv.x*4.+uv.y*5.);q.y-=.066*(1.-uv.y)*(1.-abs(uv.x*2.-1.));gl_Position=projectionMatrix*modelViewMatrix*vec4(q,1.);}`,
+ fragmentShader:`varying vec2 p;void main(){vec2 a=abs(p-vec2(.5,.53));float k=min(abs(a.x-.438),abs(a.y-.461));float embroidery=min(min(max(a.x-.043,a.y-.22),max(a.x-.28,abs(p.y-.7)-.022)),min(k-.012,abs(a.x+a.y*1.4-.37)-.016));gl_FragColor=vec4(mix(vec3(.085,.098,.15),vec3(.98,.77,.41),1.-smoothstep(-.008,.012,embroidery)),1.);}`
+})
+const textile=new T.PlaneGeometry(.176,.37,10,10)
+for(let d of [-1,1]){
+ let flag=new T.Mesh(textile,embroidery);flag.position.set(d*.596,-.032,1.257)
+ flag.rotation.y=d*.39;flag.userData.tier=4;micro[4].add(flag)
+}
+const patrol=new T.Group();tiers[3].add(patrol)
+const hull=cast(add=>{
+ add(new T.ConeGeometry(.053,.42,6),edgeGold,0,0,0,0,pi/2)
+ for(let d of [-1,1]){
+ add(new T.BoxGeometry(.195,.023,.069),gilt,d*.099,0,-.038,-.18*d,.3)
+ add(new T.CylinderGeometry(.017,.041,.19,6),iron,d*.081,0,-.103,0,pi/2)
+ add(new T.CylinderGeometry(.016,.016,.03,5),edgeGold,d*.081,0,-.207,0,pi/2)
+ }
+})
+for(let j of [-1,0,1]){
+ let ship=brass(hull,patrol,3,2.025+j*.347,.071,.399*Math.abs(j));ship.rotation.y=pi
+}
+const seals=new T.Group();tiers[6].add(seals)
+let loaded=false
+function loadSeals(){
+ loaded=true
+ const loader=new T.TextureLoader()
+ ;['america','forge','arcadia','nusantara'].forEach((key,i)=>{
+ loader.load('../../assets/home/orbit13/'+key+'.webp',map=>{
+ map.colorSpace=T.SRGBColorSpace
+ const mark=new T.Sprite(new T.SpriteMaterial({map,transparent:true,depthWrite:false}))
+ let a=pi*.5*i+.74
+ mark.position.set(1.307*cos(a),1.307*sin(a),.045)
+ mark.scale.set(.306,.306,1);seals.add(mark);request()
+ })
+ })
+}
+
+function works(t,ex,z,focused,sel,dt,reduced){
+ embroidery.uniforms.beat.value=t
+ patrol.visible=focused===3&&z>.78
+ patrol.rotation.y=.23*t
+ patrol.position.y=.12+.21*sin(.52*t)
+ seals.visible=focused===6&&z>.65
+ if(seals.visible&&!loaded)loadSeals()
+ seals.rotation.z=.049*t
+ const open=ex*(.55+.45*z)
+ for(let [w,d] of wings){
+ let a=-d*open*.194
+ w.rotation.z=a
+ w.position.x=1.55*d*(1-cos(a))-2.34*sin(a)
+ w.position.y=.10-2.34*(1-cos(a))-d*1.55*sin(a)
+ }
+ halos.forEach((m,j)=>m.rotation.z=t*(j?-.054:.087)+ex*(j?1:-1))
+ route.visible=focused===6||micro[6].visible
+ planet.geometry=route.visible?relief:basic; if(route.visible)beads.forEach(([p,b],j)=>p.getPoint((t*.176+j*.317)%1,b.position))
+ traffic.rotation.y=-t*.32
+ works.moving=false
+ lifts.forEach((v,k)=>{
+ let aim=sel===10+k?.23:0
+ if(v===aim)return
+ let next=reduced||Math.abs(aim-v)<.001?aim:v+(aim-v)*(1-Math.exp(-7*dt))
+ lifts[k]=next
+ if(next!==aim)works.moving=true
+ for(let [m,j,y] of selectedParts[k]){
+ m.instanceMatrix.array[j*16+13]=y+next;m.instanceMatrix.needsUpdate=true
+ }
+ })
+}
+
+function animate(t){day.value=t+1;
  train.rotation.y=.264+.241*t
  planet.rotation.y=-1.52+.028*t
  for(let [s,a,i] of clouds){
@@ -644,7 +1175,7 @@ function animate(t){
 }
 const centre=[3.03,.62,-1.13,-.10,.37,.12,0],height=[4.75,.68,-1.16,-1.31,3.01,-2.04,-5.58],scale=[1,.98,1,1,.77,1,.70]
  tiers.forEach((g,i)=>{g.children.forEach(o=>o.position.y-=centre[i]);g.position.y=height[i]+.36;g.scale.setScalar(scale[i])})
- return {root,tiers,shades,centre,height,scale,insignia,train,animate,courts}
+ return {root,tiers,shades,centre,height,scale,insignia,train,animate,courts,micro,drive,works}
 }
 
 const $=id=>document.getElementById(id),R=[{"name":"Венский экзархат","capital":"Вена","desc":"Столичный экзархат и сакральное сердце Тенебриона. Здесь находятся центральные органы власти, резиденции Тенебрии и Апостола, Собор Абсолютного Света и высшие учреждения Церкви.","population":"12 млн","area":"84 тыс. км²"},{"name":"Пражский экзархат","capital":"Прага","desc":"Главный образовательный и научный центр государства. Объединяет университеты, церковные академии, архивы и систему подготовки управленческих кадров.","population":"16 млн","area":"127 тыс. км²"},{"name":"Мюнхенский экзархат","capital":"Мюнхен","desc":"Высокотехнологичный промышленный экзархат юга Германии и северной части Альп. Специализируется на точном машиностроении, военных технологиях и энергетике.","population":"30 млн","area":"147 тыс. км²"},{"name":"Берлинский экзархат","capital":"Берлин","desc":"Административный и военный центр северо-восточной Германии. Контролирует балтийские порты, северогерманские равнины и основные пути к Варшаве и Скандинавии.","population":"28 млн","area":"173 тыс. км²"},{"name":"Франкфуртский экзархат","capital":"Франкфурт-на-Майне","desc":"Промышленно-финансовое ядро Рейнско-Рурского пояса. Отвечает за тяжёлое производство, речную логистику, распределение ресурсов и значительную часть внутренней торговли.","population":"29 млн","area":"78 тыс. км²"},{"name":"Брюссельский экзархат","capital":"Брюссель","desc":"Густонаселённый урбанизированный экзархат Бенилюкса. Включает крупнейшие порты Северного моря, плотную сеть городов и важнейшие западные транспортные коридоры.","population":"26 млн","area":"75 тыс. км²"},{"name":"Парижский экзархат","capital":"Париж","desc":"Крупнейший административный, культурный и логистический центр западной части Тенебриона. Управляет северной и западной Францией, включая коридор к Ла-Маншу.","population":"33 млн","area":"320 тыс. км²"},{"name":"Лионский экзархат","capital":"Лион","desc":"Продовольственная и промышленная опора государства. Охватывает центральную и юго-восточную Францию, долины Роны и Соны, а также западные альпийские маршруты.","population":"28 млн","area":"236 тыс. км²"},{"name":"Мадридский экзархат","capital":"Мадрид","desc":"Административный центр центральной, северной и восточной Иберии. Контролирует внутренние железнодорожные магистрали, крупные города Испании и средиземноморские промышленные районы.","population":"30 млн","area":"369 тыс. км²"},{"name":"Кадисский экзархат","capital":"Кадис","desc":"Прифронтовой экзархат атлантической Иберии, включающий Португалию и юг Испании. Здесь сосредоточены береговая оборона, военно-морские базы и укрепления Кадисского фронта.","population":"17 млн","area":"230 тыс. км²"},{"name":"Миланский экзархат","capital":"Милан","desc":"Индустриальное ядро Северной Италии. Специализируется на машиностроении, фармацевтике, текстильном производстве и обслуживании альпийских и средиземноморских маршрутов.","population":"26 млн","area":"121 тыс. км²"},{"name":"Римский экзархат","capital":"Рим","desc":"Религиозно-исторический центр Италии и главная территория Капитула Надзора. Ватикан превращён в закрытый укреплённый комплекс церковных сил безопасности.","population":"25 млн","area":"194 тыс. км²"},{"name":"Варшавский экзархат","capital":"Варшава","desc":"Восточный стратегический рубеж Тенебриона. Обладает крупным населением, развитой сухопутной логистикой и мощной системой укреплений на границе с опасными территориями.","population":"34 млн","area":"310 тыс. км²"},{"name":"Будапештский экзархат","capital":"Будапешт","desc":"Дунайский экзархат, связывающий Центральную Европу с западными Балканами. Контролирует речной транспорт, сельскохозяйственные районы и коммуникации между Веной, Адриатикой и Белградом.","population":"23 млн","area":"309 тыс. км²"},{"name":"Бухарестский экзархат","capital":"Бухарест","desc":"Черноморский и нижнедунайский экзархат, объединяющий преимущественно Румынию и Болгарию. Важен благодаря зерновому производству, энергетике, портам и карпатским оборонительным районам.","population":"24 млн","area":"348 тыс. км²"},{"name":"Афинский экзархат","capital":"Афины","desc":"Южный морской экзархат, включающий Грецию, южные Балканы, Крит, Кипр и европейскую Фракию. Контролирует Эгейское море, островные коммуникации и подходы к проливам.","population":"16 млн","area":"236 тыс. км²"},{"name":"Скандинавский экзархат","capital":"Копенгаген","desc":"Крупнейший по площади и наиболее разреженный экзархат. Объединяет Данию, Норвегию и Швецию до полярного круга; обеспечивает Тенебрион гидроэнергией, металлами, лесом и выходом к северным морям. За кругом экзархат не держит ничего: тундра Финнмарка, шведское Заполярье и Шпицберген оставлены Белой зоне, и северной границей державы служит сам круг.","population":"18 млн","area":"660 тыс. км²"}]
@@ -831,13 +1362,54 @@ function article(k){
  if(k===32&&typeof document!=='undefined')return body+artwork(14)
  return body
 }
+let inspecting=false,backView,panX=0,panY=0
+const glass=document.createElement('button'),dock=document.createElement('div')
+glass.id='glass';glass.setAttribute('aria-label','Рассмотреть модель')
+glass.innerHTML='<svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6M8 16l8-8M10 8h6v6"/></svg>'
+$('close').before(glass)
+dock.id='lens'
+dock.innerHTML='<button id="farther" aria-label="Отдалить"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button id="leave">К статье</button><button id="closer" aria-label="Рассмотреть ближе"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>'
+const caption=document.createElement('div')
+ caption.id='caption'
+ document.body.append(caption,dock)
+ function pinsLabel(i){return document.querySelectorAll('.pin span')[order.indexOf(i)].textContent}
+const lensStyle=document.createElement('style')
+lensStyle.textContent=`
+#caption{display:none}
+ body.inspect.live #caption{display:block;position:fixed;top:calc(30px + env(safe-area-inset-top));left:5%;width:90%;font:normal clamp(22px,6.1vw,42px)/1.14 var(--serif);text-align:center;pointer-events:none;color:#fff4db;text-shadow:0 2px 6px black}
+ #caption:after{content:'';display:block;margin:14px auto 0;width:125px;height:1px;background:linear-gradient(90deg,transparent,#dfb770,transparent)}
+ @media(max-height:500px){body.inspect.live #caption{display:none}}
+ #glass{color:#ebc88e;margin-left:auto}
+#glass[hidden],#lens{display:none}
+#sheetTop #index{max-width:calc(100% - 95px)}
+body.inspect #sheet{visibility:hidden;pointer-events:none}
+body.inspect.live #lens{display:flex;align-items:center;position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:rgba(9,12,17,.91);color:#f5dcad;border:1px solid #c09c6399;border-radius:4px;padding:3px 6px}
+#leave{white-space:nowrap;letter-spacing:.045em;padding:0 20px}
+#closer,#farther{width:46px}
+`
+document.head.appendChild(lensStyle)
+function inspect(on){
+ if(on&&level<0)return
+ inspecting=on
+ if(on){backView=[yaw,tilt,zoom];zoom=1;panX=panY=0;caption.textContent=pinsLabel(level)}
+ else [yaw,tilt,zoom]=backView
+ document.body.classList.toggle('inspect',on)
+ $('sheet').inert=on
+ ;(on?$('leave'):glass).focus({preventScroll:true})
+ refresh();request()
+}
+glass.onclick=()=>inspect(true)
+$('leave').onclick=()=>inspect(false)
+$('farther').onclick=()=>{zoom=Math.max(.56,zoom/1.26);panX*=.78;panY*=.78;request()}
+$('closer').onclick=()=>{zoom=Math.min(3.6,zoom*1.26);request()}
+
 let sel=-2,level=-1,stack=[],last,split=false,webgl=false
 let yaw=-.09,tilt=.125,zoom=1,request=()=>{},refresh=()=>{}
-const scrollAt=new Map();function go(k,back=false){if(sel===-2)scrollAt.clear();else scrollAt.set(sel,$('content').scrollTop);
+const scrollAt=new Map();function go(k,back=false){if(inspecting)inspect(false);if(sel===-2)scrollAt.clear();else scrollAt.set(sel,$('content').scrollTop);
  if(sel===-2){last=document.activeElement;stack=[]}
  else if(!back&&sel!==k){if(stack.includes(k))stack.length=stack.indexOf(k);else stack.push(sel)}
  sel=k;level=k>=10&&k<=26?2:(parts[k]??-1)
- document.body.classList.toggle('reading',k>=30||k===6||k===1||k===0||k===5||k===3||k===7); document.body.classList.toggle('open',k!==-2);document.body.classList.toggle('menu',k===-1)
+ glass.hidden=level<0;document.body.classList.toggle('reading',k>=30||k===6||k===1||k===0||k===5||k===3||k===7); document.body.classList.toggle('open',k!==-2);document.body.classList.toggle('menu',k===-1)
  $('sheet').inert=k===-2
  document.querySelectorAll('footer,nav,#points').forEach(el=>el.inert=k!==-2)
  if(k!==-2){
@@ -865,9 +1437,9 @@ function toggle(value){
 }
 $('split').onclick=()=>toggle(!split)
 $('minus').onclick=()=>{zoom=Math.max(.68,zoom/1.26);request()}
-$('plus').onclick=()=>{zoom=Math.min(2.4,zoom*1.26);request()}
+$('plus').onclick=()=>{zoom=Math.min(inspecting?3.6:2.4,zoom*1.26);request()}
 $('reset').onclick=()=>{zoom=1;yaw=-.09;tilt=.125;toggle(false)}
-document.onkeydown=e=>{if(lightbox.open)return;
+document.onkeydown=e=>{if(lightbox.open)return; if(inspecting&&e.key==="Escape"){inspect(false);return}
  if(e.key==='Escape'){if(sel!==-2)go(-2);else if(split)toggle(false)}
  if(e.key==='ArrowLeft')yaw-=.27;if(e.key==='ArrowRight')yaw+=.27
  if(e.key==='+')$('plus').click();if(e.key==='-')$('minus').click();request()
@@ -878,23 +1450,23 @@ function run(){
  camera.position.z=25
  const sun=new T.OrthographicCamera(-7,7,7,-7,1,39)
  sun.position.set(-11,14,9);sun.lookAt(0,0,0);sun.updateMatrixWorld()
- const size=renderer.capabilities.maxTextureSize>=2048?2048:1024
+ const size=renderer.capabilities.maxTextureSize>=2048?(matchMedia("(pointer:coarse)").matches?1536:2048):1024
  const rt=new T.WebGLRenderTarget(size,size)
  rt.depthTexture=new T.DepthTexture(size,size)
  const depth=new T.MeshDepthMaterial({side:T.FrontSide})
  const shadow={depthMap:{value:rt.depthTexture},sunVP:{value:new T.Matrix4().multiplyMatrices(sun.projectionMatrix,sun.matrixWorldInverse)}}
  const shadows=renderer.capabilities.isWebGL2 || renderer.extensions.has('WEBGL_depth_texture')
  if(!shadows){shadow.depthMap.value=null;shadow.sunVP.value.elements[15]=0}
- const {tiers,root,shades,centre,height,scale,insignia,train,animate,courts}=makeModel(scene,shadow)
+ const {tiers,root,shades,centre,height,scale,insignia,train,animate,courts,micro,drive,works}=makeModel(scene,shadow)
  const marker=new T.Mesh(new T.OctahedronGeometry(.101),new T.MeshBasicMaterial({color:0xffedb5}))
  marker.scale.y=1.6;marker.visible=false;tiers[2].add(marker)
  const pins=mainKeys.map((key,i)=>{const a=document.createElement('button');a.className='pin';a.innerHTML='<i></i><span>'+(book[key]?.title??titles[key])+'</span>';a.onclick=()=>go(key);$('points').appendChild(a);return a})
- const widths=[2.88,3.46,4.52,7.6,3.56,5.48,2.86],heights=[2.34,3.2,2.54,9.44,2.43,2.05,2.73]
+ const widths=[2.88,3.46,4.52,9.86,3.56,5.48,2.86],heights=[2.34,3.2,2.54,9.44,2.43,2.05,2.73]
  let shadowKey="",step=0,clock=0,running=!matchMedia("(prefers-reduced-motion: reduce)").matches,elapsed=0
  let W,H,U,CY,portrait,frame=0,goal,vals,now=0,focused=-1
  const motion=matchMedia('(prefers-reduced-motion: reduce)').matches
  // Ease layout changes on a separate clock from direct camera controls.
- let transition=null,layout=0
+ let transition=null,layout=0,pressure=0,ratio=Math.min(2,window.devicePixelRatio||1)
  const ease=u=>u*u*(3-2*u)
  function targets(){
  let x=W/2,y=CY,s=U*zoom,m=0,ex=0,z=0
@@ -903,12 +1475,17 @@ function run(){
  x=portrait?W/2:available/2;y=portrait?available/2:H/2
  s=zoom*Math.min((portrait?W:available)*.81/widths[level],(portrait?available:H)*.76/heights[level])
  m=0;ex=1;z=1
+ if(inspecting){
+  x=W/2+panX;y=(H-28)/2+panY
+  s=zoom*Math.min(W*.899/widths[level],(H-106)*.89/heights[level])
+ }
  }else if(split){ex=1;s=U;x=W*.5-Math.min(W*.267,186)}
  return [x,y,s,m,ex,z,yaw,tilt]
  }
  refresh=()=>{
  W=innerWidth;H=innerHeight;portrait=W<=700&&H>=W
- renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));renderer.setSize(W,H,false)
+ if(renderer.getPixelRatio()!==ratio)renderer.setPixelRatio(ratio)
+ if(cv.width!==Math.floor(W*ratio)||cv.height!==Math.floor(H*ratio))renderer.setSize(W,H,false)
  let top=document.querySelector('header').getBoundingClientRect().bottom+15,bottom=document.querySelector('footer').getBoundingClientRect().top-10
  if(H<=600&&W>H){top=5;bottom=H-5}
  CY=(top+bottom)*.5;U=Math.min(W*.126,(bottom-top)/12.92);step=Math.min(105,(bottom-top)/7)
@@ -917,9 +1494,13 @@ function run(){
  request=()=>{if(!frame)frame=requestAnimationFrame(draw)}
  function draw(t){
  frame=0;goal=targets();let diff=0,realDt=Math.min(.14,(t-now)/1000),dt=Math.min(.06,realDt);now=t
- const next=goal[5]?2:goal[4]?1:0
+ if(!motion&&!document.hidden&&now>0&&(transition||active.size)){
+ pressure=Math.max(0,pressure+(realDt>.041?1:-.42))
+ if(pressure>=7&&ratio>1.25){ratio=Math.max(1.25,ratio-.25);pressure=0;renderer.setPixelRatio(ratio)}
+ }
+ const next=inspecting?3:goal[5]?2:goal[4]?1:0
  if(next!==layout){
-   const duration=next===2?820:layout===2?650:next===1?1100:850
+   const duration=next===3||layout===3?680:next===2?820:layout===2?650:next===1?1420:1080
    transition=motion?null:{from:vals.slice(),start:t,duration}
    layout=next
  }
@@ -933,7 +1514,7 @@ function run(){
  if(progress===1)transition=null
  const [x,y,s,m,ex,z,rot,bend]=vals;if(level>=0)focused=level;else if(z<.001)focused=-1
  camera.left=-x/s;camera.right=(W-x)/s;camera.top=y/s;camera.bottom=-(H-y)/s;camera.updateProjectionMatrix()
- if(running&&sel===-2&&!split)elapsed+=realDt;animate(elapsed);courts.visible=ex>.032;courts.scale.y=Math.min(1,ex*2.7);insignia.scale.set(1+.48*ex,1+.48*ex,1-.93*ex)
+ if(running&&((sel===-2&&!split)||inspecting))elapsed+=realDt;animate(elapsed);courts.visible=ex>.032;courts.scale.y=Math.min(1,ex*2.7);insignia.scale.set(1+.48*ex,1+.48*ex,1-.93*ex)
  insignia.position.y=-2.04+2.6*ex
  root.rotation.set(bend*(1-ex),rot,0,'XYZ')
  tiers.forEach((g,i)=>{
@@ -942,8 +1523,11 @@ function run(){
  g.rotation.x=bend*ex
  g.scale.setScalar(scale[i]*(1-ex)+ex*((1-z)*sz+z))
  g.position.y=(height[i]+.36)*(1-ex)+ex*pos*(1-z)+away
+ const pixels=s*g.scale.x
+ micro[i].visible=(focused===i&&z>.25)||(pixels>(micro[i].visible?92:100)&&ex<.08)
  g.visible=Math.abs(away)<14.99;shades[i].value=1
  })
+ drive(ex,z,elapsed,order);works(elapsed,ex,z,focused,sel,dt,motion)
  if(split&&level===-1){
  pins.forEach((p,i)=>{
  const reveal=ease(Math.min(1,Math.max(0,(ex*(1-z)-.43-i*.046)/.29)))
@@ -957,7 +1541,7 @@ function run(){
  }
  marker.visible=sel>=10&&sel<=26
  if(marker.visible){let a=(sel-10)*Math.PI*2/17;marker.position.set(2.019*Math.sin(a),-.326-centre[2],2.019*Math.cos(a))}
- const key=[rot,bend,ex,z,s,focused].join(',')
+ const key=[works.moving,rot,bend,Math.round(ex*18),Math.round(z*12),focused,sel,micro.map(g=>+g.visible).join("")].join(',')
  if(shadows && key!==shadowKey){
    shadowKey=key
    scene.overrideMaterial=depth
@@ -967,9 +1551,9 @@ function run(){
  }
  renderer.render(scene,camera)
  if(!renderer.getContext().isContextLost()&&!document.body.classList.contains("live")){document.body.classList.add("live");refresh();request()}
- if(transition||(diff>.002&&!motion))request()
+ if(transition||(diff>.002&&!motion)||works.moving)request()
  clearTimeout(clock)
- if(running&&!document.hidden&&!document.querySelector('dialog[open]')&&!split&&sel===-2&&!frame)clock=setTimeout(request,42)
+ if(running&&!document.hidden&&!document.querySelector('dialog[open]')&&((!split&&sel===-2)||inspecting)&&!frame)clock=setTimeout(request,42)
  
  }
  let active=new Map(),start=null,drag=false,prev=0
@@ -981,7 +1565,9 @@ function run(){
  cv.onpointermove=e=>{
  let a=active.get(e.pointerId);if(!a)return
  let dx=e.clientX-a.x,dy=e.clientY-a.y;a.x=e.clientX;a.y=e.clientY
- if(active.size>1){let d=dist();zoom=Math.max(.68,Math.min(2.4,zoom*d/Math.max(1,prev)));prev=d}
+ if(active.size>1){
+ if(inspecting){panX=Math.min(.42*W,Math.max(-.42*W,panX+dx/2));panY=Math.min(.4*H,Math.max(-.4*H,panY+dy/2))}
+ let d=dist();zoom=Math.max(.68,Math.min(inspecting?3.6:2.4,zoom*d/Math.max(1,prev)));prev=d}
  else{if(Math.hypot(a.x-start[0],a.y-start[1])>5)drag=true
  if(drag){yaw+=dx*.009;tilt=Math.max(-.34,Math.min(.94,tilt+dy*.005))}}
  request()
@@ -991,10 +1577,15 @@ function run(){
  active.delete(e.pointerId)
  }
  cv.onclick=e=>{
- if(drag||active.size)return
+ if(drag||active.size||inspecting)return
  if(level>=0&&level!==2){go(-2);return}
  let ray=new T.Raycaster();ray.setFromCamera(new T.Vector2(e.clientX/W*2-1,1-e.clientY/H*2),camera)
- let hit=ray.intersectObjects(tiers,true).find(h=>h.object.userData.tier!==undefined)
+ if(split&&level<0&&vals[4]>=.6&&e.clientX<W/2){let i=Math.round((e.clientY-CY)/step+3);if(i>=0&&i<7)go(mainKeys[i]);return}
+ let hit
+ if(level<0&&!split){
+ const pick=[];root.traverseVisible(o=>{if(o.isMesh&&o.userData.tier!==undefined)pick.push(o)})
+ hit=ray.intersectObjects(pick,false)[0]
+ }
  if(level===2&&[2,5,4,36].includes(sel)||level===2&&sel>=10&&sel<=26){
  let h=ray.intersectObject(tiers[2],true).find(h=>h.object.userData.tier===2)
  if(!h){go(-2);return}
@@ -1005,11 +1596,11 @@ function run(){
  }else go(5)
  return
  }
- if(level>=0){go(-2);return}if(split&&vals[4]<.6)return;if(split&&e.clientX<W/2){let i=Math.round((e.clientY-CY)/step+3);if(i>=0&&i<7)go(mainKeys[i]);return}
+ if(level>=0){go(-2);return}
  if(hit)go(keys[hit.object.userData.tier])
  }
- cv.onwheel=e=>{e.preventDefault();zoom=Math.max(.68,Math.min(2.4,zoom*Math.exp(-e.deltaY*.0012)));request()}
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)request()});window.addEventListener('resize',()=>{refresh();request()})
+ cv.onwheel=e=>{e.preventDefault();zoom=Math.max(.68,Math.min(inspecting?3.6:2.4,zoom*Math.exp(-e.deltaY*.0012)));request()}
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)request();else clearTimeout(clock)});window.addEventListener('resize',()=>{refresh();request()})
  const togglePlay=document.createElement("button")
  togglePlay.id="ambient"
  const sheetStyle=document.createElement('style')
