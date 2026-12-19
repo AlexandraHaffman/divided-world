@@ -137,7 +137,7 @@ if (DWguard()) {
  }
  function render(){
   cleanup();cleanup=()=>{};if(dialog.open)dialog.close()
-  reading=/^#report(?:s$|-)/.test(location.hash)
+  reading=/^#report(?:s(?:-back)?$|-)/.test(location.hash)
   const a=cast.find(x=>url(x)===location.hash)
   if(a&&!current)fromIndex=scrollY>($('#program')?.offsetTop||0)-80?scrollY:0
   current=a
