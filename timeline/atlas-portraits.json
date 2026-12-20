@@ -592,5 +592,17 @@
       "href": "../characters/#%D0%BB%D0%B8%D0%BB%D0%B8%D1%8F-%D1%81%D0%BF%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D1%8F",
       "img": "../data/images/characters/liliya-spasskaya-portrait-web.webp"
     }
+  ],
+  "DW-0081": [
+    {
+      "name": "Лилия Спасская",
+      "href": "../characters/#%D0%BB%D0%B8%D0%BB%D0%B8%D1%8F-%D1%81%D0%BF%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D1%8F",
+      "img": "../data/images/characters/liliya-spasskaya-portrait-web.webp"
+    },
+    {
+      "name": "Лоренц Вейр",
+      "href": "../characters/#смотрящий-в-бездну",
+      "img": "../data/images/characters/smotryashchiy-v-bezdnu-portrait-web.webp"
+    }
   ]
 }
