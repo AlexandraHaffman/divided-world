@@ -37,6 +37,16 @@ for(const f of F){
 for(const e of E)e.people=portraits[e.id]||[];
 let factions=['independent','arcadia','america','tenebrion','rakshasy','whitezone','jamahiriya'].map(k=>F.find(f=>f.key===k));
 const events=E.filter(e=>!e.hidden&&!e.spoiler&&e.visible!==false);
+const belongs=(e,f)=>e.faction===f.name||e.partnerFaction===f.name;
+function selectEventTracks(){
+ for(const e of events){
+  if(!e.partnerFaction)continue;
+  const primary=F.find(f=>f.name===e.faction);
+  const partner=enabled.find(f=>f.name===e.partnerFaction);
+  e.f=enabled.includes(primary)?primary:(partner||primary);
+ }
+}
+const factionLabel=e=>[e.faction,e.partnerFaction].filter(Boolean).join(' · ');
 for(const e of events){
  const [d,m,y]=e.date.split('.').map(Number);
  e.day=Date.UTC(y,m-1,d)/86400000;e.f=F.find(f=>f.name===e.faction);e.where=e.loc.join(' · ')
@@ -95,7 +105,7 @@ const lands=[['tenebrion','Вена'],['quiet_harbor','Ялта'],['arcadia','Л
 const sheets=['assets/capitals.webp','assets/mountains.webp','assets/harbors.webp','assets/frontiers.webp'];
 function landscape(i){
  i=(i+lands.length)%lands.length;
- const [key,title]=lands[i],f=F.find(v=>v.key===key),arr=events.filter(e=>e.f===f);
+ const [key,title]=lands[i],f=F.find(v=>v.key===key),arr=events.filter(e=>belongs(e,f));
  const num=v=>String(v).padStart(2,'0');
  show('',f.name+'  ·  2061','<div id="coast" tabindex="0" role="img" aria-label="'+title+'"><div style="background-image:url('+sheets[Math.floor(i/3)]+');background-position:50% '+[.3,50,99.7][i%3]+'%"></div></div><div id="ports"><button id="west" aria-label="Предыдущая панорама">'+L+'</button><div id="portsList">'+lands.map(([k,n],j)=>'<button aria-label="'+esc(F.find(v=>v.key===k).name+' · '+n)+'" aria-pressed="'+(i===j)+'"></button>').join('')+'</div><button id="east" aria-label="Следующая панорама">'+R+'</button></div><div class="bottomNav"><button id="erasBack">Смена эпох</button><span>'+num(i+1)+'　/　12</span></div>'+(arr.length?'<div id="rows"></div>':''),f.col)
  const a=$('coast');a.scrollLeft=(a.scrollWidth-a.clientWidth)*([.38,.76,.4,.5,.46,.5,.65,.62,.56,.82,.5,.45][i]);
@@ -106,7 +116,7 @@ function landscape(i){
  box.scrollLeft=box.children[i].offsetLeft+(box.children[i].offsetWidth-box.clientWidth)/2;
  if(arr.length)rows(arr);
 }
-function region(f){const i=lands.findIndex(([k])=>k===f.key);if(i>=0)landscape(i);else list(events.filter(e=>e.f===f),f.name)}
+function region(f){const i=lands.findIndex(([k])=>k===f.key);if(i>=0)landscape(i);else list(events.filter(e=>belongs(e,f)),f.name)}
 modal.addEventListener('keydown',e=>{if(!$('coast')||e.target===$('coast'))return;if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();$(e.key==='ArrowRight'?'east':'west').click()}})
 
 function tour(index){
@@ -286,24 +296,24 @@ document.querySelector('.close').onclick=()=>modal.close();modal.onpointerdown=e
 function detail(e){
  let avatars=e.people.filter(p=>p.img),cols=Math.min(4,avatars.length);if(avatars.length===6||avatars.length===5)cols=3;
  let people='<div class="people" style="--faces:'+cols+';max-width:'+(cols*129)+'px">'+avatars.map(p=>'<a href="../'+esc(p.href.replace('../',''))+'" target="_blank" rel="noopener"><img src="'+esc(p.img)+'" alt="">'+esc(p.name)+'</a>').join('')+'</div>';
- show(e.title,(e.dateLabel||e.date)+'  ·  '+e.f.name,'<div class="where">'+esc(e.where)+'</div>'+(cols?people:'')+'<p>'+esc(e.text)+'</p><div class="rank"><span>'+esc(categoryNames[e.type]||'Событие')+'</span><span>Значимость</span>'+Array.from({length:5},(_,i)=>'<i class="'+(i<e.rank?'lit':'')+'"></i>').join('')+' '+e.rank+'/5</div>',e.f.col)
+ show(e.title,(e.dateLabel||e.date)+'  ·  '+factionLabel(e),'<div class="where">'+esc(e.where)+'</div>'+(cols?people:'')+'<p>'+esc(e.text)+'</p><div class="rank"><span>'+esc(categoryNames[e.type]||'Событие')+'</span><span>Значимость</span>'+Array.from({length:5},(_,i)=>'<i class="'+(i<e.rank?'lit':'')+'"></i>').join('')+' '+e.rank+'/5</div>',e.f.col)
  if(e.id==='DW-0002'){let im=new Image();im.id='feature';im.alt='Освобождение узников комплекса Вистнера';im.src=sceneArt;panel.prepend(im)}
  const other=events.find(a=>a.id===related[e.id]);
  if(other){let b=document.createElement('button');b.className='link';b.innerHTML='<span><small>'+(e.id==='DW-0077'?'Завершение строительства · 2037':e.id==='DW-0078'?'Начало строительства · 2030':other.z===e.z&&['DW-0024','DW-0002'].includes(e.id)?'Следствие':'Причина')+'</small>'+esc(other.title)+'</span>'+R;b.onclick=()=>{choose(other,false);detail(other)};panel.append(b)}
 }
 $('card').onclick=()=>detail(current);
-function rows(arr){$('rows').innerHTML=arr.map((e,i)=>'<button class="row" style="--c:'+e.f.col+'" data-go="'+i+'">'+medal(e.f)+'<span><small>'+esc(e.dateLabel||e.date)+' · '+esc(e.f.name)+'</small>'+esc(e.title)+'</span></button>').join('')||'<p>Событий не найдено</p>';
+function rows(arr){$('rows').innerHTML=arr.map((e,i)=>'<button class="row" style="--c:'+e.f.col+'" data-go="'+i+'">'+medal(e.f)+'<span><small>'+esc(e.dateLabel||e.date)+' · '+esc(factionLabel(e))+'</small>'+esc(e.title)+'</span></button>').join('')||'<p>Событий не найдено</p>';
  $('rows').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{modal.close();choose(arr[i],false)})}
 function list(arr,title){show(title,'Хронология','<div id="rows"></div>');rows(arr)}
 $('jump').onclick=()=>{let ys=[...new Set(events.map(e=>e.year))];show('Перейти к событию','Все фракции','<input type="search" placeholder="Год, имя, место или событие" aria-label="Поиск"><div class="tour"><button class="sectionBtn" id="legend">Значимость</button><button class="sectionBtn" id="viewSky">Панорамы до 2061</button></div><div id="years">'+ys.map(y=>'<button>'+y+'<small>× '+events.filter(e=>e.year===y).length+'</small></button>').join('')+'</div><div id="rows"></div>');
  $('legend').onclick=guide;$('viewSky').onclick=()=>tour(eraIndex());
  $('years').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>list(events.filter(e=>e.year===ys[i]),String(ys[i])));
- const q=panel.querySelector('input'),norm=s=>s.toLowerCase().replaceAll('ё','е');q.oninput=()=>{let term=norm(q.value.trim());$('years').hidden=!!term;if(!term)$('rows').replaceChildren();else rows(events.filter(e=>norm([e.title,e.where,e.dateLabel||e.date,e.f.name,...e.chars,...e.people.map(p=>p.name)].join(' ')).includes(term)))}
+ const q=panel.querySelector('input'),norm=s=>s.toLowerCase().replaceAll('ё','е');q.oninput=()=>{let term=norm(q.value.trim());$('years').hidden=!!term;if(!term)$('rows').replaceChildren();else rows(events.filter(e=>norm([e.title,e.where,e.dateLabel||e.date,factionLabel(e),...e.chars,...e.people.map(p=>p.name)].join(' ')).includes(term)))}
 }
-$('filter').onclick=()=>{let set=new Set(enabled);show('Фракции','Дорожки хронологии','<div id="choices">'+factions.map(f=>'<button class="row" style="--c:'+f.col+'">'+medal(f)+esc(f.name)+'<b>'+events.filter(e=>e.f===f).length+'</b><span class="mark"></span></button>').join('')+'</div><div class="controls"><button id="all">Выбрать все</button><button class="cta" id="apply">Применить</button></div>');
+$('filter').onclick=()=>{let set=new Set(enabled);show('Фракции','Дорожки хронологии','<div id="choices">'+factions.map(f=>'<button class="row" style="--c:'+f.col+'">'+medal(f)+esc(f.name)+'<b>'+events.filter(e=>belongs(e,f)).length+'</b><span class="mark"></span></button>').join('')+'</div><div class="controls"><button id="all">Выбрать все</button><button class="cta" id="apply">Применить</button></div>');
  let buttons=$('choices').querySelectorAll('button');function update(){buttons.forEach((b,i)=>{let a=set.has(factions[i]);b.setAttribute('aria-pressed',a);b.lastElementChild.textContent=a?'✓':''});$('apply').disabled=!set.size;$('all').textContent=set.size===factions.length?'Снять все':'Выбрать все'}
  buttons.forEach((b,i)=>b.onclick=()=>{const f=factions[i];if(set.has(f))set.delete(f);else set.add(f);update()});$('all').onclick=()=>{set=set.size===factions.length?new Set():new Set(factions);update()};
- $('apply').onclick=()=>{enabled=factions.filter(f=>set.has(f));start=0;headKey='';modal.close();choose(enabled.includes(current.f)?current:near(center,sequence()))};update()
+ $('apply').onclick=()=>{enabled=factions.filter(f=>set.has(f));selectEventTracks();start=0;headKey='';modal.close();choose(enabled.includes(current.f)?current:near(center,sequence()))};update()
 }
 function hit(i){let g=bucket[i];if(!g)return;if(g.length>1)list(g,g[0].f.name);else if(g[0]===current)detail(current);else choose(g[0])}
 $('points').onclick=e=>{if(e.target.closest('.point'))hit(e.target.closest('.point').dataset.i)}
