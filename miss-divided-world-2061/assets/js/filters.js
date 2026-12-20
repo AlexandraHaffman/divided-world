@@ -32,7 +32,7 @@ window.DWrenderCatalog=function(){
     `<span class="chip" data-s="faction">Фракция</span>`+(spoil?`<span class="chip" data-s="place">Итоговое место</span>`:"");
   host.innerHTML=
     `<div class="section"><div class="round-hero" style="border:none;padding:0 0 6px">`+
-    `<div class="rn">каталог · <span id="cat-count">38</span> из 38</div><h1>Участницы</h1>`+
+    `<div class="rn">каталог · <span id="cat-count">${all.length}</span> из ${all.length}</div><h1>Участницы</h1>`+
     `<div class="sub">Тридцать пять совершеннолетних женщин расколотого мира. Нажмите карточку, чтобы открыть полное досье, образы и баллы.</div></div>`+
     `<div class="filterbar"><input type="text" id="cat-search" placeholder="Поиск по имени, архетипу, фракции…"></div>`+
     `<div class="chips" id="cat-fac" style="margin-bottom:8px">${facChips}</div>`+

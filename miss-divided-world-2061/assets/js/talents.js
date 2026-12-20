@@ -1,6 +1,10 @@
 if (DWguard()) {
  const $=s=>document.querySelector(s), root=$('#show'), dialog=$('#viewer'), pad=n=>String(n).padStart(2,'0')
  const photo=(id,n)=>'assets/media/acts/'+pad(id)+'-'+pad(n)+'.webp'
+ for(const a of DW.addedActs){
+   program.splice(program.length-1,0,[a.id,a.title,a.genre,a.color,a.frames])
+   chronicle[a.id]=a
+ }
  const cast=program.map(([id,title,genre,color,frames],i)=>({id,title,genre,color:'#'+color,frames,i,...{name:DW.contestants[id-1].name}}))
  // Reading and photo routes share the same source frames and viewer.
  let reading=false
@@ -14,19 +18,20 @@ if (DWguard()) {
   const final=a.i===cast.length-1,rows=cast.slice(0,a.i+1).sort((a,b)=>sum(b)-sum(a))
   const rank=x=>rows.findIndex(y=>sum(y)===sum(x))+1
   const {marks,voices}=chronicle[a.id]
-  return '<aside class="verdict"><small>Мисс Талант · 2061</small><details><summary>Судейская ложа <span>7 реплик</span></summary>'+
-  DW.jury.map((j,k)=>'<blockquote><div><b>'+j.name+'</b><strong>'+(marks[k]/10).toFixed(1).replace('.',',')+'</strong></div><p>«'+voices[k]+'»</p></blockquote>').join('')+
-  '</details><details><summary>'+(final?'Итоги вечера':'После '+(a.i+1)+' из 38')+'<span>'+score(a)+' / 10</span></summary>'+
+  return '<aside class="verdict"><small>Мисс Талант · 2061</small><details><summary>Судейская ложа <span>'+(voices?'7 реплик':'Предварительные оценки')+'</span></summary>'+
+  DW.jury.map((j,k)=>'<blockquote><div><b>'+j.name+'</b><strong>'+(marks[k]/10).toFixed(1).replace('.',',')+'</strong></div>'+(voices?'<p>«'+voices[k]+'»</p>':'')+'</blockquote>').join('')+
+  '</details><details><summary>'+(final?'Итоги вечера':'После '+(a.i+1)+' из 43')+'<span>'+score(a)+' / 10</span></summary>'+
   (final?'<h2>Мисс Талант — 2061</h2><p class="winner">'+rows[0].name+'</p>':'')+
-  '<p class="note">Среднее семи оценок из десяти. При равной сумме участницы делят место. Номинация не влияет на общий зачёт конкурса.</p>'+
+  '<p class="note">Предварительный зачёт. Среднее семи оценок из десяти. При равной сумме участницы делят место. Номинация не влияет на общий зачёт конкурса.</p>'+
   rows.map(x=>'<a class="standing" '+(x===a?'aria-current="true"':'')+' href="'+url(x)+'"><span>'+pad(rank(x))+'</span><span>'+x.name+'</span><b>'+score(x)+'</b></a>').join('')+'</details></aside>'
  }
  function report(a){
   const {intro,body}=chronicle[a.id],id=a.id
   let out=heading(a)
-  if(!a.i)out+=copy('В амфитеатре Нейтраль-Ата гаснет свет. Впереди тридцать восемь сольных выходов. Сегодня разрешены мета-силы, и в первых рядах по этому поводу уже шутят, что места на балконе стоило продавать дороже. Семеро судей выбирают «Мисс Талант». За размах дара самого по себе баллов не дают.')
+  if(!a.i)out+=copy('В амфитеатре Нейтраль-Ата гаснет свет. Впереди сорок три сольных выхода. Сегодня разрешены мета-силы, и в первых рядах по этому поводу уже шутят, что места на балконе стоило продавать дороже. Семеро судей выбирают «Мисс Талант». За размах дара самого по себе баллов не дают.')
   out+='<p class="call">'+intro+'</p>'+copy(body[0])
   if(id===1)return out+nim()+copy(body[1])
+  if(id>=39&&a.frames.length>1)return out+story(a).slice(heading(a).length)+copy(body[1]);
   if(a.frames.length===1)return out+'<div class="spread">'+frame(1,a.frames[0][0]<a.frames[0][1]?7:12)+'</div>'+copy(body[1])
   if(id===18)return out+story(a).slice(heading(a).length)+copy(body[1])
   const layouts={
@@ -49,7 +54,7 @@ if (DWguard()) {
   return out
  }
 
- const labels={
+ const labels={39:["Пробуждение","Танец марионетки","Сбой","Бунт","Хозяйка","Механический трон","Семеро новых марионеток"],43:["Зеркальный зал","Найди меня","Рябь","Глубина","Искажение","Десять","Одиннадцатая"],
   26:['Колба','Северное сияние'],27:['Линии','С точки зрителя'],25:['Опора','Флаг','Прогиб','Шпагат'],
   21:['Сеанс','Ход'],20:['На заднем колесе','Вираж','После финиша'],18:['Гортензия','День','Ночь'],
   16:['Геометрия','Изгиб','Поворот'],36:['Перед стартом','Разбег','Кольца'],15:['У заправки','Вираж','Пена','Финал'],
@@ -65,7 +70,7 @@ if (DWguard()) {
  }
  const places=['Пальма-Джумейра · Дубай','Кунфунадху · Атолл Баа','Ялта · Крым','Зеленоградск · Балтика','Свольвер · Лофотены','Порт-Блэр · Южный Андаман','Санья · Хайнань']
  // Each row is a photographic spread. Positive widths are fractions of a 12-column page.
- const spreads={26:[[5],[12]],27:[[10],[12]],25:[[5,7],[4,8]],21:[[12],[9]],20:[[12],[10],[8]],16:[[5,7],[12]],36:[[4,8],[6]],15:[[4,8],[7,5]],14:[[5,7],[12]],12:[[6,6],[12],[9]],11:[[5,7],[12],[6,6]],9:[[9],[5,7]],10:[[5,7],[6]],37:[[6,6],[10],[12]],8:[[6],[12]],6:[[4,8],[8,4]],7:[[5,7],[12]],17:[[6,6],[12],[5,7],[12]],5:[[5,7],[4,8],[12],[5,7],[12],[6,6],[12],[4,8],[9],[12]],4:[[4,8],[9],[12],[12],[7],[10],[12],[12],[8]],3:[[9],[12],[8],[12]],2:[[6,6],[12],[10],[10],[8],[12],[12],[10]]}
+ const spreads={39:[[5,7],[12],[7,5],[12],[12]],40:[[12],[5,7],[7,5]],42:[[6],[12],[12]],43:[[5,7],[12],[5,7],[5],[12]],26:[[5],[12]],27:[[10],[12]],25:[[5,7],[4,8]],21:[[12],[9]],20:[[12],[10],[8]],16:[[5,7],[12]],36:[[4,8],[6]],15:[[4,8],[7,5]],14:[[5,7],[12]],12:[[6,6],[12],[9]],11:[[5,7],[12],[6,6]],9:[[9],[5,7]],10:[[5,7],[6]],37:[[6,6],[10],[12]],8:[[6],[12]],6:[[4,8],[8,4]],7:[[5,7],[12]],17:[[6,6],[12],[5,7],[12]],5:[[5,7],[4,8],[12],[5,7],[12],[6,6],[12],[4,8],[9],[12]],4:[[4,8],[9],[12],[12],[7],[10],[12],[12],[8]],3:[[9],[12],[8],[12]],2:[[6,6],[12],[10],[10],[8],[12],[12],[10]]}
  const cues={5:{1:'I　Засыпая',3:'II　В саду',6:'III　Выше облаков',11:'IV　Вся Вселенная',15:'V　Пробуждение'},4:{1:'I　Город на ладони',5:'II　Портрет сестры',7:'III　Па-де-де',10:'IV　У судей'},17:{1:'I　Под водой',4:'II　Цветение'},3:{1:'I　Высота',3:'II　Изгиб'},11:{1:'I　На сцене',3:'II　Перед камерой'}}
  let current,active=0,cleanup=()=>{}, selected,fromIndex=0
  const motion=matchMedia('(prefers-reduced-motion: reduce)')
@@ -76,7 +81,7 @@ if (DWguard()) {
  function cover(){
   const pick=(id,n)=>'<a href="#act-'+pad(id)+'">'+img(cast.find(a=>a.id===id),n,true)+'</a>'
   return '<section class="cover"><div class="posters">'+pick(37,2)+pick(5,12)+pick(7,2)+'</div><div class="headline"><small>Нейтраль-Ат　 /　 Амфитеатр</small><h1>Конкурс <i>талантов</i></h1><a class="start" href="'+url(cast[0])+'">Смотреть с начала　→</a><a class="start read" href="'+link(cast[0],true)+'">Читать репортаж　→</a></div></section>'+
-  '<div id="program">'+modes()+'<nav><div class="listhead"><h2>'+(reading?'Репортаж':'Программа')+'</h2><small>38 соло</small></div>'+cast.map(a=>'<a class="line" href="'+url(a)+'" style="--ink:'+a.color+'"><small>'+pad(a.i+1)+'</small><span>'+a.name+'<em>'+a.title+'</em></span><b>↗</b></a>').join('')+'</nav></div>'
+  '<div id="program">'+modes()+'<nav><div class="listhead"><h2>'+(reading?'Репортаж':'Программа')+'</h2><small>43 соло</small></div>'+cast.map(a=>'<a class="line" href="'+url(a)+'" style="--ink:'+a.color+'"><small>'+pad(a.i+1)+'</small><span>'+a.name+'<em>'+a.title+'</em></span><b>↗</b></a>').join('')+'</nav></div>'
  }
  // Small engraved marks for the single-image playbills.
  const marks={
@@ -146,7 +151,7 @@ if (DWguard()) {
   const index=reading?'#reports':'#program'
   bill.href=a?(reading?'#reports-back':'#playbill'):index
   bill.textContent=a?(reading?'☰　Все главы':'☰　Программа'):'Все номера　↓'
-  $('#counter').textContent=a?pad(a.i+1)+' / 38':'2061'
+  $('#counter').textContent=a?pad(a.i+1)+' / 43':'2061'
   document.title=(reading?'Репортаж · ':'')+(a?a.name+' · '+a.title:'Конкурс талантов')+' · Мисс Разделённый мир'
   if(a){
    const prev=cast[a.i-1],next=cast[a.i+1]
@@ -157,7 +162,7 @@ if (DWguard()) {
    bindPlay()
   }else{
    root.className='';root.innerHTML=cover()
-   $('#counter').textContent='38 соло'
+   $('#counter').textContent='43 соло'
   }
   if(!a&&location.hash===index)fromIndex=0
   scrollTo(0,a?0:(location.hash===index||(location.hash==='#playbill'||location.hash==='#reports-back')&&!fromIndex)?$('#program').offsetTop-60:fromIndex)

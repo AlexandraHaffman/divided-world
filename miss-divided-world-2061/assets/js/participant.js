@@ -78,7 +78,16 @@ window.DWrenderParticipant=function(){
   document.title=c.name+" · Мисс Разделённый мир 2061";
   const p=(DW.performances||{})[slug]||{};
   const spoil=window.DWspoilers();
-const cin=c.album('portrait');
+if(c.albumId){
+    host.innerHTML=`<article class="section"><div class="rn">${esc(c.faction)}</div><h1>${esc(c.name)}</h1><p>${esc(c.role)}</p>
+      <img style="max-width:100%;max-height:70vh" src="${c.album('portrait')}" alt="${esc(c.name)}">${DWappearance(c)}
+      <p>${esc(p.arrival.mode)}</p><img style="width:100%" src="${c.album('arrivals')}" alt="Красная дорожка">
+      <div class="cols">${[4,5].map(k=>`<figure><img style="width:100%" src="${CB+c.looks[k]}" alt=""><figcaption>${esc(p[k===4?'swimwear':'gown'].concept)}</figcaption></figure>`).join('')}</div>
+      <a class="btn" href="${CB}talents.html#act-${c.albumId}">${esc(p.hidden.act)} ↗</a>
+      ${spoil?`<p>Предварительный балл · ${DWfmt(c.total)}</p>`:''}</article>`
+    return
+  }
+  const cin=c.album('portrait');
   const av=img(c.img.system_1x1)||img(c.img.reference);
   const arrival=p.arrival||{};
 

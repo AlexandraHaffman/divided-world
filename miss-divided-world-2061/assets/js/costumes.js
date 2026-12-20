@@ -155,6 +155,7 @@
   impression:'После поклона Амели переступает через круг, не задев его каблуком.'}
  };
  for(const c of DW.contestants){
+  if(!c.looks[6])continue;
   const p=DW.performances[c.slug], design=collection[c.slug];
   if(design)p.costume={kind:'Фракционный костюм',...design,detail:design.materials||design.climax};
   collection[c.slug]={...p.costume,src:c.looks[6]};
