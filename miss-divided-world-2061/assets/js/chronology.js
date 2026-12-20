@@ -167,10 +167,10 @@ window.DWrenderRound = function(cfg){
   // индекс — по алфавиту, чтобы порядок не выдавал места раунда
   const idxOrder=pool.slice().sort((a,b)=>by(a).name.localeCompare(by(b).name,'ru'));
   const index = `<div class="perf-index">`+idxOrder.map(s=>`<a href="#p-${s}">${esc(by(s).name)}</a>`).join("")+`</div>`;
-  const note = "";
+  const note = pool.some(s=>by(s).provisional) ? '<p class="muted">Оценки пяти новых участниц предварительные.</p>' : "";
   const scene = cfg.scene?`<div class="stage-scene chron">${cfg.scene}</div>`:"";
   el.innerHTML =
-    `<div class="round-hero"><div class="rn">${esc(t.date||"")} · осталось ${pool.length}</div>`+
+    `<div class="round-hero"><div class="rn">${esc(t.date||"")} · Участниц в раунде — ${pool.length}</div>`+
     `<h1>${esc(title)}</h1><div class="sub">${esc(subtitle||"")}</div>`+
     window.DWprogress(key)+`</div>`+
     scene + DWtalentResults(roundKey) + (roundKey==='costume'&&window.DWcostumes?DWcostumes.shelf((slug,t)=>`<a href="#p-${slug}">${t}</a>`):'') + index + note +
@@ -178,7 +178,7 @@ window.DWrenderRound = function(cfg){
     window.DWchapnav(key);
 };
 
-/* ── прибытия (38 карточек, без баллов) ── */
+/* ── прибытия (карточки, без баллов) ── */
 window.DWrenderArrivals = function(cfg){
   const el=document.getElementById(cfg.host||"main");
   // порядок: по фракциям, затем по имени — как парад делегаций (не спойлер)
@@ -205,9 +205,9 @@ window.DWrenderArrivals = function(cfg){
       `</div></div></div>`;
   }).join("");
   el.innerHTML =
-    `<div class="round-hero"><div class="rn">${esc(t.date||"")} · 38 участниц</div>`+
-    `<h1>Прибытие 38 участниц</h1>`+
-    `<div class="sub">Расколотый мир съезжается на плавучий остров. Кортежи и морские явления, демонстративная роскошь и тихое проникновение — тридцать восемь разных способов войти в один амфитеатр.</div>`+
+    `<div class="round-hero"><div class="rn">${esc(t.date||"")} · ${cs.length} участницы</div>`+
+    `<h1>Красная дорожка</h1>`+
+    `<div class="sub">Расколотый мир съезжается на плавучий остров. На красной дорожке встречают делегации, ловят первые реплики и пытаются удержать шлейфы на ветру.</div>`+
     window.DWprogress("arrivals")+`</div>`+
     (cfg.scene?`<div class="stage-scene chron">${cfg.scene}</div>`:"")+
     cards + window.DWchapnav("arrivals");

@@ -78,18 +78,6 @@ window.DWrenderParticipant=function(){
   document.title=c.name+" · Мисс Разделённый мир 2061";
   const p=(DW.performances||{})[slug]||{};
   const spoil=window.DWspoilers();
-if(c.albumId){
-    host.innerHTML=`<article class="section"><div class="rn">${esc(c.faction)}</div><h1>${esc(c.name)}</h1><p>${esc(c.role)}</p>
-      <img style="max-width:100%;max-height:70vh" src="${c.album('portrait')}" alt="${esc(c.name)}">${DWappearance(c)}
-      <p>${esc(p.arrival.mode)}</p><img style="width:100%" src="${c.album('arrivals')}" alt="Красная дорожка">
-      <div class="cols">${[4,5].map(k=>`<figure><img style="width:100%" src="${CB+c.looks[k]}" alt=""><figcaption>${esc(p[k===4?'swimwear':'gown'].concept)}</figcaption></figure>`).join('')}</div>
-      <div class="portraits3"><figure style="margin:0"><img loading="lazy" style="width:100%" src="${c.album('lagoon')}" alt="${esc(c.name)}"><figcaption class="cap">Лагуна</figcaption></figure>
-      <figure style="margin:0"><img loading="lazy" style="width:100%" src="${c.album('midnight')}" alt="${esc(c.name)}"><figcaption class="cap">После полуночи</figcaption></figure>
-      <figure style="margin:0"><img loading="lazy" style="width:100%" src="${CB+c.looks[6]}" alt="${esc(c.name)}"><figcaption class="cap">Фракционный костюм · ${esc(p.costume.concept)}</figcaption></figure></div>
-      <a class="btn" href="${CB}talents.html#act-${c.albumId}">${esc(p.hidden.act)} ↗</a>
-      ${spoil?`<p>Предварительный балл · ${DWfmt(c.total)}</p>`:''}</article>`
-    return
-  }
   const cin=c.album('portrait');
   const av=img(c.img.system_1x1)||img(c.img.reference);
   const arrival=p.arrival||{};
@@ -97,7 +85,7 @@ if(c.albumId){
   // hero
   const heroImg = cin?`<div class="cbg" style="background-image:url('${cin}')"></div><img src="${cin}" alt="${esc(c.name)}">`:`<div class="noimg" style="${fac(c)}">КИНЕМАТОГРАФИЧЕСКИЙ ПОРТРЕТ ОЖИДАЕТСЯ</div>`;
   const avatarEl = av?`<img class="avatar" src="${av}" alt="${esc(c.name)}">`:`<div class="avatar noimg" style="${fac(c)}">◈</div>`;
-  const placeBadge = spoil
+  const placeBadge = c.provisional ? `<span class="tag gold">Предварительные оценки${spoil?" · "+fmt(c.total):""}</span>` : spoil
     ? `<span class="place-badge ${c.placement===1?'win':''}">${c.placement===1?'♛ ':''}#${c.placement} · ${esc(c.elim_band)}</span>`
     : `<span class="tag gold">РЕЗУЛЬТАТ СКРЫТ · режим последовательного чтения</span>`;
   const awards = spoil && c.awards.length
@@ -106,7 +94,7 @@ if(c.albumId){
 
   // портреты 3
   const portraits =
-    portrait("", c.album('portrait'), "Официальный портрет" , `1:1 ОЖИДАЕТСЯ<br>${esc(c.img.system_1x1_expected.split('/').pop())}`, c)+
+    portrait("", c.album('portrait'), "Официальный портрет" , `1:1 ОЖИДАЕТСЯ<br>${esc(c.img.system_1x1_expected?.split('/').pop())}`, c)+
     portrait("", c.album('lagoon'), "Лагуна" , "РЕФЕРЕНС ОЖИДАЕТСЯ", c)+
     portrait("", c.album('midnight'), "После полуночи" , "КИНОПОРТРЕТ ОЖИДАЕТСЯ", c);
 
@@ -128,6 +116,7 @@ if(c.albumId){
   // прибытие блок
   const arrivalBlock = arrival.mode?
     `<div class="card"><h3>Прибытие</h3><div class="chron">`+
+    (c.albumId?`<img loading="lazy" style="width:100%" src="${c.album('arrivals')}" alt="${esc(c.name)}">`:"")+
     `<p>${esc(edition.arrivals[slug]||arrival.mode)}</p>`+
     (arrival.first_line?`<p class="lead">«${esc(arrival.first_line).replace(/^«|»$/g,'')}»</p>`:"")+
     (arrival.gesture&&!edition.arrivals[slug]?`<p class="muted">${esc(arrival.gesture)}</p>`:"")+`</div></div>`:"";
@@ -163,7 +152,7 @@ if(c.albumId){
 
     `<div class="section"><div class="shead"><span class="n">Портреты</span></div>`+
       '<div class="portraits3">'+[4,5,6].map(k=>'<img class="look61" loading="lazy" alt="'+['Купальник','Вечернее платье','Фракционный костюм'][k-4]+'" src="../'+c.looks[k]+'">').join('')+'</div>'+
-      `<div class="portraits3">${portraits}</div><details><summary>Из архива</summary><div class="portraits3">${portrait("",img(c.img.reference),"Референс","",c)+portrait("",img(c.img.cinematic),"За кадром","",c)}</div></details>`+
+      `<div class="portraits3">${portraits}</div>`+(c.albumId?"":`<details><summary>Из архива</summary><div class="portraits3">${portrait("",img(c.img.reference),"Референс","",c)+portrait("",img(c.img.cinematic),"За кадром","",c)}</div></details>`)+
     `</div>`+
 
     ((c.appear||c.soul)?`<div class="section"><div class="card" style="border-left:3px solid var(--fc,var(--gold))">`+
@@ -192,9 +181,10 @@ if(c.albumId){
       `<div class="card"><h3>На конкурсе</h3><div class="drows" style="padding:0">${prof}</div></div>`+
     `</div></div>`+
 
-    `<div class="section"><div class="shead"><span class="n">По каким критериям судят</span></div>`+
-      window.DWattrs(c.attrs,fac(c))+`</div>`+
+    (c.attrs?`<div class="section"><div class="shead"><span class="n">По каким критериям судят</span></div>`+
+      window.DWattrs(c.attrs,fac(c))+`</div>`:"")+
 
+    (c.albumId?`<a class="btn" href="${CB}talents.html#act-${c.albumId}">${esc(p.hidden.act)} ↗</a>`:"")+
     (arrivalBlock?`<div class="section">${arrivalBlock}</div>`:"")+
 
     `<div class="section"><div class="shead big"><span class="n">Выступления по раундам</span></div>`+

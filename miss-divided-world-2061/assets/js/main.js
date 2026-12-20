@@ -233,7 +233,7 @@ window.DWpalette = function(arr){
 /* модное досье (купальник/платье/костюм/финальный образ) */
 window.DWdossier = function(d, fc, photo){
   if(!d) return "";
-  if(d.comments && d.kind==="Купальник")return `<div class="dossier" style="${fc||''}"><div class="dh"><div class="dkind">Купальник</div><div class="dconcept">${esc(d.concept)}</div></div><div style="padding:0 1rem 1rem;line-height:1.55"><p>${esc(d.silhouette)}</p><p>${esc(d.detail)}</p></div></div>`;
+  if(d.comments && d.kind==="Купальник")return `<div class="dossier" style="${fc||''}"><div class="dh"><div class="dkind">Купальник</div><div class="dconcept">${esc(d.concept)}</div></div><div style="padding:0 1rem 1rem;line-height:1.55"><p>${esc(d.silhouette)}</p><p>${esc(d.detail)}</p>${d.climax&&d.climax!==d.detail?'<p>'+esc(d.climax)+'</p>':''}</div></div>`;
   const rowsSpec = d.kind==="Фракционный костюм"
     ? [["Силуэт","silhouette"],["Материалы","materials"],["Символы","symbols"],["Головной убор","headpiece"],["Появление","entrance"],["Техника","tech"],["Свет","light"],["Музыка","music"]]
     : d.kind==="Купальник"
