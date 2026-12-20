@@ -83,6 +83,8 @@ if(c.albumId){
       <img style="max-width:100%;max-height:70vh" src="${c.album('portrait')}" alt="${esc(c.name)}">${DWappearance(c)}
       <p>${esc(p.arrival.mode)}</p><img style="width:100%" src="${c.album('arrivals')}" alt="Красная дорожка">
       <div class="cols">${[4,5].map(k=>`<figure><img style="width:100%" src="${CB+c.looks[k]}" alt=""><figcaption>${esc(p[k===4?'swimwear':'gown'].concept)}</figcaption></figure>`).join('')}</div>
+      <div class="cols"><figure><img loading="lazy" style="width:100%" src="${c.album('midnight')}" alt="${esc(c.name)}"><figcaption>После полуночи</figcaption></figure>
+      <figure><img loading="lazy" style="width:100%" src="${CB+c.looks[6]}" alt="${esc(c.name)}"><figcaption>Фракционный костюм · ${esc(p.costume.concept)}</figcaption></figure></div>
       <a class="btn" href="${CB}talents.html#act-${c.albumId}">${esc(p.hidden.act)} ↗</a>
       ${spoil?`<p>Предварительный балл · ${DWfmt(c.total)}</p>`:''}</article>`
     return
