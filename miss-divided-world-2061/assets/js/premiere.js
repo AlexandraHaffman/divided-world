@@ -63,7 +63,7 @@ function addLinks(p,a,b){
  const title=({profile:'Полное досье',chapter:'Читать главу целиком',perf:'Полный репортаж',list:'Каталог с фильтрами',index:'Полная хроника',results:'Полная таблица',after:'Все истории'})[p]||'Судейская ложа';
  $('.wrap .back')?.insertAdjacentHTML('afterend',link(links[p],title));
  }
- if(p==='profile')$('article .note').insertAdjacentHTML('afterend','<div class="looks">'+labels.map((t,k)=>hasPhoto(cs[a],k)?nav(t,'frame',a,k):'').join('')+'</div>');
+ if(p==='profile')$('article .note').insertAdjacentHTML('afterend','<div class="looks">'+labels.map((t,k)=>nav(t,'frame',a,k)).join('')+'</div>');
  if(p==='profile'&&look(cs[a],4))$('article .sub').insertAdjacentHTML('afterend','<div class="pair">'+[4,5,6].filter(k=>look(cs[a],k)).map(k=>nav('<img src="'+look(cs[a],k)+'" alt="'+ch[k][0]+'">','runway',a,k,'')).join('')+'</div>');
 }
 
@@ -94,15 +94,12 @@ function row(c,i,sub='',last=arrow,action='profile',chidx=0){return nav((i?'<spa
 
 const series=['portrait','lagoon','midnight'], labels=['Портреты','Лагуна','После полуночи'];
 function tabs(page,i,k){
- return '<div class="looks">'+labels.map((t,r)=>page==='frame'&&!hasPhoto(cs[i],r)?'':btn(t,"go('"+page+"',"+i+","+r+",true)",r===k?'selected':'')).join('')+'</div>';
+ return '<div class="looks">'+labels.map((t,r)=>btn(t,"go('"+page+"',"+i+","+r+",true)",r===k?'selected':'')).join('')+'</div>';
 }
-function albums(i,k){const models=photos(k);
+function albums(i,k){
  return wrap('<h1>Фотосессии</h1>'+tabs('albums',i,k)+'<div class="contact">'+models.map(c=>nav('<img loading="lazy" decoding="async" alt="" src="'+c.album(series[k],true)+'"><span>'+c.name+'</span>','frame',cs.indexOf(c),k,'')).join('')+'</div>','album');
 }
-function hasPhoto(c,k){return series[k]!=='lagoon'||!c.albumId}
-function photos(k){return models.filter(c=>hasPhoto(c,k))}
 function frame(i,k){
- const models=photos(k);
  if(!models.includes(cs[i]))return albums(i,k);
  const c=cs[i],n=models.indexOf(c);
  const step=(d,label)=>btn(label,"go('frame',"+cs.indexOf(models[(n+d+models.length)%models.length])+","+k+",true)");
