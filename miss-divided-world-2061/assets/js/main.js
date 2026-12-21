@@ -39,6 +39,11 @@ titles[8]=['Двадцать имён','Церемония объявления 
 for(let i=9;i<=21;i++)titles[i][0]='Архив · '+titles[i][0];
 const order=titles.map((_,i)=>i);
 order.splice(7,0,order.pop());
+// Append to keep stored chapter numbers stable.
+const liveId=DW.timeline.length;
+titles[liveId]=['Красная дорожка','Харпер Вэнс встречает двадцать полуфиналисток на набережной Нейтраль-Ат.','17 октября'];
+DW.timeline.push({key:'riviera',date:'17 октября',remaining:20,href:'chronology/riviera.html'});
+order.splice(order.indexOf(8)+1,0,liveId);
 window.DWorder=order;
 DW.timeline.forEach((t,i)=>t.title=titles[i][0]);
 DW.agg.prelim_weights=Object.fromEntries(Object.entries(DW.rounds).filter(([k,r])=>r.weight).map(([k,r])=>[k,r.weight]));
@@ -81,7 +86,7 @@ window.DWcanRead=()=>DWspoilers()||(chapterID>=0?progress().seen.includes(chapte
 window.DWreveal=()=>{if(chapterID>=0)markChapter();else sessionStorage.setItem('opened:'+location.pathname,'yes');location.reload()};
 window.DWreadRound=r=>progress().seen.includes(({presentation:2,interview:3,swimwear:4,gown:5,costume:6,hidden:22,manifesto:9,improv:10,stage_question:12,talent:13,final_look:16,photo:17,final_question:18,last_word:20})[r]);
 window.DWcheckRound=el=>{
- if(chapterID===22||chapterID<9||DWcanRead()||[8,11,14,19].filter(n=>n<chapterID).every(n=>progress().seen.includes(n))){markChapter();return true}
+ if(chapterID===22||chapterID<9||DWcanRead()||(chapterID===liveId?[8]:[8,11,14,19]).filter(n=>n<chapterID).every(n=>progress().seen.includes(n))){markChapter();return true}
  el.innerHTML='<div class="spoiler-shield"><h2>В этой главе видны результаты отбора</h2><button class="btn" onclick="DWreveal()">Открыть главу</button></div>'+DWchapnav(DW.timeline[chapterID].key);return false
 };
 if(!document.getElementById('app')){
