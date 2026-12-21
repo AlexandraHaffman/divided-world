@@ -163,8 +163,16 @@ function finishWalls(){
  float sp=pow(abs(sin(n.x*3.+pos.x*1.7+.13*pos.y+pos.z*.418)),14.);
  col*=damp*(1.-glass*.61)+lintel*.34;
  col+=vec3(.13,.161,.18)*sp*(glass+.28)*streak;
+ float tint=hash(vec2(k,5.));
+ float shine=pow(max(0.,cos(world.x*.97+world.z*.8+pos.y*.31+n.x*1.7)),16.);
+ float strip=step(.91,f.x)+step(.944,f.y);
+ float wetness=pow(streak,6.)*smoothstep(.25,1.,noise);
+ float metal=step(.61,tint);
+ col*=.83+.24*noise-.24*wetness;
+ col+=vec3(.85,.91,1.)*(.105*strip*metal+.19*shine*(.4+glass)*(.48+streak*.32)+.055*wetness);
+ col+=vec3(.12,.008,.01)*glass*pow(max(0.,cos(world.x*3.+world.z*1.3)),29.)*streak;
  col*=sky*(1.-under*.48);
- float density=.115+floorId*.176+.225*step(.88,floorId);
+ float density=.097+floorId*.176+.225*step(.88,floorId);
  float powered=step(room,density)*step(.074,edge+.057);
  vec3 warm=mix(vec3(1.,.565,.26),vec3(1.,.88,.655),hash(a.yx));
  vec3 bulb=vec3(1.,.996,.98)*(.73+.34*hash(a+11.));
@@ -494,7 +502,7 @@ for(let j=0;j<23;j++){
 }
 
 // Service windows in the inverted block, recessed behind a grille
-const gaze={value:0},liftLight={value:0}
+const tracking={value:new T.Vector2()},others={value:0},gaze={value:0},liftLight={value:0}
 const watched=new T.TextureLoader().load('shaft.webp',()=>{dirty=true})
 const chamber=group(abyss,-1.194,3.019,1.885)
 box(chamber,0x101010,0,-.619,-.141,1.541,2.77,.267)
@@ -506,22 +514,25 @@ for(let j=0;j<7;j++){
  let y=-1.935+j*.175
  box(chamber,0x080808,0,y,.022,1.46,.133,.038)
  for(let k=0;k<6;k++)box(chamber,j%3===0&&k===1?signal:iron,(k-2.5)*.216,y,.049,.156,.064,.023,+(j%3===0&&k===1))}
-const watchMat=new T.ShaderMaterial({uniforms:{gaze,liftLight,photo:{value:watched}},vertexShader:`
+const watchMat=new T.ShaderMaterial({uniforms:{gaze,tracking,liftLight,photo:{value:watched}},vertexShader:`
 varying vec2 t;
 void main(){t=vec2(uv.x,1.-uv.y);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
 fragmentShader:`varying vec2 t;
-uniform sampler2D photo;uniform float gaze,liftLight;
+uniform sampler2D photo;uniform vec2 tracking;uniform float gaze,liftLight;
 void main(){
  vec2 cell=t*vec2(8.,7.);
  vec2 f=fract(cell);
  float rim=smoothstep(.0,.13,min(t.x,1.-t.x))*smoothstep(.0,.16,min(t.y,1.-t.y));
  float pane=step(.16,f.x)*step(.15,f.y);
  float glow=clamp(1.-abs(floor(cell.y)-liftLight)*.82,0.,1.)*step(2.,cell.x)*step(cell.x,6.);
- float eye=texture2D(photo,vec2(.5)+(t-.5)*vec2(.528,1.091)).r;
+ float influence=1.-smoothstep(.172,.344,length((t-.5)*vec2(1.,1.16)));
+ vec2 dir=tracking*influence;
+ float lid=1.-smoothstep(.0,.049,abs(t.y-.495)-gaze*(.356-.56*(t.x-.5)*(t.x-.5)));float eye=texture2D(photo,vec2(.5)+(t-.5-dir)*vec2(.528,1.091)).r;
  vec3 colour=vec3(.028+.069*pane*(1.-gaze))+vec3(.97,.016,.012)*glow*pane*(1.-gaze);
- colour+=vec3(1.,.992,.985)*pow(eye,1.12)*rim*gaze*1.31*(1.-smoothstep(.261,.38,abs(t.y-.5)));
- colour+=vec3(.96)*gaze*(1.-smoothstep(.009,.034,distance(t,vec2(.53,.58))));
+ colour+=vec3(1.,.992,.985)*pow(eye,1.12)*rim*lid*gaze*1.31*(1.-smoothstep(.261,.38,abs(t.y-.5)));
+ colour+=vec3(.96)*lid*gaze*(1.-smoothstep(.009,.034,distance(t,vec2(.53,.58)+dir)));
  gl_FragColor=vec4(colour,1.);}`})
+const smallWatch=new T.ShaderMaterial({uniforms:{gaze:others,liftLight:{value:-9},tracking,photo:{value:watched}},vertexShader:watchMat.vertexShader,fragmentShader:watchMat.fragmentShader})
 let panel=new T.Mesh(new T.PlaneGeometry(1.46,1.427),watchMat)
 panel.position.z=.036;chamber.add(panel)
 for(let i of [-1,1]){
@@ -628,18 +639,89 @@ for(let i=0;i<3;i++){
 }
 for(let j=0;j<2;j++)cyl(rooms,iron,-.601-j*.054,-.51,.222,.037,3.72)
 let back=group(abyss,0,2.29,-3.66);back.rotation.y=Math.PI
-let mask=new T.PlaneGeometry(3.21,3.55,42,42),pos=mask.attributes.position
-for(let i=0;i<pos.count;i++){
- let x=pos.getX(i),y=pos.getY(i)
- pos.setZ(i,.64*Math.exp(-x*x*1.41-y*y*.66)+.24*Math.exp(-x*x*23-y*y*4))}
-pane(back,3,0,0,.084,3,3,true,.56,mask)
-for(let s of [-1,1])for(let i=0;i<4;i++){
- let x=s*(1.25+i*.226)
- box(back,coal,x,-.18,.21,.209,4.14,.55)
- for(let j=0;j<17;j++)box(back,j%6?iron:red,x,j*.217-1.96,.5,.195,.037,.05,+(j%6===0))}
-for(let k=0;k<45;k++){
- let x=(k%2?1:-1)*(.78+rand()*.83)
- pipe(back,0x080808,[[x,-2,.54],[x*.95,-.6,.68],[x+.07,1.23,.56],[x-.12,1.98+rand()*.61,.32]],.005+rand()*.012)}
+const watchers=[],vanish=group(back,1.631,1.001,1.144),ladderLights=[]
+for(let i=-1;i<=1;i++){
+ let x=i*1.193,z=i===0?.146:-.096
+ box(back,0x151416,x,-.242,z,1.136,3.98,.677)
+ for(let s of [-1,1]){
+ box(back,iron,x+s*.54,-.208,z+.412,.061,4.111,.198)
+ cyl(back,steel,x+s*.478,-.17,z+.534,.02,4.19)}
+ for(let j=0;j<9;j++){
+ let y=j*.42-1.865
+ box(back,iron,x,y+.191,z+.475,1.132,.047,.36)
+ box(back,coal,x,y+.105,z+.642,1.032,.018,.02)
+ for(let k=-4;k<=4;k++)box(back,iron,x+.112*k,y+.151,z+.642,.012,.08,.013)
+ for(let k=-1;k<=1;k++){
+ let X=x+.307*k
+ box(back,0x1b1715,X,y,z+.375,.306,.361,.06)
+ box(back,(j+2*k+i)%5?0x807d77:0x635952,X,y,z+.411,.249,.31,.013,1)
+ let g=back, Y=y+.038,Z=z+.47;watchers.push(new V(X,Y,Z))
+ }
+ }}
+// Shared lathed silhouette behind weathered glazing
+const humanProfile=[[.046,-.139],[.053,-.073],[.057,-.01],[.059,.028],[.055,.038],[.041,.046],[.022,.052],[.016,.057],[.015,.071],[.019,.072],[.024,.08],[.028,.105],[.026,.117],[.019,.127],[.009,.131],[.001,.1315]].map(u=>new T.Vector2(...u))
+let silhouettes=new T.InstancedMesh(new T.LatheGeometry(humanProfile,16),new T.MeshBasicMaterial({color:0x09090c}),watchers.length)
+silhouettes.frustumCulled=false;back.add(silhouettes)
+const witness=new T.Object3D()
+function follow(){
+ for(let [i,c] of watchers.entries()){
+ let size=.83+.19*Math.sin(i*37.44)**2
+ witness.position.copy(c);witness.position.y+=.104*(1.-size)
+ witness.rotation.set(0,-root.rotation.y-Math.PI,.048*Math.sin(i*28.21))
+ witness.scale.set(.79+.23*Math.cos(i*13.4)**2,-size,.52)
+ witness.updateMatrix();silhouettes.setMatrixAt(i,witness.matrix)}
+ silhouettes.instanceMatrix.needsUpdate=true
+}
+const streakGlass=texture(256,512,(c,w,h)=>{
+ c.fillStyle='#13131b1e';c.fillRect(0,0,w,h)
+ for(let i=0;i<680;i++){
+ c.fillStyle=i%4?'#06060728':'#fefaff17'
+ c.fillRect(rand()*w,rand()*h,rand()*1.7,rand()*127)}
+ for(let j=0;j<21;j++){c.fillStyle='#eceaff25';c.fillRect(rand()*w,rand()*h,2,4)}
+})
+for(let i=-1;i<=1;i++){
+ let g=new T.Mesh(new T.PlaneGeometry(1.04,3.87),new T.MeshBasicMaterial({map:streakGlass,transparent:true,depthWrite:false,side:T.DoubleSide}))
+ g.position.set(i*1.193,-.176,i===0?.717:.47);back.add(g)}
+function person(p){
+ obj(p,ball,ice,0,-.204,0,.087,.11,.08,1)
+ obj(p,fir,ice,0,-.066,0,.141,.201,.094,1,Math.PI)
+ for(let s of [-1,1]){box(p,ice,s*.029,.088,0,.027,.169,.034,1);box(p,ice,s*.068,-.066,0,.017,.19,.021,1)}}
+person(vanish);vanish.scale.setScalar(1.31)
+for(let i=0;i<17;i++){
+ let y=.46+i*.051
+ box(back,iron,1.33+i*.025,y,1.041,.211,.024,.313)
+ beam(back,steel,[1.34+i*.025,y+.14,1.066],[1.365+i*.025,y+.19,1.066],.014)}
+for(let i=0;i<17;i++){
+ let y=1.28-i*.233
+ if(i<8)box(back,coal,-1.993,y,.346,.37,.242,.446)
+ let lit=group(back,-1.993,y,.582);ladderLights.push(lit)
+ for(let s of [-1,1])box(lit,i<8?milk:signal,s*.071,0,0,.108,.123,.02,1)
+}
+for(let k=0;k<51;k++){
+ let x=(k%2?1:-1)*(.5+rand()*1.28)
+ pipe(back,0x060609,[[x,-2,.68],[x+.013,-.6,.729],[x+.041,1.23,.766],[x-.22,1.88+rand()*.636,.78]],.003+rand()*.008)}
+// Flooded railway
+const empty=group(back,0,-1.069,1.04)
+box(back,coal,-1.632,-1.083,1.05,.691,.594,.57)
+box(back,0x030403,-1.49,-1.078,1.352,.391,.404,.048)
+for(let j=0;j<3;j++){
+ let section=group(empty);let x=0
+ box(section,steel,x,0,0,.665,.235,.194)
+ for(let k=0;k<6;k++){
+ box(section,milk,x+(k-2.5)*.101,0,.101,.082,.135,.014,1)
+ box(section,iron,x+(k-2.5)*.101,.044,.114,.076,.032,.012)}
+ box(section,red,x,.093,.119,.66,.017,.013,1)}
+for(let x of [-.03,.03])globe(empty.children[0],milk,.337,-.058,x,.036,1)
+for(let j=0;j<24;j++){
+ box(back,iron,-1.36+j*.139,-1.245,1.061,.042,.042,.349)
+ box(back,j%4?0x171719:steel,-1.36+j*.139,-1.21,1.17,.142,.046,.024)}
+box(back,0x09090d,.214,-1.175,1.147,3.22,.112,.369)
+for(let [x,y,z,s] of [[-.516,-.947,.087,.369],[.436,-1.329,.087,.433],[-1.126,.429,.106,.53],[1.014,.101,.178,.366],[-.23,-1.758,.088,.321]]){
+ let p=new T.Mesh(new T.PlaneGeometry(s,s*.73),smallWatch);p.position.set(x,y,z);chamber.add(p)
+ box(chamber,coal,x,y,z-.035,s+.038,s*.76,.062)
+ for(let sign of [-1,1])box(chamber,iron,x,y+sign*s*.354,z+.013,s+.034,.017,.041)
+ if(x>.89){box(chamber,coal,x,-.572,z-.163,s+.06,2.399,.216)
+ for(let k=0;k<14;k++)box(chamber,iron,x,-1.714+k*.158,z-.037,s+.07,.018,.062)}}
 for(let i=0;i<15;i++){
  box(growth,coal,0,i*.123,0,.53,.127,.52)
  box(growth,iron,0,i*.123,.27,.54,.026,.067,0,0,i*.116)
@@ -662,15 +744,51 @@ for(let j=0;j<7;j++)for(let f of [-1,1]){
  if(j===4||j===3&&f===1)pane(prints,7,f*.19,y,.171,.35,.37,true,.9)
  else box(prints,iron,f*.19,y,.17,.317,.3,.018)}
 // Condensate on the underside
-let seep=group(abyss),oil=new T.InstancedMesh(new T.SphereGeometry(1,9,8),new T.MeshPhongMaterial({color:0x030304,specular:0x858587,shininess:38}),108)
-oil.frustumCulled=false;seep.add(oil)
-let leaks=Array.from({length:36},(_,i)=>[[-2.28,1.55,2.54,-3.5][i%4]+rand()*.42-.21,[1.76,1.69,2.82,2.32][i%4],[3.82,4.18,3.73,2.87][i%4],.26+rand()*.97,.018+rand()*.035,rand()])
+// One continuous profile per hanging filament. A detached bead follows a ballistic arc.
+const seep=group(abyss),flowGeo=new T.BufferGeometry(),wet=[],inds=[],sides=10,rows=22
+let randomOil=47
+const fo=()=>((randomOil=Math.imul(randomOil,1664525)+1013904223>>>0)/4294967296)
+for(let [x,z,y] of [[2.52,2.77,3.69],[1.53,1.58,4.26],[-2.27,1.59,3.97],[-3.53,2.08,2.88],[.7,-4.22,3.96]]){
+ for(let k=0;k<4;k++)wet.push({x:x+(k-1.6)*.115,z:z+.12*fo(),y:y-.046,r:.029+.022*fo(),l:.14+.44*fo(),speed:.29+.37*fo(),off:fo(),run:k===1&&x!==1.53})
+}
+let attrib=new T.BufferAttribute(new Float32Array(wet.length*sides*rows*3),3).setUsage(T.DynamicDrawUsage)
+for(let i=0;i<wet.length;i++)for(let row=0;row<rows-1;row++){
+ if(row===14)continue
+ for(let j=0;j<sides;j++){
+ let n=(i*rows+row)*sides,a=n+j,b=n+(j+1)%sides
+ inds.push(a,a+sides,b,b,a+sides,b+sides)}}
+flowGeo.setAttribute('position',attrib);flowGeo.setIndex(inds)
+const syrup=new T.Mesh(flowGeo,new T.ShaderMaterial({side:T.DoubleSide,vertexShader:`
+varying vec3 N;varying vec3 P;
+void main(){N=normalMatrix*normal;P=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+fragmentShader:`varying vec3 N;varying vec3 P;
+void main(){
+ vec3 n=normalize(N);if(n.z<0.)n=-n;
+ float fres=pow(1.-abs(n.z),2.);
+ float sheen=pow(max(0.,dot(n,normalize(vec3(-.57,.14,.86)))),60.);
+ float bar=pow(max(0.,1.-abs(n.x-.64-.05*sin(P.y*12.))),32.);
+ gl_FragColor=vec4(vec3(.014,.013,.018)+vec3(.62,.019,.021)*(bar+.36*fres)+vec3(.76,.79,.84)*(sheen*1.21+fres*.37),1.);
+}`}))
+syrup.frustumCulled=false;seep.add(syrup)
+let hitsWater=Array.from({length:5},()=>new T.Vector2())
 function drip(time){
- leaks.forEach(([x,z,y,l,r,f],i)=>{
- let u=(time*(.43+.31*f)+f*16)%1
- function drop(j,h,w,d){q.position.set(x,h,z);q.rotation.set(0,0,0);q.scale.set(w,d,w);q.updateMatrix();oil.setMatrixAt(i*3+j,q.matrix)}
- drop(0,y+l*.43,r,l*.59);drop(1,y+l,r*(.58+u),r*(1+u*2));drop(2,y+l+u*u*1.39,r*1.26*(1-u**6),r*(1.42+u*2)*(1-u**6))})
- oil.instanceMatrix.needsUpdate=true
+ wet.forEach(({x,y,z,r,l,speed,off,run},i)=>{
+ let u=(time*speed+off)%1,t=smooth(u/.86),pinch=smooth((u-.69)/.17),fall=(u+.14)%1/speed
+ let end=y+l+.19,at=end+.025+fall*fall*4.4
+ if(i%4===0)hitsWater[i/4].set(x*Math.cos(root.rotation.y)+z*Math.sin(root.rotation.y),fall-Math.sqrt((5.64-end)/4.4))
+ function ring(row,h,radius,shift=0){
+ for(let j=0;j<sides;j++){
+ let a=j*tau/sides
+ attrib.setXYZ((i*rows+row)*sides+j,x+shift+radius*Math.cos(a),h,z+radius*Math.sin(a))}}
+ for(let j=0;j<15;j++){
+ let f=j/14,h=y+f*(run?5.67-y:l+.19*t)
+ let width=run?.59+.135*Math.sin(h*13.-time*6.+x):.38+.22*(1.-f)+1.28*t*Math.exp(-((f-.91)**2)*169)-.415*pinch*Math.exp(-((f-.72)**2)*210)
+ ring(j,h,r*(Math.max(.025,width)+1.55*(1.-f)**9)*(!run&&j===14?.025:1),.012*Math.sin(6.*f+off)*f)}
+ for(let j=0;j<7;j++){
+ let a=Math.PI*j/6,sz=run||at>5.66?0:r*1.17
+ ring(15+j,at-Math.cos(a)*sz*(1.15+.81*Math.exp(-fall*10)),sz*Math.sin(a)*(1-.19*Math.cos(a)))}
+ })
+ attrib.needsUpdate=true;flowGeo.computeVertexNormals()
 }
 // Ribbed reservoir
 let patina=texture(1024,128,(c,w,h)=>{
@@ -696,6 +814,115 @@ for(let s of [-1,1]){
  let sign=new T.Mesh(new T.PlaneGeometry(.767,.271),new T.MeshBasicMaterial({map:t}));sign.position.z=.082;p.add(sign)
  box(p,red,0,.259,.091,.248,.041,.045,1);halo(p,0,.259,.134,.784,0xff1212,.64)
 }
+// Terraced office crowns and glazed atria
+const steam=[]
+for(let [p,L] of facades){
+ if(p===abyss)continue
+ for(let [x,z,w,h,d,m,type,id] of L){
+ if(h>1.34&&id%3!==0){
+ for(let j=0;j<3;j++){
+ let W=w*(.97-.18*j),D=d*(.92-.18*j),Y=h+.083+.138*j
+ box(p,0x24242a,x,Y,z,W,.153,D)
+ box(p,j===0?ice:steel,x,Y+.078,z,W+.02,.014,D+.02,+(j===0&&type===2))
+ for(let i=0;i<6;i++)box(p,iron,x+W*(i*.19-.47),Y,z+D*.512,.012,.121,.016)}
+ }
+ if(id%7===2&&h>.73){
+ let a=new T.Sprite(new T.SpriteMaterial({map:vapor,opacity:.2,color:0xdfdfdf,transparent:true,depthWrite:false,blending:T.AdditiveBlending}))
+ p.add(a);steam.push({a,x,y:h+.21,z,id})}
+ if(h>.73&&type===4){
+ for(let i=0;i<3;i++)box(p,0x4e5053,x+w*.44,h*.5,z+(i-1)*d*.261,w*.138,h+.072,d*.189)}
+ }}
+function lettering(p,x,y,z,label,width,height,redInk=false){
+ let t=texture(128,512,(c,w,h)=>{
+ c.fillStyle=redInk?'#2a0505':'#17171b';c.fillRect(0,0,w,h)
+ c.strokeStyle=c.fillStyle=redInk?'#f7564b':'#e5e3d6';c.lineWidth=4;c.strokeRect(6,6,w-12,h-12)
+ c.textBaseline='middle';c.textAlign='center';c.font='bold 92px "Noto Sans CJK JP",sans-serif'
+ Array.from(label).forEach((ch,k)=>c.fillText(ch,w/2,(k+.5)*h/label.length))})
+ let sign=new T.Mesh(new T.PlaneGeometry(width,height),new T.MeshBasicMaterial({map:t}))
+ sign.position.set(x,y,z);p.add(sign)
+ box(p,iron,x,y,z-.036,width+.022,height+.025,.064)}
+let locations=[]
+for(let [p,L] of facades)if(p!==abyss)for(let [x,z,w,h,d] of L){
+ if(h>.76&&z>-.59&&locations.every(a=>Math.abs(a-x)>.87)){
+ lettering(p,x+.39*w,h*.625,z+d*.68,['新宿駅','東京電力','中央通り','喫茶店','入口','ホテル'][locations.length%6],.143,.586,locations.length%3===0);locations.push(x)}}
+for(let k of [6,49]){
+ let [x,y,z]=path(k/66),station=group(fleet[3],x,y,z);station.rotation.y=-1.52+k*2.67/66
+ box(station,iron,0,.092,-.286,1.231,.124,.301)
+ box(station,steel,0,.49,-.235,1.315,.056,.442)
+ for(let i=-3;i<=3;i++){
+ let X=i*.192
+ box(station,iron,X,.307,-.369,.028,.37,.038)
+ box(station,milk,X,.453,-.097,.161,.021,.022,1)
+ box(station,coal,X,.534,-.232,.101,.039,.249)}
+ lettering(station,-.533,.31,-.093,'出口',.088,.239)}
+for(let k=0;k<66;k++){
+ let A=path(k/66),B=path((k+1)/66)
+ for(let s of [-1,1]){
+ let point=(P,h)=>[P[0]*(1+.019*s),P[1]+h,P[2]*(1+.019*s)]
+ beam(fleet[3],iron,point(A,-.146),point(B,-.146),.024)
+ beam(fleet[3],steel,point(A,k%2?-.146:-.02),point(B,k%2?-.02:-.146),.017)
+ beam(fleet[3],coal,point(A,.52),point(B,.52),.009)}
+ if(k%3===0){
+ for(let s of [-1,1])beam(fleet[3],steel,[A[0],.04,A[2]],[A[0]*(1+s*.034),A[1]-.12,A[2]*(1+s*.034)],.044)}}
+// Reflect this frame's projected city, without a second city render
+const pool=new T.Scene(),screenCam=new T.OrthographicCamera(-1,1,1,-1,0,2)
+const waterU={frame:{value:null},clock:tide,base:{value:0},unit:{value:new T.Vector2()},anchor:{value:0},impact:{value:hitsWater},visibility:{value:0},room:{value:atlas[0]}}
+const sheet=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({uniforms:waterU,depthTest:false,depthWrite:false,transparent:true,vertexShader:`
+varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}`,fragmentShader:`
+uniform sampler2D frame,room;
+uniform float base,clock,anchor,visibility;
+uniform vec2 unit,impact[5];
+varying vec2 v;
+float hash(vec2 p){return fract(sin(dot(p,vec2(23.37,77.46)))*4544.37);}
+void main(){
+ vec2 p=(v-vec2(anchor,base))/unit;
+ float d=-p.y;
+ if(d<0.||d>4.7||abs(p.x)>6.4)discard;
+ float t=clock;
+ float jitter=hash(vec2(floor(d*116.),floor(p.x*4.+t*2.)))-.5;
+ float wave=sin(d*104.+t*2.2+sin(5.*p.x+t))+sin(d*65.-t*3.+p.x*1.9)+jitter*2.;
+ float rip=0.;
+ for(int i=0;i<5;i++){
+ vec2 q=vec2(p.x-impact[i].x,(d-.116)*3.3);
+ float f=impact[i].y;
+ rip+=exp(-abs(length(q)-f*1.14)*21.)*step(0.,f)*(1.-smoothstep(.0,.76,f));}
+ vec2 grid=p*vec2(1.7,5.4);vec2 id=floor(grid);float age=fract(t*.79+hash(id));
+ float rain=exp(-abs(length(fract(grid)-.5)-age*.46)*47.)*(1.-age)*step(.4,hash(id+2.));
+ vec2 st=vec2(p.x,d*2.28)+vec2(.052+.058*d,.039)*(wave+2.8*rip+rain);
+ vec2 coord=vec2(anchor,base)+st*unit;
+ vec3 c=texture2D(frame,coord).rgb;
+ c+=texture2D(frame,coord+unit*vec2(.036,.073)).rgb*.7;
+ c+=texture2D(frame,coord-unit*vec2(.036,.053)).rgb*.7;
+ c=c*.41+vec3(.019,.019,.027)+vec3(.24,.23,.22)*(rain*.44+rip);
+ float a=mod(t,43.);
+ vec2 apt=vec2((st.x+2.93)*5.,st.y*5.);
+ if(abs(apt.x)<3.&&apt.y>1.&&apt.y<15.){
+ float lights=step(.24,fract(apt.x))*step(.35,fract(apt.y))*step(.59,hash(floor(apt)));
+ c+=vec3(.74,.67,.67)*lights*1.35*smoothstep(7.,9.,a)*(1.-smoothstep(11.,13.,a));}
+ vec2 ghost=(mix(vec2(p.x,d*2.28),st,.115)-vec2(-.763,2.77))/vec2(1.69,3.93)+.5;
+ if(min(ghost.x,ghost.y)>0.&&max(ghost.x,ghost.y)<1.){
+ float g=texture2D(room,.49*ghost+.005).r;
+ float mask=smoothstep(.0,.22,min(min(ghost.x,1.-ghost.x),min(ghost.y,1.-ghost.y)));
+ float presence=mask*smoothstep(22.,24.,a)*(1.-smoothstep(26.,27.,a));
+ c=mix(c,vec3(pow(g,.54))*1.68,presence*.88);}
+ float alpha=(1.-smoothstep(0.,4.7,d))*(1.-smoothstep(3.9,6.4,abs(p.x)));
+ gl_FragColor=vec4(c,visibility*alpha*.81);
+}`}))
+sheet.frustumCulled=false;pool.add(sheet)
+let surfaceCopy=null
+function reflect(sc,a,b){
+ const base=.5+(root.position.y-(5.64+.149+2.628*a)*Math.cos(root.rotation.x))*sc/h
+ if(base<=.004||b>.94||detail&&detail!==4&&detail!==9||Math.abs(root.rotation.x)>.46)return
+ let W=canvas.width,H=canvas.height
+ if(!surfaceCopy||W!==surfaceCopy.image.width||H!==surfaceCopy.image.height){
+ if(surfaceCopy)surfaceCopy.dispose()
+ surfaceCopy=new T.FramebufferTexture(W,H);surfaceCopy.minFilter=surfaceCopy.magFilter=T.LinearFilter
+ waterU.frame.value=surfaceCopy}
+ waterU.base.value=base;waterU.unit.value.set(sc/w,sc/h)
+ waterU.anchor.value=.5+root.position.x*sc/w;waterU.visibility.value=(1-b)*(1-smooth((Math.abs(root.rotation.x)-.18)/.27))
+ R.copyFramebufferToTexture(new T.Vector2(0,0),surfaceCopy)
+ R.autoClear=false;R.render(pool,screenCam);R.autoClear=true
+}
 let lamps=[]
 for(let {p,g,m,list} of batch.values()){
 let mat=m?new T.MeshBasicMaterial:new T.MeshPhongMaterial({shininess:24,specular:0x353942})
@@ -704,14 +931,17 @@ for(let [,c] of list){
 let r=c.r,g=c.g,b=c.b,y=.23*r+.69*g+.08*b;
 if(r>g*3.1&&r>b*3.4&&r>.105)c.setRGB(1.15*r,.006*r,.012*r);
 else c.setScalar(y*(m?1.39:1.04))}
-let a=new T.InstancedMesh(g,mat,list.length);list.forEach(([mx,c],i)=>{a.setMatrixAt(i,mx);a.setColorAt(i,c)})
+let a=new T.InstancedMesh(g,mat,list.length);
+list.forEach(([mx,c],i)=>{a.setMatrixAt(i,mx);a.setColorAt(i,c)})
 if(m)lamps.push([mat,p])
 else mat.onBeforeCompile=shader=>{
 shader.vertexShader='varying vec3 surface;\n'+shader.vertexShader.replace('#include <project_vertex>', 'surface=(instanceMatrix*vec4(transformed,1.)).xyz;\n#include <project_vertex>')
 shader.fragmentShader='varying vec3 surface;\n'+shader.fragmentShader.replace('#include <opaque_fragment>', `
 float grain=fract(52.982*fract(dot(floor(surface.xy*144.+surface.z*19.),vec2(.06711056,.00583715))));
 float ao=.46+.55*smoothstep(.02,1.3,abs(surface.y));
-outgoingLight*=ao*(.76+grain*.38);
+float stain=fract(sin(dot(floor(surface.xz*53.),vec2(7.23,1.81)))*8929.);
+outgoingLight*=ao*(.72+grain*.41+.094*stain);
+outgoingLight+=vec3(.009)*pow(stain,7.)*grain;
 #include <opaque_fragment>`)}
 p.add(a)}
 batch.clear()
@@ -737,10 +967,10 @@ let w,h,mob,phase=0,stage=0,opacity=0,turn=0,pitch=.077,zoom=1,aim=1,age=0,last=
 const move=(a,b,d)=>a+Math.max(-d,Math.min(b-a,d))
 function resize(){w=field.clientWidth;h=field.clientHeight;mob=!matchMedia('(min-aspect-ratio:11/10) and (min-width:761px)').matches;R.setPixelRatio(Math.min(1.75,devicePixelRatio));R.setSize(w,h);dirty=true}
 const ray=new T.Raycaster,pts=new Map
-let start,drag=false
+let start,drag=false,watchedSince=0
 const lens=el('#lens'),stairs=el('#stairs')
-const views=[null,[2.52,-2.61,2.77,2.18,3.54,.02,-.116],[0,1.087,4.96,1.04,1,0,0],[0,-1.087,4.96,1.04,1,0,0],[1.92,-4.41,2,3.38,4,0,.061],[0,-2.43,-3.85,4.52,5,0,Math.PI],[0,-1.342,5,4.62,2.4,0,0],[0,.2,0,11.8,12,.94,-.21]]
-function visit(i){reset();set(i===6?1:0);detail=i;dirty=true}
+const views=[null,[2.52,-2.61,2.77,2.18,3.54,.02,-.116],[0,1.087,4.96,1.04,1,0,0],[0,-1.087,4.96,1.04,1,0,0],[1.92,-4.41,2,3.38,4,0,.061],[-1.194,-3.168,1.92,3.55,3.8,0,0],[0,-1.342,5,4.62,2.4,0,0],[0,.2,0,11.8,12,.94,-.21],[0,-2.43,-3.85,5.04,5,0,Math.PI],[0,-5.91,0,7.36,6.8,0,0]]
+function visit(i){watchedSince=age;reset();set(i===6?1:0);detail=i;dirty=true}
 lens.onclick=()=>visit((detail+1)%views.length)
 function gap(){let [a,b]=pts.values();return Math.hypot(a.x-b.x,a.y-b.y)}
 canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pts.set(e.pointerId,e);start=e;drag=pts.size>1}
@@ -775,7 +1005,7 @@ let sc=mix(Math.min(w/11.34,h/11.96),Math.min(w/11.96,h/17.64),a)*zoom
 sc=mix(sc,Math.min(w*.409/11.5,h/17.64),desk)
 let view=views[detail]
 lens.hidden=menu||stage>0
-if(lens.dataset.i!=detail){lens.dataset.i=detail;lens.querySelector('span').textContent=detail?('0'+detail+' / 07'):''}
+if(lens.dataset.i!=detail){lens.dataset.i=detail;lens.querySelector('span').textContent=detail?('0'+detail+' / 09'):''}
 if(view)sc=Math.min(w/view[3],h/view[4])*zoom
 C.left=-w/2/sc;C.right=-C.left;C.top=h/2/sc;C.bottom=-C.top;C.updateProjectionMatrix()
 root.rotation.set(mix(pitch,.029,b),(.016*Math.sin(age*.44)+turn)*(1-b),0,'XYZ')
@@ -862,7 +1092,27 @@ traffic.forEach((g,i)=>g.rotation.y=age*(.13+i%4*.033)+i*2.39)
 let cut=smooth((local-4)/2.8)*(1-smooth((local-12)/2.4))
 let appear=smooth((local-6.64)/1.69)*(1-smooth((local-11.18)/.59))
 liftLight.value=local<7?-2+(local-2)*2.12:-10
-gaze.value=appear*(1-dim)*(1-openLane)*(1-smooth((zoom-1.42)/.24))
+let looking=detail===5,elapsed=age-watchedSince
+let stare=looking?elapsed%16:local-6.64
+let blink=smooth((stare-2.14)/.13)*(1-smooth((stare-2.31)/.24))
+let rest=looking?smooth((stare-5.22)/1.07)*(1-smooth((stare-13.31)/1.12)):0
+tracking.value.set(-.104*Math.sin(root.rotation.y)+.009*Math.sin(age*.91),.066*Math.sin(root.rotation.x))
+let eyeOpen=(1-blink)*(1-rest)
+panel.scale.y=1
+gaze.value=(looking?1:appear)*(1-dim)*(1-openLane)*eyeOpen
+others.value=looking?smooth((stare-6.09)/1.44)*(1-smooth((stare-12.31)/.95)):0
+follow();vanish.visible=zoom<1.23
+ladderLights.forEach((g,i)=>g.visible=((age*.81)%8)*3>i)
+let excursion=(age+6)%27
+empty.children.forEach((g,i)=>{
+ let front=excursion*.296-i*.684
+ g.visible=front>0&&front<3.26
+ let len=Math.max(.001,Math.min(.665,front,3.26-front))
+ g.position.x=-1.419+Math.min(front,2.595)-len/2;g.scale.x=len/.665})
+steam.forEach(({a,x,y,z,id})=>{
+ let t=(age*.29+id*.372)%1
+ a.position.set(x+.29*t*t,y+t*.626,z)
+ a.scale.set(.32+.56*t,.31+.81*t,1);a.material.opacity=.29*Math.sin(t*Math.PI)*(1-openLane)})
 chamber.visible=openLane<.99
 tide.value=age;outage.value=cut;dusk.value=dim
 rain.visible=v<.5&&!reduce.matches
@@ -877,7 +1127,7 @@ ride(detail===2||detail===3?2.99+((age+1.16)%12-6)*.024:age,v<.98)
 for(let [mat,p] of lamps)mat.color.setScalar((p===fleet[8]||p===fleet[4] ? .52:1)*(1-.91*dim)*(hover>=0&&p===fleet[hover]?1.8:1))
 beacons.forEach((b,i)=>b.material.opacity=(.71+.28*Math.sin(age*3+i))*(1-dim))
 key.intensity=2.1-1.92*dim
-R.render(S,C)
+R.render(S,C);reflect(sc,a,b)
 }
 function tick(t){let dt=Math.min(.25,(t-last)/1000);last=t;let frozen=(mob&&stage===1&&opacity===1&&goal===2&&!secret&&!dim);let k=[w,h,hover,nav.scrollTop].join("/");if(!frozen||k!==tick.prev||dirty)draw(dt);tick.prev=frozen?k:null;dirty=false;requestAnimationFrame(tick)}
 resize();new ResizeObserver(resize).observe(field);draw(0);el('#still').hidden=true
