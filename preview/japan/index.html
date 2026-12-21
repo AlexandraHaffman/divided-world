@@ -1159,17 +1159,158 @@ sheet.frustumCulled=false;pool.add(sheet)
 let surfaceCopy=null
 function reflect(sc,a,b){
  const base=.5+(root.position.y-(5.64+.149+2.628*a)*Math.cos(root.rotation.x))*sc/h
- if(base<=.004||b>.94||detail&&detail!==4&&detail!==9||Math.abs(root.rotation.x)>.46)return
+ if(abyssReveal>.998||base<=.004||b>.94||detail&&detail!==4&&detail!==9||Math.abs(root.rotation.x)>.46)return
  let W=canvas.width,H=canvas.height
  if(!surfaceCopy||W!==surfaceCopy.image.width||H!==surfaceCopy.image.height){
  if(surfaceCopy)surfaceCopy.dispose()
  surfaceCopy=new T.FramebufferTexture(W,H);surfaceCopy.minFilter=surfaceCopy.magFilter=T.LinearFilter
  waterU.frame.value=surfaceCopy}
  waterU.base.value=base;waterU.unit.value.set(sc/w,sc/h)
- waterU.anchor.value=.5+root.position.x*sc/w;waterU.visibility.value=(1-b)*(1-smooth((Math.abs(root.rotation.x)-.18)/.27))
+ waterU.anchor.value=.5+root.position.x*sc/w;waterU.visibility.value=(1-.94*abyssReveal)*(1-b)*(1-smooth((Math.abs(root.rotation.x)-.18)/.27))
  R.copyFramebufferToTexture(new T.Vector2(0,0),surfaceCopy)
  R.autoClear=false;R.render(pool,screenCam);R.autoClear=true
 }
+// Five increasingly distorted echoes beneath the inverted city.
+// All blocks, trusses and window bands within a depth share a draw call.
+const echoes=group(root),strata=[]
+let abyssReveal=0
+function buildEchoes(){
+ let state=811
+ const next=()=>((state=Math.imul(state,1664525)+1013904223>>>0)/4294967296)
+ for(let level=0;level<5;level++){
+ const layer=group(echoes,0,-[7.94,12.35,15.78,18.42,20.36][level],0)
+ const scale=[.838,.652,.494,.367,.258][level]
+ layer.scale.set(scale,scale*.952,scale)
+ layer.rotation.set([-.012,.037,-.053,.091,-.128][level],level*.678,[.012,-.048,.079,-.121,.158][level])
+ const transforms=[],params=[],temp=new T.Object3D()
+ function add(x,y,z,w,h,d,kind=0,rotation=0,lean=0,quat=null){
+ temp.position.set(x,y,z);temp.scale.set(w,h,d)
+ if(quat)temp.quaternion.copy(quat);else temp.rotation.set(0,rotation,lean)
+ temp.updateMatrix();transforms.push(temp.matrix.clone());params.push(w,h,kind,next())}
+ function rod(a,b,size,kind=0){
+ let u=new V(...a),v=new V(...b).sub(u)
+ u.addScaledVector(v,.5)
+ add(...u.toArray(),size,v.length()+.003,size,kind,0,0,new T.Quaternion().setFromUnitVectors(new V(0,1,0),v.normalize()))}
+ function point(t,r,y){return [r*Math.sin(t),y,r*Math.cos(t)]}
+ let warp=(t,r)=>level*.108*(Math.sin(t*3+.4*level)+.47*Math.sin(7*t+level))*r/5
+ // Reflected downtown, a broken second skyline under each viaduct
+ for(let j=0;j<6;j++){
+ let n=8+j*7,r=.866+j*.738
+ for(let l=0;l<n;l++){
+ let t=(l+.32)*tau/n,s=Math.sin(t),c=Math.cos(t)
+ if(level>1&&Math.sin(t*4+level)>.938&&r>2.42)continue
+ let x=r*s,z=r*c,W=.301+next()*.301,D=.348+next()*.27
+ let base=warp(t,r),top=(.31+1.93*next()**1.43)*(1-.48*j/6),bottom=(.213+1.91*next()**1.38)*(1-.4*j/6)
+ let rot=(next()-.5)*.064*level,lean=(next()-.5)*.103*level
+ add(x,base+(top-bottom)/2,z,W,top+bottom,D,1,rot,lean)
+ let sign=l%3===0?-1:1,height=sign>0?top:-bottom
+ let center=x-height*Math.sin(lean)
+ add(center,base+height,z,W*1.04,.049,D*1.06,2,rot,lean)
+ if(j===4&&l%4===0){
+ for(let f=0;f<3;f++)add(center+.071*f-.086,base+height+sign*.23,z,.027,.49-.11*f,.034,2)
+}
+if(j<5){
+ add(center,base+height+.108*sign,z,W*.63,.21,D*.67,0,rot,lean)
+ if(l%3===0){
+ add(center,base+height+.35*sign,z,.034,.46,.035,2)
+ add(center,base+height+.588*sign,z,.065,.067,.063,3)}
+ if(l%4===0)add(center,base+height-.086*sign,z,W+.022,.028,D+.032,next()>.61?3:4,rot,lean)}
+ }}
+ // A familiar lattice tower, its spire increasingly pulled off axis
+ for(let s of [-1,1]){
+ function apex(k,y){let r=.039+.501*(1-y/3.07)**2,t=k*tau/6+y*level*.17
+ return [r*Math.cos(t)+.031*level*y*y,s*y,r*Math.sin(t)]}
+ for(let k=0;k<6;k++)for(let j=0;j<10;j++){
+ let a=apex(k,j*.27),b=apex(k,(j+1)*.27)
+ rod(a,b,.045,s>0?4:3);rod(a,apex(k+1,(j+1)*.27),.026,s>0?2:3)}
+ for(let y of [2.12,2.42,2.62])add(.031*level*y*y,s*y,0,.296,.071,.29,s>0?4:3)
+ rod(apex(0,2.67),apex(0,2.919),.059,3)}
+ for(let k=0;k<100;k++){
+ let t=k*tau/100,u=(k+1)*tau/100
+ if(level>=2&&Math.sin(t*5+level)>.94)continue
+ let A=warp(t,4.96),B=warp(u,4.96)
+ rod(point(t,4.96,A),point(u,4.96,B),.165,0)
+ for(let s of [-1,1])rod(point(t,4.976,A+s*.12),point(u,4.976,B+s*.12),.036,2)
+ rod(point(t,5.057,A+.014),point(u,5.057,B+.014),.026,k%7===0?3:k%4===0?2:4)
+ let F=(r,y)=>point(t,r,A+y),G=(r,y)=>point(u,r,B+y)
+ rod(F(4.767,.025),G(4.767,.025),.092)
+ rod(F(4.983,-.177),G(4.983,-.177),.036,2)
+ if(k%2===0)rod(F(4.992,-.186),G(4.992,-.031),.038,2)
+ if(k%3===0)rod(F(4.85,.024),F(4.85,.472),.018,2)
+ rod(F(4.85,.467),G(4.85,.467),.015,2)
+ if(k%2===0)rod(point(t,4.956,A-.13),point(t,4.945,A-.49-next()*.35),.051,2)
+ if(k%6===0){
+ let q=point(t,4.965,A+.398)
+ rod(point(t,4.965,A+.124),q,.023,2)
+ add(...q,.067,.063,.064,3)}}
+ // Fine sagging service lines
+ for(let k=0;k<15;k++){
+ let t=k*2.39,y=-.721-.96*next()
+ for(let s=0;s<3;s++){
+ let prev=point(t,3.741,-.29)
+ for(let j=1;j<=9;j++){
+ let u=j/9,P=point(t+.61*u,3.741+.34*Math.sin(Math.PI*u),-.29+(y-.134*s)*Math.sin(Math.PI*u))
+ rod(prev,P,.014,2);prev=P}}}
+ const g=cube.clone()
+ g.setAttribute('block',new T.InstancedBufferAttribute(new Float32Array(params),4))
+ const opacity={value:0},mat=new T.ShaderMaterial({uniforms:{opacity,level:{value:level},time:tide},transparent:true,depthWrite:true,vertexShader:`
+ attribute vec4 block;uniform float level;
+ varying vec2 st;varying vec3 norm;varying vec4 id;
+ void main(){
+  id=block;st=uv*block.xy;norm=normalize(normalMatrix*mat3(instanceMatrix)*normal);
+  vec4 p=instanceMatrix*vec4(position,1.);
+  float bend=level*.024*p.y;
+  p.xz=mat2(cos(bend),sin(bend),-sin(bend),cos(bend))*p.xz;
+  gl_Position=projectionMatrix*modelViewMatrix*p;
+ }`,fragmentShader:`
+ uniform float opacity,level,time;
+ varying vec2 st;varying vec3 norm;varying vec4 id;
+ float h(vec2 p){vec3 a=fract(vec3(p.xyx)*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
+ void main(){
+ float facing=clamp(dot(norm,vec3(-.6,.69,.38)),0.,1.);
+ vec3 col=vec3(.077,.076,.084)*(.5+facing);
+ vec3 crimson=vec3(1.,.049,.049);
+ if(id.z>.5&&id.z<1.5){
+ vec2 p=st*vec2(11.,8.5);
+ float on=step(.774+.014*level,h(floor(p)+floor(870.*id.w)));
+ vec2 f=abs(fract(p)-.5);
+ float lit=(1.-smoothstep(.2,.37,f.x))*(1.-smoothstep(.19,.35,f.y))*step(.035,min(st.x,id.x-st.x));
+ float row=h(vec2(id.w,floor(p.y)));
+ col*=.52+id.w+.33*step(.443,f.y);
+ col+=lit*on*mix(vec3(.83,.82,.8),crimson,step(.763-level*.053,row))*(.36+row*.79);
+ if(row>.966)col+=lit*crimson*.54;
+ }else if(id.z>3.5)col=vec3(.84,.839,.83)*(.55+id.w*.4);
+ else if(id.z>2.5)col=crimson*(.77+.22*sin(time*1.54+id.w*4.));
+ else if(id.z>1.5)col=vec3(.31,.294,.31)*(.42+facing);
+ float fade=pow(.795,level);
+ gl_FragColor=vec4(col*fade,opacity);
+ }`})
+ let inst=new T.InstancedMesh(g,mat,transforms.length)
+ transforms.forEach((mx,i)=>inst.setMatrixAt(i,mx));layer.add(inst)
+ const lights=[]
+ for(let j=0;j<9;j++){
+ let t=tau*j/9
+ let glow=halo(layer,...point(t,4.863,.33+warp(t,4.9)),1.84,0xff1010,.32)
+ lights.push([glow,.34])}
+ lights.push([halo(layer,0,-1.272,1.655,6.927,0xbd0205,.24),.24])
+ let haze=new T.Sprite(new T.SpriteMaterial({map:vapor,transparent:true,depthWrite:false,color:0x858180}))
+ haze.position.set(0,1.85,1.14);haze.scale.set(10,1.7,1);layer.add(haze);lights.push([haze,.235])
+ strata.push({layer,opacity,lights})
+ }
+}
+function descend(amount,expansion){
+ echoes.visible=amount>.001
+ if(!echoes.visible)return
+ if(!strata.length)buildEchoes()
+ echoes.position.y=-expansion*2.628
+ strata.forEach(({layer,opacity,lights},i)=>{
+ let shown=smooth((amount-.151*i)/.389)
+ layer.visible=shown>.001
+ opacity.value=shown
+ lights.forEach(([sprite,alpha])=>sprite.material.opacity=shown*alpha*.77**i)
+ })
+}
+
 let lamps=[]
 for(let {p,g,m,list} of batch.values()){
 let mat=m?new T.MeshBasicMaterial:new T.MeshPhongMaterial({shininess:24,specular:0x353942})
@@ -1216,7 +1357,7 @@ function resize(){w=field.clientWidth;h=field.clientHeight;mob=!matchMedia('(min
 const ray=new T.Raycaster,pts=new Map
 let start,drag=false,watchedSince=0
 const lens=el('#lens'),stairs=el('#stairs')
-const views=[null,[2.52,-2.61,2.77,2.18,3.54,.02,-.116],[0,1.087,4.96,1.04,1,0,0],[0,-1.087,4.96,1.04,1,0,0],[1.92,-4.41,2,3.38,4,0,.061],[-1.194,-3.168,1.92,3.55,3.8,0,0],[0,-1.342,5,4.62,2.4,0,0],[0,.2,0,11.8,12,.94,-.21],[0,-2.43,-3.85,5.04,5,0,Math.PI],[0,-5.91,0,7.36,6.8,0,0]]
+const views=[null,[2.52,-2.61,2.77,2.18,3.54,.02,-.116],[0,1.087,4.96,1.04,1,0,0],[0,-1.087,4.96,1.04,1,0,0],[1.92,-4.41,2,3.38,4,0,.061],[-1.194,-3.168,1.92,3.55,3.8,0,0],[0,-1.342,5,4.62,2.4,0,0],[0,.2,0,11.8,12,.94,-.21],[0,-2.43,-3.85,5.04,5,0,Math.PI],[0,-5.91,0,7.36,6.8,0,0],[0,-12.47,0,10.36,19.24,-.106,0]]
 function visit(i){watchedSince=age;reset();set(i===6?1:0);detail=i;dirty=true}
 lens.onclick=()=>visit((detail+1)%views.length)
 function gap(){let [a,b]=pts.values();return Math.hypot(a.x-b.x,a.y-b.y)}
@@ -1226,7 +1367,7 @@ if(!drag||stage>.001)return
 if(g)aim=Math.min(3.2,Math.max(.67,aim*gap()/g))
 else{turn+=(e.x-old.x)*.011;pitch=Math.max(-.35,Math.min(.94,pitch+(e.y-old.y)*.007))}}
 canvas.onpointercancel=e=>pts.delete(e.pointerId)
-canvas.onpointerup=e=>{pts.delete(e.pointerId);if(drag||!start)return;if(detail===6&&phase>.95&&Math.abs(e.y-canvas.getBoundingClientRect().top-h/2)<h*.14){choose(9);return}if(detail){visit(0);return}let r=canvas.getBoundingClientRect()
+canvas.onpointerup=e=>{pts.delete(e.pointerId);if(drag||!start)return;if(detail===6&&phase>.95&&Math.abs(e.y-canvas.getBoundingClientRect().top-h/2)<h*.14){choose(9);return}if(detail){visit(0);return}if(abyssReveal>.08){reset();return}let r=canvas.getBoundingClientRect()
 ray.setFromCamera({x:(e.x-r.left)/w*2-1,y:1-(e.y-r.top)/h*2},C)
 let hit=ray.intersectObjects([...fleet,...(tank.visible?[tank]:[]),deck],true).find(a=>!a.object.isSprite)
 if(hit){let a=hit.object;while(a.parent!==root)a=a.parent
@@ -1321,15 +1462,21 @@ let a=smooth(phase),b=smooth(stage),v=mob?b:0,desk=mob?0:b
 let sc=mix(Math.min(w/11.34,h/11.96),Math.min(w/11.96,h/17.64),a)*zoom
 sc=mix(sc,Math.min(w*.409/11.5,h/17.64),desk)
 let view=views[detail]
+let depthTarget=detail===10?1:detail||menu||stage>0?0:smooth((.018-pitch)/.237)
+abyssReveal=detail||reduce.matches?depthTarget:move(abyssReveal,depthTarget,dt*1.33)
+if(!view)sc=mix(sc,Math.min(w/11.39,h/(27.94+5.25*a))*zoom,abyssReveal)
+descend(abyssReveal,a)
 lens.hidden=menu||stage>0
-if(lens.dataset.i!=detail){lens.dataset.i=detail;lens.querySelector('span').textContent=detail?('0'+detail+' / 09'):''}
+if(lens.dataset.i!=detail){lens.dataset.i=detail;lens.querySelector('span').textContent=detail?(String(detail).padStart(2,'0')+' / 10'):''}
 if(view)sc=Math.min(w/view[3],h/view[4])*zoom
 C.left=-w/2/sc;C.right=-C.left;C.top=h/2/sc;C.bottom=-C.top;C.updateProjectionMatrix()
 root.rotation.set(mix(pitch,.029,b),(.016*Math.sin(age*.44)+turn)*(1-b),0,'XYZ')
-root.position.set(0,0,0)
+root.position.set(0,7.782*abyssReveal,0)
+if(!view&&abyssReveal>0)root.rotation.x=mix(root.rotation.x,-.14+(pitch+.219)*.42,abyssReveal)
 if(view){
  root.rotation.set(view[5]+pitch-.077,view[6]+turn,0)
- let pt=new V(...view)
+ if(detail===10)root.rotation.x=Math.max(-.29,Math.min(.24,root.rotation.x))
+ let pt=new V(...view);
  if(detail===6)pt.y=-1.342*a
  else pt.y+=Math.sign(pt.y)*2.628*a
  root.position.copy(pt.applyQuaternion(root.quaternion)).negate()
