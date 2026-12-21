@@ -33,7 +33,8 @@ function roundBody(rk,c,p){
       (op.line?`<p class="lead">${esc(op.line)}</p>`:"")+
       (op.jury?`<p class="muted">${esc(op.jury)}</p>`:"")+`</div>`+window.DWprotocol(rk,c.slug,"Протокол");
   }
-  if(["manifesto","last_word"].includes(rk)) return window.DWspeech(p[sec])+window.DWprotocol(rk,c.slug,"Протокол");
+  if(rk==="manifesto")return '<a class="btn" href="../chronology/manifesto.html#p-'+esc(c.slug)+'">Манифест и семь комментариев жюри →</a>';
+  if(rk==="last_word") return window.DWspeech(p[sec])+window.DWprotocol(rk,c.slug,"Протокол");
   if(rk==="stage_question"){ const q=p.stage_question||{};
     return `<div class="qa" style="${fac(c)}"><div class="q">— ${esc(q.q)}</div><div class="a">${esc(q.answer)}</div></div>`+
       (q.jury?`<p class="muted">${esc(q.jury)}</p>`:"")+window.DWprotocol(rk,c.slug,"Протокол");

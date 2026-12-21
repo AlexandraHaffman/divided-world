@@ -36,7 +36,9 @@ const arrivals=Object.fromEntries(DW.contestants.map(c=>[c.slug,DW.performances[
 titles[13]=['Без границ','Пять минут на сцене. У всех десяти участниц одинаковый бюджет. Разрешены мета-силы, сценические эффекты и приглашённые артисты.','18 октября'];
 titles[22]=['Скрытые таланты','Каждая из '+DW.contestants.length+' участниц выходит на сцену одна. Мета-силы разрешены. За лучший номер жюри вручит титул «Мисс Талант».','16 октября'];
 titles[8]=['Двадцать имён','Церемония объявления полуфиналисток · 43 → 20','16 октября'];
-for(let i=9;i<=21;i++)titles[i][0]='Архив · '+titles[i][0];
+const legacyMic=location.pathname.endsWith('/manifesto-archive.html');
+if(!legacyMic)titles[9]=['Манифесты','Двадцать полуфиналисток. Один микрофон и полторы минуты на сцене.','17 октября'];
+for(let i=legacyMic?9:10;i<=21;i++)titles[i][0]='Архив · '+titles[i][0];
 const order=titles.map((_,i)=>i);
 order.splice(7,0,order.pop());
 // Append to keep stored chapter numbers stable.
@@ -94,7 +96,7 @@ if(!document.getElementById('app')){
  let meta=document.createElement('meta');meta.name='robots';meta.content='noindex,nofollow';document.head.append(meta);
  document.addEventListener('DOMContentLoaded',()=>{
  if(!DWunlocked())return;
- if(chapterID>=9&&chapterID<=21)document.getElementById('main')?.insertAdjacentHTML('beforebegin','<p class="muted">Архив конкурса · прежний состав полуфинала и финала</p>');
+ if(chapterID>=(legacyMic?9:10)&&chapterID<=21)document.getElementById('main')?.insertAdjacentHTML('beforebegin','<p class="muted">Архив конкурса · прежний состав полуфинала и финала</p>');
  if([0,1].includes(chapterID))markChapter();
  document.querySelectorAll('.chip,.rb-head').forEach(el=>{el.tabIndex=0;el.role='button';el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();el.click()}}});
  })
