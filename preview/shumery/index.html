@@ -39,6 +39,14 @@ nav button{height:var(--dy);min-height:0}nav button:last-child{border:0}nav butt
 #directory button{font-size:clamp(16px,2.46dvh,26px)}
 footer.column #hint{display:none}footer.column #less,footer.column #more{display:none}
 @media(max-height:540px){nav button,#directory button{font-size:clamp(12px,3.8dvh,18px)}nav button{gap:10px}}
+
+body{--hall:url(hall.webp);background:linear-gradient(180deg,#04050988,transparent 26% 76%,#02030847),var(--hall) center/100% 100% no-repeat;background-color:#08090b}
+body:before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#02050ac4,#03040743 28% 72%,#02050ac4);opacity:.55;transition:opacity .48s}
+body:has(nav:not([hidden])){--dim:1}
+body:before{opacity:var(--dim,.55)}
+header,h1,nav button,footer,nav small{text-shadow:0 1px 4px #000,0 0 11px #000}
+@media(min-aspect-ratio:1/1){body{--hall:url(hall-wide.webp)}}
+@media(max-aspect-ratio:1/1){body:before{background:linear-gradient(90deg,#06070a83,#05040733 30%,#04050a66 68%,#040407dd)}}
 </style><body hidden><script>document.body.hidden=!admitted</script>
 <header><a id="returnHome" href="../../#f10" aria-label="К фракциям"><svg viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></a><button id="home" aria-label="Исходный ракурс"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button><img src="../../assets/home/orbit13/shumery.webp" alt="Медальон Междуречья"><h1><span>Конфедерация</span>Междуречья</h1><button id="menu" aria-label="Разделы"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button></header>
 <img id="still" src="ziggurat.webp" alt="Зиккурат"><div id="fallback">Для интерактивного просмотра откройте файл в браузере с WebGL</div>

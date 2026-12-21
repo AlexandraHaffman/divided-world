@@ -51,6 +51,14 @@ canvas{position:absolute;inset:0;touch-action:none;z-index:1}.webgl #model{visib
 #returnHome{position:absolute;left:3%;top:3px;display:grid;place-items:center;width:48px;height:48px;color:inherit}#returnHome svg{stroke:currentColor;fill:none;width:24px;stroke-width:1.35}
 @media(min-aspect-ratio:11/10) and (min-width:761px){.webgl nav{animation:appear .55s both}@keyframes appear{from{opacity:0}to{opacity:1}}}
 .webgl nav,.webgl main[data-state] nav .item{transition:none!important;animation:none!important}
+
+body{--hall:url(hall.webp);background:linear-gradient(180deg,#04050988,transparent 26% 76%,#02030847),var(--hall) center/100% 100% no-repeat;background-color:#08090b}
+body:before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#02050ac4,#03040743 28% 72%,#02050ac4);opacity:.55;transition:opacity .48s}
+body:has(main[data-state=nav]){--dim:1}
+body:before{opacity:var(--dim,.55)}
+header,h1,nav button,footer,nav small{text-shadow:0 1px 4px #000,0 0 11px #000}
+@media(min-aspect-ratio:1/1){body{--hall:url(hall-wide.webp)}}
+@media(max-aspect-ratio:1/1){body:before{background:linear-gradient(90deg,#06070a83,#05040733 30%,#04050a66 68%,#040407dd)}}
 </style>
 <body hidden><script>document.body.hidden=!admitted</script><main data-state="shut"><header><a id="returnHome" href="../../#f9" aria-label="К фракциям"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg></a><img src="../../assets/home/orbit13/jamahiriya.webp" alt=""><h1>Джамахирия Нар</h1><button aria-label="Разделы" id="menu"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M9 19h13"/></svg></button></header>
 <div id="field"><div hidden id="story">Плановая проверка сетей</div><div id="model"><div class="art closed"><img alt="" src="still.webp"></div><div class="art open"><img alt="" src="still.webp"></div></div><nav aria-label="Разделы"><svg class="line"></svg></nav></div>
