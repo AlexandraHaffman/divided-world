@@ -112,8 +112,10 @@ halo(p,xx,y+h*.714,zz,1.08,0xff9519,.86)}
 if(!roof)return
 for(let s of [-1,1]){
 let point=(t,u)=>[x+(t-.5)*(w+.51),y+h+.029+.39*(1-u)**1.5+(.69-.24*u)*Math.abs(t*2-1)**3.6,s*(d+.51)*.5*u]
-skin(p,0x291e23,seq(20,t=>seq(5,u=>point(t,u))))
-for(let j=0;j<=16;j++)rail(p,j%4?0x724635:gold,seq(4,u=>point(j/16,u)),j%4?.017:.031)
+skin(p,0x291e23,seq(32,t=>seq(8,u=>point(t,u))))
+for(let j=0;j<=32;j++)rail(p,j%8?0x975633:gold,seq(6,u=>point(j/32,u)),j%8?.014:.036)
+for(let f of [.33,.66,.92])rail(p,0x965331,seq(26,t=>point(t,f)),.017)
+rail(p,teak,seq(28,t=>point(t,1).map((a,k)=>k===1?a-.057:a)),.075)
 for(let f of [0,1])rail(p,gold,seq(22,t=>point(t,f)),.044)
 for(let f of [0,1])rail(p,cream,seq(6,u=>point(f,u)),.038)
 }}
@@ -164,8 +166,32 @@ const edge=[lit,lit,0x73caff,0xafec79,lit,0x51f9ff,0xa8d9ff,0xff483a,0xff77c4,li
 let l=[.96,1,.91,.94,1,.94,1.04,1.07,1.05,1][i],depth=[1.05,1,.72,.83,1.26,.94,.87,.61,.77,.82][i]
 let colors=[i===7?red:tone,tone,0x142232,brass,i===7?red:i===6?0x8596a7:white,teak],ys=[-.683,-.479,-.322,-.139,-.086,.072,.126],sweep=[.39,.7,.87,.96,.985,.995,1]
 function hull(t,k,s){
-let nose=t**(i===7?5:3.74),a=sweep[k],aft=(1-t)**3
-return [l*(-2.15+4.82*t+1.24*(1-a)*(1-2.67*t)+(.1+.08*depth)*aft*(1-a)),ys[k]*depth+((i===4?.23:i===7?.19:.428)*nose+.101*aft)*a-.062*Math.sin(t*Math.PI)*(1-a),s*.865*(.864+.211*Math.sin(Math.PI*t)-.85*t**3)*a]}
+let nose=t**(i===7?5:3.45),a=sweep[k],aft=(1-t)**3
+let bow=(i===4?.36:i===7?.31:.605)*nose
+return [l*(-2.15+4.82*t+1.24*(1-a)*(1-2.67*t)+(.1+.08*depth)*aft*(1-a)+.337*nose*a**2-.102*aft*(1-a)),ys[k]*depth*.918+(bow+.138*aft)*a-.048*Math.sin(t*Math.PI)*(1-a),s*.865*(.864+.211*Math.sin(Math.PI*t)-.861*t**2.67)*a]}
+function strake(t,k,s,f,offset=.008){
+let A=hull(t,k,s),B=hull(t,k+1,s)
+return A.map((x,j)=>x+(B[j]-x)*f+(j===2?s*offset:0))}
+for(let s of [-1,1]){
+// Scarf of lacquer sweeps up from the waterline
+
+for(let k=0;k<4;k++){
+ let start=.55+.45*k/4
+ let arc=(u,f)=>strake(start+(1-start)*u,k,s,f*Math.min(1,u*(4-k)),.014)
+ skin(v,i===6?navy:0xb12520,seq(20,t=>[arc(t,0),arc(t,1)]),62)
+ rail(v,gold,seq(6,t=>arc(t/(4-k),1)),.021)}
+rail(v,cream,seq(28,t=>hull(t,6,s)),.048)
+rail(v,brass,seq(26,t=>strake(t,5,s,.31)),.016)
+for(let j=0;j<15;j++){
+ let t=.057+.047*j
+ let [x,y,z]=strake(t,1,s,.63,.024)
+ obj(v,rod,brass,x,y,z,.079,.031,.079,0,Math.PI/2)
+ globe(v,j%3?navy:lit,x,y,z+s*.014,.049,j%3?0:1)
+}
+for(let j=0;j<10;j++){
+ let t=.12+.062*j
+ beam(v,brass,strake(t,0,s,.45),strake(t+.028,1,s,.08),.016)}
+}
 for(let s of [-1,1]){
 for(let j=0;j<6;j++){
 let panel=skin(v,colors[j],[seq(28,t=>hull(t,j,s)),seq(28,t=>hull(t,j+1,s))],75)
@@ -187,13 +213,32 @@ function lift(parent,x,y,z,dist){let q=group(parent,x,y,z);anim.push(t=>q.positi
 function tree(x,z,h){garden(v,x,z,h,pink)}
 function flag(p,x,y,h,c){cyl(p,gold,x,y+h/2,0,.033,h);skin(p,c,seq(12,t=>[0,1].map(k=>[x-.58*t,y+h-.29*k*(1-.44*t)-t*.101,.106*Math.sin(6*t)])))}
 if(i===0){
-band(v,-.2,.144,3.38,1.44,.339,brass)
-for(let j=0;j<3;j++){
-let deck=lift(v,-.25,.45+.235*j,0,j*.206)
-let cap=group(deck);cap.scale.y=.68
-palace(cap,0,0,2.073-.607*j,1.06-j*.24,.365)
-if(j===2){cyl(deck,gold,0,.866,0,.055,.636);globe(deck,lit,0,1.23,0,.109,1)}}
-for(let s of [-1,1])tree(1.562,s*.29,.921)
+band(v,-.19,.144,3.69,1.58,.385,white)
+let crown=lift(v,-.18,.54,0,.115)
+palace(crown,0,0,3.08,1.225,.558,false)
+for(let s of [-1,1]){
+ for(let j=-5;j<=5;j++){
+ let x=j*.289,z=s*.856
+ cyl(crown,wood,x,.306,z,.052,.59)
+ for(let y of [.04,.49,.551])cyl(crown,gold,x,y,z,.094,.048)
+ for(let f of [-1,1])beam(crown,brass,[x,.36,z],[x+.129*f,.534,z],.028)
+ if(j%2){globe(crown,lit,x,.431,z+s*.054,.084,1);cyl(crown,red,x,.358,z+s*.054,.02,.094)}}
+ box(crown,gold,0,.153,s*.906,3.28,.031,.039)
+ for(let j=-16;j<=16;j++)box(crown,teak,j*.101,.074,s*.906,.025,.146,.025)
+}
+for(let j=0;j<2;j++){
+ let cap=lift(crown,0,.545+j*.364,0,j*.138)
+ cap.scale.y=j?.94:.744
+ palace(cap,0,0,j?2.16:3.272,j?1.18:1.55,j?.256:.167)
+ for(let s of [-1,1]){
+ let a=s*(j?1.335:1.891)
+ cyl(cap,gold,a,j?1.394:1.307,0,.032,.235)
+ globe(cap,cream,a,j?1.526:1.436,0,.068)
+ for(let f of [-1,1]){
+ let z=f*(j?.845:1.03)
+ cyl(cap,brass,a,j?.628:.539,z,.025,.233)
+ globe(cap,lit,a,j?.498:.409,z,.069,1)}}}
+for(let s of [-1,1])tree(1.663,s*.411,1.034)
 }else if(i===1){
 band(v,-.12,.148,3.69,1.47,.424)
 let roof=lift(v,-.32,.56,0,.211)
@@ -309,7 +354,7 @@ for(let k=0;k<8;k++){let x=k*.324-1.11
 box(axis,teak,x,y+.329,-2.588,.319,1.396,.25)
 box(axis,lit,x,y+.302,-2.728,.196,.673,.044,1)
 box(axis,gold,x+.126,y+.312,-2.769,.04,1.42,.046)}
-for(let d of [0,.807])box(axis,cream,s*1.01,y+d,-2.698,1.45,.071,.38)
+for(let d of [0,.807])box(axis,cream,s*.702,y+d,-2.698,.81,.071,.38)
 }}
 cyl(mast,bronzeColor(),0,1.885,0,.225,14.68)
 function bronzeColor(){return 0x73402b}
@@ -324,7 +369,7 @@ for(let j=0;j<5;j++){let y=4.43-j*2.242
 for(let d of [-.26,0,.25])cyl(mast,d?gold:brass,0,y+d,0,d?.732:.621,d?.085:.53)
 globe(mast,lit,0,y,.333,.141,1);halo(mast,0,y,.4,1.23)}
 for(let j=0;j<3;j++){
-let y=6.817+j*.718,r=1.69-j*.395
+let y=6.817+j*.718,r=1.44-j*.325
 cyl(mast,white,0,y,0,r,.119);cyl(mast,brass,0,y+.092,0,r*.926,.076)
 for(let k=0;k<10;k++){let t=k*tau/10;cyl(mast,gold,Math.sin(t)*r*.44,y+.198,Math.cos(t)*r*.44,.027,.342)}
 for(let k=0;k<16;k++){
@@ -478,33 +523,33 @@ dim=move(dim,+secret,dt*1.7)
 if(opacity===0&&stage===0&&nav.scrollTop)nav.scrollTop=0
 nav.style.opacity=smooth(opacity);nav.style.visibility=opacity?'visible':'hidden';nav.inert=!menu||opacity<.95
 let a=smooth(phase),b=smooth(stage),v=mob?b:0,desk=mob?0:b
-let sc=mix(Math.min(w/9.26,h/18.66),Math.min(w/14.89,h/20.17),a)*zoom
+let sc=mix(Math.min(w/9.26,h/18.66),Math.min(w/15.55,h/20.17),a)*zoom
 sc=mix(sc,Math.min(w*.49/14.61,h/19.91),desk)
 C.left=-w/2/sc;C.right=-C.left;C.top=h/2/sc;C.bottom=-C.top;C.updateProjectionMatrix()
-root.rotation.set(mix(pitch,.05,b),(.673*(1-a)+.028*Math.sin(age*.44)+turn)*(1-b),0,'XYZ')
+root.rotation.set(mix(pitch,.05,b),(.76*(1-a)+.028*Math.sin(age*.44)+turn)*(1-b),0,'XYZ')
 let inv=root.quaternion.clone().invert()
 let small=Math.max(.001,1-smooth(v*1.41))
 mast.scale.setScalar(small);keel.scale.set((1-.727*a)*small,small,small);keel.position.z=mix(.76,-2.025,a)*small;keel.position.y=.91*(1-a);keel.scale.x*=1+.068*(1-a);mast.scale.y*=.953+.047*a
 mast.visible=keel.visible=small>.002
 axis.scale.setScalar(Math.max(.001,1-a*1.8));axis.visible=a<.55;keel.matrixAutoUpdate=false;keel.updateMatrix();keel.matrix.elements[6]=.392*(1-a)*small;keel.matrix.elements[14]+=1.776*(1-a)*small;let hh=nav.children[0].getBoundingClientRect().height
-if(!mob)nav.style.setProperty('--side',Math.max(100,w*.479-sc*6.79)+'px')
+if(!mob)nav.style.setProperty('--side',Math.max(100,w*.479-sc*6.98)+'px')
 fleet.forEach((g,i)=>{
 let id=order[i],row=i>>1,s=i%2?1:-1,y=mix(3.92-row*1.844,4.43-row*2.242,a),x=mix(1.038,4.234,a),z=(s>0?-.085:.085)*(1-a)
-g.position.set(s*x,y,z);g.rotation.set(0,-s*mix(1.49,.152,a),0)
+g.position.set(s*x,y,z);g.rotation.set(0,-s*mix(1.53,.152,a),0)
 let arm=arms[i];arm.position.set(.153*s,y-.263,0);arm.scale.set(s*Math.max(.04,x-2.12)*small,small,small);arm.visible=small>.002&&a>.33
 let size=1
 let unfold=.24*smooth((phase-.28)/.72)+.76*smooth((stage-.044-(i%3)*.039)/.854)
 mechanisms[i](unfold)
 if(mob&&v>0){
-let cy=(i+.5)*hh-nav.scrollTop+6,sz=Math.min(w*.352/4.99,hh/[3.48,3.14,3.04,3.03,3.3,3.03,3.19,2.88,3.05,3.01][id])
-let point=new V((-w*.307)/sc,(h/2-cy-[.844,.63,.781,.795,.591,.646,.829,.466,.815,.783][id]*sz)/sc,0).applyQuaternion(inv)
+let cy=(i+.5)*hh-nav.scrollTop+6,sz=Math.min(w*.352/5.33,hh/[3.89,3.14,3.04,3.03,3.3,3.03,3.19,2.88,3.05,3.01][id])
+let point=new V((-w*.307)/sc,(h/2-cy-[1.055,.63,.781,.795,.591,.646,.829,.466,.815,.783][id]*sz)/sc,0).applyQuaternion(inv)
 g.position.lerp(point,v)
 if(s>0){g.position.z+=Math.sin(Math.PI*v)*3.1;g.rotation.z=-.064*Math.sin(Math.PI*v)}
 g.rotation.y=mix(g.rotation.y,-s*[.396,.597,.097,.414,.183,.343,.12,.27,.418,.564][id],v)-s*Math.sin(v*Math.PI)*.471
 g.rotation.x=[.112,.146,.207,.243,.142,.19,.174,.241,.287,.184][id]*v
 size=mix(1,sz/sc,v)
 }else if(!mob)nav.children[i].style.top=(h*.5-(y+.18)*sc)+'px'
-g.scale.set(mix(1.37,1,a),mix(1.02,.724,a)+.245*v,1-.115*a*(1-v)).multiplyScalar(size*(hover===i&&opacity>.96?1.044:1))
+g.scale.set(mix(1.305,.96,a),mix(1.02,.724,a)+.245*v,1-.115*a*(1-v)).multiplyScalar(size*(hover===i&&opacity>.96?1.044:1))
 let l=links[i];l.visible=dim>.01
 if(l.visible){let p=l.geometry.attributes.position;p.setXYZ(0,0,-5.24,2.24);p.setXYZ(1,...g.position.toArray());p.needsUpdate=true;l.material.opacity=dim*.87}
 })
