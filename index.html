@@ -8,7 +8,25 @@
 <link rel="stylesheet" href="assets/home/home.css?v=direct13a">
 <link rel="preload" href="assets/home/manrope.woff" as="font" type="font/woff" crossorigin>
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="icon" href="favicon.ico?v=2" sizes="any"></head>
+<link rel="icon" href="favicon.ico?v=2" sizes="any"><style>
+#gate{width:min(352px,90vw);max-height:90dvh;padding:24px 24px 30px;background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--c) 13%,#080e17),#070c14 72%);color:#f3f6fb;border:1px solid color-mix(in srgb,var(--c) 46%,#101623);text-align:center;box-shadow:0 24px 90px #000b}
+#gate::backdrop{background:#01050bd9;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+#gate[open]{animation:arrive .28s ease-out}
+@keyframes arrive{from{opacity:0;transform:translateY(10px)}}
+@media(prefers-reduced-motion:reduce){#gate[open]{animation:none}}
+#gate button,#gate input{font:inherit;color:inherit;background:transparent;cursor:pointer}
+#gate .exit{position:absolute;top:3px;right:3px;width:44px;height:44px;border:0;font:28px Arial;color:#c0ccda}
+#gate img{width:96px;height:96px;object-fit:contain;mix-blend-mode:screen;border-radius:50%}
+#gate h2{margin:8px 0 24px;font-size:19px;text-transform:uppercase;letter-spacing:.08em;text-wrap:balance}
+#gate label,#gate .enter{display:block;color:var(--c);text-transform:uppercase;letter-spacing:.21em;font-size:12px}
+#gate input{display:block;margin:12px auto 0;width:116px;height:48px;cursor:text;border:0;border-bottom:1px solid var(--c);text-align:center;font-size:25px;letter-spacing:.5em;padding-left:.5em;border-radius:0}
+#gate input:focus{outline:none;box-shadow:0 2px var(--c)}
+#gate .enter{width:100%;height:48px;border:1px solid var(--c);background:color-mix(in srgb,var(--c) 9%,transparent)}
+#gate output{display:block;height:34px;color:#ffaba2;font-size:13px;padding:6px}
+#gate p{color:#bfd0de;font-size:15px;margin:0 0 22px}
+@media(max-height:520px){#gate{padding-block:14px}#gate img{display:none}#gate h2{margin:6px 20px 14px;font-size:15px}}
+</style>
+</head>
 <body>
 <main id="terminal" hidden>
 <h1 class="off">Разделённый мир</h1><p class="off" aria-live="polite" id="now"></p>
@@ -29,51 +47,51 @@
  <div class="choice"><a href="#f0" aria-label="Назад"></a><strong>Тенебрион</strong><a href="#f2" aria-label="Далее"></a></div>
  <div class="dots"><a href="#f1" aria-label="Тенебрион" aria-current="true"></a><a href="#f2" aria-label="Forge"></a><a href="#f3" aria-label="Аркадия"></a><a href="#f4" aria-label="Ракшасы"></a><a href="#f5" aria-label="Тихая гавань"></a><a href="#f6" aria-label="Белая зона"></a><a href="#f7" aria-label="Япония"></a><a href="#f8" aria-label="Республика Нусантара"></a><a href="#f9" aria-label="Джамахирия Нар"></a><a href="#f10" aria-label="Конфедерация Междуречья"></a><a href="#f11" aria-label="Австралийский протекторат"></a><a href="#f12" aria-label="Экваториальная сеть"></a><a href="#f0" aria-label="Единая Америка"></a></div></article>
 <article class="slide" id="f2" data-key="forge" style="--c:#94dcff;--f:4.7vw" data-art="assets/home/orbit13/forge.webp" >
- <div class="deck"><img loading="lazy" src="assets/home/metal/m1.webp" alt=""></div>
+ <div class="deck"><img loading="lazy" src="assets/home/metal/m1.webp" alt=""><a class="destination" href="#access-forge" aria-label="Открыть — Forge"></a></div>
  <div class="choice"><a href="#f1" aria-label="Назад"></a><strong>Forge</strong><a href="#f3" aria-label="Далее"></a></div>
  <div class="dots"><a href="#f1" aria-label="Тенебрион"></a><a href="#f2" aria-label="Forge" aria-current="true"></a><a href="#f3" aria-label="Аркадия"></a><a href="#f4" aria-label="Ракшасы"></a><a href="#f5" aria-label="Тихая гавань"></a><a href="#f6" aria-label="Белая зона"></a><a href="#f7" aria-label="Япония"></a><a href="#f8" aria-label="Республика Нусантара"></a><a href="#f9" aria-label="Джамахирия Нар"></a><a href="#f10" aria-label="Конфедерация Междуречья"></a><a href="#f11" aria-label="Австралийский протекторат"></a><a href="#f12" aria-label="Экваториальная сеть"></a><a href="#f0" aria-label="Единая Америка"></a></div></article>
 <article class="slide" id="f3" data-key="arcadia" style="--c:#43e6a2;--f:4.7vw" data-art="assets/home/orbit13/arcadia.webp" >
- <div class="deck"><img loading="lazy" src="assets/home/metal/m2.webp" alt=""></div>
+ <div class="deck"><img loading="lazy" src="assets/home/metal/m2.webp" alt=""><a class="destination" href="#access-arcadia" aria-label="Открыть — Аркадия"></a></div>
  <div class="choice"><a href="#f2" aria-label="Назад"></a><strong>Аркадия</strong><a href="#f4" aria-label="Далее"></a></div>
  <div class="dots"><a href="#f1" aria-label="Тенебрион"></a><a href="#f2" aria-label="Forge"></a><a href="#f3" aria-label="Аркадия" aria-current="true"></a><a href="#f4" aria-label="Ракшасы"></a><a href="#f5" aria-label="Тихая гавань"></a><a href="#f6" aria-label="Белая зона"></a><a href="#f7" aria-label="Япония"></a><a href="#f8" aria-label="Республика Нусантара"></a><a href="#f9" aria-label="Джамахирия Нар"></a><a href="#f10" aria-label="Конфедерация Междуречья"></a><a href="#f11" aria-label="Австралийский протекторат"></a><a href="#f12" aria-label="Экваториальная сеть"></a><a href="#f0" aria-label="Единая Америка"></a></div></article>
 <article class="slide" id="f4" data-key="rakshasy" style="--c:#bc85ff;--f:4.7vw" data-art="assets/home/orbit13/rakshasy.webp" >
- <div class="deck"><img loading="lazy" src="assets/home/metal/m3.webp" alt=""></div>
+ <div class="deck"><img loading="lazy" src="assets/home/metal/m3.webp" alt=""><a class="destination" href="#access-rakshasy" aria-label="Открыть — Ракшасы"></a></div>
  <div class="choice"><a href="#f3" aria-label="Назад"></a><strong>Ракшасы</strong><a href="#f5" aria-label="Далее"></a></div>
  <div class="dots"><a href="#f1" aria-label="Тенебрион"></a><a href="#f2" aria-label="Forge"></a><a href="#f3" aria-label="Аркадия"></a><a href="#f4" aria-label="Ракшасы" aria-current="true"></a><a href="#f5" aria-label="Тихая гавань"></a><a href="#f6" aria-label="Белая зона"></a><a href="#f7" aria-label="Япония"></a><a href="#f8" aria-label="Республика Нусантара"></a><a href="#f9" aria-label="Джамахирия Нар"></a><a href="#f10" aria-label="Конфедерация Междуречья"></a><a href="#f11" aria-label="Австралийский протекторат"></a><a href="#f12" aria-label="Экваториальная сеть"></a><a href="#f0" aria-label="Единая Америка"></a></div></article>
 <article class="slide" id="f5" data-key="quiet-harbor" style="--c:#4adce2;--f:4.7vw" data-art="assets/home/orbit13/quiet_harbor.webp" >
- <div class="deck"><img loading="lazy" src="assets/home/metal/m4.webp" alt=""></div>
+ <div class="deck"><img loading="lazy" src="assets/home/metal/m4.webp" alt=""><a class="destination" href="#access-quiet-harbor" aria-label="Открыть — Тихая гавань"></a></div>
  <div class="choice"><a href="#f4" aria-label="Назад"></a><strong>Тихая гавань</strong><a href="#f6" aria-label="Далее"></a></div>
  <div class="dots"><a href="#f1" aria-label="Тенебрион"></a><a href="#f2" aria-label="Forge"></a><a href="#f3" aria-label="Аркадия"></a><a href="#f4" aria-label="Ракшасы"></a><a href="#f5" aria-label="Тихая гавань" aria-current="true"></a><a href="#f6" aria-label="Белая зона"></a><a href="#f7" aria-label="Япония"></a><a href="#f8" aria-label="Республика Нусантара"></a><a href="#f9" aria-label="Джамахирия Нар"></a><a href="#f10" aria-label="Конфедерация Междуречья"></a><a href="#f11" aria-label="Австралийский протекторат"></a><a href="#f12" aria-label="Экваториальная сеть"></a><a href="#f0" aria-label="Единая Америка"></a></div></article>
 <article class="slide" id="f6" data-key="white-zone" style="--c:#c5cfdf;--f:4.7vw" data-art="assets/home/orbit13/whitezone.webp" >
- <div class="deck"><img loading="lazy" src="assets/home/metal/m5.webp" alt=""></div>
+ <div class="deck"><img loading="lazy" src="assets/home/metal/m5.webp" alt=""><a class="destination" href="#access-white-zone" aria-label="Открыть — Белая зона"></a></div>
  <div class="choice"><a href="#f5" aria-label="Назад"></a><strong>Белая зона</strong><a href="#f7" aria-label="Далее"></a></div>
  <div class="dots"><a href="#f1" aria-label="Тенебрион"></a><a href="#f2" aria-label="Forge"></a><a href="#f3" aria-label="Аркадия"></a><a href="#f4" aria-label="Ракшасы"></a><a href="#f5" aria-label="Тихая гавань"></a><a href="#f6" aria-label="Белая зона" aria-current="true"></a><a href="#f7" aria-label="Япония"></a><a href="#f8" aria-label="Республика Нусантара"></a><a href="#f9" aria-label="Джамахирия Нар"></a><a href="#f10" aria-label="Конфедерация Междуречья"></a><a href="#f11" aria-label="Австралийский протекторат"></a><a href="#f12" aria-label="Экваториальная сеть"></a><a href="#f0" aria-label="Единая Америка"></a></div></article>
 <article class="slide" id="f7" data-key="japan" style="--c:#e2e4ec;--f:4.7vw" data-art="assets/home/orbit13/japan.webp" data-teaser="true">
- <div class="deck"><img loading="lazy" src="assets/home/metal/m6.webp" alt=""></div>
+ <div class="deck"><img loading="lazy" src="assets/home/metal/m6.webp" alt=""><a class="destination" href="#access-japan" aria-label="Открыть — Япония"></a></div>
  <div class="choice"><a href="#f6" aria-label="Назад"></a><strong>Япония</strong><a href="#f8" aria-label="Далее"></a></div>
  <div class="dots"><a href="#f1" aria-label="Тенебрион"></a><a href="#f2" aria-label="Forge"></a><a href="#f3" aria-label="Аркадия"></a><a href="#f4" aria-label="Ракшасы"></a><a href="#f5" aria-label="Тихая гавань"></a><a href="#f6" aria-label="Белая зона"></a><a href="#f7" aria-label="Япония" aria-current="true"></a><a href="#f8" aria-label="Республика Нусантара"></a><a href="#f9" aria-label="Джамахирия Нар"></a><a href="#f10" aria-label="Конфедерация Междуречья"></a><a href="#f11" aria-label="Австралийский протекторат"></a><a href="#f12" aria-label="Экваториальная сеть"></a><a href="#f0" aria-label="Единая Америка"></a></div></article>
 <article class="slide" id="f8" data-key="nusantara" style="--c:#ff8195;--f:4.7vw" data-art="assets/home/orbit13/nusantara.webp" >
- <div class="deck"><img loading="lazy" src="assets/home/metal/m7.webp" alt=""></div>
+ <div class="deck"><img loading="lazy" src="assets/home/metal/m7.webp" alt=""><a class="destination" href="#access-nusantara" aria-label="Открыть — Республика Нусантара"></a></div>
  <div class="choice"><a href="#f7" aria-label="Назад"></a><strong>Республика Нусантара</strong><a href="#f9" aria-label="Далее"></a></div>
  <div class="dots"><a href="#f1" aria-label="Тенебрион"></a><a href="#f2" aria-label="Forge"></a><a href="#f3" aria-label="Аркадия"></a><a href="#f4" aria-label="Ракшасы"></a><a href="#f5" aria-label="Тихая гавань"></a><a href="#f6" aria-label="Белая зона"></a><a href="#f7" aria-label="Япония"></a><a href="#f8" aria-label="Республика Нусантара" aria-current="true"></a><a href="#f9" aria-label="Джамахирия Нар"></a><a href="#f10" aria-label="Конфедерация Междуречья"></a><a href="#f11" aria-label="Австралийский протекторат"></a><a href="#f12" aria-label="Экваториальная сеть"></a><a href="#f0" aria-label="Единая Америка"></a></div></article>
 <article class="slide" id="f9" data-key="jamahiriya" style="--c:#f38538;--f:4.7vw" data-art="assets/home/orbit13/jamahiriya.webp" >
- <div class="deck"><img loading="lazy" src="assets/home/metal/m8.webp" alt=""></div>
+ <div class="deck"><img loading="lazy" src="assets/home/metal/m8.webp" alt=""><a class="destination" href="#access-jamahiriya" aria-label="Открыть — Джамахирия Нар"></a></div>
  <div class="choice"><a href="#f8" aria-label="Назад"></a><strong>Джамахирия Нар</strong><a href="#f10" aria-label="Далее"></a></div>
  <div class="dots"><a href="#f1" aria-label="Тенебрион"></a><a href="#f2" aria-label="Forge"></a><a href="#f3" aria-label="Аркадия"></a><a href="#f4" aria-label="Ракшасы"></a><a href="#f5" aria-label="Тихая гавань"></a><a href="#f6" aria-label="Белая зона"></a><a href="#f7" aria-label="Япония"></a><a href="#f8" aria-label="Республика Нусантара"></a><a href="#f9" aria-label="Джамахирия Нар" aria-current="true"></a><a href="#f10" aria-label="Конфедерация Междуречья"></a><a href="#f11" aria-label="Австралийский протекторат"></a><a href="#f12" aria-label="Экваториальная сеть"></a><a href="#f0" aria-label="Единая Америка"></a></div></article>
 <article class="slide" id="f10" data-key="shumery" style="--c:#49d9b8;--f:4.7vw" data-art="assets/home/orbit13/shumery.webp" >
- <div class="deck"><img loading="lazy" src="assets/home/metal/m9.webp" alt=""></div>
+ <div class="deck"><img loading="lazy" src="assets/home/metal/m9.webp" alt=""><a class="destination" href="#access-shumery" aria-label="Открыть — Конфедерация Междуречья"></a></div>
  <div class="choice"><a href="#f9" aria-label="Назад"></a><strong>Конфедерация Междуречья</strong><a href="#f11" aria-label="Далее"></a></div>
  <div class="dots"><a href="#f1" aria-label="Тенебрион"></a><a href="#f2" aria-label="Forge"></a><a href="#f3" aria-label="Аркадия"></a><a href="#f4" aria-label="Ракшасы"></a><a href="#f5" aria-label="Тихая гавань"></a><a href="#f6" aria-label="Белая зона"></a><a href="#f7" aria-label="Япония"></a><a href="#f8" aria-label="Республика Нусантара"></a><a href="#f9" aria-label="Джамахирия Нар"></a><a href="#f10" aria-label="Конфедерация Междуречья" aria-current="true"></a><a href="#f11" aria-label="Австралийский протекторат"></a><a href="#f12" aria-label="Экваториальная сеть"></a><a href="#f0" aria-label="Единая Америка"></a></div></article>
 <article class="slide" id="f11" data-key="australia" style="--c:#d08c64;--f:4.7vw" data-art="assets/home/orbit13/australia.webp" >
- <div class="deck"><img loading="lazy" src="assets/home/metal/m10.webp" alt=""></div>
+ <div class="deck"><img loading="lazy" src="assets/home/metal/m10.webp" alt=""><a class="destination" href="#access-australia" aria-label="Открыть — Австралийский протекторат"></a></div>
  <div class="choice"><a href="#f10" aria-label="Назад"></a><strong>Австралийский протекторат</strong><a href="#f12" aria-label="Далее"></a></div>
  <div class="dots"><a href="#f1" aria-label="Тенебрион"></a><a href="#f2" aria-label="Forge"></a><a href="#f3" aria-label="Аркадия"></a><a href="#f4" aria-label="Ракшасы"></a><a href="#f5" aria-label="Тихая гавань"></a><a href="#f6" aria-label="Белая зона"></a><a href="#f7" aria-label="Япония"></a><a href="#f8" aria-label="Республика Нусантара"></a><a href="#f9" aria-label="Джамахирия Нар"></a><a href="#f10" aria-label="Конфедерация Междуречья"></a><a href="#f11" aria-label="Австралийский протекторат" aria-current="true"></a><a href="#f12" aria-label="Экваториальная сеть"></a><a href="#f0" aria-label="Единая Америка"></a></div></article>
 <article class="slide" id="f12" data-key="ekvatornaya" style="--c:#e9be59;--f:4.7vw" data-art="assets/home/orbit13/ekvatornaya.webp" >
- <div class="deck"><img loading="lazy" src="assets/home/metal/m11.webp" alt=""></div>
+ <div class="deck"><img loading="lazy" src="assets/home/metal/m11.webp" alt=""><a class="destination" href="#access-ekvatornaya" aria-label="Открыть — Экваториальная сеть"></a></div>
  <div class="choice"><a href="#f11" aria-label="Назад"></a><strong>Экваториальная сеть</strong><a href="#f0" aria-label="Далее"></a></div>
  <div class="dots"><a href="#f1" aria-label="Тенебрион"></a><a href="#f2" aria-label="Forge"></a><a href="#f3" aria-label="Аркадия"></a><a href="#f4" aria-label="Ракшасы"></a><a href="#f5" aria-label="Тихая гавань"></a><a href="#f6" aria-label="Белая зона"></a><a href="#f7" aria-label="Япония"></a><a href="#f8" aria-label="Республика Нусантара"></a><a href="#f9" aria-label="Джамахирия Нар"></a><a href="#f10" aria-label="Конфедерация Междуречья"></a><a href="#f11" aria-label="Австралийский протекторат"></a><a href="#f12" aria-label="Экваториальная сеть" aria-current="true"></a><a href="#f0" aria-label="Единая Америка"></a></div></article>
 <article class="slide" id="f0" data-key="america" style="--c:#68acff;--f:4.7vw" data-art="assets/home/orbit13/america.webp" >
- <div class="deck"><img loading="lazy" src="assets/home/metal/m12.webp" alt=""></div>
+ <div class="deck"><img loading="lazy" src="assets/home/metal/m12.webp" alt=""><a class="destination" href="#access-america" aria-label="Открыть — Единая Америка"></a></div>
  <div class="choice"><a href="#f12" aria-label="Назад"></a><strong>Единая Америка</strong><a href="#f1" aria-label="Далее"></a></div>
  <div class="dots"><a href="#f1" aria-label="Тенебрион"></a><a href="#f2" aria-label="Forge"></a><a href="#f3" aria-label="Аркадия"></a><a href="#f4" aria-label="Ракшасы"></a><a href="#f5" aria-label="Тихая гавань"></a><a href="#f6" aria-label="Белая зона"></a><a href="#f7" aria-label="Япония"></a><a href="#f8" aria-label="Республика Нусантара"></a><a href="#f9" aria-label="Джамахирия Нар"></a><a href="#f10" aria-label="Конфедерация Междуречья"></a><a href="#f11" aria-label="Австралийский протекторат"></a><a href="#f12" aria-label="Экваториальная сеть"></a><a href="#f0" aria-label="Единая Америка" aria-current="true"></a></div></article></div>
 <nav aria-label="Разделы">
@@ -83,6 +101,63 @@
 </section>
 
 
+<dialog id="gate" aria-labelledby="gateTitle">
+<button class="exit" type="button" aria-label="Закрыть">×</button>
+<img alt=""><h2 id="gateTitle"></h2>
+<form autocomplete="off">
+<label for="gateCode">Код доступа</label>
+<input id="gateCode" type="password" maxlength="2" inputmode="numeric" autocomplete="off" autofocus aria-describedby="gateError">
+<output id="gateError" aria-live="polite"></output>
+<button class="enter" type="submit">Открыть</button>
+</form>
+<div hidden><p>Страница фракции в разработке</p><button class="enter" type="button">К фракциям</button></div>
+</dialog>
+<script>
+(()=>{
+ const gate=document.querySelector('#gate'),form=gate.querySelector('form'),code=form.querySelector('input'),
+ error=form.querySelector('output'),pending=gate.querySelector('div')
+ // Cosmetic preview gate only. Keep the published Tenebrion link intact.
+ const pins={america:'01',forge:'02',arcadia:'03',rakshasy:'04','quiet-harbor':'05','white-zone':'06',japan:'07',nusantara:'08',jamahiriya:'09',shumery:'10',australia:'11',ekvatornaya:'12'}
+ let slide
+ function openGate(e){
+  const link=e.target.closest('a[href^="#access-"]')
+  if(!link)return
+  e.preventDefault()
+  e.stopPropagation()
+  const key=link.hash.slice(8)
+  slide=document.querySelector('.slide[data-key="'+key+'"]')
+  if(!slide||!pins[key])return
+  document.querySelector('[data-id="play"][aria-pressed="true"]')?.click()
+  gate.style.setProperty('--c',slide.style.getPropertyValue('--c'))
+  gate.querySelector('img').src=slide.dataset.art
+  gate.querySelector('h2').textContent=slide.querySelector('strong').textContent
+  pending.hidden=true
+  form.hidden=false
+  code.value=error.textContent=''
+  gate.showModal()
+  code.focus()
+ }
+ for(const root of document.querySelectorAll('#controls,#backup'))root.addEventListener('click',openGate,true)
+ gate.addEventListener('keydown',e=>e.stopPropagation())
+ gate.querySelector('.exit').onclick=pending.querySelector('button').onclick=()=>gate.close()
+ gate.onclose=()=>{code.value=''}
+ code.oninput=()=>{error.textContent=''}
+ form.onsubmit=e=>{
+  e.preventDefault()
+  if(code.value!==pins[slide.dataset.key]){
+   error.textContent='Неверный код'
+   code.value=''
+   code.focus()
+   return
+  }
+  code.value=''
+  if(slide.dataset.preview){gate.close();location.assign(slide.dataset.preview);return}
+  form.hidden=true
+  pending.hidden=false
+  pending.querySelector('button').focus()
+ }
+})()
+</script>
 <script src="assets/home/home.js?v=direct13a"></script>
 
 </body></html>
