@@ -7,7 +7,7 @@ const by=window.DWby;
 
 function qs(k){ return new URLSearchParams(location.search).get(k); }
 const ROUND_TITLE={presentation:"Представление",interview:"Закрытое интервью",swimwear:"Выход в купальнике",
-  gown:"Вечернее платье",costume:"Фракционный костюм",manifesto:"Манифест",improv:"Импровизация",stage_question:"Персональный вопрос",
+  gown:"Вечернее платье",costume:"Фракционный костюм",manifesto:"Манифест",improv:"Пантеон",stage_question:"Персональный вопрос",
   hidden:"Скрытые таланты",talent:"Без границ",final_look:"Финальный образ",photo:"Фотосессия",final_question:"Общий финальный вопрос",last_word:"Последнее слово"};
 const SECTION={presentation:"opening",interview:"interview",swimwear:"swimwear",gown:"gown",costume:"costume",
   manifesto:"manifesto",improv:"improv",stage_question:"stage_question",hidden:"hidden",talent:"talent",final_look:"final_look",photo:"photo",final_question:"final_answer",last_word:"last_word"};
@@ -39,11 +39,7 @@ function roundBody(rk,c,p){
     return `<div class="qa" style="${fac(c)}"><div class="q">— ${esc(q.q)}</div><div class="a">${esc(q.answer)}</div></div>`+
       (q.jury?`<p class="muted">${esc(q.jury)}</p>`:"")+window.DWprotocol(rk,c.slug,"Протокол");
   }
-  if(rk==="improv"){ const q=p.improv||{};
-    return `<div class="qa" style="${fac(c)}"><div class="q">🎲 ${esc(q.task)}</div><div class="a">${esc(q.answer)}</div></div>`+
-      (q.crowd?`<p><b>Зал.</b> ${esc(q.crowd)}</p>`:"")+
-      (q.jury?`<p class="muted">${esc(q.jury)}</p>`:"")+window.DWprotocol(rk,c.slug,"Протокол");
-  }
+  if(rk==="improv")return '<a class="btn" href="../chronology/pantheon.html#p-'+esc(c.slug)+'">Пантеон · Фотографии и оценки →</a>';
   if(rk==="talent"||rk==="hidden"){ const tl=p[rk]||{};
     return `<div class="chron talent-chron">`+
       (tl.genre?`<p class="muted">${esc(tl.genre)}</p>`:"")+(tl.act?`<p class="lead">${esc(tl.act)}</p>`:"")+

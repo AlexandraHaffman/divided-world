@@ -110,10 +110,10 @@ function draw(){
  cleanup();
  const i=Math.max(0,ids.indexOf(decodeURIComponent(location.hash.slice(1)))),r=rows[i];
  host.innerHTML=`<header><small>17 октября · Полуфинал · Манифесты</small>${DWprogress('manifesto')}
- <div class="jump"><a href="riviera.html">← Дорожка</a><a href="#results">Итоги</a><a href="#boris">Интерлюдия</a></div>
+ <div class="jump"><a href="riviera.html">← Дорожка</a><a href="#results">Итоги</a><a href="#boris">Интерлюдия</a><a href="pantheon.html">Пантеон →</a></div>
  <select aria-label="Перейти к выступлению">${names.map((n,k)=>`<option value="${ids[k]}" ${i===k?'selected':''}>${n}</option>`).join('')}</select></header>
  ${r?performanceView(r):`<article class="solo">${i===20?results():'<small>Интерлюдия</small><h1>Первый звонок</h1>'+MissCall.map(s=>line(s,true)).join('')}</article>`}
- <div class="turn">${i?`<a href="#${ids[i-1]}">← Назад</a>`:''}${i<21?`<a href="#${ids[i+1]}">${names[i+1]} →</a>`:'<a href="../chronology.html">К хронике →</a>'}</div>
+ <div class="turn">${i?`<a href="#${ids[i-1]}">← Назад</a>`:''}${i<21?`<a href="#${ids[i+1]}">${names[i+1]} →</a>`:'<a href="pantheon.html">Пантеон →</a>'}</div>
  ${i===21?DWchapnav('manifesto')+'<a href="manifesto-archive.html">Архив · Прежняя версия манифестов</a>':''}`;
  host.querySelector('select').onchange=e=>location.hash=e.target.value;
  document.title=names[i]+' · Манифесты · Мисс 2061';
