@@ -29,9 +29,66 @@ body:not(.live) footer,body:not(.live) canvas,.live #backup{display:none}
 @media(max-height:550px){#backup img{top:45px;height:calc(100% - 125px)}#backup label{bottom:4px}#backup span{bottom:53px}}
 header{padding-bottom:18px;background:linear-gradient(#080b10f7,#080b10e8 66%,transparent)}header:before{content:"";position:absolute;bottom:100%;left:0;right:0;height:80px;background:#080b10}#returnHome{position:absolute;z-index:10;top:max(env(safe-area-inset-top),8px);left:6px;display:grid;place-items:center;width:44px;height:44px;color:#e5c494;text-decoration:none;font-size:26px}
 @media(max-width:500px){#returnHome{top:max(env(safe-area-inset-top),2px)}}
-</style><body hidden><script>document.body.hidden=!admitted</script><a id="returnHome" href="../../#f11" aria-label="К фракциям">‹</a>
-<div id="backup"><input type=checkbox id="mode" aria-label="Раскрыть шахту"><img class="shut" alt="Австралийский протекторат" src="view0.webp"><label for="mode" class="shut">Раскрыть шахту ↓</label><img class="spread" alt="Австралийский протекторат" src="view1.webp"><label for="mode" class="spread">Собрать шахту ↑</label><span>Предпросмотр · для вращения нужен WebGL</span></div><header><small>Разделённый мир　/　2061</small><h1>Австралийский протекторат</h1></header>
-<footer><div id="hint">Запуск системы питания</div><div><button id="replay" aria-label="Повторить запуск" title="Повторить запуск">↻</button><button id="toggle">Раскрыть шахту</button><button id="reset" title="Исходный ракурс" aria-label="Исходный ракурс">◎</button></div></footer>
+body{background:#08090b url(hangar.webp) center/100% 100% no-repeat;height:100vh;height:100dvh;color:#fff3dd;-webkit-user-select:none}
+body:before{background:radial-gradient(ellipse at 48% 47%,#3f2a161a,#05040333 70%,#06060982);mask-image:none}
+header{background:none;top:max(env(safe-area-inset-top),1.7dvh);padding:0;text-shadow:0 2px 12px #000}
+header:before{display:none}
+header img{display:block;width:clamp(46px,7.8dvh,84px);height:auto;margin:auto;filter:drop-shadow(0 1px 9px #ce793542)}
+h1{font:400 min(4.05dvh,4vw) Georgia,serif;letter-spacing:.108em;margin:1.2dvh auto .42em;line-height:1.07}
+#returnHome,#toc{display:grid;place-items:center;position:absolute;top:max(env(safe-area-inset-top),2dvh);left:4%;height:48px;width:48px;color:inherit;z-index:6;border:0;background:none;padding:0}
+#toc{left:auto;right:4%}
+svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+footer{bottom:max(env(safe-area-inset-bottom),2.6dvh)}
+footer div{align-items:center;gap:12px}
+#toggle{display:flex;align-items:center;justify-content:center;gap:11px;width:208px;font:600 15px Arial;letter-spacing:.035em;text-transform:none;color:#fff1db;background:linear-gradient(110deg,#5d3424e8,#301f17ed);border:1px solid #c08959;border-radius:4px;height:49px;box-shadow:0 6px 25px #0007}
+#toggle svg{width:21px}
+#reset,#replay{display:grid;place-items:center;border:none;color:#ffeed9;background:transparent}
+#hint{position:absolute;left:0;top:-28px;width:100%;margin:0;text-shadow:0 1px 5px #000;color:#e3cbb4;font-size:12px}
+#sections{position:absolute;z-index:2;display:grid;grid-template-rows:repeat(7,1fr);opacity:0;pointer-events:none;isolation:isolate}
+#sections:before{content:'';position:absolute;inset:-8% -7%;background:linear-gradient(90deg,transparent,#100d0b75 16%,#100d0b90 85%,transparent);filter:blur(10px);z-index:-1}
+#sections button{display:flex;align-items:center;gap:16px;text-align:left;width:100%;height:auto;min-height:0;padding:0 5px 0 12px;font:normal clamp(17px,2.52dvh,27px)/1.13 Georgia,serif;text-transform:none;letter-spacing:0;border:0;border-bottom:1px solid #d5ac8154;background:none;color:#fff0d9;text-shadow:0 1px 4px #000,0 0 12px #000;pointer-events:inherit}
+#sections button:before{content:'';width:.38em;height:.38em;flex:none;background:#efaa67;outline:1px solid #d79258;outline-offset:3px;transform:rotate(45deg);box-shadow:0 0 14px #f08137a3}
+#sections button:hover,#sections button:focus-visible{color:#ffbd75;background:linear-gradient(90deg,#9c4a192b,transparent)}
+#sections.ready{pointer-events:auto}
+#sections.ready button{animation:appear .32s ease-out backwards;animation-delay:calc(var(--n)*32ms)}
+@keyframes appear{from{opacity:0;transform:translateX(10px)}}
+aside{background:linear-gradient(120deg,#171311fa,#100f0ffc);padding:22px;max-height:68dvh;overflow:auto;right:5.5%;width:min(38%,460px)}
+#nav button{min-width:0;font:13px Arial}
+#nav .active{background:#d99258}
+#detail{height:40px}
+#command button{font-size:11px}
+#close{height:44px;width:44px;padding:0}
+#nav{gap:4px}
+#backup img{top:18%;height:62%}
+body:not(.live) #toc{display:none}
+@media(max-aspect-ratio:1/1),(max-width:760px){
+h1{font-size:min(6.6vw,4dvh);letter-spacing:.105em}
+h1 span{display:block;font:normal .59em/1.12 Georgia,serif;letter-spacing:.26em;margin-bottom:.28em;color:#e8c39e}
+#returnHome{left:2.5%}#toc{right:2.5%}
+#toggle{width:51vw;max-width:232px;font-size:14px}
+#sections button{font-size:clamp(14px,min(4.36vw,2.6dvh),23px);gap:12px;padding:0 0 0 7px;overflow-wrap:anywhere}
+aside{max-height:43dvh;top:auto;bottom:max(8px,env(safe-area-inset-bottom));right:2%;width:96%;padding:14px 13px;transform:none}
+p{font-size:14px;margin-bottom:12px;line-height:1.4}
+#nav button{height:42px}
+}
+@media(max-height:550px) and (orientation:landscape){
+header{top:7px}header img{display:none}h1,h1 span{display:inline;font-size:17px;letter-spacing:.08em}#returnHome,#toc{top:0}
+#sections button{font-size:15px}
+footer{bottom:4px}#toggle{height:40px}
+aside{top:50%;bottom:auto;transform:translateY(-50%);width:45%;max-height:72dvh}
+}
+@media(max-height:690px){#hint{display:none}}
+header img{border-radius:50%;filter:drop-shadow(0 1px 9px #ce793544)}
+#sections button{transition:color .2s}
+#sections.ready{touch-action:manipulation}
+#sections{font-family:Georgia,serif}
+@media(min-width:761px) and (min-aspect-ratio:1/1){#sections button{font-size:clamp(17px,2.7dvh,28px)}}
+@media(orientation:portrait){#sections button{font-size:clamp(14px,min(4.55vw,2.82dvh),23px)}}
+@media(max-height:550px) and (orientation:landscape){#sections button{font-size:min(3.9dvh,16px)}#sections{max-height:100%}#toggle{width:192px}}
+@media(prefers-reduced-motion:reduce){#sections.ready button{animation:none}}
+</style><body hidden><script>document.body.hidden=!admitted</script><a id="returnHome" href="../../#f11" aria-label="К фракциям"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></a><button id="toc" aria-label="Разделы" aria-controls="sections" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+<div id="backup"><input type=checkbox id="mode" aria-label="Раскрыть шахту"><img class="shut" alt="Австралийский протекторат" src="view0.webp"><label for="mode" class="shut">Раскрыть шахту ↓</label><img class="spread" alt="Австралийский протекторат" src="view1.webp"><label for="mode" class="spread">Собрать шахту ↑</label><span>Предпросмотр · для вращения нужен WebGL</span></div><header><img src="../../assets/home/orbit13/australia.webp" alt="Медальон Протектората"><h1><span>Австралийский</span> протекторат</h1></header>
+<nav id="sections" aria-label="Разделы Протектората"></nav><footer><div id="hint">Запуск системы питания</div><div><button id="replay" aria-label="Повторить запуск" title="Повторить запуск"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button><button id="toggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span>Раскрыть шахту</span></button><button id="reset" title="Исходный ракурс" aria-label="Исходный ракурс"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 12a7 7 0 1 0 14 0 7 7 0 1 0-14 0M11 12h2"/></svg></button></div></footer>
 <aside hidden><button id="close" aria-label="Закрыть">×</button><div class="tag"></div><h2></h2><div id="command" hidden><button>Штаб</button><button>История</button><button>Связи</button></div><p></p><button id="detail">Крупный план</button><div id="nav"></div></aside>
 <script src="../tenebrion/three.min.js"></script><script>
 (()=>{if(!admitted)return;
@@ -481,49 +538,94 @@ const data=[
 ['Энергетика','Собственные месторождения урана питают атомную отрасль Протектората. На ветреном западе работают солнечные станции и ветропарки, а на Тасмании электричество дают реки. У правительственных уровней Канберры есть автономные резервы.'],
 ['Вооружённые силы','Дарвин следит за морем и прикрывает северное побережье от высадки десанта. В Таунсвилле базируется флот и ремонтируют военную технику. На суше в распоряжении Бера есть роботизированные войска.']];
 let panel=$('aside'),canvas=R.domElement,open=false,sel=-1,u=0,yaw=-.154,pitch=.118,zoom=1,slide=0,age=0,last=0,door=0,base=0;
-const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),smooth=x=>clamp(x)**2*(3-2*clamp(x)),move=(x,y,n)=>x+clamp(y-x,-n,n),mobile=()=>innerWidth<=760||innerWidth<=innerHeight;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),smooth=x=>clamp(x)**2*(3-2*clamp(x)),move=(x,y,n)=>x+clamp(y-x,-n,n),mobile=()=>innerWidth<=innerHeight||(innerWidth<=760&&innerHeight>=550);
 function layout(){let w=innerWidth,h=innerHeight;R.setPixelRatio(Math.min(2,devicePixelRatio));R.setSize(w,h);C.position.set(0,0,50);C.updateProjectionMatrix()}
 onresize=layout;layout();
 const headquarters=['Верховный командующий Алистер Бер руководит Протекторатом из Канберры. Под Парламентским холмом размещены правительственные уровни с отдельными запасами воды, продовольствия и энергии.','В 2044 году генерал Бер поднял восстание против Единой Америки. В ответ метрополия нанесла по Австралии ядерный удар. Бер сохранил командование и объединил уцелевшие военные комплексы и убежища в Протекторат.','Протекторат сотрудничает с Аркадией и Джамахирией Нар. Единую Америку Бер считает ответственной за гибель прежней Австралии. У Кораллового моря после столкновений с Нусантарой приходится договариваться об обмене задержанными экипажами.'];
 function tab(n){$('p').textContent=headquarters[n];[...$('#command').children].forEach((a,i)=>a.className=i===n?'chosen':'')}
 ;[...$('#command').children].forEach((a,i)=>a.onclick=()=>tab(i))
-function update(){$('#toggle').textContent=open?'Собрать шахту':'Раскрыть шахту';panel.hidden=sel<0;$('footer').hidden=mobile()&&sel>=0;if(sel>=0){$('.tag').textContent='Уровень 0'+sel;$('h2').textContent=data[sel][0];$('p').textContent=data[sel][1];$('#command').hidden=sel!==0;if(sel===0)tab(0);[...$('#nav').children].forEach((a,i)=>a.className=i===sel?'active':'')}}
+function update(){$('#toggle span').textContent=sel>=0?'Все ярусы':open?'Общий вид':'Раскрыть шахту';$('#toc').setAttribute('aria-expanded',open&&sel<0);panel.hidden=sel<0;$('footer').hidden=mobile()&&sel>=0;if(sel>=0){$('.tag').textContent='Уровень 0'+sel;$('h2').textContent=data[sel][0];$('p').textContent=data[sel][1];$('#command').hidden=sel!==0;if(sel===0)tab(0);[...$('#nav').children].forEach((a,i)=>a.className=i===sel?'active':'')}}
 let inspect=false,amount=0,focused=0;
 $('#detail').onclick=()=>{inspect=!inspect;$('#detail').textContent=inspect?'Общий вид':'Крупный план';zoom=1}
-function select(i){open=true;sel=i;update();panel.scrollTop=0}
+function select(i){zoom=1;open=true;sel=i;update();panel.scrollTop=0}
 data.forEach(([s],i)=>{let b=document.createElement('button');b.textContent='0'+i;b.title=s;b.setAttribute('aria-label',s);b.onclick=()=>select(i);$('#nav').append(b)})
-$('#toggle').onclick=()=>{open=!open;sel=-1;update()}
-$('#close').onclick=()=>{sel=-1;update()}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');let menu=$('#sections'),phase=0,labels=[],menuReady=false;
+data.forEach(([s],i)=>{
+ const btn=document.createElement('button');btn.textContent=s;btn.style.setProperty('--n',i);
+ btn.onclick=()=>select(i);menu.append(btn);labels.push(btn)
+})
+function changeView(show){
+ open=show;sel=-1;inspect=false;amount=0;zoom=1;yaw=-.154;pitch=.118;update()
+}
+$('#toggle').onclick=()=>changeView(!open||sel>=0)
+$('#toc').onclick=()=>changeView(!open||sel>=0)
+$('#close').onclick=()=>changeView(true)
 $('#reset').onclick=()=>{yaw=-.154;pitch=.118;zoom=1}
-$('#replay').onclick=()=>{sel=-1;open=false;age=0;cab.position.y=4.954;$('#reset').click();update()}
-onkeydown=e=>{if(e.key=='Escape')$('#close').click();if(e.key=='ArrowDown'||e.key=='ArrowUp')select((sel+(e.key=='ArrowDown'?1:6)+7)%7)}
+$('#replay').onclick=()=>{changeView(false);age=0;cab.position.y=4.954}
+function syncMenu(ready){
+ if(ready===menuReady)return
+ menuReady=ready;menu.classList.toggle('ready',ready);menu.inert=!ready;menu.setAttribute("aria-hidden",String(!ready))
+}
+menu.inert=true;menu.setAttribute('aria-hidden','true')
+onkeydown=e=>{if(e.key=='Escape')changeView(sel>=0);if(e.key=='ArrowDown'||e.key=='ArrowUp')select((sel+(e.key=='ArrowDown'?1:6)+7)%7)}
 let ray=new T.Raycaster,pointers=new Map,start,dist;
 const gap=()=>{let [a,b]=pointers.values();return Math.hypot(a.x-b.x,a.y-b.y)}
 canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,e);start={x:e.x,y:e.y,drag:pointers.size>1};if(pointers.size==2)dist=gap()}
-canvas.onpointermove=e=>{let a=pointers.get(e.pointerId);if(!a)return;pointers.set(e.pointerId,e);if(pointers.size==2){let g=gap();zoom=clamp(zoom*g/Math.max(1,dist),.7,2.4);dist=g;return}
+canvas.onpointermove=e=>{let a=pointers.get(e.pointerId);if(!a)return;pointers.set(e.pointerId,e);if(pointers.size==2){let g=gap();zoom=clamp(zoom*g/Math.max(1,dist),.7,menuReady?1:2.4);dist=g;return}
 if(Math.hypot(e.x-start.x,e.y-start.y)>5)start.drag=true;if(start.drag){yaw+=(e.x-a.x)*.009;pitch=clamp(pitch+(e.y-a.y)*.005,-.55,.61)}}
 canvas.onpointercancel=e=>pointers.delete(e.pointerId);
-canvas.onpointerup=e=>{pointers.delete(e.pointerId);if(start.drag)return;ray.setFromCamera({x:e.x/innerWidth*2-1,y:1-e.y/innerHeight*2},C);let a=ray.intersectObjects(hits,false)[0];if(a&&a.object.parent.visible){select(hits.indexOf(a.object));if(sel===0&&root.worldToLocal(a.point).y>6.1)tab(2)}else if(sel>=0)$('#close').click();else $('#toggle').click()}
-canvas.onwheel=e=>zoom=clamp(zoom*Math.exp(-e.deltaY*.001),.7,2.4)
-function frame(dt){if(sel>=0)$("footer").hidden=mobile();
-age+=dt;u=move(u,+open,dt*.63);slide=move(slide,+(sel>=0),dt*2);let v=smooth(u),f=smooth(slide),w=innerWidth,h=innerHeight,m=mobile(),head=$('header').getBoundingClientRect().bottom-15,foot=h<520?56:101;
-if(sel>=0)base=panel.offsetHeight+22;
+canvas.onpointerup=e=>{pointers.delete(e.pointerId);if(!start||start.drag)return;ray.setFromCamera({x:e.x/innerWidth*2-1,y:1-e.y/innerHeight*2},C);let a=ray.intersectObjects(hits,false)[0];if(a&&a.object.parent.visible){select(hits.indexOf(a.object));if(sel===0&&root.worldToLocal(a.point).y>6.1)tab(2)}else if(sel>=0)$('#close').click();else $('#toggle').click()}
+canvas.onwheel=e=>zoom=clamp(zoom*Math.exp(-e.deltaY*.001),.7,menuReady?1:2.4)
+function frame(dt){
+age+=dt;
+const w=innerWidth,h=innerHeight,m=mobile(),head=$('header').getBoundingClientRect().bottom+3,
+foot=h<550?57:Math.max(75,h*.026+64),compact=h<550&&w>h;
+const index=open&&sel<0;
+phase=move(phase,+(index&&u>=.997),dt*1.39)
+if(open||phase===0)u=move(u,+open,dt*.63);if(reduce.matches){phase=+index;u=+open}
+slide=move(slide,+(sel>=0),dt*2);
+const v=smooth(u),f=smooth(slide),t=smooth(phase),space=h-head-foot;
+if(sel>=0){$('footer').hidden=m;base=panel.offsetHeight+22}
 let bottom=m?foot+(base-foot)*f:foot;
-if(sel<0){inspect=false;$('#detail').textContent='Крупный план'}else focused=sel;
+if(sel<0){inspect=false;if($('#detail').textContent!=='Крупный план')$('#detail').textContent='Крупный план'}else focused=sel;
 amount=move(amount,inspect?1:0,dt*1.65);
-let width=w*(1-(m?0:.39*f)),scale=Math.min((h-head-bottom)/15.59,width/(8.42+4.94*v))*zoom;let blend=smooth(amount);scale+=(Math.min(width/5.16,(h-head-bottom)/4.3)*zoom-scale)*blend;
+const split=m?Math.round(w*.455):Math.round(w*.51),span=Math.min(split-10,space*.89),cx=m?split*.5:split-span*.5-Math.min(w*.023,35),
+step=Math.min(space/7.87,span*.54),top=head+space*.518-step*3.5,
+col=Math.min(w-split-(m?12:35),m?420:Math.max(312,Math.min(w*.355,495)));
+if(t>0){
+ const rules='top:'+top+'px;left:'+split+'px;height:'+step*7+'px;width:'+col+'px;opacity:'+smooth((phase-.56)/.42)
+ if(menu.dataset.css!==rules){menu.style.cssText=rules;menu.dataset.css=rules}
+}else if(menu.style.opacity!=='0'){menu.style.opacity='0';delete menu.dataset.css}
+syncMenu(phase>.94&&index)
+let width=w*(1-(m?0:.43*f)),scale=Math.min((h-head-bottom)/15.59,width/(8.42+4.94*v));
+const mix=(a,b,k)=>a+(b-a)*k;
+let atlasScale=Math.min(span/13.36,step/1.89);
+let stretch=Math.max(1,step/(1.79*atlasScale));
+let sy=mix(1,stretch,t),detail=smooth(amount),blend=detail;
+scale=mix(scale,atlasScale,t);
+scale=mix(scale,Math.min(width/5.16,(h-head-bottom)/4.3),blend)*zoom;
 C.left=-w/2/scale;C.right=-C.left;C.top=h/2/scale;C.bottom=-C.top;C.updateProjectionMatrix();
-root.position.set((width-w)/2/scale,(bottom-head)/2/scale-.89,0);root.scale.set(.893-.067*v,1,.926);root.rotation.set(pitch,yaw+Math.sin(age*.44)*.043,0,'YXZ');
+const origin=mix((bottom-head)/2-.89*scale,h/2-top-step*3.5-.25*scale*sy,t)
+root.position.set(mix((width-w)/2,cx-w/2,t)/scale,origin/scale,0);
+root.scale.set(.893-.067*v,sy,.926);root.rotation.set(mix(pitch,.069,t),yaw+(reduce.matches?0:Math.sin(age*.44)*.043),0,'YXZ');
 cross.scale.z=1-.45*smooth(u*1.6);cross.scale.x=.806-.454*smooth(u*1.6);tracks.forEach((a,j)=>{a.scale.x=.598+j*.066+(.771-j*.013)*smooth(u*1.6);a.position.y=.73*(1-[.84,.85,1.05,.89,1.13,1.18][j])});towers.forEach((a,j)=>{let k=j?1:-1;a.position.x=k*(.162+2.874*smooth(u*1.6));a.rotation.z=k*(.141-.044*v)})
 floors.forEach((a,i)=>{a.scale.x=[.854,.698,.752,.829,.883,.932,1][i]*(1-v)+v;a.scale.y=[1,.84,.85,1.05,.89,1.13,1.18][i];if(i)a.position.x=(i%2?1:-1)*2.704*smooth((u-.17-i*.035)/.62)})
+// Keep the rooms legible while the shaft extends to meet the index rows.
+const fullness=Math.pow(sy,-.59)
+floors.forEach((g,i)=>{
+ let y=mix(levels[i],.25+(3-i)*1.79,t);
+ g.position.y=y;g.scale.y*=fullness;
+ if(i)tracks[i-1].position.y=y-levels[i]+.75-.746*g.scale.y
+})
+cab.scale.y=fullness;cross.position.y=t*(.25+3*1.79-5.62);
 let isolate=blend>.87;floors.forEach((g,j)=>g.visible=!isolate||focused===j);tracks.forEach((g,j)=>g.visible=!isolate||focused===j+1);cross.visible=!isolate||focused===0;
 if(blend){let at=floors[focused].position.clone().multiply(root.scale).applyEuler(root.rotation);root.position.x-=blend*at.x;root.position.y-=blend*(at.y-.89+(focused===0?.55:0))}
-let dest=sel<0?4.954:levels[sel],delta=Math.abs(cab.position.y-dest);door=move(door,+(delta<.04&&sel>=0),dt*3);if(door==0)cab.position.y=move(cab.position.y,dest,dt*6.3);doors.forEach((a,j)=>a.position.x=(j?1:-1)*(.117+.196*smooth(door)))
+let dest=sel<0?4.954-.285*t:levels[sel],delta=Math.abs(cab.position.y-dest);door=move(door,+(delta<.04&&sel>=0),dt*3);if(door==0)cab.position.y=move(cab.position.y,dest,dt*6.3);doors.forEach((a,j)=>a.position.x=(j?1:-1)*(.117+.196*smooth(door)))
 let power=[3.15,2.79,2.42,2.06,1.73,.65,1.34,1.35].map((t,i)=>smooth((age-t)/.55)*(sel<0?1:i===sel?1.32:i==7?1:.28));power.push(.56+.44*Math.cos(age*4));
 greens.color.setScalar(.024+1.54*power[3]);clock.value=age;envPower.forEach((v,i)=>v.value=power[i===9?6:i]);ambient.intensity=.14+.371*power[7];key.intensity=.22+2.91*power[7];
 materials.forEach(([a,i])=>a.color.setScalar(.012+power[i]));lamps.forEach(({m,i,str})=>m.opacity=power[i]*str*(i==5?.92+.08*Math.sin(age*3):1));
 radar.rotation.y=age*1.16;turbine.rotation.y=age*.48;water.position.x=.061*Math.sin(age*2);water.position.y=.008*Math.sin(age*3);particles.position.y=Math.sin(age*.12)*1.2;
-let hint=age<3.7?'Запуск системы питания':'Касание — раздел　·　Движение — поворот';if($('#hint').textContent!==hint)$('#hint').textContent=hint;
+let hint=open||sel>=0?'':age<3.7?'Запуск системы питания':'Поверните шахту или выберите ярус';if($('#hint').textContent!==hint)$('#hint').textContent=hint;
 R.render(S,C);if(R.getContext().isContextLost()){document.body.classList.remove("live");return}if(!document.body.classList.contains("live"))document.body.classList.add("live")}
 function tick(t){frame(Math.min(.1,(t-last)/1000));last=t;requestAnimationFrame(tick)}
 requestAnimationFrame(tick)
