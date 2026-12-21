@@ -35,10 +35,14 @@ aside{padding:22px 4px 15px;border-block:1px solid #947747;max-height:67dvh;over
 #home{left:calc(2.5% + 45px)}
 @media(max-height:600px){header h1{max-width:52%;margin:auto;font-size:min(3vw,16px)}h1 span:before,h1 span:after{display:none}#home{left:calc(2.5% + 42px)}}
 @media(max-width:370px){footer div{gap:4px}#home{left:calc(2.5% + 42px)}}
+nav button{height:var(--dy);min-height:0}nav button:last-child{border:0}nav button:before{background:#48c8b3}
+#directory button{font-size:clamp(16px,2.46dvh,26px)}
+footer.column #hint{display:none}footer.column #less,footer.column #more{display:none}
+@media(max-height:540px){nav button,#directory button{font-size:clamp(12px,3.8dvh,18px)}nav button{gap:10px}}
 </style><body hidden><script>document.body.hidden=!admitted</script>
 <header><a id="returnHome" href="../../#f10" aria-label="К фракциям"><svg viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></a><button id="home" aria-label="Исходный ракурс"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button><img src="../../assets/home/orbit13/shumery.webp" alt="Медальон Междуречья"><h1><span>Конфедерация</span>Междуречья</h1><button id="menu" aria-label="Разделы"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button></header>
 <img id="still" src="ziggurat.webp" alt="Зиккурат"><div id="fallback">Для интерактивного просмотра откройте файл в браузере с WebGL</div>
-<nav hidden aria-label="Разделы"></nav>
+<nav hidden aria-label="Разделы"></nav><nav id="directory" hidden aria-label="Девять полисов"></nav>
 <aside hidden><button id="close" aria-label="Закрыть">×</button><div id="kicker"></div><h2></h2><p></p><div id="cities" hidden></div><div id="steps"><button id="prev" aria-label="Назад">←</button><button id="all">Все разделы</button><button id="next" aria-label="Далее">→</button></div></aside>
 <footer hidden><div id="hint"></div><div><button id="less" aria-label="Уменьшить">−</button><button id="action"><svg viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span></span></button><button id="more" aria-label="Увеличить">＋</button></div></footer>
 <script src="../tenebrion/three.min.js"></script><script>
@@ -380,6 +384,17 @@ for(let z=zmin;z<zmax;z++)for(let x=xmin;x<xmax;x++)buf[x+z*n]=Math.max(buf[x+z*
 }}
 let t=new T.DataTexture(buf,n,n,T.RedFormat);t.minFilter=t.magFilter=T.LinearFilter;t.needsUpdate=true;return t})
 
+const groups=[[7,0,2],[],[],[4,3,8],[5,6,1]]
+const emblem=group(root)
+for(let x=-1;x<=1;x++)for(let z=-1;z<=1;z++){
+let h=1.3+(2-Math.abs(x)-Math.abs(z))*.92
+box(emblem,blue,x*2.39,-1.64+h/2,z*2.39,2.27,h,2.27)
+box(emblem,gold,x*2.39,-1.62+h,z*2.39,2.31,.16,2.31)
+box(emblem,stone,x*2.39,-1.33+h,z*2.39,1.76,.49,1.76)
+globe(emblem,0x86fff3,x*2.39,-.91+h,z*2.39,.42,1)
+halo(emblem,x*2.39,-.72+h,z*2.39,2,0x36dfc5,.64)}
+let directory=0
+
 for(let {p,g,m,list} of batch.values()){
 let mat=m?new T.MeshBasicMaterial:new T.MeshPhongMaterial({shininess:13,specular:0x171715});if(!m)mat.onBeforeCompile=shader=>{
 let idx=blocks.indexOf(p);
@@ -444,14 +459,14 @@ onresize=size;size()
 function frame(dt){
 age+=dt;clock.value=age;
 let w=innerWidth,h=innerHeight,m=w<=h,top=$('header').getBoundingClientRect().bottom+8,read=section>=0,bottom=read&&m?$('aside').offsetHeight+26:$('footer').offsetHeight+Math.max(14,.025*h);
-let menu=mode==='menu',target=mode!=='shut'
-pause=menu&&u>=.999?pause+dt:0
-shift=move(shift,+(menu&&pause>=.49),dt*1.63)
+let menu=mode==='menu',column=menu||mode==='list',target=mode!=='shut'
+pause=column&&u>=.999?pause+dt:0
+shift=move(shift,+(column&&pause>=.49),dt*1.03)
 if(target||shift===0)u=move(u,+target,dt*.565)
 let a=smooth(u),b=smooth(shift);focus=move(focus,+read,dt*1.7)
 let f=smooth(focus)
 zoom=mix(zoom,aim,Math.min(1,dt*7))
-let usable=h-top-bottom,width=w*(1-(m?.55:.49)*b-(m?0:.51)*f)
+let usable=h-top-bottom,width=w*(1-(m?0:.51)*f)
 let scale=Math.min(width/mix(14.55,17.98,a),usable/mix(12.4,17.67,a))*zoom;
 let inspect=city>=0||section===2;
 agenda=move(agenda,+(inspect&&u>.88),dt*1.38)
@@ -459,7 +474,7 @@ let center=smooth(agenda)
 scale=mix(scale,Math.min(width/(section===2?6.89:5.72),usable/5.644)*zoom,center)
 C.left=-w/2/scale;C.right=-C.left;C.top=h/2/scale;C.bottom=-C.top;C.updateProjectionMatrix()
 root.position.set((width-w)/2/scale,(bottom-top)/2/scale+mix(.94,.48,a),0)
-dust.rotation.z=age*.003;root.rotation.set(tilt,-.678+turn+.038*Math.sin(age*.49),0,'XYZ')
+dust.rotation.z=age*.003;root.rotation.set(mix(tilt,.407,b),-.678+turn*(1-b)+.038*Math.sin(age*.49),0,'XYZ')
 for(let j=0;j<4;j++){let x=j*tau/4+.7854,r=1.49*smooth(u*2.35);bases[j].position.set(Math.sin(x)*r,-1.62*a,Math.cos(x)*r);bases[j].scale.y=1-.093*a}
 let ac=smooth((u-.22)/.78)
 core.visible=ac>.02;core.scale.setScalar(ac*(section===2?1.39:1.266));core.position.y=mix(-.43,1.06,ac)
@@ -492,8 +507,41 @@ if(lower){let k=1-smooth(u*3.2);p.visible=k>.015;p.scale.setScalar(Math.max(.001
 let h=mix(drop,g===blocks[0]?1.89:2.41+.34*Math.cos(blocks.indexOf(g)),smooth((u-.04)/.69))
 H.value=mix(h,1.82,center);open.value=a;mist.position.y=-H.value;mist.scale.setScalar((wide?.63:.88)*(1-.68*a)*(.98+.07*Math.sin(age*3)));mist.visible=wet>.47&&a<.97
 }
-$('nav').hidden=!(b>.77&&menu);$('nav').style.opacity=clamp((b-.77)/.23)
-let stamp=[u,turn,tilt,city,section,agenda,Math.floor(age*5)].join('/')
+const nav=$('nav'),list=$('#directory')
+directory=move(directory,+(mode==='list'),dt*1.65)
+let v=smooth(directory)
+let gap=Math.min(116,(h-top-88)/5.25),step=Math.min(84,(h-top-84)/9.12)
+let mid=(h+top-84)*.5
+let left=m?w*.452:w*.495, cx=left-Math.min(left*.50,gap*1.45)
+const rowY=(i,n,d)=>mid+(i-(n-1)/2)*d
+let colWidth=Math.min(left*.89,gap*1.83)
+for(let [el,d,visible] of [[nav,gap,menu?1-v:0],[list,step,mode==='list'?v:0]]){
+el.hidden=visible<.005||b<.48
+if(!el.hidden){el.style.cssText='left:'+left+'px;top:'+mid+'px;width:'+Math.min(w-left-10,440)+'px;--dy:'+d+'px;opacity:'+visible*smooth((b-.48)/.52)+';pointer-events:'+(visible*b>.79?'auto':'none')}}
+if(b>0){
+let inverse=root.quaternion.clone().invert()
+function align(o,x,y,s,k=b,z=0){
+let to=new V((x-w/2)/scale,(h/2-y)/scale,z).sub(root.position).applyQuaternion(inverse)
+o.position.lerp(to,k);o.scale.lerp(new V(1,1,1).multiplyScalar(Math.max(.0001,s/scale)),k)}
+blocks.forEach((g,i)=>{
+let row=groups.findIndex(arr=>arr.includes(i)),slot=groups[row].indexOf(i)-1
+let unit=colWidth/12.25,solo=Math.min(step/4.83,colWidth/5.6)
+let dx=slot*unit*3.64,dy=(slot===0?-.79:.78)*unit
+let sc=mix(unit*(slot===0?1.13:.978),solo,v)
+let destY=mix(rowY(row,5,gap)+dy,rowY(i,9,step),v)
+align(g,cx+dx*(1-v),destY+(i===0?.73:-.05)*sc,sc,b,slot===0?-1.5:1)
+g.rotation.y=mix(g.rotation.y,.09+slot*.23*(1-v),b)
+})
+let bs=colWidth/15.6*(1-v),wy=rowY(1,5,gap)-2*bs
+for(let g of bases){align(g,cx,wy,bs);g.visible=v<.997}
+emblem.visible=v<.997&&b>.52
+align(emblem,cx,wy,bs*smooth((b-.52)/.48),1)
+let radius=Math.min(gap*.91,colWidth*.73)*(1-v)
+align(core,cx,mid,radius/4.2);core.visible=v<.997
+spark.position.copy(core.position);spark.intensity*=1-.94*b
+haze.visible=b<.32
+}else emblem.visible=false
+let stamp=[shift,directory,u,turn,tilt,city,section,agenda,Math.floor(age*5)].join('/')
 R.shadowMap.needsUpdate=stamp!==R.lastStamp;R.lastStamp=stamp
 R.render(S,C)
 }
@@ -501,11 +549,12 @@ $('#still').hidden=$('#fallback').hidden=true
 let agenda=0,pose=new V,ray=new T.Raycaster,tracks=new Map,origin,drag,dist=0;
 function reset(){turn=0;tilt=.432;aim=1}
 function show(next,s=-1,i=-1){
-if(next==='menu'&&mode!=='shut')pause=.5;
-$('#menu').setAttribute('aria-expanded',String(next==='menu'))
-mode=next;section=s;city=i;let read=s>=0
-$('footer').hidden=read;$('aside').hidden=!read;$('#cities').hidden=s!==1;
-$('#action span').textContent=next==='shut'?'Раскрыть зиккурат':next==='wide'?'К разделам':'Общий вид';
+if(next==='read'&&s===1&&i===-1){next='list';s=-1}
+if((next==='menu'||next==='list')&&mode!=='shut')pause=.5;
+$('#menu').setAttribute('aria-expanded',String(next==='menu'||next==='list'))
+mode=next;$('footer').classList.toggle('column',mode==='menu'||mode==='list');section=s;city=i;let read=s>=0
+$('footer').hidden=read;$('aside').hidden=!read;$('#cities').hidden=true;
+$('#action span').textContent=next==='shut'?'Раскрыть зиккурат':next==='wide'?'К разделам':next==='list'?'Все разделы':'Общий вид';
 $('#hint').textContent=next==='shut'?'Поверните зиккурат или выберите полис':next==='wide'?'Выберите полис или коснитесь сферы':'';
 if(read){
 $('#kicker').textContent=i>=0?'Полис 0'+(i+1)+' / 09':'Раздел 0'+(s+1)+' / 05';
@@ -517,10 +566,10 @@ $('aside').scrollTop=0
 reset()
 }
 topics.forEach((v,i)=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>show('read',i);$('nav').append(b)})
-names.forEach((v,i)=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>show('read',1,i);$('#cities').append(b)})
+names.forEach((v,i)=>{let b=document.createElement('button');b.textContent=v;b.onclick=()=>show('read',1,i);$('#directory').append(b)})
 $('#action').onclick=()=>show(mode==='menu'?'shut':'menu')
 $('#menu').onclick=()=>show(mode==='menu'?'shut':'menu')
-$('#close').onclick=()=>show('menu')
+$('#close').onclick=()=>show(city>=0?'list':'menu')
 $('#all').onclick=()=>city<0?show('menu'):show('read',1)
 function step(d){city<0?show('read',(section+d+5)%5):show('read',1,(city+d+9)%9)}
 $('#next').onclick=()=>step(1);$('#prev').onclick=()=>step(-1)
@@ -528,13 +577,17 @@ $('#home').onclick=reset;$('#less').onclick=()=>aim=Math.max(.65,aim/1.26);$('#m
 onkeydown=e=>{if(e.key==='Escape')show(mode==='read'||mode==='wide'?'menu':'shut');if(section>=0&&e.key.startsWith('Arrow'))step(e.key==='ArrowRight'||e.key==='ArrowDown'?1:-1)}
 function gap(){let [a,b]=tracks.values();return Math.hypot(a.x-b.x,a.y-b.y)}
 canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);tracks.set(e.pointerId,e);origin=e;drag=tracks.size>1;if(tracks.size===2)dist=gap()}
-canvas.onpointermove=e=>{let p=tracks.get(e.pointerId);if(!p)return;tracks.set(e.pointerId,e);if(tracks.size===2){let g=gap();aim=Math.max(.6,Math.min(3.4,aim*g/Math.max(1,dist)));dist=g;return}
+canvas.onpointermove=e=>{if(mode==='list'||mode==='menu')return;let p=tracks.get(e.pointerId);if(!p)return;tracks.set(e.pointerId,e);if(tracks.size===2){let g=gap();aim=Math.max(.6,Math.min(3.4,aim*g/Math.max(1,dist)));dist=g;return}
 if(Math.hypot(e.x-origin.x,e.y-origin.y)>6)drag=true
 if(drag){turn+=(e.x-p.x)*.009;tilt=Math.min(1.13,Math.max(-.12,tilt+(e.y-p.y)*.006))}}
 canvas.onpointercancel=e=>tracks.delete(e.pointerId)
 canvas.onpointerup=e=>{
 tracks.delete(e.pointerId);if(drag||!origin)return;
-if(mode==='menu'){show('wide');return}
+if(mode==='menu'||mode==='list'){
+let buttons=[...$(mode==='menu'?'nav':'#directory').children]
+let target=buttons.find(btn=>{let r=btn.getBoundingClientRect();return r.height&&e.y>=r.top&&e.y<r.bottom&&e.x<r.left})
+if(target)target.click();else if(mode==='menu')show('wide')
+return}
 ray.setFromCamera({x:e.x/innerWidth*2-1,y:1-e.y/innerHeight*2},C)
 let a=ray.intersectObjects(hits.filter(h=>h.parent.visible),false)[0]
 if(a){let i=hits.indexOf(a.object);show('read',1,i===city?-1:i);return}
@@ -542,7 +595,7 @@ let ctr=core.getWorldPosition(new V).project(C);
 if(u>.72&&Math.hypot((ctr.x+1)*innerWidth/2-e.x,(1-ctr.y)*innerHeight/2-e.y)<Math.max(32,innerWidth*.114)){show('read',2);return}
 show('menu')
 }
-canvas.onwheel=e=>aim=Math.max(.6,Math.min(3.4,aim*Math.exp(-e.deltaY*.001)))
+canvas.onwheel=e=>mode!=='menu'&&mode!=='list'&&(aim=Math.max(.6,Math.min(3.4,aim*Math.exp(-e.deltaY*.001))))
 show('shut')
 function tick(t){frame(Math.min(.118,(t-last)/1000));last=t;requestAnimationFrame(tick)}
 requestAnimationFrame(tick)
