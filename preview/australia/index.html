@@ -1,0 +1,530 @@
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<script>
+let admitted=false
+try {
+ const key='dwPreview:australia',stamp=Number(sessionStorage.getItem(key))
+ sessionStorage.removeItem(key)
+ admitted=stamp>0 && Date.now()-stamp<120000 && Date.now()>=stamp
+} catch {}
+if(!admitted)location.replace('../../?gate=australia#f11')
+</script>
+
+<title>Австралийский протекторат • Шахта</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f5e5c8;background:radial-gradient(ellipse at 50% 47%,#25272a 0,#10141a 43%,#06090e 80%);font:14px Arial,sans-serif;overflow:hidden;height:100dvh;user-select:none}body:before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 7.9vw,#8397ab09 8vw);mask-image:linear-gradient(90deg,black,transparent 38% 62%,black)}
+header,footer{position:absolute;width:100%;text-align:center;z-index:3;pointer-events:none}header{top:max(18px,env(safe-area-inset-top))}small,button,.tag{font:11px monospace;letter-spacing:.18em;text-transform:uppercase;color:#d7ac72}h1{font:normal clamp(18px,3.8vh,38px) Georgia,serif;text-transform:uppercase;margin:8px 0;letter-spacing:.14em}small:before,small:after{content:'';display:inline-block;width:42px;height:1px;background:#a47c4b;vertical-align:middle;margin:0 12px}
+footer{bottom:max(15px,env(safe-area-inset-bottom))}button{background:#12151ae6;border:1px solid #97744b;cursor:pointer;height:46px;color:#ffe1b0;pointer-events:auto;padding:0 18px;touch-action:manipulation}button:hover,button:focus-visible{background:#402b1d}footer div{display:flex;justify-content:center;gap:8px}#toggle{width:218px}#reset,#replay{width:46px;padding:0;font:21px Georgia;letter-spacing:0;border-color:#554937}#hint{font:12px Arial;color:#b8b2a7;letter-spacing:.04em;margin:0 0 12px}canvas{touch-action:none;position:absolute;inset:0;cursor:grab}aside{position:absolute;width:min(32%,405px);right:6%;top:50%;transform:translateY(-50%);padding:24px 0;border-top:1px solid #a87b45;border-bottom:1px solid #594736;background:linear-gradient(90deg,#0b0f14ba,transparent);z-index:4}h2{font:normal 30px Georgia;margin:17px 0 12px}p{color:#d4d2cc;line-height:1.55;font-size:16px;margin:0 0 18px}#close{float:right;border:0;background:none;font:24px Arial;margin:-15px -10px 0 0}#nav{display:flex;gap:6px}#nav button{padding:0;flex:1;letter-spacing:0;border-color:#554937}#nav .active{color:#111;background:#e6bc81}
+@media(max-width:760px),(max-aspect-ratio:1/1){h1{font-size:clamp(14px,4vw,25px);letter-spacing:.095em}small{font-size:10px}aside{width:94%;right:3%;top:auto;bottom:max(9px,env(safe-area-inset-bottom));transform:none;padding:14px 12px;background:#0b0f14f7;max-height:42dvh;overflow:auto}h2{font-size:22px;margin:10px 0 6px}p{font-size:14px;line-height:1.35;margin-bottom:12px}#toggle{width:55vw;padding:0;font-size:10px}}
+@media(max-height:520px){header{top:5px}h1{font-size:15px;margin:3px}#hint{display:none}footer{bottom:4px}aside{max-height:70vh;width:42%;right:2%}}
+#command button{font-size:10px;height:44px;padding:0 9px;border-width:0 0 1px;letter-spacing:.07em;color:#a49d92}#command .chosen{color:#ffdc95;border-color:#ffc56d}#command{margin-bottom:10px}
+
+body:not(.live) footer,body:not(.live) canvas,.live #backup{display:none}
+#backup{position:absolute;inset:0;text-align:center;background:#080b10}
+#backup img{position:absolute;inset:85px 0 124px;width:100%;height:calc(100% - 209px);object-fit:contain;mask-image:linear-gradient(transparent,black 2%,black 98%,transparent)}
+#backup label{position:absolute;bottom:max(50px,env(safe-area-inset-bottom));left:0;right:0;cursor:pointer;font:12px monospace;letter-spacing:.13em;text-transform:uppercase;color:#e3c18d;padding:12px}
+#backup input{position:absolute;opacity:0}
+#backup input:checked~.shut,#backup input:not(:checked)~.spread{display:none}
+#backup span{position:absolute;bottom:104px;left:0;right:0;color:#bdada0;font-size:12px}
+#detail{height:34px;font-size:10px;padding:0 12px;margin:0 0 10px}
+@media(max-height:550px){#backup img{top:45px;height:calc(100% - 125px)}#backup label{bottom:4px}#backup span{bottom:53px}}
+header{padding-bottom:18px;background:linear-gradient(#080b10f7,#080b10e8 66%,transparent)}header:before{content:"";position:absolute;bottom:100%;left:0;right:0;height:80px;background:#080b10}#returnHome{position:absolute;z-index:10;top:max(env(safe-area-inset-top),8px);left:6px;display:grid;place-items:center;width:44px;height:44px;color:#e5c494;text-decoration:none;font-size:26px}
+@media(max-width:500px){#returnHome{top:max(env(safe-area-inset-top),2px)}}
+</style><body hidden><script>document.body.hidden=!admitted</script><a id="returnHome" href="../../#f11" aria-label="К фракциям">‹</a>
+<div id="backup"><input type=checkbox id="mode" aria-label="Раскрыть шахту"><img class="shut" alt="Австралийский протекторат" src="view0.webp"><label for="mode" class="shut">Раскрыть шахту ↓</label><img class="spread" alt="Австралийский протекторат" src="view1.webp"><label for="mode" class="spread">Собрать шахту ↑</label><span>Предпросмотр · для вращения нужен WebGL</span></div><header><small>Разделённый мир　/　2061</small><h1>Австралийский протекторат</h1></header>
+<footer><div id="hint">Запуск системы питания</div><div><button id="replay" aria-label="Повторить запуск" title="Повторить запуск">↻</button><button id="toggle">Раскрыть шахту</button><button id="reset" title="Исходный ракурс" aria-label="Исходный ракурс">◎</button></div></footer>
+<aside hidden><button id="close" aria-label="Закрыть">×</button><div class="tag"></div><h2></h2><div id="command" hidden><button>Штаб</button><button>История</button><button>Связи</button></div><p></p><button id="detail">Крупный план</button><div id="nav"></div></aside>
+<script src="../tenebrion/three.min.js"></script><script>
+(()=>{if(!admitted)return;
+
+const T=THREE,$=s=>document.querySelector(s),S=new T.Scene,C=new T.OrthographicCamera(-1,1,1,-1,.1,150),R=new T.WebGLRenderer({alpha:true,antialias:true}),V=T.Vector3;
+document.body.append(R.domElement);
+function group(p,x=0,y=0,z=0){let a=new T.Group;p.add(a);a.position.set(x,y,z);return a}
+let tracks=[],root=group(S),towers=[],floors=[],lamps=[],hits=[],levels=[5.62,4.01,2.47,.685,-1.124,-3.012,-5.155],seed=682,rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+let iron=0x424a55,black=0x171d24,edge=0x89939b,red=0xda371b,rust=0x8e2015,brass=0xc08440,gold=0xf9b337;
+const cube=new T.BoxGeometry,rod=new T.CylinderGeometry(.5,.5,1,12),orb=new T.SphereGeometry(.5,20,12),q=new T.Object3D,up=new V(0,1,0),batches=new Map;
+function mesh(p,g,c,x,y,z,w,h,d,angle=0,lit=-1){
+let key=p.id+'/'+g.id+'/'+lit;if(!batches.has(key))batches.set(key,{p,g,lit,arr:[]});q.position.set(x,y,z);q.scale.set(w,h,d);if(typeof angle=='number')q.rotation.set(0,0,angle);else q.quaternion.copy(angle);q.updateMatrix();batches.get(key).arr.push([q.matrix.clone(),new T.Color(c).multiplyScalar(.77+rand()*.32)])}
+function box(p,c,...a){mesh(p,cube,c,...a)}
+function cyl(p,c,x,y,z,w,h,lit=-1){mesh(p,rod,c,x,y,z,w,h,w,0,lit)}
+function beam(p,c,x,y,z,X,Y,Z,w,d=w,geo=cube){let v=new V(X-x,Y-y,Z-z),l=v.length();mesh(p,geo,c,(x+X)/2,(y+Y)/2,(z+Z)/2,w,l,d,new T.Quaternion().setFromUnitVectors(up,v.normalize()))}
+function tex(){let a=document.createElement('canvas');a.width=a.height=128;let b=a.getContext('2d'),g=b.createRadialGradient(64,64,0,64,64,64);[1,.53,.2,.065,0].forEach((v,i)=>g.addColorStop([0,.09,.26,.56,1][i],'rgba(255,255,255,'+v+')'));b.fillStyle=g;b.fillRect(0,0,128,128);return new T.CanvasTexture(a)}
+let glow=tex();
+function light(p,x,y,z,s,i,c=0xff952d,str=.8){let m=new T.SpriteMaterial({map:glow,blending:T.AdditiveBlending,color:c,depthWrite:false}),a=new T.Sprite(m);a.position.set(x,y,z);a.scale.setScalar(s);p.add(a);lamps.push({m,i,str})}
+function rail(p,x,y,z,w){for(let j=0;j<=9;j++)box(p,iron,x-w/2+w*j/9,y+.155,z,.027,.31,.03);for(let h of [.14,.31])box(p,h>.2?gold:edge,x,y+h,z,w,.024,.024)}
+function stripes(p,x,y,z,n){box(p,black,x,y,z,n*.155+.14,.215,.03);for(let j=0;j<n;j++)box(p,gold,x+(j-(n-1)/2)*.155,y,z+.022,.083,.237,.018,-.53)}
+function beacon(p,x,y,z){cyl(p,black,x,y,z,.075,.36);cyl(p,0xff361c,x,y+.2,z,.085,.12,8);light(p,x,y+.23,z,.74,8,0xff240d,1.3)}
+for(let side of [-1,1]){
+let a=group(root);towers.push(a);
+let x=side*2.7;
+const steel=0xce3824,lip=0xf66439,dull=0x82251a;
+function rivet(X,Y,Z){
+box(a,0x451b14,X,Y,Z,.079,.079,.023,.785)
+box(a,0xb69983,X,Y,Z+.018,.052,.054,.032,.785)}
+function girder(X,Y,Z,U,V,W,width,depth){
+beam(a,dull,X,Y,Z,U,V,W,width,depth)
+beam(a,Z<0?0x551d18:steel,X,Y,Z+.5*depth,U,V,W+.5*depth,width*1.14,.043)
+let r=Math.hypot(U-X,V-Y),nx=(V-Y)/r*width*.476,ny=(X-U)/r*width*.476;
+for(let k of [-1,1])beam(a,Z<0?rust:k===-1?lip:rust,X+k*nx,Y+k*ny,Z+depth*.5+.03,U+k*nx,V+k*ny,W+depth*.5+.03,.021,.036)
+}
+for(let f of [-1,1]){
+let z=f*1.49
+for(let k of [-1,1]){
+let X=x+k*.382
+girder(X,-6.27,z,X,6,z,.196,.275)
+box(a,rust,X,-.157,z-.136,.256,12.28,.071)
+}
+for(let j=0;j<6;j++){
+let y=-5.85+j*1.87;
+girder(x-.349,y,z-.076,x+.349,y+1.87,z-.076,.123,.143)
+girder(x+.349,y,z-.196,x-.349,y+1.87,z-.196,.131,.17)
+box(a,rust,x,y+.94,z+.021,.239,.251,.07,.785)
+if(f>0)rivet(x,y+.94,z+.069)
+}
+}
+for(let j=0;j<7;j++){
+let y=-5.85+j*1.87,h=j===1?.608:j%2===0?.406:.24
+box(a,0x5e1811,x,y,0,1.016,h,3.24)
+box(a,steel,x,y,1.685,1.045,h,.091)
+for(let k of [-1,1]){
+box(a,k>0?lip:rust,x,y+k*h*.448,1.741,1.051,.032,.048)
+box(a,red,x+k*.518,y,0,.056,h,3.33)
+for(let f of [-1,1])rivet(x+k*.385,y+f*h*.248,1.758)
+}
+if(j!==1&&j!==0)label(a,(side>0?'R':'L')+'0'+(7-j),x,y,1.743,.419,.173,'#9b2b1c','#ffdaa4')
+}
+for(let k of [-1,1]){
+let X=x+k*.391
+for(let j=0;j<6;j++){
+let y=-5.85+j*1.87;
+beam(a,dull,X,y,-1.47,X,y+1.87,1.47,.108,.122)
+beam(a,0x621b15,X,y,1.47,X,y+1.87,-1.47,.112,.123)
+box(a,rust,X,y+.936,0,.196,.241,.251)
+for(let q=1;q<=4;q++)rivet(X,y+q*.374,1.684)
+}
+box(a,steel,X,5.75,0,.144,.51,3.329)
+box(a,red,X,-5.976,0,.234,.4,3.32)
+}
+for(let z of [-1.23,1.23]){cyl(a,iron,side*2.57,-.1,z,.14,11.9);for(let j=0;j<15;j++)cyl(a,edge,side*2.57,j*.8-5.8,z,.18,.08)}
+for(let j=0;j<62;j++)box(a,iron,x,-6+j*.193,-1.21,.38,.025,.048)
+for(let k of [-1,1])cyl(a,edge,x+k*.19,-.13,-1.21,.043,12.1)
+for(let j=0;j<4;j++){
+let X=x+(j-1.5)*.242
+box(a,red,X,-4.862,1.639,.23,1.622,.118)
+box(a,lip,X-.102,-4.862,1.704,.018,1.6,.02)
+for(let y of [-5.47,-4.22])rivet(X,y,1.728)
+}
+box(a,0x672320,x,-5.01,1.737,1.039,.592,.052)
+for(let j=-1;j<=1;j++)box(a,0xffb429,x+j*.296,-5.01,1.772,.154,.567,.04,-.48)
+for(let k of [-1,1]){
+box(a,red,x+k*.51,-4.86,0,.084,1.59,3.196)
+for(let j=-3;j<=3;j++){
+box(a,steel,x+k*.569,-4.86,j*.439,.042,1.578,.424)
+box(a,lip,x+k*.6,-4.86,j*.439-.19,.021,1.551,.031)}
+for(let j=-2;j<=2;j++)box(a,0xeea525,x+k*.604,-5.013,j*.529,.028,.503,.247,.0)
+}
+for(let y of [5.445,6.037])box(a,steel,x,y,0,1.142,.122,3.551)
+for(let k of [-1,1]){
+box(a,red,x+k*.492,5.768,1.682,.098,.548,.161)
+for(let y of [5.488,6.054])rivet(x+k*.478,y,1.806)
+}
+box(a,black,side*2.7,5.7,0,.85,.66,3.41);box(a,red,side*2.7,6.06,0,.91,.11,3.5);rail(a,side*2.7,6.11,1.64,.8);beacon(a,side*2.7,6.35,1.3);beacon(a,side*2.7,6.35,-1.3);
+for(let j=0;j<3;j++)box(a,0xffce81,side*2.7+(j-1)*.21,5.82,1.718,.15,.16,.03,0,0)
+}
+for(let x of [-.35,-.265,0,.265,.35]){cyl(root,Math.abs(x)==.35?edge:iron,x,.12,1.73,.029,12.32);box(root,black,x,0,-1.58,.075,12,.1)}
+for(let j=0;j<32;j++)box(root,iron,0,-5.87+j*.369,1.69,.78,.024,.057)
+let cross=group(root);for(let x of [-1,1])for(let z of [-1.31,1.31]){box(cross,iron,x*1.5,5.62,z,3.1,.19,.2);box(cross,edge,x*1.5,5.76,z,3.1,.04,.22)}
+let cab=group(root,0,4.954,1.94),doors=[];
+box(cab,black,0,0,0,.62,1,.42);box(cab,0xffdf89,0,0,.218,.48,.72,.02,0,7);
+for(let k of [-1,1]){let d=group(cab);doors.push(d);box(d,brass,0,0,.25,.225,.7,.045);box(d,0xffe6a3,0,.08,.28,.127,.37,.025,0,7);box(cab,edge,k*.284,0,.22,.05,.87,.13)}
+stripes(cab,0,-.418,.24,3);light(cab,0,0,.39,1.4,7)
+let turbine,water;
+levels.forEach((y,i)=>{
+let a=group(root,0,y);floors.push(a);let target=new T.Mesh(new T.BoxGeometry(i?4.5:2.6,1.65,3),new T.MeshBasicMaterial({visible:false}));if(!i){target.scale.y=1.93;target.position.y=.793}a.add(target);hits.push(target);
+if(!i){
+box(a,black,0,.051,0,1.87,1.47,2.14)
+for(let k of [-1,1]){
+let x=k*1.107;
+box(a,iron,x,.026,0,.683,.87,2.05)
+box(a,black,x,.12,1.061,.58,.505,.11)
+for(let j=0;j<4;j++)box(a,edge,x,j*.105-.085,1.139,.49,.038,.06)
+for(let f of [-1,1]){
+box(a,iron,k*.811,.225,f*1.071,.11,1.251,.146)
+beam(a,edge,x*k*k,.47,f*.971,k*.785,.86,f*.971,.073)
+beam(a,iron,x,-.36,f*.96,k*.62,-.764,f*.96,.117)
+}
+for(let j=0;j<6;j++)box(a,j%2?edge:iron,k*1.45,.03,j*.29-.74,.057,.69,.15)
+box(a,brass,x,-.232,1.164,.591,.069,.08)
+box(a,0xffcf70,x,-.188,1.192,.234,.041,.045,0,0)
+light(a,x,-.17,1.28,.6,0)
+beacon(a,x,.646,.613)
+cyl(a,edge,k*.639,1.111,-.569,.059,.861)
+cyl(a,black,k*.639,.986,-.569,.132,.332)
+beacon(a,k*.639,1.491,-.569)
+for(let j=0;j<3;j++)cyl(a,edge,k*(.354+j*.102),.955,-.21,.055,.25+j*.084)
+}
+for(let f of [-1,1]){
+for(let j=-3;j<=3;j++){
+box(a,0xffde86,j*.198,.526,f*1.095,.148,.207,.057,0,0)
+box(a,iron,j*.198,.528,f*1.132,.014,.219,.014)}
+box(a,iron,0,.712,f*1.108,1.715,.103,.313)
+box(a,edge,0,.357,f*1.112,1.576,.044,.252)
+}
+box(a,iron,0,.801,0,1.65,.112,2.141)
+cyl(a,black,0,.945,0,.594,.192)
+for(let j=0;j<4;j++)cyl(a,j%2?edge:iron,0,1.049+j*.242,0,.26-.055*j,.264)
+for(let j=0;j<6;j++)cyl(a,j%2?brass:black,0,1.072+j*.156,0,.335-j*.051,.048)
+for(let k of [-1,1]){beam(a,edge,k*.291,.849,0,k*.068,1.641,0,.036);beam(a,iron,0,1.292,0,k*.352,1.292,0,.041)}
+beacon(a,0,2.002,0)
+box(a,iron,0,-.059,1.166,.831,.698,.142)
+box(a,black,0,-.063,1.252,.7,.602,.039)
+for(let k of [-1,1]){
+beam(a,gold,0,-.255,1.293,k*.286,.066,1.293,.072)
+beam(a,brass,0,-.1,1.294,k*.189,.112,1.294,.047)
+box(a,brass,k*.522,.021,1.182,.17,.585,.18)
+for(let j=0;j<4;j++)box(a,edge,k*.532,.178-j*.11,1.283,.168,.029,.021)
+}
+box(a,0xffdb82,0,.138,1.29,.104,.104,.035,.785,0)
+stripes(a,0,-.585,1.26,8)
+light(a,0,.535,1.217,1.223,0,0xffb12c,.76)
+return}
+if(i===6){a.rotation.x=.066}let sign=i%2?1:-1;
+let track=group(root);tracks.push(track);for(let z of [-1.12,1.11]){box(track,black,sign*1.9,y-.75,z,3.98,.16,.17);box(track,edge,sign*1.9,y-.698,z+.08,3.98,.05,.05);box(a,iron,-sign*1.28,-.746,z,2.74,.11,.21)}
+box(a,black,0,-.7,0,4.44,.24,2.94);box(a,iron,0,-.575,0,4.47,.05,2.98);if(i!=3)box(a,black,0,.744,0,4.33,.127,2.73);if(i!=3)for(let j=-9;j<=9;j++)box(a,iron,j*.227,.811,0,.047,.032,2.64)
+for(let z of [-1,1]){
+for(let h of (i===3?[-.73]:[-.73,.699])){box(a,edge,0,h,z*1.45,4.46,.045,.069);for(let j=0;j<18;j++)box(a,brass,j*.25-2.125,h-.066,z*1.47,.09,.062,.025)}
+for(let k of [-1,1]){box(a,iron,k*2.08,.04,z*1.31,.126,1.4,.136);beam(a,edge,k*2.08,.28,z*1.31,k*1.7,.67,z*1.31,.074);cyl(a,brass,k*1.95,0,z*1.24,.059,1.23)}
+if(i!==3)for(let j=-2;j<=2;j++){box(a,black,j*.8,.58,z*1.39,.38,.13,.16);box(a,0xffdf96,j*.8,.526,z*1.481,.24,.046,.023,0,i);light(a,j*.8,.492,z*1.51,.68,i,0xffad43,1.21)}
+if(i!=6)rail(a,0,-.555,z*1.48,4.26)
+}
+for(let j=-7;j<=7;j++){box(a,iron,j*.27,0,-1.23,.246,1.24,.07);for(let h of [-.4,.38])box(a,brass,j*.27,h,-1.18,.19,.04,.05)}
+for(let k of [-1,1]){for(let j=0;j<7;j++){let z=j*.32-1;cyl(a,j%2?iron:brass,k*2,0,z,.13,1.32);for(let h of [-.39,.38])cyl(a,edge,k*2,h,z,.16,.072)}}
+if(i<=2){
+for(let j=-3;j<=3;j++){
+let x=j*.536;
+box(a,0x151618,x,0,-1.041,.51,1.18,.08)
+for(let k=0;k<2;k++){
+let h=k*.486-.216;
+box(a,j%3?0xffb255:0xe67821,x,h,-.989,.425,.343,.035,0,i)
+box(a,black,x,h,-.954,.033,.35,.035)
+for(let b=0;b<3;b++)box(a,black,x,h+.096+b*.044,-.951,.449,.014,.025)
+}
+}
+for(let j=-2;j<=2;j++){
+let x=j*.785;
+for(let z of [-.57,.79]){
+box(a,black,x,.619,z,.524,.071,.202);box(a,0xfff0c4,x,.573,z,.433,.019,.122,0,i);
+light(a,x,.49,z+.08,.89,i,0xffaf49,1.77)
+}
+box(a,iron,x,.604,0,.038,.071,2.38)
+}
+for(let j=-3;j<=3;j++){
+let x=j*.525,z=1.267-.125*x*x;
+box(a,0x71624e,x,.012,z,.034,1.24,.04);
+box(a,brass,x,.462,z,.091,.092,.068);
+if(j<3)beam(a,edge,x,.447,z,x+.525,.447,1.267-.125*(x+.525)**2,.039)
+}
+if(i===1){
+for(let row=0;row<2;row++)for(let j=-2;j<=2;j++){
+let x=j*.668,z=row*.961-.543,h=row?-.28:-.127;
+box(a,iron,x,h-.14,z,.524,.27,.25);box(a,brass,x,h,z,.617,.052,.32)
+box(a,black,x,h+.127,z+.015,.376,.236,.065)
+box(a,0x357388,x,h+.127,z+.051,.334,.185,.014,0,1)
+for(let f=0;f<3;f++)box(a,0xbde2d1,x-.057,h+.075+f*.045,z+.064,.134+rand()*.094,.014,.008,0,1)
+box(a,black,x,h-.13,z-.256,.249,.294,.096)
+}
+for(let k of [-1,1]){box(a,iron,k*1.795,-.105,0,.226,.854,1.524);for(let n=0;n<9;n++)box(a,n%3?black:edge,k*1.795,n*.082-.423,.775,.189,.035,.038)}
+}else{
+box(a,iron,0,.013,-.156,3.8,.059,1.87)
+for(let j=-2;j<=2;j++){
+let x=j*.726;
+box(a,iron,x-.345,0,-.22,.058,1.2,1.37)
+for(let h of [-.54,.052]){
+box(a,0x993822,x-.086,h+.065,-.127,.41,.13,.338)
+box(a,0xb57732,x-.086,h+.154,-.253,.436,.222,.073)
+box(a,0xfcc572,x+.11,h+.115,.315,.212,.033,.192)
+cyl(a,iron,x+.11,h+.064,.315,.047,.12)
+cyl(a,brass,x+.217,h+.15,-.438,.021,.291)
+cyl(a,0xffdf8d,x+.217,h+.298,-.438,.121,.112,i)
+light(a,x+.217,h+.298,-.363,.566,i,0xff8c32,1.19)
+}
+}
+}
+}
+if(i==3){
+for(let j=-5;j<=5;j++){let x=j*.358;for(let k=0;k<12;k++){let b=k*Math.PI/12,e=b+Math.PI/12;beam(a,edge,x,-.41+1.151*Math.sin(b),1.24*Math.cos(b),x,-.41+1.151*Math.sin(e),1.24*Math.cos(e),.042)}}
+for(let f=0;f<3;f++){let h=-.421+f*.298,z=.958-f*.229;box(a,iron,0,h,z,3.69,.048,.327);box(a,0xfcffbe,0,h+.273,z-.194,3.58,.021,.093,0,3);}
+for(let k of [-1,1])light(a,k*.86,.062,1.22,1.62,3,0x8dd51c,.27)
+}
+if(i==4){for(let j=-2;j<=2;j++)light(a,j*.72,-.36,1.03,1.25,4,0xff981f,1.47);for(let j=-2;j<=2;j++){let x=j*.723;cyl(a,iron,x,-.06,.53,.537,.98);mesh(a,orb,edge,x,.41,.53,.537,.32,.537);for(let h of [-.45,-.29,.23,.37])cyl(a,h==.23?brass:edge,x,h,.53,.562,.045);box(a,0xffb450,x,.01,.844,.062,.288,.03,0,4);cyl(a,brass,x+.211,0,.823,.055,1.22)}
+for(let h of [.46,.56])box(a,brass,0,h,.94,3.7,.06,.053)}
+if(i==5){turbine=group(a);cyl(a,0xfff3ba,0,0,0,1.16,1.17,5);
+for(let j=0;j<14;j++){let b=j*Math.PI/7,x=Math.sin(b),z=Math.cos(b);cyl(turbine,brass,x*.65,0,z*.65,.084,1.14);cyl(a,iron,x*1.24,-.07,z*.89,.158,.93);beam(a,edge,x*1.24,.39,z*.89,x*.86,.62,z*.74,.14)}
+for(let k of [-1,1]){cyl(a,black,0,k*.51,0,1.8,.196);cyl(a,0xffad27,0,k*.41,0,1.57,.059,5);light(a,k*.38,0,1.39,3.13,5,0xff8310,1.5)}
+light(a,0,0,1.56,1.61,5,0xffcb49)}
+if(i==6){
+water=group(a);box(a,0x096581,0,-.514,0,4.26,.051,2.86,0,6);
+let sub=group(a,0,-.206,.113);sub.rotation.y=.837;sub.scale.set(.898,.927,.919);mesh(sub,orb,0x333a43,0,0,0,3.88,.737,.763);mesh(sub,orb,black,0,.214,0,3.04,.322,.52);box(sub,edge,.15,.41,0,.52,.45,.28);box(sub,black,.15,.63,0,.56,.05,.31);box(sub,0xffcf73,.15,.535,.146,.35,.045,.02,0,6);light(a,0,.47,-.15,1.6,6,0xffbc69);for(let j=0;j<3;j++)cyl(sub,edge,j*.11,.749,0,.024,.21);box(sub,edge,.15,.41,0,.17,.047,.89);box(sub,black,1.559,.19,0,.26,.452,.056,-.39);box(sub,iron,1.58,0,0,.28,.066,1.06);
+for(let k of [-1,1]){box(a,iron,k*1.986,-.41,0,.29,.24,2.9);light(a,k*1.35,-.35,1.32,1.8,6,0x14efef,.82)}
+}
+})
+function cable(p,c,points,r=.021){
+let curve=new T.CatmullRomCurve3(points.map(t=>new V(...t))),v=curve.getPoints(12);
+for(let j=1;j<v.length;j++)beam(p,c,...v[j-1].toArray(),...v[j].toArray(),r)}
+function pipe(p,c,x,y,z,X,Y,Z,r){beam(p,c,x,y,z,X,Y,Z,r,r,rod)}
+function label(p,txt,x,y,z,w,h,bg='#181b1e',fg='#f8c874'){
+let el=document.createElement('canvas');el.width=256;el.height=96;let ctx=el.getContext('2d');ctx.fillStyle=bg;ctx.fillRect(0,0,256,96);ctx.fillStyle=fg;ctx.font='bold 78px monospace';ctx.textAlign='center';ctx.fillText(txt,128,76,237);let map=new T.CanvasTexture(el);map.colorSpace=T.SRGBColorSpace;let l=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map}));l.position.set(x,y,z);p.add(l)}
+for(let k of [-1,1]){
+let a=towers[k>0?1:0],x=k*2.7;
+for(let j=0;j<6;j++){
+let y=4.62-j*1.82;
+cable(a,0x151514,[[x,y-.55,1.51],[x+k*.587,y-1.11,1.24],[x+k*.54,y-1.58,.44],[x,y-1.8,.24]],.046)
+}
+for(let z of [-1.02,1.02]){cyl(a,0x292f36,x+k*.37,-.24,z,.163,11.44);for(let j=0;j<13;j++){cyl(a,edge,x+k*.37,5.1-j*.893,z,.202,.068);cyl(a,brass,x+k*.37,5.057-j*.893,z,.191,.021)}}
+for(let j=0;j<4;j++){let y=5.226-j*3.717;box(a,black,x,y,0,1.107,.11,3.54);rail(a,x,y+.07,1.76,1.069);for(let z of [-1,1])beam(a,rust,x,y-.56,z,x+k*.45,y,z,.092);box(a,0xffbb60,x,y-.082,1.79,.27,.059,.03,0,7);light(a,x,y-.14,1.82,.74,7)}
+box(a,iron,x,-6.14,0,1.118,.33,3.58);stripes(a,x,-6.1,1.82,6)
+}
+let radar=group(floors[0],-.491,1.184,.71);
+cyl(floors[0],iron,-.491,1.009,.71,.125,.355)
+for(let j=-4;j<=4;j++){box(radar,edge,j*.075,0,j*j*.004,.067,.201,.049);box(radar,black,j*.075,0,j*j*.004+.03,.044,.173,.021)}
+label(floors[0],'AP • 00',0,.827,1.153,.78,.152)
+for(let k of [-1,1]){
+for(let j=0;j<4;j++)cable(floors[0],j===2?brass:black,[[k*1.46,.11,1-j*.16],[k*1.74,-.45,1-j*.14],[k*1.13,-.78,1.1-j*.16],[k*.38,-.53,1.16-j*.17]],.047)
+}
+const leafPos=[],leafCol=[],leafIdx=[];
+function grow(x,y,z,theta,r,h,palette){
+const start=leafPos.length/3,dx=Math.cos(theta),dz=Math.sin(theta),w=r*(.31+.27*rand()),tilt=rand()-.5;
+for(let n=0;n<6;n++){
+let s=n/5,span=Math.sin(Math.PI*s)**.71*w,cy=y+h*(s+.407*Math.sin(s*Math.PI)),cx=x+dx*r*s,cz=z+dz*r*s;
+for(let k=-1;k<=1;k++){
+leafPos.push(cx+dz*k*span,cy+tilt*span*k-Math.abs(k)*span*.35,cz-dx*k*span)
+let gain=(.2+.96*s)*(k===0?1.32:k===1?.83:.67)
+leafCol.push(palette.r*gain,palette.g*gain,palette.b*gain)
+}
+if(n)for(let k=0;k<2;k++){let j=start+n*3+k;leafIdx.push(j-3,j,j+1,j-3,j+1,j-2)}
+}}
+for(let f=0;f<3;f++){
+let z=.983-f*.229,y=-.411+f*.298;
+for(let j=-10;j<=10;j++){
+let x=j*.165+.048*rand(),base=rand()*6.28,scale=.58+rand()*.62+(f==2?.115:0);
+for(let n=0;n<9;n++){
+let a=base+n*2.4,r=(.191-.012*n)*scale,h=(.072+.019*n+rand()*.045)*scale
+grow(x,y,z+.077*rand(),a,r,h,new T.Color([0x2a782e,0x93d130,0xaedc31,0x317318,0x66b710,0x9eca3f,0x368325][Math.floor(rand()*7)]))
+}
+}
+}
+let foliage=new T.BufferGeometry;foliage.setAttribute('position',new T.Float32BufferAttribute(leafPos,3));foliage.setAttribute('color',new T.Float32BufferAttribute(leafCol,3));foliage.setIndex(leafIdx);
+let greens=new T.MeshBasicMaterial({side:T.DoubleSide,vertexColors:true});floors[3].add(new T.Mesh(foliage,greens))
+
+let glass=new T.Mesh(new T.CylinderGeometry(1.152,1.152,3.61,32,1,true,0,Math.PI),new T.MeshPhongMaterial({transparent:true,opacity:.067,color:0x9fe5dc,specular:0xffffff,shininess:85,depthWrite:false,side:T.DoubleSide}));glass.rotation.z=Math.PI/2;glass.position.y=-.419;glass.scale.z=1.087;floors[3].add(glass)
+floors.forEach((a,i)=>{
+if(!i)return;
+label(a,'0'+i,-1.796,-.691,1.56,.354,.178,'#dca650','#16181b')
+for(let k of [-1,1]){
+for(let j=0;j<2;j++)cable(a,j?0x171312:0xb87537,[[k*2,.5,1.37],[k*1.7,.32+j*.055,1.49],[k*1.24,.41,1.44],[k*.9,.595,1.366]],.027)
+for(let j=0;j<4;j++)box(a,j%2?edge:brass,k*2.09,.22-j*.196,1.32,.19,.041,.19)
+box(a,black,k*2.062,-.4,1.41,.2,.29,.076)
+for(let j=0;j<3;j++)box(a,j===1?0xffb52b:0xf4431a,k*2.062,-.325-j*.068,1.456,.09,.028,.022,0,i)
+for(let j=0;j<6;j++){let z=j*.43-1.1;beam(a,iron,k*2.165,-.55,z,k*2.165,.56,z+.32,.049)}
+}
+for(let j=0;j<14;j++){let x=j*.29-1.89;box(a,0x2d3136,x,-.643,1.493,.253,.099,.034);box(a,edge,x,-.651,1.514,.067,.027,.02)}
+if(false){
+for(let j=-2;j<=2;j++){let x=j*.626;box(a,iron,x,-.33,1.31,.45,.24,.21);box(a,0x88cdd6,x,-.206,1.315,.396,.118,.053,0,i);for(let k=0;k<4;k++)box(a,black,x-.154+k*.089,-.201,1.347,.022,.091,.012)}
+}
+if(i===2){for(let j=-2;j<=2;j++){let x=j*.69;box(a,black,x,-.052,1.155,.51,.092,.52);rail(a,x,0,1.397,.506);box(a,brass,x-.247,.23,1.39,.022,.473,.02)}}
+if(i===4||i===5){for(let k of [-1,1])for(let n=0;n<3;n++){
+let x=k*(1.79-n*.156),z=1.17-n*.12;
+pipe(a,n===1?brass:edge,x,-.54,z,x,.29,z,.084);
+pipe(a,brass,x,.29,z,x-k*.24,.51,z,.083);pipe(a,brass,x-k*.24,.51,z,x-k*.55,.51,z,.08)
+for(let y of [-.29,.156])cyl(a,black,x,y,z,.118,.044)}
+for(let k of [-1,1]){let x=k*1.494;for(let j=0;j<12;j++){let t=j*Math.PI/6;beam(a,red,x+.145*Math.sin(t),-.062+.145*Math.cos(t),1.346,x+.145*Math.sin(t+.524),-.062+.145*Math.cos(t+.524),1.346,.031)}box(a,red,x,-.062,1.345,.26,.033,.027);box(a,red,x,-.062,1.345,.033,.26,.027)}}
+if(i===6){
+let sub=a.children.find(o=>o.isGroup&&o.rotation.y>.4);
+for(let j=-5;j<=5;j++){box(sub,0x212831,j*.206,.344,0,.19,.032,.24);for(let f of [-1,1])box(sub,edge,j*.206,.359,.12*f,.166,.019,.02)}
+for(let j=-4;j<=4;j++)box(sub,0x141c24,j*.243,.174,.314-.0026*j*j,.144,.042,.022)
+label(sub,'07',.15,.423,.157,.145,.096,'#3b454e','#d1d6db')
+for(let k of [-1,1]){box(a,black,k*1.745,.29,.55,.189,.231,1.68);stripes(a,k*1.745,.29,1.404,2);for(let j=0;j<4;j++){box(a,0x91f5ff,k*1.799,-.251,j*.65-.98,.07,.057,.414,0,6);light(a,k*1.742,-.21,j*.65-.98,.66,6,0x3bdafe)}}
+}
+})
+const envPower=Array.from({length:10},()=>({value:0})),clock={value:0};
+for(let i=1;i<=6;i++){
+let a=floors[i];
+for(let k of [-1,1]){
+for(let j=0;j<4;j++){
+let z=-.978+j*.681;
+box(a,iron,k*1.886,.03,z,.072,1.177,.062);
+box(a,brass,k*1.876,.387,z,.126,.127,.106);
+box(a,0xffde87,k*1.824,.304,z,.033,.113,.067,0,i);
+light(a,k*1.794,.288,z+.041,.698,i,0xffad48,.79)
+}
+for(let y of [-.528,.568])box(a,brass,k*1.802,y,0,.039,.037,2.53)
+}
+if(i!==6)for(let j=-9;j<=9;j++)box(a,0x24262a,j*.195,-.544,0,.18,.013,2.68)
+if(i===3){
+for(let r=0;r<3;r++)for(let j=-5;j<=5;j++){
+let x=j*.314,h=r*.298-.475;
+box(a,0x25372c,x,h,.94-r*.229,.29,.118,.41)
+box(a,brass,x,h+.063,1.151-r*.229,.297,.032,.052)
+}
+for(let k of [-1,1])box(a,0xeaffc4,0,.517,k*.375,3.55,.024,.044,0,3)
+}
+if(i===4){
+for(let j=-2;j<=2;j++){
+let x=j*.723;
+for(let k of [-1,1]){cyl(a,brass,x+k*.274,-.32,1.01,.047,.427);cyl(a,edge,x+k*.274,-.238,1.01,.068,.036)}
+box(a,0xffd074,x,-.38,.872,.14,.041,.045,0,4)
+light(a,x,.334,.847,.495,4,0xffda8b,.84);
+}}
+if(i===5){
+for(let k of [-1,1]){
+pipe(a,brass,k*.821,-.523,1.025,k*.821,.259,1.025,.104)
+pipe(a,brass,k*.821,.259,1.025,k*.606,.479,1.025,.104)
+for(let j=0;j<5;j++)cyl(a,edge,k*.821,-.453+j*.155,1.025,.128,.045)
+}
+}
+}
+const dock=floors[6];
+box(dock,iron,0,-.611,1.73,4.24,.311,.643)
+box(dock,black,0,-.439,2.039,4.24,.121,.046)
+for(let j=-9;j<=9;j++)box(dock,j%2?gold:iron,j*.211,-.503,2.068,.133,.036,.048)
+for(let k of [-1,1]){box(dock,iron,k*1.895,-.332,1.736,.427,.214,.642);rail(dock,k*1.884,-.226,2.044,.435);light(dock,k*1.569,-.318,1.933,1.02,6,0x24ecf9,.61)}
+
+let surface=new T.Mesh(new T.PlaneGeometry(3.69,3.48),new T.ShaderMaterial({uniforms:{t:clock,energy:envPower[6]},vertexShader:`varying vec2 p;void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`uniform float t,energy;varying vec2 p;
+float hash2(vec2 p){vec3 a=fract(vec3(p.xyx)*.1031);a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
+float noise2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash2(i),hash2(i+vec2(1.,0.)),f.x),mix(hash2(i+vec2(0.,1.)),hash2(i+1.),f.x),f.y);}
+void main(){
+vec2 q=p+vec2(0.,-.29);
+float w=noise2(q*vec2(5.,29.)+vec2(.48,-.64)*t);
+float fine=noise2(q*vec2(17.,77.)-vec2(.75,.5)*t);
+float wave=w-.5+.58*(fine-.5);
+float x=q.x+wave*.23;
+float edge=exp(-abs(abs(x)-1.616)*5.3);
+float hull=length(vec2((q.x*.73+q.y*.69)/1.73,(-q.x*.69+q.y*.73)/.43));
+float shadow=smoothstep(.62,1.22,hull+wave*.06);
+float glint=smoothstep(.31,.67,wave);
+float lamp=exp(-abs(abs(x)-1.34)*17.)*(.54+.7*wave);
+float ring=exp(-abs(hull-1.)*13.)*(.32+.54*wave);
+vec3 c=mix(vec3(.015,.176,.201),vec3(.013,.762,.794),clamp(.24+edge+.53*wave,0.,1.));
+c+=vec3(.24,.53,.54)*(glint+.51*ring)+vec3(1.,.75,.39)*lamp;
+c+=vec3(.054,.175,.181)*sin(52.*q.y+17.*w+t)*.36;
+c*=.272+.728*shadow;
+c+=vec3(.071,.355,.392)*ring;
+gl_FragColor=vec4(c*(.049+.951*energy),1.);
+}`}));
+surface.rotation.x=-Math.PI*.5;surface.position.set(0,-.38,.29);dock.add(surface)
+for(let k of [-1,1]){
+for(let j=0;j<8;j++){
+let z=-1.24+j*.35;box(dock,iron,k*1.882,-.368,z,.442,.282,.326)
+box(dock,0xffe6a1,k*1.646,-.278,z,.052,.049,.186,0,6)
+if(j%2){cyl(dock,black,k*1.776,-.124,z,.112,.202);cyl(dock,gold,k*1.776,-.026,z,.137,.049)}
+}
+beam(dock,iron,k*1.88,.124,-.97,k*1.34,.631,-.97,.124)
+}
+function weather(shader,level){
+shader.uniforms.energy=envPower[level];
+shader.uniforms.room={value:level};
+shader.vertexShader='varying vec3 localP; varying vec3 localN;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nlocalP=(instanceMatrix*vec4(position,1.)).xyz; localN=normalize(mat3(instanceMatrix)*normal);');
+shader.fragmentShader=`varying vec3 localP; varying vec3 localN; uniform float energy, room;
+float grit(vec3 p){p=fract(p*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
+float lamp(vec3 d,vec3 n){
+float dist=dot(d,d)+.019;
+vec3 l=d*inversesqrt(dist);
+float gg=pow(max(0.,dot(n,normalize(l+vec3(0.,.05,1.)))),19.);
+return (.075+.74*max(0.,dot(n,l))+.64*gg)/(dist+.032);}
+`+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+float fine=grit(floor(localP*105.));
+float stain=grit(floor(localP*vec3(34.,5.,39.)));
+float chip=grit(floor(localP*31.));
+diffuseColor.rgb*=.57+.121*fine+.23*stain;
+if(diffuseColor.r>diffuseColor.g*3.1 && room==0.){
+float fleck=grit(floor(localP*vec3(57.,19.,35.)));
+diffuseColor.rgb*=.79+.41*stain;
+if(fleck>.896&&fine>.31)diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.397,.264,.18),.52);
+}
+if(chip>.93&&fine>.46)diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.21,.156,.101),.31);
+`).replace('#include <opaque_fragment>',`
+vec3 p=localP,n=normalize(localN);
+if(room<6.5 && room>.5){
+float rim=smoothstep(1.13,1.53,abs(p.z));
+float window=mod(p.x+.4,.8)-.4;
+float ceiling=lamp(vec3(-window,.53-p.y,.79-p.z),n);
+float base=lamp(vec3(-window,-.42-p.y,.66-p.z),n);
+float ao=.26+.74*smoothstep(.0,.24,min(abs(p.y+.556),abs(p.y-.653)));
+float well=exp(-abs(p.z-.12)*1.51);
+vec3 albedo=vec3(.052)+diffuseColor.rgb;
+vec3 direct=vec3(1.,.495,.133)*(.32*ceiling+.18*base);
+if(room==4.&&p.z>.2&&p.z<.87){
+float reflection=pow(max(0.,dot(n,normalize(vec3(-.41,.03,1.)))),13.);
+float topLight=smoothstep(.04,.44,p.y);
+direct*=.37;
+outgoingLight+=energy*(vec3(.68,.754,.85)*reflection*(.31+.35*topLight)+vec3(.245,.275,.315)*topLight);
+}
+if(room==5.)direct+=vec3(2.4,.74,.1)*lamp(vec3(-p.x,-p.y,.476-p.z),n);
+if(room==6.)direct+=vec3(.03,1.16,1.73)*lamp(vec3(sign(p.x)*1.48-p.x,-.42-p.y,.52-p.z),n);
+if(room==3.)direct+=vec3(.39,.55,.16)*base;
+outgoingLight=outgoingLight*(.086+.373*rim+.059*well)*(.51+.49*ao)+energy*(albedo*direct*(.34+.66*ao)+vec3(.058,.024,.004)*well);
+}else if(room==9.){
+outgoingLight*=.45;
+outgoingLight+=energy*(vec3(.007,.088,.106)*max(0.,-n.y+.2)+vec3(.74,.82,.86)*pow(max(0.,dot(n,normalize(vec3(.12,1.,.26)))),16.)+.006);
+}else {outgoingLight*=vec3(1.08,.96,.91); }
+#include <opaque_fragment>`)}
+let materials=[];for(let {p,g,lit,arr} of batches.values()){let m=lit<0?new T.MeshPhongMaterial({shininess:27,specular:0x383432}):new T.MeshBasicMaterial;if(lit<0){let idx=floors.indexOf(p);let id=idx>0?idx:p.parent===floors[6]?9:p===turbine?5:0;m.onBeforeCompile=shader=>weather(shader,id)}let a=new T.InstancedMesh(g,m,arr.length);arr.forEach(([q,c],i)=>{a.setMatrixAt(i,q);a.setColorAt(i,c)});p.add(a);if(lit>=0)materials.push([m,lit])}batches.clear()
+let ambient=new T.HemisphereLight(0xfff5e5,0x91857c,1.52);S.add(ambient);
+function sun(c,n,x,y,z){let a=new T.DirectionalLight(c,n);a.position.set(x,y,z);S.add(a);return a}
+let key=sun(0xffdfba,2.53,-6,9,5);sun(0x9bccff,4.04,4,4,-5);sun(0xff8f58,.41,4,-3,3)
+let dust=new T.BufferGeometry,pts=[];for(let j=0;j<950;j++)pts.push((rand()-.5)*34,(rand()-.5)*23,-3-rand()*6);dust.setAttribute('position',new T.Float32BufferAttribute(pts,3));let particles=new T.Points(dust,new T.PointsMaterial({color:0xf1c289,size:.022,transparent:true,opacity:.46}));S.add(particles)
+const data=[
+['Верховное командование','В 2044 году генерал Алистер Бер возглавил восстание против Единой Америки. После ядерного удара по Австралии он объединил уцелевшие убежища. Теперь из бункеров Канберры Бер руководит страной и ведёт переговоры с Аркадией и Джамахирией Нар.'],
+['Десять зон ответственности','Каждая агломерация отвечает за снабжение, ремонт и оборону своей части материка. Граница зоны зависит даже от того, как далеко способны выехать спасатели. Из Алис-Спрингс обслуживают почти треть Австралии.'],
+['Подземные города','В Протекторате живут 30 миллионов человек. В Канберре под землю ушли целые кварталы со станциями и госпиталями. Над ними по-прежнему лежит озеро Берли-Гриффин. Теперь это охраняемый запас воды.'],
+['Жизнеобеспечение','Брисбен выращивает продовольствие на гидропонных фермах. На Тасмании климат позволяет пасти скот и обрабатывать землю под открытым небом. Здесь же хранят семена на случай потери урожая.'],
+['Промышленность','Через Перт и Фримантл идут стратегические материалы с западных рудников. В Мельбурне собирают промышленное оборудование и ремонтируют тяжёлую технику. На юге материка заводы и склады связывает транспортный коридор.'],
+['Энергетика','Собственные месторождения урана питают атомную отрасль Протектората. На ветреном западе работают солнечные станции и ветропарки, а на Тасмании электричество дают реки. У правительственных уровней Канберры есть автономные резервы.'],
+['Вооружённые силы','Дарвин следит за морем и прикрывает северное побережье от высадки десанта. В Таунсвилле базируется флот и ремонтируют военную технику. На суше в распоряжении Бера есть роботизированные войска.']];
+let panel=$('aside'),canvas=R.domElement,open=false,sel=-1,u=0,yaw=-.154,pitch=.118,zoom=1,slide=0,age=0,last=0,door=0,base=0;
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),smooth=x=>clamp(x)**2*(3-2*clamp(x)),move=(x,y,n)=>x+clamp(y-x,-n,n),mobile=()=>innerWidth<=760||innerWidth<=innerHeight;
+function layout(){let w=innerWidth,h=innerHeight;R.setPixelRatio(Math.min(2,devicePixelRatio));R.setSize(w,h);C.position.set(0,0,50);C.updateProjectionMatrix()}
+onresize=layout;layout();
+const headquarters=['Верховный командующий Алистер Бер руководит Протекторатом из Канберры. Под Парламентским холмом размещены правительственные уровни с отдельными запасами воды, продовольствия и энергии.','В 2044 году генерал Бер поднял восстание против Единой Америки. В ответ метрополия нанесла по Австралии ядерный удар. Бер сохранил командование и объединил уцелевшие военные комплексы и убежища в Протекторат.','Протекторат сотрудничает с Аркадией и Джамахирией Нар. Единую Америку Бер считает ответственной за гибель прежней Австралии. У Кораллового моря после столкновений с Нусантарой приходится договариваться об обмене задержанными экипажами.'];
+function tab(n){$('p').textContent=headquarters[n];[...$('#command').children].forEach((a,i)=>a.className=i===n?'chosen':'')}
+;[...$('#command').children].forEach((a,i)=>a.onclick=()=>tab(i))
+function update(){$('#toggle').textContent=open?'Собрать шахту':'Раскрыть шахту';panel.hidden=sel<0;$('footer').hidden=mobile()&&sel>=0;if(sel>=0){$('.tag').textContent='Уровень 0'+sel;$('h2').textContent=data[sel][0];$('p').textContent=data[sel][1];$('#command').hidden=sel!==0;if(sel===0)tab(0);[...$('#nav').children].forEach((a,i)=>a.className=i===sel?'active':'')}}
+let inspect=false,amount=0,focused=0;
+$('#detail').onclick=()=>{inspect=!inspect;$('#detail').textContent=inspect?'Общий вид':'Крупный план';zoom=1}
+function select(i){open=true;sel=i;update();panel.scrollTop=0}
+data.forEach(([s],i)=>{let b=document.createElement('button');b.textContent='0'+i;b.title=s;b.setAttribute('aria-label',s);b.onclick=()=>select(i);$('#nav').append(b)})
+$('#toggle').onclick=()=>{open=!open;sel=-1;update()}
+$('#close').onclick=()=>{sel=-1;update()}
+$('#reset').onclick=()=>{yaw=-.154;pitch=.118;zoom=1}
+$('#replay').onclick=()=>{sel=-1;open=false;age=0;cab.position.y=4.954;$('#reset').click();update()}
+onkeydown=e=>{if(e.key=='Escape')$('#close').click();if(e.key=='ArrowDown'||e.key=='ArrowUp')select((sel+(e.key=='ArrowDown'?1:6)+7)%7)}
+let ray=new T.Raycaster,pointers=new Map,start,dist;
+const gap=()=>{let [a,b]=pointers.values();return Math.hypot(a.x-b.x,a.y-b.y)}
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,e);start={x:e.x,y:e.y,drag:pointers.size>1};if(pointers.size==2)dist=gap()}
+canvas.onpointermove=e=>{let a=pointers.get(e.pointerId);if(!a)return;pointers.set(e.pointerId,e);if(pointers.size==2){let g=gap();zoom=clamp(zoom*g/Math.max(1,dist),.7,2.4);dist=g;return}
+if(Math.hypot(e.x-start.x,e.y-start.y)>5)start.drag=true;if(start.drag){yaw+=(e.x-a.x)*.009;pitch=clamp(pitch+(e.y-a.y)*.005,-.55,.61)}}
+canvas.onpointercancel=e=>pointers.delete(e.pointerId);
+canvas.onpointerup=e=>{pointers.delete(e.pointerId);if(start.drag)return;ray.setFromCamera({x:e.x/innerWidth*2-1,y:1-e.y/innerHeight*2},C);let a=ray.intersectObjects(hits,false)[0];if(a&&a.object.parent.visible){select(hits.indexOf(a.object));if(sel===0&&root.worldToLocal(a.point).y>6.1)tab(2)}else if(sel>=0)$('#close').click();else $('#toggle').click()}
+canvas.onwheel=e=>zoom=clamp(zoom*Math.exp(-e.deltaY*.001),.7,2.4)
+function frame(dt){if(sel>=0)$("footer").hidden=mobile();
+age+=dt;u=move(u,+open,dt*.63);slide=move(slide,+(sel>=0),dt*2);let v=smooth(u),f=smooth(slide),w=innerWidth,h=innerHeight,m=mobile(),head=$('header').getBoundingClientRect().bottom-15,foot=h<520?56:101;
+if(sel>=0)base=panel.offsetHeight+22;
+let bottom=m?foot+(base-foot)*f:foot;
+if(sel<0){inspect=false;$('#detail').textContent='Крупный план'}else focused=sel;
+amount=move(amount,inspect?1:0,dt*1.65);
+let width=w*(1-(m?0:.39*f)),scale=Math.min((h-head-bottom)/15.59,width/(8.42+4.94*v))*zoom;let blend=smooth(amount);scale+=(Math.min(width/5.16,(h-head-bottom)/4.3)*zoom-scale)*blend;
+C.left=-w/2/scale;C.right=-C.left;C.top=h/2/scale;C.bottom=-C.top;C.updateProjectionMatrix();
+root.position.set((width-w)/2/scale,(bottom-head)/2/scale-.89,0);root.scale.set(.893-.067*v,1,.926);root.rotation.set(pitch,yaw+Math.sin(age*.44)*.043,0,'YXZ');
+cross.scale.z=1-.45*smooth(u*1.6);cross.scale.x=.806-.454*smooth(u*1.6);tracks.forEach((a,j)=>{a.scale.x=.598+j*.066+(.771-j*.013)*smooth(u*1.6);a.position.y=.73*(1-[.84,.85,1.05,.89,1.13,1.18][j])});towers.forEach((a,j)=>{let k=j?1:-1;a.position.x=k*(.162+2.874*smooth(u*1.6));a.rotation.z=k*(.141-.044*v)})
+floors.forEach((a,i)=>{a.scale.x=[.854,.698,.752,.829,.883,.932,1][i]*(1-v)+v;a.scale.y=[1,.84,.85,1.05,.89,1.13,1.18][i];if(i)a.position.x=(i%2?1:-1)*2.704*smooth((u-.17-i*.035)/.62)})
+let isolate=blend>.87;floors.forEach((g,j)=>g.visible=!isolate||focused===j);tracks.forEach((g,j)=>g.visible=!isolate||focused===j+1);cross.visible=!isolate||focused===0;
+if(blend){let at=floors[focused].position.clone().multiply(root.scale).applyEuler(root.rotation);root.position.x-=blend*at.x;root.position.y-=blend*(at.y-.89+(focused===0?.55:0))}
+let dest=sel<0?4.954:levels[sel],delta=Math.abs(cab.position.y-dest);door=move(door,+(delta<.04&&sel>=0),dt*3);if(door==0)cab.position.y=move(cab.position.y,dest,dt*6.3);doors.forEach((a,j)=>a.position.x=(j?1:-1)*(.117+.196*smooth(door)))
+let power=[3.15,2.79,2.42,2.06,1.73,.65,1.34,1.35].map((t,i)=>smooth((age-t)/.55)*(sel<0?1:i===sel?1.32:i==7?1:.28));power.push(.56+.44*Math.cos(age*4));
+greens.color.setScalar(.024+1.54*power[3]);clock.value=age;envPower.forEach((v,i)=>v.value=power[i===9?6:i]);ambient.intensity=.14+.371*power[7];key.intensity=.22+2.91*power[7];
+materials.forEach(([a,i])=>a.color.setScalar(.012+power[i]));lamps.forEach(({m,i,str})=>m.opacity=power[i]*str*(i==5?.92+.08*Math.sin(age*3):1));
+radar.rotation.y=age*1.16;turbine.rotation.y=age*.48;water.position.x=.061*Math.sin(age*2);water.position.y=.008*Math.sin(age*3);particles.position.y=Math.sin(age*.12)*1.2;
+let hint=age<3.7?'Запуск системы питания':'Касание — раздел　·　Движение — поворот';if($('#hint').textContent!==hint)$('#hint').textContent=hint;
+R.render(S,C);if(R.getContext().isContextLost()){document.body.classList.remove("live");return}if(!document.body.classList.contains("live"))document.body.classList.add("live")}
+function tick(t){frame(Math.min(.1,(t-last)/1000));last=t;requestAnimationFrame(tick)}
+requestAnimationFrame(tick)
+})()</script></body></html>
