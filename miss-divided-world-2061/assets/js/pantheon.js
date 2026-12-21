@@ -70,9 +70,9 @@ function render(){
  <nav><a href="#${rows[0].id}">Пантеон</a>${link(20)}${link(21)}</nav>
  <select aria-label="Перейти к номеру">${menu.map(([id,n],j)=>`<option value="${id}" ${j===i?'selected':''}>${n}</option>`).join('')}</select></header>
  ${r?act(r):i===20?results():i===21?'<h1>За кулисами</h1>'+rows.map(a=>backstage(a)+link(+a.n-1,'К номеру · '+a.title+' ↗')).join(''):roman}
- <footer>${link(i-1,'← Назад')}${i<22?link(i+1,(i<19?rows[i+1].name:menu[i+1][1])+' →'):'<a href="../chronology.html">К хронике →</a>'}</footer>
+ <footer>${link(i-1,'← Назад')}${i<22?link(i+1,(i<19?rows[i+1].name:menu[i+1][1])+' →'):'<a href="top-10.html">Десять имён →</a>'}</footer>
  ${i===19?link(22,'Ялта · Дом Кипарисов →'):''}
- ${i>=20?'<div class="end">'+(i===22?link(20):link(22,'Дом Кипарисов'))+' · <a href="improv.html">Архив · Импровизация</a></div>':''}`;
+ ${i>=20?'<div class="end">'+(i===22?link(20):link(22,'Дом Кипарисов'))+' · <a href="top-10.html">Десять имён →</a> · <a href="improv.html">Архив · Импровизация</a></div>':''}`;
  el.querySelector('select').onchange=e=>location.hash=e.target.value;
  if(r)controls(r);
  document.title=menu[i][1]+' · Пантеон · Мисс 2061';

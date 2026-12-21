@@ -43,7 +43,8 @@ if(!legacyImprov){
   titles[10]=['Пантеон','Двадцать богинь. Студийные серии, семь голосов жюри и истории за кулисами.','17 октября'];
   DW.timeline[10].href='chronology/pantheon.html';
 }
-for(let i=9;i<=21;i++)if(i>10||(i===9&&legacyMic)||(i===10&&legacyImprov))titles[i][0]='Архив · '+titles[i][0];
+titles[11]=['Десять имён','Второй отбор · 20 → 10. Церемония, судейская ложа, итоги полуфинала и ночь после эфира.','17 октября'];
+for(let i=9;i<=21;i++)if(i>11||(i===9&&legacyMic)||(i===10&&legacyImprov))titles[i][0]='Архив · '+titles[i][0];
 const order=titles.map((_,i)=>i);
 order.splice(7,0,order.pop());
 // Append to keep stored chapter numbers stable.
@@ -101,7 +102,7 @@ if(!document.getElementById('app')){
  let meta=document.createElement('meta');meta.name='robots';meta.content='noindex,nofollow';document.head.append(meta);
  document.addEventListener('DOMContentLoaded',()=>{
  if(!DWunlocked())return;
- if(chapterID>=(legacyMic?9:legacyImprov?10:11)&&chapterID<=21)document.getElementById('main')?.insertAdjacentHTML('beforebegin','<p class="muted">Архив конкурса · прежний состав полуфинала и финала</p>');
+ if(chapterID>=(legacyMic?9:legacyImprov?10:12)&&chapterID<=21)document.getElementById('main')?.insertAdjacentHTML('beforebegin','<p class="muted">Архив конкурса · прежний состав полуфинала и финала</p>');
  if([0,1].includes(chapterID))markChapter();
  document.querySelectorAll('.chip,.rb-head').forEach(el=>{el.tabIndex=0;el.role='button';el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();el.click()}}});
  })
