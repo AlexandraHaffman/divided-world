@@ -3,7 +3,7 @@
 <title>Япония · Отражение</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#e7eaed;font-family:Georgia,'Times New Roman',serif;background:#0a080e;overflow:hidden}
-main{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:max(8px,env(safe-area-inset-top)) 0 max(12px,env(safe-area-inset-bottom));background:linear-gradient(#05060d24,#01061183 52%,#09060e61 82%,#05050b50),url(rain.webp) center/cover}
+main{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:max(8px,env(safe-area-inset-top)) 0 max(12px,env(safe-area-inset-bottom));background:transparent}
 button,a{color:inherit;font:inherit;border:0;background:none;cursor:pointer;min-width:44px;min-height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;text-decoration:none}
 button:hover,a:hover{color:#ff827c}header{text-align:center;position:relative;text-shadow:0 2px 6px #000}header img{height:clamp(43px,7.4dvh,85px);border-radius:50%;filter:drop-shadow(0 0 15px #af101840)}header a,#menu{position:absolute;top:3px;display:grid;place-items:center;left:3%}#menu{left:auto;right:3%}
 svg{width:24px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round}
@@ -15,11 +15,19 @@ nav span{padding:5px 0 5px 23px;width:100%;position:relative;height:100%;display
 nav small{display:none}nav button:last-child span{border:none}
 footer{display:flex;align-items:center;justify-content:center;gap:12px;padding:4px 0}#action{display:flex;align-items:center;justify-content:center;gap:11px;width:clamp(222px,63vw,300px);height:clamp(48px,6dvh,60px);font:500 clamp(15px,1.9dvh,20px) Arial;border:1px solid #ac6767;border-radius:4px;background:linear-gradient(115deg,#42181bee,#1b1619ed);box-shadow:0 3px 20px #0009}#look,#reset{display:grid;place-items:center;filter:drop-shadow(0 2px 3px black)}
 dialog{background:linear-gradient(145deg,#191e22fd,#0d0e17fc);border:1px solid #aa676887;color:inherit;width:min(460px,92vw);padding:34px 26px 26px;box-shadow:0 10px 60px #000b;border-radius:6px}dialog::backdrop{background:#04040970}#close{position:absolute;right:4px;top:0;font:26px Arial}h2{font-weight:400;margin:12px 0;font-size:26px}article p{font-size:18px;line-height:1.45}article small{font:12px Arial;color:#e48680;letter-spacing:.18em;text-transform:uppercase}
-@media(min-aspect-ratio:11/10) and (min-width:761px){main{background-image:linear-gradient(#05060d33,#02070c86 55%,#0906115c 86%),url(canal.webp)}nav{overflow:hidden;pointer-events:none}nav button{pointer-events:auto;position:absolute;transform:translateY(-50%);height:17%;min-height:0;width:var(--side);left:1%;font-size:min(1.74vw,3.3dvh);text-align:right;justify-content:center;flex-direction:column;align-items:end;padding:0 26px 0 0}nav span{width:auto;height:auto;display:block;padding:0;border:none}nav small{display:block;color:#bbc6d0;font: min(1.12vw,2.1dvh) Arial;margin-top:6px}nav button:nth-child(odd) span:before{left:auto;right:-21px;top:50%}nav button:nth-child(even){text-align:left;left:auto;right:1%;align-items:start;padding:0 0 0 26px}nav button:nth-child(even) span:before{left:-21px;top:50%}}
+@media(min-aspect-ratio:11/10) and (min-width:761px){main{background:none}nav{overflow:hidden;pointer-events:none}nav button{pointer-events:auto;position:absolute;transform:translateY(-50%);height:17%;min-height:0;width:var(--side);left:1%;font-size:min(1.74vw,3.3dvh);text-align:right;justify-content:center;flex-direction:column;align-items:end;padding:0 26px 0 0}nav span{width:auto;height:auto;display:block;padding:0;border:none}nav small{display:block;color:#bbc6d0;font: min(1.12vw,2.1dvh) Arial;margin-top:6px}nav button:nth-child(odd) span:before{left:auto;right:-21px;top:50%}nav button:nth-child(even){text-align:left;left:auto;right:1%;align-items:start;padding:0 0 0 26px}nav button:nth-child(even) span:before{left:-21px;top:50%}}
 @media(max-height:540px){header img{display:none}h1{font-size:19px}footer{padding:0}#action{height:42px}main{padding:4px 0}nav small{display:none}}
 h1{letter-spacing:.32em;padding-left:.32em;margin:.23em 0}nav span:before{border-radius:50%;outline-offset:2px}main{isolation:isolate}nav{background:linear-gradient(90deg,transparent 25%,#01050b7a 50%)}header img{object-fit:contain}
 @media(min-aspect-ratio:11/10) and (min-width:761px){nav{background:none}}
 @media(max-height:540px){nav button{height:56px}h1{margin:0}}
+main:before,main:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-2}
+main:before{background:url(rain.webp) center/cover;filter:grayscale(1) contrast(1.32) brightness(.89)}
+@media(min-aspect-ratio:11/10) and (min-width:761px){main:before{background-image:url(canal.webp)}}
+main:after{z-index:-1;background:radial-gradient(ellipse at 50% 49%,#0007 6%,#0002 70%,#0006),linear-gradient(#0005,transparent 30%,transparent 71%,#0009)}
+h1,header,footer{color:#fff}#action{background:linear-gradient(115deg,#270608ec,#10090aec);border-color:#b44142}
+nav{background:linear-gradient(90deg,transparent 25%,#03030387 50%)}nav small{color:#ccc}
+@media(min-aspect-ratio:11/10) and (min-width:761px){nav{background:none}}
+dialog{background:linear-gradient(140deg,#1d1d1e,#090909);border-color:#722c2c}article small{color:#ef7c7c}
 </style>
 <body hidden><script>document.body.hidden=!admitted</script><main><header><a href="../../#f7" aria-label="К фракциям"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg></a><img src="../../assets/home/orbit13/japan.webp" alt=""><button id="menu" aria-label="Разделы"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M7 19h15"/></svg></button><h1>Япония</h1></header>
 <div id="field"><img id="still" alt="Отражение" src="city.webp"><nav aria-label="Разделы"></nav></div>
@@ -72,10 +80,10 @@ const ice=0xb7c9d7,iron=0x46525e,steel=0x788591,coal=0x161e28,red=0xc42a2a,milk=
 const beacons=[],trains=[]
 function beam(p,c,a,b,r,m=0){let A=new V(...a),B=new V(...b),v=B.clone().sub(A),mid=A.lerp(B,.5),e=new T.Euler().setFromQuaternion(new T.Quaternion().setFromUnitVectors(new V(0,1,0),v.clone().normalize()));box(p,c,...mid.toArray(),r,v.length()+.002,r,m,e.x,e.y,e.z)}
 function beacon(p,x,y,z,s=.5){
- globe(p,signal,x,y,z,.052,1);beacons.push(halo(p,x,y,z,s,0xff1616))}
+ globe(p,signal,x,y,z,.052,1);beacons.push(halo(p,x,y,z,s,0xff0009))}
 function pipe(p,c,points,r=.034){
 let curve=new T.CatmullRomCurve3(points.map(t=>new V(...t)))
-let a=new T.Mesh(new T.TubeGeometry(curve,32,r,7,false),new T.MeshPhongMaterial({color:c,specular:0x72808c,shininess:34}));p.add(a)}
+let a=new T.Mesh(new T.TubeGeometry(curve,32,r,7,false),new T.MeshPhongMaterial({color:c,specular:0x818181,shininess:34}));p.add(a)}
 function tower(p){
 for(let j=0;j<10;j++){
  let a=tau*j/10,x=.727*Math.sin(a),z=.727*Math.cos(a)
@@ -95,7 +103,7 @@ for(let j=0;j<10;j++){
 }
 for(let [y,r] of [[3.09,.61],[3.93,.435]]){
  for(let j=0;j<6;j++)cyl(p,[iron,ice,milk,coal,amber,ice][j],0,y+j*.047,0,r*(.69+j*.062),.049,+(j===2||j===4))
- halo(p,0,y+.142,.18,.98,0xffc087,.48)}
+ halo(p,0,y+.142,.18,.98,0xffffff,.48)}
 cyl(p,ice,0,4.59,0,.109,.92)
 for(let j=0;j<7;j++)cyl(p,j%2?milk:steel,0,4.3+.095*j,0,.149,.061,j%2)
 cyl(p,iron,0,5.067,0,.045,.36);beacon(p,0,5.264,0,.89)
@@ -104,7 +112,7 @@ for(let i=0;i<33;i++){
  let r=R(y)*2.02
  cyl(p,i%4?0x88857c:ice,0,y,0,r,.012)
  if(i%4===0)cyl(p,milk,0,y+.021,0,r,.013,1)}
-for(let k=0;k<3;k++)halo(p,0,.48+k*.917,.317,1.41,p===fleet[4]?0xef2012:0xffbd78,p===fleet[4]?.73:.38)
+for(let k=0;k<3;k++)halo(p,0,.48+k*.917,.317,1.41,p===fleet[4]?0xef2012:0xfffdfb,p===fleet[4]?.73:.38)
 }
 // Repeatable facade atlases, separate lit glazing from the stonework.
 const facades=new Map(),dusk={value:0},outage={value:0},tide={value:0}
@@ -157,7 +165,7 @@ function finishWalls(){
  float density=.115+floorId*.176+.225*step(.88,floorId);
  float powered=step(room,density)*step(.074,edge+.057);
  vec3 warm=mix(vec3(1.,.565,.26),vec3(1.,.88,.655),hash(a.yx));
- vec3 bulb=mix(warm,vec3(.68,.81,.9),step(.59,hash(a+11.)));
+ vec3 bulb=vec3(1.,.996,.98)*(.73+.34*hash(a+11.));
  float blinds=.4+.6*step(hash(a+19.)*.6,f.y);
  float mullion=.41+.59*step(.059,abs(f.x-.48));
  float intensity=.4+.84*hash(a-3.);
@@ -168,8 +176,11 @@ function finishWalls(){
  if(hash(vec2(k,21.))>.79 && floorId>.69)light=vec3(1.,.065,.044)*(.54+outage*.36)*glass;
  col*=1.-.49*off;}
  col+=light*(1.-dusk);
- col=mix(col,vec3(.22,.25,.27),.12*smoothstep(-1.,4.,-pos.z));
- gl_FragColor=vec4(col,1.);}`})
+ col=mix(col,vec3(.23),.11*smoothstep(-1.,4.,-pos.z));
+ float lum=dot(col,vec3(.25,.65,.1));
+float crimson=smoothstep(.09,.325,col.r-col.g);
+col=mix(vec3(lum)*vec3(.99,1.,1.01),col,crimson);
+gl_FragColor=vec4(max(vec3(.006),col*1.19-.023),1.);}`})
  let o=new T.InstancedMesh(g,mat,L.length)
  L.forEach(([x,z,w,h,d,m,type,id],i)=>{
  data.push(w,h,d,id)
@@ -256,7 +267,7 @@ box(car,ice,0,0,0,.579,.202,.182);box(car,coal,0,.098,0,.48,.044,.138)
 for(let s of [-1,1]){
 box(car,red,0,-.047,s*.084,.568,.021,.01)
 for(let k=0;k<7;k++)box(car,milk,(k-3)*.079,.016,s*.098,.062,.105,.009,1)}
-if(!j){globe(car,milk,.292,0,0,.071,1);halo(car,.319,.025,0,.65,0xffae5f,.77)}}
+if(!j){globe(car,milk,.292,0,0,.071,1);halo(car,.319,.025,0,.65,0xffffff,.77)}}
 trains.push({below,cars})
 }
 for(let m=0;m<2;m++){
@@ -282,7 +293,7 @@ finishWalls()
 for(let i of [4,8])fleet[i].scale.y=-1
 let rail=fleet[6],pipes=fleet[7]
 for(let k=0;k<5;k++){
-let dir=k%2?-1:1,y=.86-k*.402,z=dir*(1.15+k*.37),x=dir*(1.09-k*.22)
+let dir=k%2?-1:1,y=.88-k*.423,z=.51+k*.416,x=dir*(1.09-k*.22)
 box(rail,iron,x,y,z,7.23,.093,.37)
 for(let j=0;j<7;j++){
  let X=x-2.94+j*.884
@@ -290,21 +301,21 @@ for(let j=0;j<7;j++){
  for(let s of [-1,1]){
  box(rail,coal,X,y+.161,z+s*.137,.856,.142,.019)
  for(let n=0;n<8;n++)box(rail,j%3?milk:amber,X+(n-3.5)*.101,y+.166,z+s*.149,.073,.082,.018,1)}
- if(j%3===0){cyl(rail,coal,X,(y+1.71)/2,z,.05,1.71-y);halo(rail,X,y+.166,z+.16,.614,0xff9637,.64)}
+ if(j%3===0){cyl(rail,coal,X,(y+1.79)/2,z,.05,1.79-y);halo(rail,X,y+.166,z+.16,.614,0xffffff,.64)}
 }}
 for(let i=0;i<20;i++){
- let x=(i-9.5)*.416,z=Math.sin(i*3.58)*2.617,y=.892-.239*(i%7),dx=(i%2?1:-1)*.86
+ let x=(i-9.5)*.416,z=-.46-(i%4)*.442,y=.892-.239*(i%7),dx=(i%2?1:-1)*.86
  pipe(pipes,i%3?iron:steel,[[x,1.808,z],[x,y+.25,z],[x+dx*.119,y,z],[x+dx*.91,y-.194,z],[x+dx,y-.39,z],[x+dx,-1.81,z]],.039+i%3*.034)
  for(let f of [-1,1])cyl(pipes,steel,x+(f<0?dx:0),f*1.231,z,.244,.079)
 }
 for(let j=0;j<20;j++){
- let a=j*tau/20,x=4.34*Math.sin(a),z=4.34*Math.cos(a)
+ let a=j*tau/20,x=4.19*Math.sin(a),z=-2.69+.38*Math.cos(a)
  cyl(pipes,iron,x,1.26,z,.081,1.06)
  cyl(pipes,steel,x,1.64,z,.152,.172)
  cyl(pipes,iron,x,-1.16,z,.092,1.36)
  cyl(pipes,steel,x,-1.65,z,.155,.162)
 }
-const drum=new T.Mesh(new T.CylinderGeometry(4.96,4.96,1.17,96),new T.MeshPhongMaterial({color:0x151b21,specular:0x8c9395,shininess:48}));tank.add(drum)
+const drum=new T.Mesh(new T.CylinderGeometry(4.96,4.96,1.17,96),new T.MeshPhongMaterial({color:0x111112,specular:0x999999,shininess:48}));tank.add(drum)
 for(let s of [-1,1])for(let i=0;i<3;i++)cyl(tank,i===0?steel:coal,0,s*(.564-.055*i),0,9.992-.025*i,.038)
 for(let k=0;k<72;k++){
  let a=tau*k/72,X=4.966*Math.sin(a),Z=4.966*Math.cos(a)
@@ -386,15 +397,15 @@ function fog(p,x,y,z,w,h,color,alpha,add=false){
  g.scale.set(w,h,1);g.position.set(x,y,z);p.add(g);mists.push({g,x,y,alpha})}
 for(let i=0;i<8;i++){
  let x=(i%2?1:-1)*(.5+rand()*3.6)
- fog(abyss,x,2.63+rand()*1.74,2.03+rand()*1.68,6.45,2.88,0x0e171b,.218)
- fog(abyss,x,2.1+rand()*1.92,.1,4.89,2.41,0x9e2619,.21,true)
- fog(deck,x,.2+rand()*1.7,1.5+rand()*2.78,4.7,1.35,0x78838a,.134,true)
+ fog(abyss,x,2.63+rand()*1.74,2.03+rand()*1.68,6.45,2.88,0x101010,.218)
+ fog(abyss,x,2.1+rand()*1.92,.1,4.89,2.41,0xae0606,.174,true)
+ fog(deck,x,.2+rand()*1.7,1.5+rand()*2.78,4.7,1.35,0x878787,.134,true)
 }
-fog(abyss,0,3.99,-1,10.6,4.35,0x8c1d16,.63,true)
-fog(abyss,.2,4.17,4.3,9.3,2.95,0x0c1218,.167)
-fog(deck,0,2.44,-3,11.93,4.38,0x87919b,.276,true)
-fog(tank,-2.05,.86,3.3,6.17,.82,0x839295,.283,true)
-fog(tank,2.51,.82,3.28,5.84,1.02,0x687987,.24,true)
+fog(abyss,0,3.99,-1,10.6,4.35,0x92040a,.395,true)
+fog(abyss,.2,4.17,4.3,9.3,2.95,0x0e0e0e,.167)
+fog(deck,0,2.44,-3,11.93,4.38,0x999999,.276,true)
+fog(tank,-2.05,.86,3.3,6.17,.82,0x888888,.283,true)
+fog(tank,2.51,.82,3.28,5.84,1.02,0x777777,.24,true)
 // Screen space rain remains independent of model orbit
 const drops=new T.BufferGeometry(),lines=[]
 for(let j=0;j<1090;j++){
@@ -428,7 +439,7 @@ for(let m=0;m<2;m++){
  let X=4.69*Math.sin(a),Z=4.69*Math.cos(a)
  cyl(p,iron,X,.16,Z,.017,.32)
  box(p,0xffddb1,X,.315,Z,.093,.019,.032,1,0,a)
- halo(p,X,.28,Z+.023,.643,m?0xea2a17:0xff9a32,m?.36:.65)}
+ halo(p,X,.28,Z+.023,.643,m?0xea2a17:0xffffff,m?.36:.65)}
  }
  for(let k=0;k<31;k++){
  let u=k/31,A=path(u),B=path(u+1/31)
@@ -459,10 +470,55 @@ for(let j=0;j<23;j++){
  pipe(abyss,0x151a1b,[[x,.47,z],[x,dy*.71,z],[x+.045,dy,z],[x1,dy+.214,z-.1],[x1,.561,z-.22]],.008+rand()*.01)
 }
 
+// Service windows in the inverted block, recessed behind a grille
+const gaze={value:0},liftLight={value:0}
+const watched=new T.TextureLoader().load('shaft.webp',()=>{dirty=true})
+const chamber=group(abyss,-1.194,3.019,1.885)
+box(chamber,0x101010,0,-.619,-.141,1.541,2.77,.267)
+for(let s of [-1,1]){
+ box(chamber,0x393939,s*.753,-.62,.018,.061,2.82,.094)
+ for(let n=0;n<3;n++)cyl(chamber,0x1d1c1c,s*(.791+n*.041),-.483,.015,.033,2.999)
+}
+for(let j=0;j<7;j++){
+ let y=-1.935+j*.175
+ box(chamber,0x080808,0,y,.022,1.46,.133,.038)
+ for(let k=0;k<6;k++)box(chamber,j%3===0&&k===1?signal:iron,(k-2.5)*.216,y,.049,.156,.064,.023,+(j%3===0&&k===1))}
+const watchMat=new T.ShaderMaterial({uniforms:{gaze,liftLight,photo:{value:watched}},vertexShader:`
+varying vec2 t;
+void main(){t=vec2(uv.x,1.-uv.y);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+fragmentShader:`varying vec2 t;
+uniform sampler2D photo;uniform float gaze,liftLight;
+void main(){
+ vec2 cell=t*vec2(8.,7.);
+ vec2 f=fract(cell);
+ float rim=smoothstep(.0,.13,min(t.x,1.-t.x))*smoothstep(.0,.16,min(t.y,1.-t.y));
+ float pane=step(.16,f.x)*step(.15,f.y);
+ float glow=clamp(1.-abs(floor(cell.y)-liftLight)*.82,0.,1.)*step(2.,cell.x)*step(cell.x,6.);
+ float eye=texture2D(photo,vec2(.5)+(t-.5)*vec2(.528,1.091)).r;
+ vec3 colour=vec3(.028+.069*pane*(1.-gaze))+vec3(.97,.016,.012)*glow*pane*(1.-gaze);
+ colour+=vec3(1.,.992,.985)*pow(eye,1.12)*rim*gaze*1.31*(1.-smoothstep(.261,.38,abs(t.y-.5)));
+ colour+=vec3(.96)*gaze*(1.-smoothstep(.009,.034,distance(t,vec2(.53,.58))));
+ gl_FragColor=vec4(colour,1.);}`})
+let panel=new T.Mesh(new T.PlaneGeometry(1.46,1.427),watchMat)
+panel.position.z=.036;chamber.add(panel)
+for(let i of [-1,1]){
+ box(chamber,iron,0,i*.746,.072,1.518,.04,.109)
+ box(chamber,coal,i*.409,0,.056,.017,1.48,.06)
+ for(let j=0;j<3;j++)box(chamber,coal,0,i*(.456+j*.082),.064,1.445,.029,.045)
+}
+for(let i=0;i<5;i++){
+ let X=-1.88+i*.066
+ pipe(abyss,0x090909,[[X,2.1,2.11],[X+.031,3.48,2.08],[X+.09,4.14+i*.086,2.024],[X+.78,4.16+i*.113,2.001],[-.49,3.79,1.91]],.011)
+}
+
 let lamps=[]
 for(let {p,g,m,list} of batch.values()){
 let mat=m?new T.MeshBasicMaterial:new T.MeshPhongMaterial({shininess:24,specular:0x353942})
 if(p===mirror){mat.color.setHex(0xb74936);for(let item of list)item[1].multiply(new T.Color(m?0xff3220:0xc87672))}
+for(let [,c] of list){
+let r=c.r,g=c.g,b=c.b,y=.23*r+.69*g+.08*b;
+if(r>g*3.1&&r>b*3.4&&r>.105)c.setRGB(1.15*r,.006*r,.012*r);
+else c.setScalar(y*(m?1.39:1.04))}
 let a=new T.InstancedMesh(g,mat,list.length);list.forEach(([mx,c],i)=>{a.setMatrixAt(i,mx);a.setColorAt(i,c)})
 if(m)lamps.push([mat,p])
 else mat.onBeforeCompile=shader=>{
@@ -475,9 +531,9 @@ outgoingLight*=ao*(.76+grain*.38);
 p.add(a)}
 batch.clear()
 function sun(c,n,x,y,z){let a=new T.DirectionalLight(c,n);a.position.set(x,y,z);S.add(a);return a}
-let key=sun(0xede6d9,2.24,5,8,6)
-sun(0xb6cbde,2.05,-5,4,-3);sun(0xc6def1,.32,-4,-1,4)
-S.add(new T.HemisphereLight(0xdbecff,0x444753,.75))
+let key=sun(0xfffdfa,2.24,5,8,6)
+sun(0xf3f4f6,2.05,-5,4,-3);sun(0xfafafa,.32,-4,-1,4)
+S.add(new T.HemisphereLight(0xe4e4e6,0x414141,.75))
 function ride(time,shown){
  for(let {below,cars} of trains){
  let cycle=(time+2.58)%150
@@ -516,14 +572,14 @@ function reset(){aim=1;turn=0;pitch=.077}
 el('#reset').onclick=()=>{reset();set(0)}
 function draw(dt){
 if(!reduce.matches)age+=dt;else dt=2;let menu=goal===2
-if(menu||goal===0&&stage>0){aim=1;turn=move(turn,0,dt*6);pitch=move(pitch,.077,dt*2)}
+if(menu||stage>0){turn=Math.atan2(Math.sin(turn),Math.cos(turn));aim=1;turn=move(turn,0,dt*8);pitch=move(pitch,.077,dt*2)}
 zoom=move(zoom,aim,dt*3)
-opacity=move(opacity,+(menu&&stage===1),dt/.37)
-if(!opacity&&!menu){stage=move(stage,0,dt/1.48)}
-else if(menu&&phase===1)stage=move(stage,1,dt/1.56)
+opacity=move(opacity,+(menu&&stage===1),dt/.3)
+if(!opacity&&!menu){stage=move(stage,0,dt/1.93)}
+else if(menu&&phase===1)stage=move(stage,1,dt/1.91)
 if(goal>0||stage===0)phase=move(phase,+(goal>0),dt/(goal?1.64:1.88))
 dim=move(dim,+secret,dt*1.7)
-if(opacity===0&&stage===0&&nav.scrollTop)nav.scrollTop=0
+if(stage<.52&&nav.scrollTop)nav.scrollTop=0
 nav.style.opacity=smooth(opacity);nav.style.visibility=opacity?'visible':'hidden';nav.inert=!menu||opacity<.95
 let a=smooth(phase),b=smooth(stage),v=mob?b:0,desk=mob?0:b
 let sc=mix(Math.min(w/11.34,h/11.96),Math.min(w/11.96,h/17.64),a)*zoom
@@ -532,44 +588,76 @@ C.left=-w/2/sc;C.right=-C.left;C.top=h/2/sc;C.bottom=-C.top;C.updateProjectionMa
 root.rotation.set(mix(pitch,.029,b),(.016*Math.sin(age*.44)+turn)*(1-b),0,'XYZ')
 let inv=root.quaternion.clone().invert(),hh=nav.children[0].getBoundingClientRect().height
 let sep=.149+a*2.628
+const route=mob?stage:0,openLane=smooth(route/.31),sort=smooth((route-.26)/.423)
+const fold=1-smooth(route/.231)
 deck.position.y=sep
-deck.scale.setScalar(Math.max(.001,1-v*2));deck.visible=v<.5
-tank.scale.set(1-.054*v,Math.max(.001,a*(1-v)),1)
-tank.visible=a>.015&&v<.987;tank.position.y=-1.342*a
+deck.scale.setScalar(Math.max(.0001,fold))
+deck.visible=fold>.003
+tank.scale.set(fold,Math.max(.00001,a*fold),fold)
+tank.visible=a>.003&&fold>.003;tank.position.y=-1.342*a
 if(!mob)nav.style.setProperty('--side',Math.max(100,w*.482-sc*5.45)+'px')
-const offsets=[[0,2.56,0],[-2,1.86,-1.15],[2,1.82,-1.22],[0,.58,2.55],[0,-2.61,0],[4.32,.68,.99],[0,0,0],[0,0,0],[0,-1.52,0]]
+const offsets=[[0,2.56,0],[-2,1.86,-1.15],[2,1.82,-1.22],[0,.58,2.55],[0,-2.61,0],[4.32,.68,.99],[0,.42,1.33],[0,0,-1.31],[0,-2.46,0]]
 const spans=[6.34,8.52,8.64,10.3,6.32,4.5,9.73,9.8,11.2]
+const startX=[0,-.249,.249,-.113,-.391,.314,-.075,.243,.077]
+const startY=[.079,.209,.209,.331,.794,.331,.453,.466,.793]
+const laneX=[-.162,-.258,.118,-.134,-.391,.31,-.075,.162,.018]
+const safeH=[6.25,5.09,5.11,3.54,6.24,2.93,3.3,4.39,6.37]
 fleet.forEach((g,i)=>{
- let y=i===6||i===7?.994*a:i===4||i===8?-sep:sep
+ let core=i===6||i===7,sign=i===4||i===8?-1:1
+ let y=core?1.029*a:sign*sep
  g.position.set(0,y,0);g.rotation.set(0,0,0)
- let size=i===6||i===7?a:1
- g.visible=size>.01
- if(mob&&v>0){
- let target=Math.min(w*.326/spans[i],hh/[6.24,5.15,5.16,3.54,6.24,2.9,3.33,4.18,5.12][i])
+ let sy=core?a*.897:1
+ g.scale.set(1,sign*sy,1);g.visible=sy>.003
+ if(mob&&route>0){
+ let target=Math.min(w*.317/spans[i],hh/safeH[i])
  let [x0,y0,z0]=offsets[i],cy=(i+.5)*hh-nav.scrollTop+6
- let pt=new V(-w*.307/sc,(h/2-cy)/sc,0).applyQuaternion(inv)
- let scale=target/sc
+ let slide=smooth((route-.594-.011*i)/(.328+.009*i))
+ let rowH=Math.min(hh,h/9)
+ let band=(i+.5)/9
+ let Cx=mix(mix(startX[i],laneX[i],sort),-.307,slide)
+ let Cy=mix(mix(startY[i],band,sort),cy/h,slide)
+ let pt=new V(Cx*w/sc,(.5-Cy)*h/sc,0).applyQuaternion(inv)
+ let scale=mix(Math.min(target,rowH*.846/safeH[i],w*(i===6||i===7?.244:.31)/spans[i]),target,slide)/sc
  let rot=new T.Euler([.11,.152,.112,.23,-.14,.18,.09,.13,-.14][i],[0,-.49,.54,0,0,-.46,.17,.37,0][i],0)
- pt.sub(new V(x0,y0,z0).applyEuler(rot).multiplyScalar(scale))
- g.position.lerp(pt,v);g.position.z+=Math.sin(Math.PI*v)*(i-4)*1.25
- g.rotation.set(rot.x*v,rot.y*v,0);size=mix(size,scale,v)
+ let spread=1+slide*(i===0||i===4?1.12:i===1||i===2?.168:0)
+ let t=openLane,angle=smooth((route-.31)/.36)
+ let origin=new V(x0,y0*sy,z0).add(g.position)
+ let center=origin.lerp(pt,t)
+ if(i===4){
+ let fall=smooth(route/.219)
+ let left=smooth((route-.187)/.178)
+ let rise=smooth((route-.354)/.323)
+ let dest=new V(mix(-.391,-.307,slide)*w/sc,mix(-.421,mix(.5-band,.5-cy/h,slide),rise)*h/sc,0).applyQuaternion(inv)
+ let low=new V(0,-.421*h/sc,0).applyQuaternion(inv)
+ center=new V()
+ center.set(0,y+y0*sy,0).lerp(low,fall).lerp(dest,left)
+ t=fall
+ }
+ g.rotation.set(rot.x*angle,rot.y*angle,0)
+ g.scale.set(mix(1,scale*spread,t),sign*mix(sy,scale,t),mix(1,scale,t))
+ let anchor=new V(x0,y0*sign,z0).multiply(g.scale).applyEuler(g.rotation)
+ g.position.copy(center.sub(anchor))
  }else if(!mob)nav.children[i].style.top=((i%2?(.143+Math.floor(i/2)*.238):(.101+Math.floor(i/2)*.199))*100)+'%'
- let spread=1+v*(i===0||i===4?1.12:i===1||i===2?.168:0);g.scale.set(size*spread,(i===4||i===8)?-size:size,size)
 })
-let cut=smooth((age%29-6)/3)*(1-smooth((age%29-13)/2))
+let local=age%31
+let cut=smooth((local-4)/2.8)*(1-smooth((local-12)/2.4))
+let appear=smooth((local-6.64)/1.69)*(1-smooth((local-11.18)/.59))
+liftLight.value=local<7?-2+(local-2)*2.12:-10
+gaze.value=appear*(1-dim)*(1-openLane)*(1-smooth((zoom-1.42)/.24))
+chamber.visible=openLane<.99
 tide.value=age;outage.value=cut;dusk.value=dim
 rain.visible=v<.5&&!reduce.matches
 mists.forEach(({g,x,y,alpha},j)=>{
  g.position.x=x+.57*Math.sin(age*.22+j*1.613);g.position.y=y+.089*Math.cos(age*.46+j*2)
- g.material.opacity=alpha*(1-v)*(.924+.095*Math.sin(age*.433+j))})
-warning.forEach((g,i)=>g.material.opacity=(.54+cut*.53)*(.78+.191*Math.sin(age*3+i*.415)))
-mirror.position.x+=cut*.17*(1-v)
-mirror.rotation.z-=.042*cut*(1-v)
+ g.material.opacity=alpha*(1-openLane)*(.924+.095*Math.sin(age*.433+j))})
+warning.forEach((g,i)=>g.material.opacity=(.42-cut*.33)*(.78+.191*Math.sin(age*3+i*.415)))
+mirror.position.x+=cut*.19*(1-openLane)
+mirror.rotation.z-=.042*cut*(1-openLane)
 
 ride(age,v<.98)
 for(let [mat,p] of lamps)mat.color.setScalar((p===fleet[8]||p===fleet[4] ? .52:1)*(1-.91*dim)*(hover>=0&&p===fleet[hover]?1.8:1))
 beacons.forEach((b,i)=>b.material.opacity=(.71+.28*Math.sin(age*3+i))*(1-dim))
-key.intensity=1.83-1.63*dim
+key.intensity=2.1-1.92*dim
 R.render(S,C)
 }
 function tick(t){let dt=Math.min(.25,(t-last)/1000);last=t;let frozen=(mob&&stage===1&&opacity===1&&goal===2&&!secret&&!dim);let k=[w,h,hover,nav.scrollTop].join("/");if(!frozen||k!==tick.prev||dirty)draw(dt);tick.prev=frozen?k:null;dirty=false;requestAnimationFrame(tick)}
