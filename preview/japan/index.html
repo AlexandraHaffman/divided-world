@@ -1022,17 +1022,17 @@ function drip(time){
  wet.forEach(({x,y,z,r,l,speed,off,run},i)=>{
  let u=(time*speed+off)%1,t=smooth(u/.86),pinch=smooth((u-.69)/.17),fall=(u+.14)%1/speed
  let end=y+l+.19,at=end+.025+fall*fall*4.4
- if(i%4===0)hitsWater[i/4].set(x*Math.cos(root.rotation.y)+z*Math.sin(root.rotation.y),fall-Math.sqrt((5.64-end)/4.4))
+ if(i%4===0)hitsWater[i/4].set(x*Math.cos(root.rotation.y)+z*Math.sin(root.rotation.y),fall-Math.sqrt((floodLevel-end)/4.4))
  function ring(row,h,radius,shift=0){
  for(let j=0;j<sides;j++){
  let a=j*tau/sides
  attrib.setXYZ((i*rows+row)*sides+j,x+shift+radius*Math.cos(a),h,z+radius*Math.sin(a))}}
  for(let j=0;j<15;j++){
- let f=j/14,h=y+f*(run?5.67-y:l+.19*t)
+ let f=j/14,h=y+f*(run?floodLevel+.03-y:l+.19*t)
  let width=run?.59+.135*Math.sin(h*13.-time*6.+x):.38+.22*(1.-f)+1.28*t*Math.exp(-((f-.91)**2)*169)-.415*pinch*Math.exp(-((f-.72)**2)*210)
  ring(j,h,r*(Math.max(.025,width)+1.55*(1.-f)**9)*(!run&&j===14?.025:1),.012*Math.sin(6.*f+off)*f)}
  for(let j=0;j<7;j++){
- let a=Math.PI*j/6,sz=run||at>5.66?0:r*1.17
+ let a=Math.PI*j/6,sz=run||at>floodLevel+.02?0:r*1.17
  ring(15+j,at-Math.cos(a)*sz*(1.15+.81*Math.exp(-fall*10)),sz*Math.sin(a)*(1-.19*Math.cos(a)))}
  })
  attrib.needsUpdate=true;flowGeo.computeVertexNormals()
@@ -1158,158 +1158,181 @@ void main(){
 sheet.frustumCulled=false;pool.add(sheet)
 let surfaceCopy=null
 function reflect(sc,a,b){
- const base=.5+(root.position.y-(5.64+.149+2.628*a)*Math.cos(root.rotation.x))*sc/h
- if(abyssReveal>.998||base<=.004||b>.94||detail&&detail!==4&&detail!==9||Math.abs(root.rotation.x)>.46)return
+ const base=.5+(root.position.y-(floodLevel+.149+2.628*a)*Math.cos(root.rotation.x))*sc/h
+ if(base<=.004||b>.94||detail&&detail!==4&&detail!==9||Math.abs(root.rotation.x)>.46)return
  let W=canvas.width,H=canvas.height
  if(!surfaceCopy||W!==surfaceCopy.image.width||H!==surfaceCopy.image.height){
  if(surfaceCopy)surfaceCopy.dispose()
  surfaceCopy=new T.FramebufferTexture(W,H);surfaceCopy.minFilter=surfaceCopy.magFilter=T.LinearFilter
  waterU.frame.value=surfaceCopy}
  waterU.base.value=base;waterU.unit.value.set(sc/w,sc/h)
- waterU.anchor.value=.5+root.position.x*sc/w;waterU.visibility.value=(1-.94*abyssReveal)*(1-b)*(1-smooth((Math.abs(root.rotation.x)-.18)/.27))
+ waterU.anchor.value=.5+root.position.x*sc/w;waterU.visibility.value=(1-b)*(1-smooth((Math.abs(root.rotation.x)-.18)/.27))
  R.copyFramebufferToTexture(new T.Vector2(0,0),surfaceCopy)
  R.autoClear=false;R.render(pool,screenCam);R.autoClear=true
 }
-// Five increasingly distorted echoes beneath the inverted city.
-// All blocks, trusses and window bands within a depth share a draw call.
-const echoes=group(root),strata=[]
-let abyssReveal=0
-function buildEchoes(){
- let state=811
- const next=()=>((state=Math.imul(state,1664525)+1013904223>>>0)/4294967296)
- for(let level=0;level<5;level++){
- const layer=group(echoes,0,-[7.94,12.35,15.78,18.42,20.36][level],0)
- const scale=[.838,.652,.494,.367,.258][level]
- layer.scale.set(scale,scale*.952,scale)
- layer.rotation.set([-.012,.037,-.053,.091,-.128][level],level*.678,[.012,-.048,.079,-.121,.158][level])
- const transforms=[],params=[],temp=new T.Object3D()
- function add(x,y,z,w,h,d,kind=0,rotation=0,lean=0,quat=null){
- temp.position.set(x,y,z);temp.scale.set(w,h,d)
- if(quat)temp.quaternion.copy(quat);else temp.rotation.set(0,rotation,lean)
- temp.updateMatrix();transforms.push(temp.matrix.clone());params.push(w,h,kind,next())}
- function rod(a,b,size,kind=0){
- let u=new V(...a),v=new V(...b).sub(u)
- u.addScaledVector(v,.5)
- add(...u.toArray(),size,v.length()+.003,size,kind,0,0,new T.Quaternion().setFromUnitVectors(new V(0,1,0),v.normalize()))}
- function point(t,r,y){return [r*Math.sin(t),y,r*Math.cos(t)]}
- let warp=(t,r)=>level*.108*(Math.sin(t*3+.4*level)+.47*Math.sin(7*t+level))*r/5
- // Reflected downtown, a broken second skyline under each viaduct
- for(let j=0;j<6;j++){
- let n=8+j*7,r=.866+j*.738
- for(let l=0;l<n;l++){
- let t=(l+.32)*tau/n,s=Math.sin(t),c=Math.cos(t)
- if(level>1&&Math.sin(t*4+level)>.938&&r>2.42)continue
- let x=r*s,z=r*c,W=.301+next()*.301,D=.348+next()*.27
- let base=warp(t,r),top=(.31+1.93*next()**1.43)*(1-.48*j/6),bottom=(.213+1.91*next()**1.38)*(1-.4*j/6)
- let rot=(next()-.5)*.064*level,lean=(next()-.5)*.103*level
- add(x,base+(top-bottom)/2,z,W,top+bottom,D,1,rot,lean)
- let sign=l%3===0?-1:1,height=sign>0?top:-bottom
- let center=x-height*Math.sin(lean)
- add(center,base+height,z,W*1.04,.049,D*1.06,2,rot,lean)
- if(j===4&&l%4===0){
- for(let f=0;f<3;f++)add(center+.071*f-.086,base+height+sign*.23,z,.027,.49-.11*f,.034,2)
-}
-if(j<5){
- add(center,base+height+.108*sign,z,W*.63,.21,D*.67,0,rot,lean)
- if(l%3===0){
- add(center,base+height+.35*sign,z,.034,.46,.035,2)
- add(center,base+height+.588*sign,z,.065,.067,.063,3)}
- if(l%4===0)add(center,base+height-.086*sign,z,W+.022,.028,D+.032,next()>.61?3:4,rot,lean)}
- }}
- // A familiar lattice tower, its spire increasingly pulled off axis
- for(let s of [-1,1]){
- function apex(k,y){let r=.039+.501*(1-y/3.07)**2,t=k*tau/6+y*level*.17
- return [r*Math.cos(t)+.031*level*y*y,s*y,r*Math.sin(t)]}
- for(let k=0;k<6;k++)for(let j=0;j<10;j++){
- let a=apex(k,j*.27),b=apex(k,(j+1)*.27)
- rod(a,b,.045,s>0?4:3);rod(a,apex(k+1,(j+1)*.27),.026,s>0?2:3)}
- for(let y of [2.12,2.42,2.62])add(.031*level*y*y,s*y,0,.296,.071,.29,s>0?4:3)
- rod(apex(0,2.67),apex(0,2.919),.059,3)}
- for(let k=0;k<100;k++){
- let t=k*tau/100,u=(k+1)*tau/100
- if(level>=2&&Math.sin(t*5+level)>.94)continue
- let A=warp(t,4.96),B=warp(u,4.96)
- rod(point(t,4.96,A),point(u,4.96,B),.165,0)
- for(let s of [-1,1])rod(point(t,4.976,A+s*.12),point(u,4.976,B+s*.12),.036,2)
- rod(point(t,5.057,A+.014),point(u,5.057,B+.014),.026,k%7===0?3:k%4===0?2:4)
- let F=(r,y)=>point(t,r,A+y),G=(r,y)=>point(u,r,B+y)
- rod(F(4.767,.025),G(4.767,.025),.092)
- rod(F(4.983,-.177),G(4.983,-.177),.036,2)
- if(k%2===0)rod(F(4.992,-.186),G(4.992,-.031),.038,2)
- if(k%3===0)rod(F(4.85,.024),F(4.85,.472),.018,2)
- rod(F(4.85,.467),G(4.85,.467),.015,2)
- if(k%2===0)rod(point(t,4.956,A-.13),point(t,4.945,A-.49-next()*.35),.051,2)
- if(k%6===0){
- let q=point(t,4.965,A+.398)
- rod(point(t,4.965,A+.124),q,.023,2)
- add(...q,.067,.063,.064,3)}}
- // Fine sagging service lines
- for(let k=0;k<15;k++){
- let t=k*2.39,y=-.721-.96*next()
- for(let s=0;s<3;s++){
- let prev=point(t,3.741,-.29)
- for(let j=1;j<=9;j++){
- let u=j/9,P=point(t+.61*u,3.741+.34*Math.sin(Math.PI*u),-.29+(y-.134*s)*Math.sin(Math.PI*u))
- rod(prev,P,.014,2);prev=P}}}
- const g=cube.clone()
- g.setAttribute('block',new T.InstancedBufferAttribute(new Float32Array(params),4))
- const opacity={value:0},mat=new T.ShaderMaterial({uniforms:{opacity,level:{value:level},time:tide},transparent:true,depthWrite:true,vertexShader:`
- attribute vec4 block;uniform float level;
- varying vec2 st;varying vec3 norm;varying vec4 id;
- void main(){
-  id=block;st=uv*block.xy;norm=normalize(normalMatrix*mat3(instanceMatrix)*normal);
-  vec4 p=instanceMatrix*vec4(position,1.);
-  float bend=level*.024*p.y;
-  p.xz=mat2(cos(bend),sin(bend),-sin(bend),cos(bend))*p.xz;
-  gl_Position=projectionMatrix*modelViewMatrix*p;
- }`,fragmentShader:`
- uniform float opacity,level,time;
- varying vec2 st;varying vec3 norm;varying vec4 id;
- float h(vec2 p){vec3 a=fract(vec3(p.xyx)*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
- void main(){
- float facing=clamp(dot(norm,vec3(-.6,.69,.38)),0.,1.);
- vec3 col=vec3(.077,.076,.084)*(.5+facing);
- vec3 crimson=vec3(1.,.049,.049);
- if(id.z>.5&&id.z<1.5){
- vec2 p=st*vec2(11.,8.5);
- float on=step(.774+.014*level,h(floor(p)+floor(870.*id.w)));
- vec2 f=abs(fract(p)-.5);
- float lit=(1.-smoothstep(.2,.37,f.x))*(1.-smoothstep(.19,.35,f.y))*step(.035,min(st.x,id.x-st.x));
- float row=h(vec2(id.w,floor(p.y)));
- col*=.52+id.w+.33*step(.443,f.y);
- col+=lit*on*mix(vec3(.83,.82,.8),crimson,step(.763-level*.053,row))*(.36+row*.79);
- if(row>.966)col+=lit*crimson*.54;
- }else if(id.z>3.5)col=vec3(.84,.839,.83)*(.55+id.w*.4);
- else if(id.z>2.5)col=crimson*(.77+.22*sin(time*1.54+id.w*4.));
- else if(id.z>1.5)col=vec3(.31,.294,.31)*(.42+facing);
- float fade=pow(.795,level);
- gl_FragColor=vec4(col*fade,opacity);
- }`})
- let inst=new T.InstancedMesh(g,mat,transforms.length)
- transforms.forEach((mx,i)=>inst.setMatrixAt(i,mx));layer.add(inst)
- const lights=[]
- for(let j=0;j<9;j++){
- let t=tau*j/9
- let glow=halo(layer,...point(t,4.863,.33+warp(t,4.9)),1.84,0xff1010,.32)
- lights.push([glow,.34])}
- lights.push([halo(layer,0,-1.272,1.655,6.927,0xbd0205,.24),.24])
- let haze=new T.Sprite(new T.SpriteMaterial({map:vapor,transparent:true,depthWrite:false,color:0x858180}))
- haze.position.set(0,1.85,1.14);haze.scale.set(10,1.7,1);layer.add(haze);lights.push([haze,.235])
- strata.push({layer,opacity,lights})
+// Yokohama. Local positive Y in this district points toward the flood.
+const ruin=group(abyss),flood=group(ruin),floodLevel=6.54
+const oldSeed=seed;seed=1048
+function hang(p,a,b,sag,r,c){
+ let prev=a
+ for(let k=1;k<=12;k++){
+ let t=k/12,pt=[mix(a[0],b[0],t)+Math.sin(Math.PI*t)*sag*.41,mix(a[1],b[1],t)+Math.sin(Math.PI*t)*sag,mix(a[2],b[2],t)+Math.sin(Math.PI*t)*sag*.35]
+ beam(p,c,prev,pt,r);prev=pt}}
+function fracture(x,y,z,lean,yaw,w,floors){
+ let p=group(ruin,x,y,z),d=w*.66,h=floors*.181
+ p.rotation.set(.061,yaw,lean)
+ box(p,0x15161a,0,-.045,0,w*.946,.194,d)
+ for(let j=0;j<floors;j++){
+ let Y=.181*j
+ let span=1-(j>=floors-2?.03+rand()*.21:0)
+ box(p,iron,0,Y,0,w*span,.037,d*1.04)
+ box(p,0x0c0c10,0,Y+.089,0,w*.87*span,.138,d*.924)
+ for(let f of [-1,1]){
+ for(let k=0;k<6;k++){
+ let X=(k-2.5)*w/6*span
+ if(j>=floors-2&&rand()<.46)continue
+ box(p,steel,X-w*.061,Y+.086,d*f*.49,.017,.155,.037)
+ let lit=rand()
+ if(lit<.17||j===2&&k<4)box(p,lit<.047?ice:signal,X,Y+.083,d*f*.471,w*.091,.058,.013,1)}
+ for(let k=0;k<4;k++){
+ let Z=(k-1.5)*d*.238
+ box(p,iron,w*f*.458*span,Y+.085,Z,.062,.157,.023)
+ if(rand()<.18)box(p,red,w*f*.446*span,Y+.083,Z+.06,.02,.061,.084,1)}
+ if(j<floors-2)box(p,steel,.016,Y+.015,d*f*.551,w*span,.016,.07)}
  }
+ for(let s of [-1,1]){
+ box(p,steel,s*w*.454,(h-.18)*.5,0,.053,h-.18,.057)
+ beam(p,iron,[-.428*w,0,s*d*.551],[.42*w,.499,s*d*.551],.025)
+ }
+ for(let k=0;k<15;k++){
+ let X=(rand()-.5)*w*.73,Z=(rand()-.5)*d,H=.036+rand()**2*.54
+ beam(p,k%3?iron:steel,[X,h-.194,Z],[X+rand()*.11-.04,h+H,Z],.012+rand()*.031)}
+ for(let j=0;j<12;j++){
+ let X=(rand()-.5)*w,Z=(rand()-.5)*d
+ let anchor=new V(X,0,Z).applyEuler(p.rotation).add(p.position)
+ hang(ruin,[x*.83+X*.8,.72+rand()*.92,z*.8+Z],anchor.toArray(),(rand()-.5)*.81,.009+rand()*.021,j%5?0x27272c:steel)}
+ halo(p,0,.425,d*.551,1.58,0xff1212,.42)
 }
-function descend(amount,expansion){
- echoes.visible=amount>.001
- if(!echoes.visible)return
- if(!strata.length)buildEchoes()
- echoes.position.y=-expansion*2.628
- strata.forEach(({layer,opacity,lights},i)=>{
- let shown=smooth((amount-.151*i)/.389)
- layer.visible=shown>.001
- opacity.value=shown
- lights.forEach(([sprite,alpha])=>sprite.material.opacity=shown*alpha*.77**i)
- })
+fracture(-4.42,2.38,1.91,-.44,.32,1.29,11)
+fracture(-3.48,4.69,.963,.565,-.29,1.19,7)
+fracture(4.05,3.61,1.32,-.416,-.39,1.36,9)
+fracture(3.473,2.61,-2.548,.591,.28,1.28,12)
+fracture(-2.427,3.373,-3.285,-.494,.53,1.41,12)
+fracture(.895,4.28,-2.31,.27,-.32,.93,6)
+fracture(-1.134,4.52,1.668,.371,-.42,.97,7)
+// Sheared viaduct. Exposed ballast, sleepers, catenary and fractured piers.
+function span(x,y,z,angle,yaw,n){
+ let p=group(ruin,x,y,z);p.rotation.set(0,yaw,angle)
+ let L=n*.192
+ for(let j=0;j<n;j++){
+ let X=(j+.5)*.192
+ box(p,iron,X,0,0,.19,.103,.461)
+ box(p,steel,X,-.081,0,.058,.046,.452)
+ for(let s of [-1,1]){
+ box(p,coal,X,.073,s*.187,.194,.095,.074)
+ box(p,steel,X,.101,s*.225,.194,.029,.03)
+ box(p,ice,X,-.114,s*.112,.195,.026,.027)
+ beam(p,iron,[X-.096,.12,s*.226],[X+.096,.019,s*.226],.021)}
+ if(j%4===0){
+ box(p,steel,X,-.233,-.193,.022,.49,.024)
+ box(p,iron,X,-.468,0,.035,.025,.423)
+ if(j+4<n)beam(p,iron,[X,-.46,.06],[X+.77,-.46,.06],.014)
+ box(p,signal,X,.012,.242,.11,.027,.02,1)}
+ }
+ for(let j=0;j<11;j++){
+ let Z=(rand()-.5)*.46
+ beam(p,j%3?steel:iron,[L-.05,0,Z],[L+rand()*.43,rand()*.31-.08,Z],.019)}
+ hang(p,[.034,-.04,.267],[L*.891,0,.276],.368,.021,steel)
+ return p}
+let west=span(-4.92,1.43,2.196,.385,-.37,14)
+let east=span(3.231,2.632,2.58,-.332,.68,11)
+let broken=span(-3.83,3.399,2.76,.655,-.51,11)
+function carriage(x,y,z,tilt,yaw,roll){
+ let p=group(ruin,x,y,z);p.rotation.set(roll,yaw,tilt)
+ box(p,steel,0,0,0,1.44,.382,.36)
+ box(p,coal,0,.188,0,1.34,.075,.29)
+ for(let f of [-1,1]){
+ box(p,red,0,.091,f*.184,1.43,.045,.011,1)
+ for(let j=0;j<10;j++){
+ let X=(j-4.5)*.139
+ box(p,coal,X,-.041,f*.185,.124,.144,.012)
+ if(j!==1&&j!==8&&rand()>.31)box(p,j%3?0xffefe3:signal,X,-.038,f*.194,.092,.094,.009,1)
+ else box(p,iron,X,-.046,f*.196,.009,.136,.009)}
+ for(let X of [-.54,-.437,.437,.54])obj(p,rod,coal,X,.246,.148*f,.102,.044,.102,0,Math.PI/2)
+ box(p,coal,.727,-.035,f*.073,.027,.158,.121)
+ globe(p,signal,.741,.081,f*.119,.059,1)}
+ for(let X of [-.466,0,.466]){
+ box(p,iron,X,-.207,0,.32,.067,.265)
+ for(let j=-2;j<=2;j++)box(p,coal,X+j*.055,-.246,0,.022,.012,.22)}
+ halo(p,.756,.089,.129,.71,0xff1414,.64)
 }
+carriage(-3.05,4.598,3.17,1.04,-.298,2.86)
+carriage(4.056,2.012,2.118,-.418,.539,.685)
+carriage(-2.655,5.723,3.313,-.266,.352,2.39)
+for(let j=0;j<7;j++){
+ let b=j*.043
+ hang(ruin,[-3.61+b,3.53,2.89],[-3.267+b,4.11,3.165],.247,.018,iron)
+ hang(ruin,[-3.69+b,3.36,2.89],[-3.162+b,5.72,3.241],.251,.015,j%2?steel:coal)}
+for(let j=0;j<39;j++){
+ let side=j%2?1:-1
+ let x=side*(2.44+rand()*2.2),z=(rand()-.5)*4.52
+ hang(ruin,[x,1.418,z],[x*.68,2.688+rand(),z+.631],1.317+rand()*.88,.013+rand()*.014,j%5?coal:steel)}
+// Black water sheets. Phase runs with falling distance, ragged streaming edges.
+let veils=new T.BufferGeometry(),verts=[],idx=[],streamData=[],plumes=[]
+for(let [x,y,z,width] of [[-2.109,2.671,2.67,.373],[3.295,2.715,2.61,.56],[-4.12,3.293,.163,.62],[.613,2.181,2.298,.6],[2.011,3.066,-3.21,.68],[-.83,3.94,-4.41,.551]]){
+ let offset=verts.length/3,phase=rand()*8
+ for(let j=0;j<=32;j++)for(let k=0;k<=14;k++){
+ let t=j/32,u=k/14-.5
+ verts.push(x+width*u*(1-.26*Math.sin(t*2.7)),mix(y,floodLevel,t),z+.033*Math.sin(k*2.12+phase))
+ streamData.push(k/14,t,phase)
+ let a=offset+j*15+k
+ if(j<32&&k<14)idx.push(a,a+1,a+15,a+15,a+1,a+16)}
+ box(ruin,coal,x,y-.126,z-.47,width*1.14,.214,1.21)
+ for(let side of [-1,1])beam(ruin,iron,[x+side*width*.53,y-.08,z+.1],[x+side*width*.53,y-.69,z-.55],.024)
+ box(ruin,iron,x,y-.029,z,width*1.22,.119,.44)
+ box(ruin,coal,x,y+.038,z,width,.061,.296)
+ for(let j=0;j<4;j++){
+ let plume=new T.Sprite(new T.SpriteMaterial({map:vapor,opacity:.32,transparent:true,color:j%2?0xa9a7a8:0x741816,depthWrite:false}))
+ plume.scale.set(.84,.36,1);flood.add(plume);plumes.push({plume,x,z,phase:rand()})}}
+veils.setAttribute('position',new T.Float32BufferAttribute(verts,3));veils.setAttribute('flow',new T.Float32BufferAttribute(streamData,3));veils.setIndex(idx)
+const cataract=new T.Mesh(veils,new T.ShaderMaterial({uniforms:{time:tide},transparent:true,side:T.DoubleSide,depthWrite:false,vertexShader:`
+attribute vec3 flow;uniform float time;varying vec3 f;
+void main(){f=flow;vec3 p=position;float t=flow.y;
+p.x+=.028*sin(15.*t-time*2.+flow.z)*t+.009*sin(21.*flow.x+flow.z+time*3.);
+p.z+=.044*sin(32.*flow.x+6.*t-time+flow.z)+.17*sqrt(t);
+gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
+fragmentShader:`varying vec3 f;uniform float time;
+void main(){
+ float u=f.x,t=f.y,a=f.z,v=sqrt(t+.018)*24.-time*6.2;
+ float q=u+.014*sin(v*.41+a)+.006*sin(v+u*18.);
+ float filament=sin(q*146.+sin(v+q*7.)+a)*.47+.53;
+ float stripe=pow(abs(sin(q*21.+a+.16*sin(.7*v))),11.);
+ float body=smoothstep(.03,.176,min(q,1.-q)+.056*sin(74.*q+a));
+ float s=pow(filament,2.1)*(.19+.81*stripe)*(.5+.48*sin(v+a+u*16.));
+ vec3 c=vec3(.014,.014,.021)+vec3(.86,.85,.85)*s+vec3(.466,.026,.031)*stripe*filament;
+ c+=vec3(.175)*smoothstep(.867,1.,t)*filament;
+ gl_FragColor=vec4(c,body*(.74+.23*filament)*(1.-smoothstep(.935,1.,t)));
+}`}))
+flood.add(cataract)
+const rubble=new T.InstancedMesh(cube,new T.MeshPhongMaterial({color:0x474446,shininess:47}),95),fragments=[]
+rubble.frustumCulled=false;flood.add(rubble)
+for(let j=0;j<95;j++)fragments.push([(rand()-.5)*9.67,(rand()-.5)*6.31,rand(),.034+rand()**3*.165,.048+rand()*.069])
+function inundate(t,v){
+ flood.visible=v<.83
+ if(!flood.visible)return
+ flood.scale.y=1-v*.365;flood.position.y=v*.91
+ plumes.forEach(({plume,x,z,phase})=>{
+ let a=(t*.41+phase)%1
+ plume.position.set(x+.227*Math.sin(phase*18.+a),floodLevel-.047-a*.374,z+.23)
+ plume.material.opacity=.24*Math.sin(a*Math.PI)})
+ fragments.forEach(([x,z,phase,size,speed],j)=>{
+ let u=(phase+t*speed)%1,s=size*smooth(u/.15)*(1-smooth((u-.71)/.29))
+ q.position.set(x+.142*Math.sin(u*6.28+j),floodLevel-3.013*u,z)
+ q.scale.set(s,s*(.24+phase*.47),s*.521);q.rotation.set(u*5+j,u*3+j*.91,u*7)
+ q.updateMatrix();rubble.setMatrixAt(j,q.matrix)})
+ rubble.instanceMatrix.needsUpdate=true
+}
+seed=oldSeed
 
 let lamps=[]
 for(let {p,g,m,list} of batch.values()){
@@ -1357,7 +1380,7 @@ function resize(){w=field.clientWidth;h=field.clientHeight;mob=!matchMedia('(min
 const ray=new T.Raycaster,pts=new Map
 let start,drag=false,watchedSince=0
 const lens=el('#lens'),stairs=el('#stairs')
-const views=[null,[2.52,-2.61,2.77,2.18,3.54,.02,-.116],[0,1.087,4.96,1.04,1,0,0],[0,-1.087,4.96,1.04,1,0,0],[1.92,-4.41,2,3.38,4,0,.061],[-1.194,-3.168,1.92,3.55,3.8,0,0],[0,-1.342,5,4.62,2.4,0,0],[0,.2,0,11.8,12,.94,-.21],[0,-2.43,-3.85,5.04,5,0,Math.PI],[0,-5.91,0,7.36,6.8,0,0],[0,-12.47,0,10.36,19.24,-.106,0]]
+const views=[null,[2.52,-2.61,2.77,2.18,3.54,.02,-.116],[0,1.087,4.96,1.04,1,0,0],[0,-1.087,4.96,1.04,1,0,0],[2.67,-4.62,2,5.53,5.21,0,.033],[-1.194,-3.168,1.92,3.55,3.8,0,0],[0,-1.342,5,4.62,2.4,0,0],[0,.2,0,11.8,12,.94,-.21],[0,-2.43,-3.85,5.04,5,0,Math.PI],[0,-6.79,0,8.52,6.8,0,0]]
 function visit(i){watchedSince=age;reset();set(i===6?1:0);detail=i;dirty=true}
 lens.onclick=()=>visit((detail+1)%views.length)
 function gap(){let [a,b]=pts.values();return Math.hypot(a.x-b.x,a.y-b.y)}
@@ -1367,7 +1390,7 @@ if(!drag||stage>.001)return
 if(g)aim=Math.min(3.2,Math.max(.67,aim*gap()/g))
 else{turn+=(e.x-old.x)*.011;pitch=Math.max(-.35,Math.min(.94,pitch+(e.y-old.y)*.007))}}
 canvas.onpointercancel=e=>pts.delete(e.pointerId)
-canvas.onpointerup=e=>{pts.delete(e.pointerId);if(drag||!start)return;if(detail===6&&phase>.95&&Math.abs(e.y-canvas.getBoundingClientRect().top-h/2)<h*.14){choose(9);return}if(detail){visit(0);return}if(abyssReveal>.08){reset();return}let r=canvas.getBoundingClientRect()
+canvas.onpointerup=e=>{pts.delete(e.pointerId);if(drag||!start)return;if(detail===6&&phase>.95&&Math.abs(e.y-canvas.getBoundingClientRect().top-h/2)<h*.14){choose(9);return}if(detail){visit(0);return}let r=canvas.getBoundingClientRect()
 ray.setFromCamera({x:(e.x-r.left)/w*2-1,y:1-(e.y-r.top)/h*2},C)
 let hit=ray.intersectObjects([...fleet,...(tank.visible?[tank]:[]),deck],true).find(a=>!a.object.isSprite)
 if(hit){let a=hit.object;while(a.parent!==root)a=a.parent
@@ -1459,24 +1482,18 @@ dim=move(dim,+secret,dt*1.7)
 if(stage<.52&&nav.scrollTop)nav.scrollTop=0
 nav.style.opacity=smooth(opacity);nav.style.visibility=opacity?'visible':'hidden';nav.inert=!menu||opacity<.95
 let a=smooth(phase),b=smooth(stage),v=mob?b:0,desk=mob?0:b
-let sc=mix(Math.min(w/11.34,h/11.96),Math.min(w/11.96,h/17.64),a)*zoom
-sc=mix(sc,Math.min(w*.409/11.5,h/17.64),desk)
+let sc=mix(Math.min(w/11.34,h/14.13),Math.min(w/11.96,h/19.32),a)*zoom
+sc=mix(sc,Math.min(w*.409/11.5,h/19.32),desk)
 let view=views[detail]
-let depthTarget=detail===10?1:detail||menu||stage>0?0:smooth((.018-pitch)/.237)
-abyssReveal=detail||reduce.matches?depthTarget:move(abyssReveal,depthTarget,dt*1.33)
-if(!view)sc=mix(sc,Math.min(w/11.39,h/(27.94+5.25*a))*zoom,abyssReveal)
-descend(abyssReveal,a)
 lens.hidden=menu||stage>0
-if(lens.dataset.i!=detail){lens.dataset.i=detail;lens.querySelector('span').textContent=detail?(String(detail).padStart(2,'0')+' / 10'):''}
+if(lens.dataset.i!=detail){lens.dataset.i=detail;lens.querySelector('span').textContent=detail?('0'+detail+' / 09'):''}
 if(view)sc=Math.min(w/view[3],h/view[4])*zoom
 C.left=-w/2/sc;C.right=-C.left;C.top=h/2/sc;C.bottom=-C.top;C.updateProjectionMatrix()
 root.rotation.set(mix(pitch,.029,b),(.016*Math.sin(age*.44)+turn)*(1-b),0,'XYZ')
-root.position.set(0,7.782*abyssReveal,0)
-if(!view&&abyssReveal>0)root.rotation.x=mix(root.rotation.x,-.14+(pitch+.219)*.42,abyssReveal)
+root.position.set(0,.448*(1-b),0)
 if(view){
  root.rotation.set(view[5]+pitch-.077,view[6]+turn,0)
- if(detail===10)root.rotation.x=Math.max(-.29,Math.min(.24,root.rotation.x))
- let pt=new V(...view);
+ let pt=new V(...view)
  if(detail===6)pt.y=-1.342*a
  else pt.y+=Math.sign(pt.y)*2.628*a
  root.position.copy(pt.applyQuaternion(root.quaternion)).negate()
@@ -1491,12 +1508,12 @@ deck.visible=fold>.003
 tank.scale.set(fold,Math.max(.00001,a*fold),fold)
 tank.visible=a>.003&&fold>.003;tank.position.y=-1.342*a
 if(!mob)nav.style.setProperty('--side',Math.max(100,w*.482-sc*5.45)+'px')
-const offsets=[[0,2.56,0],[-2,1.86,-1.15],[2,1.82,-1.22],[0,.58,2.55],[0,-2.61,0],[4.32,.68,.99],[0,.42,1.33],[0,0,-1.31],[0,-2.46,0]]
+const offsets=[[0,2.56,0],[-2,1.86,-1.15],[2,1.82,-1.22],[0,.58,2.55],[0,-2.61,0],[4.32,.68,.99],[0,.42,1.33],[0,0,-1.31],[0,-2.94,0]]
 const spans=[6.34,8.52,8.64,10.3,6.32,4.5,9.73,9.8,11.2]
 const startX=[0,-.249,.249,-.113,-.391,.314,-.075,.243,.077]
 const startY=[.079,.209,.209,.331,.794,.331,.453,.466,.793]
 const laneX=[-.162,-.258,.118,-.134,-.391,.31,-.075,.162,.018]
-const safeH=[6.25,5.09,5.11,3.54,6.24,2.93,3.3,4.39,6.37]
+const safeH=[6.25,5.09,5.11,3.54,6.24,2.93,3.3,4.39,7.31]
 fleet.forEach((g,i)=>{
  let core=i===6||i===7,sign=i===4||i===8?-1:1
  let y=core?1.029*a:sign*sep
@@ -1544,6 +1561,7 @@ for(let [n,o] of [[1,hall],[2,chart],[7,lock]]){
  arrange(n,o,...viewAngles[n]);o.position.y+=morph*(n===1?.371:n===7?-.119:-.216)*Math.min(w*.326/dimensions[n][0],hh*.938/dimensions[n][1])/sc
  o.scale.setScalar(morph*Math.min(w*.326/dimensions[n][0],hh*.938/dimensions[n][1])/sc)
 }
+inundate(age,openLane)
 let local=age%31
 stairs.hidden=!!view||menu||!mob||reduce.matches
 let stair=(age%24)*.67
