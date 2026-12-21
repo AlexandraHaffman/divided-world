@@ -87,7 +87,7 @@ let path=top?'M'+X+' '+(cy+btn.offsetHeight/2+5)+' V'+(Y-8):'M'+end+' '+cy+' H'+
 return '<g><path d="'+path+'"/><circle cx="'+X+'" cy="'+Y+'" r="3.1"/>'+(top?'':'<rect x="'+(end-4)+'" y="'+(cy-4)+'" width="8" height="8" transform="rotate(45 '+end+' '+cy+')"/>')+'</g>'}).join('')
 }
 let field=el('#field'),state='shut',picked=-1,testAt=-100,over=-1
-let zoom=1,aim=1,turn=0,tilt=.537,phase=0,age=0,last=0,run=0
+let zoom=1,aim=1,turn=0,tilt=.537,phase=0,age=0,last=0
 let mobile=()=>getComputedStyle(lines).display==='none'
 function setState(s){
 state=s;document.querySelector('main').dataset.state=s;aim=1;turn=0;tilt=.537
@@ -102,7 +102,7 @@ el('dialog').showModal()
 }
 el('dialog').onclose=()=>picked=-1
 el('dialog').onclick=e=>{if(e.target===el('dialog'))e.target.close()}
-el('#toggle').onclick=()=>{if(state==='shut'){setState('unfold');run=0}else setState(state==='nav'?'shut':'nav')}
+el('#toggle').onclick=()=>{if(state==='shut'){setState('unfold')}else setState(state==='nav'?'shut':'nav')}
 el('#look').onclick=()=>setState(state==='open'?'nav':'open')
 el('#menu').onclick=()=>state==='shut'?el('#toggle').click():setState('nav')
 let fieldW,fieldH
@@ -179,7 +179,20 @@ let a=group(p);a.rotation.y=k*Math.PI/8
 let x=k*1.192
 let panel=new T.Mesh(meshScreen,material);panel.position.set(x,.563,0);a.add(panel)
 for(let d of [-1,1]){let grille=new T.Mesh(meshScreen,lace);grille.position.set(x,.563,d*.076);a.add(grille)}
-for(let j=0;j<12;j++){let t=j*tau/12;box(a,gold,x+.674*Math.sin(t),.332+.67*Math.cos(t),.092,.056,.055,.053,0,0,0,-t)}
+function strap(x1,y1,x2,y2,z,w,c){
+let dx=x2-x1,dy=y2-y1
+box(a,c,x+(x1+x2)/2,(y1+y2)/2,z,Math.hypot(dx,dy)+.015,w,.057,0,0,0,Math.atan2(dy,dx))}
+for(let f of [-1,1]){
+strap(.777*f,-1.198,.777*f,.696,.118,.074,bronze)
+let prev=[.777*f,.696]
+for(let j=1;j<=12;j++){let u=j/12,X=f*.777*(1-u*u),Y=.696+1.39*u
+strap(...prev,X,Y,.113,.077,bronze);strap(prev[0]*.91,prev[1]-.064,X*.91,Y-.064,.148,.023,gold);prev=[X,Y]}}
+for(let ring=0;ring<2;ring++){
+let prev
+for(let j=0;j<=24;j++){let t=j*tau/24,r=(ring?.431:.672)*(j%2?.712:1),X=r*Math.sin(t),Y=.332+r*Math.cos(t)
+if(prev)strap(...prev,X,Y,ring?.159:.122,ring?.039:.053,ring?gold:bronze)
+if(!ring&&j%2===0)box(a,0xffbf6c,x+X,Y,.169,.069,.069,.067,0,0,0,-t)
+prev=[X,Y]}}
 for(let s of [-1,1]){
 box(a,bronze,x,.56+s*1.796,0,2.035,.166,.22)
 box(a,gold,x,.56+s*1.79,.119,2.035,.033,.031)
@@ -240,15 +253,33 @@ if(!y)shade(p,x-.057,z-.05,w*1.52+.66,d*1.52+.66,.141)
 box(p,c,x,y+h*.5,z,w,h,d)
 box(p,bronze,x,y+h-.092,z,w+.058,.08,d+.058)
 box(p,cream,x,y+h,z,w+.096,.127,d+.096)
-box(p,0x897463,x,y+h+.068,z,w-.129,.032,d-.129)
+box(p,0x675342,x,y+h+.068,z,w-.129,.032,d-.129)
+for(let k of [-1,1]){
+box(p,cream,x,y+h+.119,z+k*d*.48,w+.04,.113,.073)
+box(p,stone,x+k*w*.48,y+h+.119,z,.071,.113,d)
+for(let f of [-1,1]){
+let X=x+k*w*.47,Z=z+f*d*.47
+box(p,cream,X,y+h/2,Z,.12,h+.34,.12)
+box(p,gold,X,y+h+.195,Z,.14,.05,.14)}}
+box(p,gold,x,y+h-.139,z,w+.077,.033,d+.077)
 for(let side=0;side<2;side++)for(let s of [-1,1]){
 let n=Math.max(2,Math.round((side?d:w)*3.2)),len=(side?d:w)/n
 for(let j=0;j<n;j++){
 let b=(j-(n-1)/2)*len,X=side?x+s*(w/2+.011):x+b,Z=side?z+b:z+s*(d/2+.011)
 let win=rand()<.31?0xffbe6e:ink
-box(p,bronze,X,y+h*.452,Z,side?.052:len*.712,h*.615,side?len*.712:.052)
-box(p,win,X+(side?s*.031:0),y+h*.436,Z+(side?0:s*.031),side?.027:len*.52,h*.54,side?len*.52:.027,win===ink?0:1)
-box(p,cream,X+(side?0:len*.47),y+h*.435,Z+(side?len*.47:0),.052,h*.876,.071)
+let rot=side?Math.PI/2:0
+function face(c,H,W,D,offset,depth,m=0){box(p,c,X+(side?s*offset:0),y+H,Z+(side?0:s*offset),W,D,depth,m,0,rot)}
+face(0x463027,h*.407,len*.932,h*.62,.018,.072)
+face(ink,h*.386,len*.75,h*.57,.056,.026)
+face(win,h*.375,len*.406,h*.43,.069,.019,win===ink?0:1)
+face(gold,h*.399,.019,h*.515,.079,.019)
+face(cream,h*.131,len,.067,.063,.089)
+for(let k of [-1,1]){
+let dx=side?0:k*len*.183,dz=side?k*len*.183:0
+box(p,cream,X+dx+(side?s*.082:0),y+h*.683,Z+dz+(side?0:s*.082),len*.51,.054,.072,0,0,rot,-k*.61)}
+let U=X+(side?s*.066:len*.465),W=Z+(side?len*.465:s*.066)
+box(p,cream,U,y+h*.419,W,.051,h*.849,.059)
+box(p,stone,U,y+h*.659,W,.09,.063,.095)
 }}}
 function portal(p,x,z,h,w){
 box(p,bronze,x,h*.45,z,w,h*.9,.16)
@@ -260,28 +291,46 @@ let angles=[0,5,-5,3,-3,1,-1].map(n=>n*Math.PI/6)
 const spire=group(root);lots.push(spire)
 for(let j=0;j<5;j++){plate(spire,[dark,bronze,cream,copper,bronze][j],.081+j*.094,2.52-j*.231,.109);hoop(spire,1.26-j*.116,.126+j*.094,gold)}
 for(let i=0;i<32;i++){let t=i*tau/32;box(spire,fire,Math.sin(t)*.993,.306,Math.cos(t)*.993,.053,.131,.036,1)}
-let bright=new T.MeshStandardMaterial({color:0xffdd9b,metalness:.45,roughness:.24,side:T.DoubleSide})
+const flameMetal=new T.MeshStandardMaterial({color:0xffdc92,metalness:.38,roughness:.27,side:T.DoubleSide})
+const ridge=new T.MeshPhongMaterial({color:0xa74c18,shininess:54,specular:0xffc880})
+const glint=new T.MeshBasicMaterial({color:0xffdb88})
+function filament(path,w,m){spire.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(path),64,w,6,false),m))}
 for(let k=0;k<4;k++){
-let pts=[],edges=[[],[]],idx=[]
-for(let j=0;j<=60;j++){
-let u=j/60,t=k*tau/4+u*3.53-.32,r=.053+.55*(1-u)**4+.58*Math.sin(Math.PI*u)**2*Math.sin(Math.PI*(u-.275))**2+.23*u*(1-u)
-for(let f of [-1,1]){let w=(.145+.035*Math.sin(u*Math.PI))*(1-u**6)*f
-let pt=new V(r*Math.sin(t)+w*Math.cos(t),.447+7.035*u,r*Math.cos(t)-w*Math.sin(t));pts.push(...pt.toArray());edges[f<0?0:1].push(pt)}
-let m=j*2;if(j)idx.push(m-2,m-1,m,m,m-1,m+1)}
-let geom=new T.BufferGeometry;geom.setAttribute('position',new T.Float32BufferAttribute(pts,3));geom.setIndex(idx);geom.computeVertexNormals();spire.add(new T.Mesh(geom,bright))
-for(let path of edges)spire.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(path),62,.032,5,false),new T.MeshStandardMaterial({color:gold})))}
-for(let j=0;j<26;j++){let y=3.75+j*.132,r=.088+.405*Math.sin(j/26*Math.PI)
-cyl(spire,j%3?0xffac41:0xffdc85,0,y,0,r,.119,1)
-if(j%6===0)halo(spire,0,y,.131,1.97,0xff8011,.77)}
-cyl(spire,gold,0,3.8,0,.068,7.53);globe(spire,fire,0,7.61,0,.111,1);halo(spire,0,7.5,0,.922)
+let pts=[],idx=[],rails=[[],[],[]]
+for(let j=0;j<=64;j++){
+let u=j/64,t=k*tau/4+u*2.75-.55,r=.063+.623*(1-u)**5+.69*Math.sin(Math.PI*u)**.82*Math.exp(-((u-.723)**2)/.068)
+let y=.455+7.13*u
+for(let f of [-1,0,1]){
+let w=(.125+.051*Math.sin(u*Math.PI))*(1-u**6)*f,d=r+(f===0?.077*(1-u**4):0)
+let pt=new V(d*Math.sin(t)+w*Math.cos(t),y,d*Math.cos(t)-w*Math.sin(t))
+pts.push(...pt.toArray());rails[f+1].push(pt)}
+if(j)for(let f=0;f<2;f++){let i=j*3+f;idx.push(i-3,i-2,i,i,i-2,i+1)}}
+let geom=new T.BufferGeometry;geom.setAttribute('position',new T.Float32BufferAttribute(pts,3));geom.setIndex(idx);geom.computeVertexNormals();spire.add(new T.Mesh(geom,flameMetal))
+filament(rails[0],.035,ridge);filament(rails[2],.026,ridge);filament(rails[1],.012,glint)}
+for(let i=0;i<16;i++){
+let t=i*tau/16
+for(let y of [.51,.81])cyl(spire,gold,.562*Math.sin(t),y,.562*Math.cos(t),.077,.079)
+cyl(spire,cream,.562*Math.sin(t),.666,.562*Math.cos(t),.048,.31)}
+hoop(spire,.569,.83,copper,.06)
+for(let j=0;j<39;j++){
+let u=j/39,y=3.925+j*.087,r=.057+.733*Math.sin(Math.PI*u)**.78
+cyl(spire,j%4?0xffab36:0xffe890,0,y,0,r,.077,1)
+if(j%4===0)cyl(spire,bronze,0,y-.045,0,r+.04,.018)}
+for(let i=0;i<10;i++){
+let line=[]
+for(let j=0;j<=24;j++){let u=j/24,t=i*tau/10+u*.36,r=.046+.378*Math.sin(Math.PI*u)**.78;line.push(new V(r*Math.sin(t),3.91+3.41*u,r*Math.cos(t)))}
+filament(line,.019,i%2?ridge:glint)}
+const heartGlow=halo(spire,0,5.67,.43,2.77,0xff790e,.66)
+cyl(spire,gold,0,3.83,0,.066,7.61);globe(spire,fire,0,7.69,0,.092,1);halo(spire,0,7.57,0,.64)
 for(let i=1;i<=6;i++){
 let p=group(root);lots.push(p)
 for(let j=0;j<4;j++)box(p,[bronze,cream,dark,gold][j],0,-.224+j*.087,0,2.724-j*.039,.098,2.348-j*.038)
 box(p,stone,0,.099,0,2.563,.073,2.154)
 for(let k of [-1,1])for(let f of [-1,1]){palm(p,k*1.178,f*.833,.722+rand()*.444);box(p,0x455128,k*1.101,.15,f*.684,.286,.11,.661)}
 if(i===1){
-hall(p,0,-.47,2.246,.815,1.25)
-hall(p,-.519,-.51,1.062,.653,.41,cream,1.266)
+hall(p,0,-.47,2.246,.815,1.44)
+hall(p,-.519,-.51,1.062,.653,.55,cream,1.51)
+hall(p,.597,-.51,.704,.602,.34,stone,1.51)
 for(let k of [-1,1])hall(p,k*.693,.387,.58,.969,.834)
 hall(p,0,.113,.84,.334,.788);portal(p,0,.346,.808,.48)
 box(p,water,0,.167,.828,.494,.066,.525)
@@ -298,21 +347,23 @@ for(let j=0;j<5;j++)box(p,gold,0,.41+j*.216,-.691,2.39,.053,.061)
 }else if(i===3){
 hall(p,0,-.106,1.841,1.677,.879,cream);dome(p,0,.967,-.163,1.36,0x789899)
 for(let k of [-1,1]){hall(p,k*.911,.462,.439,.777,1.054);dome(p,k*.911,1.093,.47,.353,cream)}
+for(let f of [-1,1]){hall(p,f*.914,-.681,.457,.575,1.19);dome(p,f*.914,1.289,-.681,.39,0x709894)}
 portal(p,0,.781,.886,.535);box(p,0x50c5bb,0,.775,.906,1.195,.044,.027,1)
 }else if(i===4){
 hall(p,0,0,1.658,1.398,1.128);dome(p,0,1.219,-.083,1.157,copper)
 for(let k of [-1,1]){let x=k*.908;cyl(p,cream,x,1.145,.435,.249,2.253);for(let y of [1.32,1.85,2.206])cyl(p,gold,x,y,.435,.371,.095);dome(p,x,2.282,.435,.312,copper)}
+for(let f of [-1,1]){cyl(p,cream,f*.714,.61,-.705,.58,1.22);dome(p,f*.714,1.235,-.705,.601,copper)}
 portal(p,0,.73,1.11,.563)
 }else if(i===5){
 box(p,water,0,.155,.486,2.545,.05,1.189)
 hall(p,-.316,-.506,1.489,.687,.713);hall(p,.658,-.448,.56,.829,1.42,dark)
-globe(p,cream,.658,1.831,-.448,.657)
+globe(p,cream,.658,1.915,-.448,.657);cyl(p,bronze,.658,1.608,-.448,.494,.167);hall(p,-.601,-.554,.697,.546,.442,stone,.76)
 for(let j=0;j<2;j++){let z=.295+j*.486,x=-.24+j*.46
 obj(p,ball,0x364353,x,.221,z,1.939,.343,.412);box(p,0x949c99,x,.406,z,.647,.263,.306)
 cyl(p,ink,x,.81,z,.049,.671);box(p,cream,x,1.056,z,.403,.051,.035)}
 }else{
 hall(p,0,-.329,2.027,1.147,.954);hall(p,0,-.353,1.211,.768,.579,cream,.963)
-dome(p,0,1.576,-.359,.683,cream)
+dome(p,0,1.676,-.359,.807,cream)
 for(let j=-3;j<=3;j++){cyl(p,cream,j*.296,.547,.678,.102,1.091);cyl(p,gold,j*.296,1.02,.678,.146,.11)}
 box(p,cream,0,1.093,.429,2.12,.146,.748);portal(p,0,.303,.872,.561)
 for(let j=0;j<4;j++)box(p,cream,0,.113+j*.054,1.062-j*.106,1.46,.061,.113)}
@@ -370,8 +421,8 @@ function resize(){fieldW=field.clientWidth;fieldH=field.clientHeight;R.setPixelR
 const move=(a,b,d)=>a+Math.max(-d,Math.min(b-a,d))
 function frame(dt){
 let w=fieldW,h=fieldH,m=mobile()
-age+=dt;run+=dt
-if(state==='unfold'&&run>3.15)setState('nav')
+age+=dt
+if(state==='unfold'&&phase===1)setState('nav')
 let entering=state==='nav'
 reveal=move(reveal,+(entering&&stage===1),dt/(entering?.48:.45))
 nav.style.opacity=smooth(reveal);nav.style.visibility=reveal>0?'visible':'hidden';nav.inert=reveal<1||!entering
@@ -379,7 +430,7 @@ if(entering){settle=.33;if(phase===1)stage=move(stage,1,dt/1.26)}
 else if(reveal<=0){if(stage>0)stage=move(stage,0,dt/1.72);else settle=Math.max(0,settle-dt)}
 if(state!=='shut')phase=move(phase,1,dt/1.65);else if(!stage&&!settle)phase=move(phase,0,dt/2.08)
 zoom=move(zoom,aim,dt*3)
-let a=smooth(phase),b=smooth(stage),v=m?b:0,desk=m?0:b
+let a=smooth(phase),b=entering?mix(smooth(stage),stage*(2-stage),.22):smooth(stage),v=m?b:0,desk=m?0:b
 let scale=mix(Math.min(w/14.72,h/16.8),Math.min(w/21.39,h/17.64),a)*zoom
 scale=mix(scale,Math.min(w*.47,h*.84)/20.76,desk)
 screenScale=scale;C.left=-w/2/scale;C.right=-C.left;C.top=h/2/scale;C.bottom=-C.top;C.updateProjectionMatrix()
@@ -394,7 +445,7 @@ let t=i*tau/8,r=6.01+3.455*a
 g.position.set(Math.sin(t)*r*shrink,-.64*a,Math.cos(t)*r*shrink)
 g.scale.setScalar(shrink);g.visible=v<.676
 let arm=arms[i];arm.position.set(5.18*Math.sin(t)*shrink,-.15,5.18*Math.cos(t)*shrink);arm.scale.set(shrink,shrink,(r-5.17)*shrink);arm.visible=v<.676})
-let brightTime=age-testAt
+heartGlow.material.opacity=.58+.09*Math.sin(age*2.7);let brightTime=age-testAt
 let lit=smooth(brightTime*1.6)*(1-smooth((brightTime-3.8)*1.24));lamp.intensity=lit*17
 lights.forEach(o=>{o.material.opacity=.4+lit*1.55;o.scale.setScalar(.66+lit*2.7)})
 el('#story').hidden=brightTime<0||brightTime>4.65
@@ -427,6 +478,6 @@ resize();new ResizeObserver(resize).observe(field);frame(0);document.body.classL
 requestAnimationFrame(tick)
 }
 setState('shut')
-try{init3()}catch(err){console.error(err);el('canvas')?.remove();el('#toggle').onclick=()=>{if(state==='shut'){setState('open');setTimeout(()=>{if(state==='open')setState('nav')},1500)}else setState(state==='nav'?'shut':'nav')};new ResizeObserver(arrange).observe(field)}
+try{init3()}catch(err){console.error(err);el('canvas')?.remove();el('#toggle').onclick=()=>{if(state==='shut'){setState('open');setTimeout(()=>{if(state==='open')setState('nav')},650)}else setState(state==='nav'?'shut':'nav')};new ResizeObserver(arrange).observe(field)}
 
 })()</script></body></html>
