@@ -85,9 +85,7 @@ window.DWrenderParticipant=function(){
   // hero
   const heroImg = cin?`<div class="cbg" style="background-image:url('${cin}')"></div><img src="${cin}" alt="${esc(c.name)}">`:`<div class="noimg" style="${fac(c)}">КИНЕМАТОГРАФИЧЕСКИЙ ПОРТРЕТ ОЖИДАЕТСЯ</div>`;
   const avatarEl = av?`<img class="avatar" src="${av}" alt="${esc(c.name)}">`:`<div class="avatar noimg" style="${fac(c)}">◈</div>`;
-  const placeBadge = c.provisional ? `<span class="tag gold">Предварительные оценки${spoil?" · "+fmt(c.total):""}</span>` : spoil
-    ? `<span class="place-badge ${c.placement===1?'win':''}">${c.placement===1?'♛ ':''}#${c.placement} · ${esc(c.elim_band)}</span>`
-    : `<span class="tag gold">РЕЗУЛЬТАТ СКРЫТ · режим последовательного чтения</span>`;
+  const placeBadge=spoil ? `<span class="place-badge">Отбор · #${c.prelim_rank} · ${fmt(c.total)}</span>` : "";
   const awards = spoil && c.awards.length
     ? c.awards.map(a=>`<span class="tag gold">★ ${esc(a)}</span>`).join("")
     : "";
@@ -132,7 +130,7 @@ window.DWrenderParticipant=function(){
     return `Завершила конкурс на ${pl}-м месте.`;
   }
   const reactionBlock = spoil && p.reaction?
-    `<div class="card" style="border-color:var(--gold-dim)"><h3>Итог и реакция</h3><div class="chron"><p><b style="color:var(--gold)">${outcome(c.placement)}</b> ${esc(p.reaction)}</p></div></div>`:"";
+    `<div class="card" style="border-color:var(--gold-dim)"><h3>Архив · Итог и реакция</h3><div class="chron"><p><b style="color:var(--gold)">${outcome(c.placement)}</b> ${esc(p.reaction)}</p></div></div>`:"";
 
   host.innerHTML =
     `<div class="participant-hero" style="${fac(c)}"><div class="facbar"></div>`+

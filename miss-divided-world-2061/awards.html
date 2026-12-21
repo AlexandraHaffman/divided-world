@@ -16,18 +16,18 @@
   <div class="wrap"><div id="main"></div></div>
   <div id="foot"></div>
 </div>
-<script src="data/data.js?v=79"></script>
+<script src="data/data.js?v=79"></script><script src="data/entrants.js?v=43d"></script><script src="data/selection.js?v=1"></script>
 <script>window.CB="";</script>
-<script src="assets/js/main.js?v=79"></script>
+<script src="assets/js/main.js?v=61cut1"></script>
 <script>
 (function(){
   if(!window.DWguard()) return;
   window.DWinit("awards.html");
   const DW=window.DWget(), esc=window.DWesc, fac=window.DWfac;
   const host=document.getElementById("main");
-  const hero=`<div class="round-hero" style="border:none;padding:0 0 8px"><div class="rn">специальные титулы</div>`+
+  const hero=`<div class="round-hero" style="border:none;padding:0 0 8px"><div class="rn">Мисс Талант · остальные титулы в архиве</div>`+
     `<h1 style="font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(32px,7vw,52px)">Награды</h1>`+
-    `<div class="sub">За отдельные выступления жюри присудило восемнадцать наград. Получить их могли и те, кто выбыл до финала.</div></div>`;
+    `<div class="sub">Первую награду вечера разделили две участницы. Остальные титулы сохранены из прежней версии конкурса.</div></div>`;
   if(!DWcanRead()){
     host.innerHTML=`<div class="section">${hero}<div class="spoiler-shield">`+
       `<div class="serif" style="font-size:20px;color:var(--white)">Награды раскрываются вместе с итогами</div>`+
@@ -35,7 +35,7 @@
       `<button class="btn" onclick="DWreveal()">Показать награды</button></div></div>`;
     return;
   }
-  const desc={miss_talent:"лучший сольный номер без мета-сил среди 38 участниц",best_interview:"глубина, честность и владение словом в закрытой комнате",
+  const desc={miss_talent:"лучший сольный номер среди 43 участниц",best_interview:"глубина, честность и владение словом в закрытой комнате",
     best_swimwear:"пластика, присутствие и цельность образа у воды",
     best_gown:"концепция, силуэт и свет вечернего выхода",
     best_costume:"верность фракции и сила фракционного образа",

@@ -34,7 +34,9 @@ const titles=[["До эфира","До открытия остаётся нед�
 const arrivals=Object.fromEntries(DW.contestants.map(c=>[c.slug,DW.performances[c.slug].arrival.mode]));
 // Keep chapter IDs stable for saved reading progress.
 titles[13]=['Без границ','Пять минут на сцене. У всех десяти участниц одинаковый бюджет. Разрешены мета-силы, сценические эффекты и приглашённые артисты.','18 октября'];
-titles[22]=['Скрытые таланты','Каждая из '+DW.contestants.length+' участниц выходит на сцену одна. Мета-силы запрещены. За лучший номер жюри вручит титул «Мисс Талант».','16 октября'];
+titles[22]=['Скрытые таланты','Каждая из '+DW.contestants.length+' участниц выходит на сцену одна. Мета-силы разрешены. За лучший номер жюри вручит титул «Мисс Талант».','16 октября'];
+titles[8]=['Двадцать имён','Церемония объявления полуфиналисток · 43 → 20','16 октября'];
+for(let i=9;i<=21;i++)titles[i][0]='Архив · '+titles[i][0];
 const order=titles.map((_,i)=>i);
 order.splice(7,0,order.pop());
 window.DWorder=order;
@@ -87,6 +89,7 @@ if(!document.getElementById('app')){
  let meta=document.createElement('meta');meta.name='robots';meta.content='noindex,nofollow';document.head.append(meta);
  document.addEventListener('DOMContentLoaded',()=>{
  if(!DWunlocked())return;
+ if(chapterID>=9&&chapterID<=21)document.getElementById('main')?.insertAdjacentHTML('beforebegin','<p class="muted">Архив конкурса · прежний состав полуфинала и финала</p>');
  if([0,1].includes(chapterID))markChapter();
  document.querySelectorAll('.chip,.rb-head').forEach(el=>{el.tabIndex=0;el.role='button';el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();el.click()}}});
  })
@@ -179,7 +182,7 @@ window.DWcard = function(c, opts={}){
   const ph = src
     ? `<img src="${src}" alt="${esc(c.name)}" loading="lazy">`
     : `<div class="noimg"><span class="glyph">◈</span><span class="mono">ПОРТРЕТ 1:1<br>ОЖИДАЕТСЯ</span></div>`;
-  const place = spoil ? `<div class="place">#${c.placement}</div>` : "";
+  const place = spoil ? `<div class="place">Отбор · #${c.prelim_rank}</div>` : "";
   const href = `${opts.base||CB}contestants/participant.html?slug=${c.slug}`;
   const h = slugHash(c.slug);
   const sigil = SIGILS[h%SIGILS.length];
@@ -283,7 +286,7 @@ window.DWmarks=(rk,slug,id)=>{
 };
 window.DWprotocol = function(rk, slug, title){
   const sc = (DW.scores[rk]||{})[slug]; if(!sc) return "";
-  const remarks=rk==="swimwear" && DW.performances[slug].swimwear.comments;
+  const remarks=DW.performances[slug][rk]?.comments;
   const jmap = {}; (DW.jury||[]).forEach(j=>jmap[j.id]=j);
   const rows = Object.entries(sc.judges).map(([jid,val])=>{
     const j=jmap[jid]||{name:jid,role:""};

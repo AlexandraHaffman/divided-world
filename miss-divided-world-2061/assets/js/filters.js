@@ -16,7 +16,7 @@ function apply(){
     (!fQuery||c.name.toLowerCase().includes(fQuery)||c.arch.toLowerCase().includes(fQuery)||c.faction.toLowerCase().includes(fQuery)));
   if(fSort==="name") a.sort((x,y)=>x.name.localeCompare(y.name,'ru'));
   else if(fSort==="faction") a.sort((x,y)=>x.faction.localeCompare(y.faction,'ru')||x.name.localeCompare(y.name,'ru'));
-  else if(fSort==="place"&&window.DWspoilers()) a.sort((x,y)=>x.placement-y.placement);
+  else if(fSort==="place"&&window.DWspoilers()) a.sort((x,y)=>x.prelim_rank-y.prelim_rank);
   else a.sort((x,y)=>x.faction.localeCompare(y.faction,'ru')||x.name.localeCompare(y.name,'ru'));
   const grid=document.getElementById("cat-grid");
   grid.innerHTML=a.map(c=>window.DWcard(c)).join("")||`<p class="muted">Ничего не найдено.</p>`;
@@ -29,7 +29,7 @@ window.DWrenderCatalog=function(){
     factions().map(([f,n])=>{ const c=all.find(x=>x.faction===f);
       return `<span class="chip" data-f="${esc(f)}" style="${fac(c)}">${esc(f)} · ${n}</span>`;}).join("");
   const sortOpts=`<span class="chip" data-s="roster">Реестр</span><span class="chip" data-s="name">Имя</span>`+
-    `<span class="chip" data-s="faction">Фракция</span>`+(spoil?`<span class="chip" data-s="place">Итоговое место</span>`:"");
+    `<span class="chip" data-s="faction">Фракция</span>`+(spoil?`<span class="chip" data-s="place">Место в отборе</span>`:"");
   host.innerHTML=
     `<div class="section"><div class="round-hero" style="border:none;padding:0 0 6px">`+
     `<div class="rn">каталог · <span id="cat-count">${all.length}</span> из ${all.length}</div><h1>Участницы</h1>`+

@@ -5,6 +5,7 @@ if (DWguard()) {
    program.splice(program.length-1,0,[a.id,a.title,a.genre,a.color,a.frames])
    chronicle[a.id]=a
  }
+ for(const [id,act] of Object.entries(DW.verifiedActs))Object.assign(chronicle[id],{marks:act.marks,voices:act.voices})
  const cast=program.map(([id,title,genre,color,frames],i)=>({id,title,genre,color:'#'+color,frames,i,...{name:DW.contestants[id-1].name}}))
  // Reading and photo routes share the same source frames and viewer.
  let reading=false
@@ -13,22 +14,22 @@ if (DWguard()) {
  const copy=t=>'<p class="copy">'+t+'</p>'
  const modes=a=>'<nav class="modes" aria-label="Режим просмотра"><a href="'+(a?link(a,false):'#program')+'" '+(!reading?'aria-current="page"':'')+'>'+(a?'Фото':'Программа')+'</a><a href="'+(a?link(a,true):'#reports')+'" '+(reading?'aria-current="page"':'')+'>Репортаж</a></nav>'
  const sum=a=>chronicle[a.id].marks.reduce((s,n)=>s+n,0)
- const score=a=>(sum(a)/70).toFixed(2).replace('.',',')
+ const score=a=>(sum(a)/70).toFixed(4).replace('.',',')
  function verdict(a){
   const final=a.i===cast.length-1,rows=cast.slice(0,a.i+1).sort((a,b)=>sum(b)-sum(a))
   const rank=x=>rows.findIndex(y=>sum(y)===sum(x))+1
   const {marks,voices}=chronicle[a.id]
   return '<aside class="verdict"><small>Мисс Талант · 2061</small><details><summary>Судейская ложа <span>'+(voices?'7 реплик':'Предварительные оценки')+'</span></summary>'+
-  DW.jury.map((j,k)=>'<blockquote><div><b>'+j.name+'</b><strong>'+(marks[k]/10).toFixed(1).replace('.',',')+'</strong></div>'+(voices?'<p>«'+voices[k]+'»</p>':'')+'</blockquote>').join('')+
+  DW.jury.map((j,k)=>'<blockquote><div><b>'+j.name+'</b><strong>'+(marks[k]/10).toFixed(1).replace('.',',')+'</strong></div>'+(voices?'<p>«'+DWesc(voices[k])+'»</p>':'')+'</blockquote>').join('')+
   '</details><details><summary>'+(final?'Итоги вечера':'После '+(a.i+1)+' из 43')+'<span>'+score(a)+' / 10</span></summary>'+
-  (final?'<h2>Мисс Талант — 2061</h2><p class="winner">'+rows[0].name+'</p>':'')+
-  '<p class="note">Предварительный зачёт. Среднее семи оценок из десяти. При равной сумме участницы делят место. Номинация не влияет на общий зачёт конкурса.</p>'+
+  (final?'<h2>Мисс Талант — 2061</h2><p class="winner">'+rows.filter(x=>sum(x)===sum(rows[0])).map(x=>x.name).join(' и ')+'</p>':'')+
+  '<p class="note">Среднее семи оценок из десяти. При равной сумме участницы делят место. Вес номера в предварительном отборе — 10 %. За титул дополнительных баллов нет.</p>'+
   rows.map(x=>'<a class="standing" '+(x===a?'aria-current="true"':'')+' href="'+url(x)+'"><span>'+pad(rank(x))+'</span><span>'+x.name+'</span><b>'+score(x)+'</b></a>').join('')+'</details></aside>'
  }
  function report(a){
   const {intro,body}=chronicle[a.id],id=a.id
   let out=heading(a)
-  if(!a.i)out+=copy('В амфитеатре Нейтраль-Ата гаснет свет. Впереди сорок три сольных выхода. Сегодня разрешены мета-силы, и в первых рядах по этому поводу уже шутят, что места на балконе стоило продавать дороже. Семеро судей выбирают «Мисс Талант». За размах дара самого по себе баллов не дают.')
+  if(!a.i)out+=copy('В амфитеатре Нейтраль-Ата гаснет свет. Впереди сорок три сольных выхода. Сегодня разрешены мета-силы, и в первых рядах по этому поводу уже шутят, что места на балконе стоило продавать дороже. Семеро судей выбирают «Мисс Талант». За масштаб мета-силы сам по себе баллов не дают.')
   out+='<p class="call">'+intro+'</p>'+copy(body[0])
   if(id===1)return out+nim()+copy(body[1])
   if(id>=39&&a.frames.length>1)return out+story(a).slice(heading(a).length)+copy(body[1]);
@@ -156,7 +157,7 @@ if (DWguard()) {
   if(a){
    const prev=cast[a.i-1],next=cast[a.i+1]
    root.className='act a'+a.id+(reading?' reading':'')
-   root.innerHTML=modes(a)+(reading?report(a)+verdict(a):story(a))+'<footer><a class="prev" href="'+(prev?url(prev):index)+'" aria-label="Назад">←</a><a href="'+(next?url(next):index)+'"><small>'+(next?'Далее':'Финал')+'</small>'+(next?next.name:reading?'Все главы':'К программе')+'　→</a></footer>'
+   root.innerHTML=modes(a)+(reading?report(a)+verdict(a)+(next?'':'<p class="copy"><a href="index.html#top-20">Двадцать имён · Церемония →</a></p>'):story(a))+'<footer><a class="prev" href="'+(prev?url(prev):index)+'" aria-label="Назад">←</a><a href="'+(next?url(next):index)+'"><small>'+(next?'Далее':'Финал')+'</small>'+(next?next.name:reading?'Все главы':'К программе')+'　→</a></footer>'
    const range=$('.compare input')
    if(range)range.oninput=()=>$('.compare').style.setProperty('--cut',range.value+'%')
    bindPlay()
