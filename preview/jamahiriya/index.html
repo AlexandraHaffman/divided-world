@@ -50,6 +50,7 @@ canvas{position:absolute;inset:0;touch-action:none;z-index:1}.webgl #model{visib
 #light{position:relative;right:auto;top:auto;width:auto;font:15px Georgia;color:#ffcb86;padding:9px 16px;border:1px solid #95633c;margin-top:18px}
 #returnHome{position:absolute;left:3%;top:3px;display:grid;place-items:center;width:48px;height:48px;color:inherit}#returnHome svg{stroke:currentColor;fill:none;width:24px;stroke-width:1.35}
 @media(min-aspect-ratio:11/10) and (min-width:761px){.webgl nav{animation:appear .55s both}@keyframes appear{from{opacity:0}to{opacity:1}}}
+.webgl nav,.webgl main[data-state] nav .item{transition:none!important;animation:none!important}
 </style>
 <body hidden><script>document.body.hidden=!admitted</script><main data-state="shut"><header><a id="returnHome" href="../../#f9" aria-label="К фракциям"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg></a><img src="../../assets/home/orbit13/jamahiriya.webp" alt=""><h1>Джамахирия Нар</h1><button aria-label="Разделы" id="menu"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M9 19h13"/></svg></button></header>
 <div id="field"><div hidden id="story">Плановая проверка сетей</div><div id="model"><div class="art closed"><img alt="" src="still.webp"></div><div class="art open"><img alt="" src="still.webp"></div></div><nav aria-label="Разделы"><svg class="line"></svg></nav></div>
@@ -96,7 +97,7 @@ if(s==='nav')arrange()
 function choose(i){
 picked=i
 el('article').innerHTML='<h2>'+data[i][0]+'</h2><p>'+data[i][2]+'</p>'+(i===2?'<button id="light">Плановая проверка сетей</button>':'')
-if(i===2)el('#light').onclick=()=>{el('dialog').close();setState('open');testAt=age;el('#story').hidden=false}
+if(i===2)el('#light').onclick=()=>{el('dialog').close();testAt=age+(state==='nav'?2.17:0);setState('open');el('#story').hidden=false}
 el('dialog').showModal()
 }
 el('dialog').onclose=()=>picked=-1
@@ -143,19 +144,32 @@ for(let i=0;i<18;i++){let t=tau*i/18;for(let j=0;j<5;j++){let v=(j+.5)*.314,r0=r
 cyl(p,gold,x,y+.607*r,z,.029,.245*r);globe(p,fire,x,y+.736*r,z,.052,1)}
 function palm(p,x,z,h){
 cyl(p,0x6a4627,x,h*.49,z,.046,h)
-for(let j=0;j<11;j++){let t=j*2.4,r=h*.202,y=h*(.89+rand()*.19);q.rotation.order='YXZ';obj(p,ball,[0x485321,0x657135,0x384318][j%3],x+r*Math.sin(t),y,z+r*Math.cos(t),h*.143,h*.068,h*.52,0,(h-y)*2.8,t);q.rotation.order='XYZ'}}
+for(let j=0;j<11;j++){let t=j*2.4,r=h*.202,y=h*(.89+rand()*.19);q.rotation.order='YXZ';obj(p,ball,[0x58722d,0x96a549,0x405e25][j%3],x+r*Math.sin(t),y,z+r*Math.cos(t),h*.155,h*.081,h*.58,0,(h-y)*2.8,t);q.rotation.order='XYZ'}}
 const screen=texture(768,1024,(b,w,h)=>{
 let grd=b.createRadialGradient(w/2,h*.85,10,w/2,h*.8,h*.77)
-;['#ffe297','#ff9e2b','#bf4a09','#48170b','#180f10'].forEach((c,i)=>grd.addColorStop(i/4,c))
+;['#ffdb75','#ff8320','#bf4a09','#48170b','#180f10'].forEach((c,i)=>grd.addColorStop(i/4,c))
 b.fillStyle=grd;b.fillRect(0,0,w,h)
-function star(x,y,r,n){b.beginPath();for(let j=0;j<2*n;j++){let t=j*Math.PI/n,l=j%2?r*.46:r;b.lineTo(x+Math.sin(t)*l,y+Math.cos(t)*l)}b.closePath();b.stroke()}
-for(let f=0;f<2;f++){
-b.strokeStyle=f?'#b86c32':'#32180e';b.lineWidth=f?2:11;b.lineJoin='round'
-for(let y=-1;y<14;y++)for(let x=-1;x<10;x++)star(96*x+(y%2?48:0),y*80,65,8)
-b.lineWidth=f?4:18;star(384,625,274,12);star(384,625,184,12)
-b.beginPath();b.moveTo(92,h);b.lineTo(92,457);b.bezierCurveTo(92,276,310,234,384,100);b.bezierCurveTo(458,234,676,276,676,457);b.lineTo(676,h);b.stroke()
-for(let n of [10,33,49])b.strokeRect(n,n,w-n*2,h-n*2)}
 for(let i=0;i<20000;i++){b.fillStyle=rand()<.5?'#0002':'#ffce821c';b.fillRect(rand()*w,rand()*h,3,3)}})
+const filigree=texture(768,1400,(b,w,h)=>{
+function ring(x,y,r,n,inner=.71,offset=0){
+b.moveTo(x+Math.sin(offset)*r,y+Math.cos(offset)*r)
+for(let j=1;j<=2*n;j++){let t=j*Math.PI/n+offset,l=j%2?r*inner:r;b.lineTo(x+Math.sin(t)*l,y+Math.cos(t)*l)}b.closePath()}
+function trace(draw,weight){
+for(let [colour,k,d] of [['#29130c',1,0],['#89502a',.6,0],['#efb766',.17,-.28]]){
+b.save();b.translate(d*weight,d*weight);b.strokeStyle=colour;b.lineWidth=k*weight;b.lineJoin='round';b.beginPath();draw();b.stroke();b.restore()}}
+trace(()=>{for(let y=0;y<16;y++)for(let x=0;x<9;x++){
+let X=x*96,Y=y*96;ring(X,Y,57,8,.646)
+ring(X+48,Y+48,24,4,.64)
+}},14)
+trace(()=>{for(let y=0;y<4;y++)for(let x=0;x<3;x++)ring(x*384,y*384,201,8,.76)},19)
+for(let r of [0,34]){
+trace(()=>{b.moveTo(81+r,h);b.lineTo(81+r,534);b.bezierCurveTo(81+r,319,301,258+r,384,112+r);b.bezierCurveTo(467,258+r,687-r,319,687-r,534);b.lineTo(687-r,h)},25)}
+trace(()=>{ring(384,790,265,12,.791);ring(384,790,208,12,.67);ring(384,790,95,12,.63)},23)
+trace(()=>{for(let i=0;i<12;i++){
+let t=i*tau/12;b.save();b.translate(384,790);b.rotate(t);b.moveTo(0,55);b.lineTo(43,142);b.lineTo(0,251);b.lineTo(-43,142);b.closePath();b.restore()}},13)
+trace(()=>{for(let x of [12,47])b.rect(x,x,w-x*2,h-x*2)},21)
+})
+const lace=new T.MeshBasicMaterial({map:filigree,side:T.DoubleSide,color:0xbb835b,transparent:true,depthWrite:false})
 let material=new T.MeshBasicMaterial({map:screen,side:T.DoubleSide}),meshScreen=new T.PlaneGeometry(1.947,3.54)
 for(let i=0;i<8;i++){
 let t=tau*i/8,p=group(root);walls.push(p);p.rotation.y=t
@@ -164,12 +178,14 @@ for(let k of [-1,1]){
 let a=group(p);a.rotation.y=k*Math.PI/8
 let x=k*1.192
 let panel=new T.Mesh(meshScreen,material);panel.position.set(x,.563,0);a.add(panel)
+for(let d of [-1,1]){let grille=new T.Mesh(meshScreen,lace);grille.position.set(x,.563,d*.076);a.add(grille)}
+for(let j=0;j<12;j++){let t=j*tau/12;box(a,gold,x+.674*Math.sin(t),.332+.67*Math.cos(t),.092,.056,.055,.053,0,0,0,-t)}
 for(let s of [-1,1]){
 box(a,bronze,x,.56+s*1.796,0,2.035,.166,.22)
 box(a,gold,x,.56+s*1.79,.119,2.035,.033,.031)
 box(a,stone,x,.56+s*1.897,0,2.088,.068,.25)
 box(a,copper,x+s*.982,.56,0,.089,3.76,.165)}
-halo(a,x,-.561,.143,2.73,0xff790e,.52)
+halo(a,x,-.561,.143,2.73,0xff790e,.33)
 box(link,dark,k*.228,.025,.5,.136,.395,1)
 box(link,cream,k*.228,.227,.5,.092,.032,1)
 box(link,copper,k*.307,.063,.5,.035,.126,1)
@@ -198,15 +214,29 @@ for(let j=0;j<16;j++){let l=2.14+j*.19;box(deck,j%3?0x4d9e93:gold,x*l,.18,z*l,.1
 }
 }
 hoop(deck,5.225,.345,gold)
-for(let j=0;j<8;j++){
-let r=5.28-j*.607, y=-1.24-j*.348
-plate(deck,j%2?ink:dark,y,r*2,.412);hoop(deck,r,y-.12,bronze)
-for(let k=0;k<40;k++){
-let t=k*tau/40+j*.056,h=.39+rand()*.937
-box(deck,rand()<.4?0x514138:dark,Math.sin(t)*r,y-h*.33,Math.cos(t)*r,r*.127,h,.187,0,0,t)
-box(deck,rand()<.31?fire:bronze,Math.sin(t)*(r+.097),y-.23,Math.cos(t)*(r+.097),.037,.121,.026,1,0,t)}}
-for(let i=0;i<42;i++){let t=i*tau/42;let a=cloud(dust,Math.sin(t)*5.97,-2.62+rand()*.76,Math.cos(t)*5.97,2.6+rand()*2.2,.35+rand()*.82,.153,0xd18c52);a.material.rotation=Math.sin(t)*.356}
+for(let j=0;j<11;j++){
+let r=5.29-.327*j-.014*j*j,y=-1.33-j*.627,n=48-3*j
+plate(deck,j%2?0x392c28:0x30272b,y,r*1.94,.76)
+hoop(deck,r*.99,y+.195,0xa1673a,.058)
+for(let k=0;k<n;k++){
+let t=k*tau/n+j*.037,h=.88+rand()*.83,w=r*5.82/n
+function rib(c,u,v,b,d,l,m=0){box(deck,c,Math.sin(t)*u,y+v,Math.cos(t)*u,b,d,l,m,0,t)}
+rib([0x806950,0x514b45,0x614d43,0x393336][k%4],r,-.15,w,h,.29)
+rib(0x261e1d,r+.143,-.126,w*.64,h*.8,.055)
+rib(k%3?bronze:gold,r+.195,.16,w*.85,.066,.059)
+rib(k%4?0x88715b:0xbc9167,r+.198,-.23,w*.153,h,.067)
+if(rand()<.43)rib(fire,r+.208,-.34,w*.087,.124,.076,1)
+if(k%4===0)rib(0xb1794a,r+.233,-.43,w*.46,.113,.09)
+}}
+cyl(deck,bronze,0,-8.04,0,.49,1.18);globe(deck,fire,0,-8.67,0,.116,1)
+for(let i=0;i<8;i++){let t=tau*i/8
+for(let j=0;j<4;j++){let r=5.46-.31*j
+box(deck,0x967459,r*Math.sin(t),-1.42-.62*j,r*Math.cos(t),.447,1.344,.413,0,0,t)
+box(deck,bronze,(r+.218)*Math.sin(t),-1.42-.62*j,(r+.218)*Math.cos(t),.218,1.16,.057,0,0,t)}}
+for(let i=0;i<42;i++){let t=i*tau/42;let a=cloud(dust,Math.sin(t)*5.97,-3.39+rand()*.76,Math.cos(t)*5.97,2.6+rand()*2.2,.35+rand()*.82,.224,0xd18c52);a.material.rotation=Math.sin(t)*.356}
+const shadow=texture(128,128,b=>{let g=b.createRadialGradient(64,64,3,64,64,64);g.addColorStop(0,'#000');g.addColorStop(.51,'#000c');g.addColorStop(1,'#0000');b.fillStyle=g;b.fillRect(0,0,128,128)})
 function hall(p,x,z,w,d,h,c=stone,y=0){
+if(!y)shade(p,x-.057,z-.05,w*1.52+.66,d*1.52+.66,.141)
 box(p,c,x,y+h*.5,z,w,h,d)
 box(p,bronze,x,y+h-.092,z,w+.058,.08,d+.058)
 box(p,cream,x,y+h,z,w+.096,.127,d+.096)
@@ -288,6 +318,17 @@ box(p,cream,0,1.093,.429,2.12,.146,.748);portal(p,0,.303,.872,.561)
 for(let j=0;j<4;j++)box(p,cream,0,.113+j*.054,1.062-j*.106,1.46,.061,.113)}
 for(let k of [-1,1])halo(p,k*.767,.322,.928,.74,0xff941b,.498)
 }
+const leaf=new T.IcosahedronGeometry(.5,0)
+function shade(p,x,z,w,d,y){
+let a=new T.Mesh(new T.PlaneGeometry(w,d),new T.MeshBasicMaterial({color:0x160a07,transparent:true,map:shadow,opacity:.91,depthWrite:false}));a.rotation.x=-Math.PI/2;a.position.set(x,y,z);p.add(a)}
+for(let i=0;i<6;i++){
+let a=i*tau/6,t=a+tau/12
+shade(deck,Math.sin(t)*3.36,Math.cos(t)*3.36,4.7,4.55,.18)
+for(let k of [-1,1])for(let j=0;j<11;j++){
+let r=1.65+j*.301,d=k*(.397+rand()*.135),x=r*Math.sin(a)+d*Math.cos(a),z=r*Math.cos(a)-d*Math.sin(a)
+if(j===1||j===9)palm(deck,x,z,.88+rand()*.52)
+for(let f=0;f<4;f++)obj(deck,leaf,[0x41712b,0x789036,0x254716,0x8b9b42][f],x+rand()*.21-.1,.228+rand()*.15,z+rand()*.2-.1,.26,.23+rand()*.21,.289)
+}}
 for(let {p,g,m,list} of batch.values()){
 let mat=m?new T.MeshBasicMaterial:new T.MeshPhongMaterial({shininess:27,specular:0x483020})
 if(!m)mat.onBeforeCompile=s=>{
@@ -295,18 +336,19 @@ s.vertexShader='varying vec3 vPos;\n'+s.vertexShader.replace('#include <begin_ve
 s.fragmentShader='varying vec3 vPos;\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
 vec3 v0=fract(floor(vPos*97.)*.1031);v0+=dot(v0,v0.yzx+33.33);
 float grain=fract((v0.x+v0.y)*v0.z);
-diffuseColor.rgb*=.72+.48*grain;`)}
-let a=new T.InstancedMesh(g,mat,list.length);list.forEach(([mx,c],i)=>{a.setMatrixAt(i,mx);a.setColorAt(i,c)});a.castShadow=a.receiveShadow=!m&&g===cube;p.add(a)}
+diffuseColor.rgb*=.68+.54*grain;
+if(vPos.y>0.) diffuseColor.rgb*=.54+.46*smoothstep(.04,.64,vPos.y);`)}
+let a=new T.InstancedMesh(g,mat,list.length);list.forEach(([mx,c],i)=>{a.setMatrixAt(i,mx);a.setColorAt(i,c)});a.castShadow=a.receiveShadow=!m&&(g===cube||g===cap||g===rod||g===disk);p.add(a)}
 batch.clear()
-S.add(new T.HemisphereLight(0xffebda,0xb99791,.712))
+S.add(new T.HemisphereLight(0xffebda,0x8c7472,.47))
 function sun(c,n,x,y,z){let a=new T.DirectionalLight(c,n);a.position.set(x,y,z);S.add(a);return a}
-const key=sun(0xffe6c6,3.04,7,12,8);key.castShadow=true;key.shadow.mapSize.set(1024,1024)
+const key=sun(0xffe6c6,3.55,9,10,5);key.castShadow=true;key.shadow.mapSize.set(1024,1024)
 Object.assign(key.shadow.camera,{left:-12,right:12,top:12,bottom:-12,near:1,far:40});key.shadow.camera.updateProjectionMatrix();key.shadow.normalBias=.021;key.shadow.bias=-.0003
 R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.shadowMap.autoUpdate=false
-sun(0xc9d8fa,2.11,-6,3,-6);sun(0xffb873,.49,-5,1,6)
+sun(0xc9d8fa,1.85,-6,3,-6);sun(0xffb873,.35,-5,1,6)
 const lamp=new T.PointLight(0xffbe74,0,7);lots[2].add(lamp);lamp.position.set(0,2.44,1.26)
 
-let stage=0,screenScale=1
+let reveal=0,settle=0,stage=0,screenScale=1
 const ray=new T.Raycaster,pointers=new Map
 let start,dragged=false,span=0
 function gap(){let [a,b]=pointers.values();return Math.hypot(a.x-b.x,a.y-b.y)}
@@ -329,29 +371,33 @@ const move=(a,b,d)=>a+Math.max(-d,Math.min(b-a,d))
 function frame(dt){
 let w=fieldW,h=fieldH,m=mobile()
 age+=dt;run+=dt
-if(state==='unfold'&&run>3.1)setState('nav')
-stage=move(stage,+(state==='nav'&&phase>=1),dt*1.03)
-if(stage===0||state!=='shut')phase=move(phase,+(state!=='shut'),dt*.63)
+if(state==='unfold'&&run>3.15)setState('nav')
+let entering=state==='nav'
+reveal=move(reveal,+(entering&&stage===1),dt/(entering?.48:.45))
+nav.style.opacity=smooth(reveal);nav.style.visibility=reveal>0?'visible':'hidden';nav.inert=reveal<1||!entering
+if(entering){settle=.33;if(phase===1)stage=move(stage,1,dt/1.26)}
+else if(reveal<=0){if(stage>0)stage=move(stage,0,dt/1.72);else settle=Math.max(0,settle-dt)}
+if(state!=='shut')phase=move(phase,1,dt/1.65);else if(!stage&&!settle)phase=move(phase,0,dt/2.08)
 zoom=move(zoom,aim,dt*3)
 let a=smooth(phase),b=smooth(stage),v=m?b:0,desk=m?0:b
-let scale=mix(Math.min(w/14.22,h/14.87),Math.min(w/21.39,h/17.64),a)*zoom
+let scale=mix(Math.min(w/14.72,h/16.8),Math.min(w/21.39,h/17.64),a)*zoom
 scale=mix(scale,Math.min(w*.47,h*.84)/20.76,desk)
 screenScale=scale;C.left=-w/2/scale;C.right=-C.left;C.top=h/2/scale;C.bottom=-C.top;C.updateProjectionMatrix()
-root.rotation.set(tilt+.073*a,-.083+turn+.069*Math.sin(age*.44)*(1-b),0,'XYZ')
-root.position.y=-1.52+.55*a-h*.042*desk/scale
+root.rotation.set(tilt+.153*a,-.083+turn+.069*Math.sin(age*.44)*(1-b),0,'XYZ')
+root.position.y=.24+.18*a-h*.042*desk/scale
 let inv=root.quaternion.clone().invert()
-let shrink=Math.max(.001,1-smooth(v*1.62))
-deck.scale.setScalar(shrink);deck.visible=v<.61
+let shrink=Math.max(.001,1-smooth(v*1.48))
+deck.scale.setScalar(shrink);deck.visible=v<.676
 dust.visible=v<.52;dust.rotation.y=age*.069;dust.scale.setScalar((1+a*.18)*shrink)
 walls.forEach((g,i)=>{
 let t=i*tau/8,r=6.01+3.455*a
 g.position.set(Math.sin(t)*r*shrink,-.64*a,Math.cos(t)*r*shrink)
-g.scale.setScalar(shrink);g.visible=v<.61
-let arm=arms[i];arm.position.set(5.18*Math.sin(t)*shrink,-.15,5.18*Math.cos(t)*shrink);arm.scale.set(shrink,shrink,(r-5.17)*shrink);arm.visible=v<.61})
+g.scale.setScalar(shrink);g.visible=v<.676
+let arm=arms[i];arm.position.set(5.18*Math.sin(t)*shrink,-.15,5.18*Math.cos(t)*shrink);arm.scale.set(shrink,shrink,(r-5.17)*shrink);arm.visible=v<.676})
 let brightTime=age-testAt
 let lit=smooth(brightTime*1.6)*(1-smooth((brightTime-3.8)*1.24));lamp.intensity=lit*17
 lights.forEach(o=>{o.material.opacity=.4+lit*1.55;o.scale.setScalar(.66+lit*2.7)})
-if(brightTime>4.65)el('#story').hidden=true
+el('#story').hidden=brightTime<0||brightTime>4.65
 let fieldBox=field.getBoundingClientRect()
 lots.forEach((g,i)=>{
 let t=angles[i],r=i?3.415:0
