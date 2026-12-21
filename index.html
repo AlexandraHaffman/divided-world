@@ -86,7 +86,7 @@
  <div class="deck"><img loading="lazy" src="assets/home/metal/m10.webp" alt=""><a class="destination" href="#access-australia" aria-label="Открыть — Австралийский протекторат"></a></div>
  <div class="choice"><a href="#f10" aria-label="Назад"></a><strong>Австралийский протекторат</strong><a href="#f12" aria-label="Далее"></a></div>
  <div class="dots"><a href="#f1" aria-label="Тенебрион"></a><a href="#f2" aria-label="Forge"></a><a href="#f3" aria-label="Аркадия"></a><a href="#f4" aria-label="Ракшасы"></a><a href="#f5" aria-label="Тихая гавань"></a><a href="#f6" aria-label="Белая зона"></a><a href="#f7" aria-label="Япония"></a><a href="#f8" aria-label="Республика Нусантара"></a><a href="#f9" aria-label="Джамахирия Нар"></a><a href="#f10" aria-label="Конфедерация Междуречья"></a><a href="#f11" aria-label="Австралийский протекторат" aria-current="true"></a><a href="#f12" aria-label="Экваториальная сеть"></a><a href="#f0" aria-label="Единая Америка"></a></div></article>
-<article class="slide" id="f12" data-key="ekvatornaya" style="--c:#e9be59;--f:4.7vw" data-art="assets/home/orbit13/ekvatornaya.webp" >
+<article class="slide" id="f12" data-key="ekvatornaya" data-preview="preview/ekvatornaya/" style="--c:#e9be59;--f:4.7vw" data-art="assets/home/orbit13/ekvatornaya.webp" >
  <div class="deck"><img loading="lazy" src="assets/home/metal/m11.webp" alt=""><a class="destination" href="#access-ekvatornaya" aria-label="Открыть — Экваториальная сеть"></a></div>
  <div class="choice"><a href="#f11" aria-label="Назад"></a><strong>Экваториальная сеть</strong><a href="#f0" aria-label="Далее"></a></div>
  <div class="dots"><a href="#f1" aria-label="Тенебрион"></a><a href="#f2" aria-label="Forge"></a><a href="#f3" aria-label="Аркадия"></a><a href="#f4" aria-label="Ракшасы"></a><a href="#f5" aria-label="Тихая гавань"></a><a href="#f6" aria-label="Белая зона"></a><a href="#f7" aria-label="Япония"></a><a href="#f8" aria-label="Республика Нусантара"></a><a href="#f9" aria-label="Джамахирия Нар"></a><a href="#f10" aria-label="Конфедерация Междуречья"></a><a href="#f11" aria-label="Австралийский протекторат"></a><a href="#f12" aria-label="Экваториальная сеть" aria-current="true"></a><a href="#f0" aria-label="Единая Америка"></a></div></article>
@@ -140,6 +140,10 @@
  for(const root of document.querySelectorAll('#controls,#backup'))root.addEventListener('click',openGate,true)
  gate.addEventListener('keydown',e=>e.stopPropagation())
  gate.querySelector('.exit').onclick=pending.querySelector('button').onclick=()=>gate.close()
+ if(new URLSearchParams(location.search).get('gate')==='ekvatornaya'){
+  history.replaceState(null,'',location.pathname+'#f12')
+  document.querySelector('#f12 .destination').click()
+ }
  gate.onclose=()=>{code.value=''}
  code.oninput=()=>{error.textContent=''}
  form.onsubmit=e=>{
@@ -151,7 +155,13 @@
    return
   }
   code.value=''
-  if(slide.dataset.preview){gate.close();location.assign(slide.dataset.preview);return}
+  if(slide.dataset.preview){
+   try {sessionStorage.setItem('dwPreview:'+slide.dataset.key,String(Date.now()))}
+   catch {error.textContent='Разрешите хранение данных сайта';return}
+   gate.close()
+   location.assign(slide.dataset.preview)
+   return
+  }
   form.hidden=true
   pending.hidden=false
   pending.querySelector('button').focus()
