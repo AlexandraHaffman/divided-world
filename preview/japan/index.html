@@ -29,9 +29,10 @@ nav{background:linear-gradient(90deg,transparent 25%,#03030387 50%)}nav small{co
 @media(min-aspect-ratio:11/10) and (min-width:761px){nav{background:none}}
 dialog{background:linear-gradient(140deg,#1d1d1e,#090909);border-color:#722c2c}article small{color:#ef7c7c}
 @media(max-width:355px){footer{gap:4px}#action{width:calc(100vw - 106px);font-size:14px;gap:6px}main{grid-template-columns:minmax(0,1fr)}}
+#lens{position:absolute;top:0;right:3%;z-index:3;filter:drop-shadow(0 1px 3px #000)}#lens svg{vertical-align:middle}#lens span{font:12px Arial;letter-spacing:2px;margin-right:8px}#stairs{position:absolute;left:1%;top:29%;width:2.4%;height:1%;background:#ffe9cf;box-shadow:0 0 15px white;pointer-events:none}
 </style>
 <body hidden><script>document.body.hidden=!admitted</script><main><header><a href="../../#f7" aria-label="К фракциям"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg></a><img src="../../assets/home/orbit13/japan.webp" alt=""><button id="menu" aria-label="Разделы"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M7 19h15"/></svg></button><h1>Япония</h1></header>
-<div id="field"><img id="still" alt="Отражение" src="city.webp"><nav aria-label="Разделы"></nav></div>
+<div id="field"><i id="stairs" hidden></i><button id="lens" hidden aria-label="Рассмотреть детали по очереди"><span></span><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22M7 10h6M10 7v6"/></svg></button><img id="still" alt="Отражение" src="city.webp"><nav aria-label="Разделы"></nav></div>
 <footer><button id="look" aria-label="Осмотреть раскрытый город"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="7"/></svg></button><button id="action"><svg viewBox="0 0 24 24"><path d="M1 7l11-5 11 5-11 5zM1 12l11 5 11-5M1 17l11 5 11-5"/></svg><span>Раскрыть отражение</span></button><button id="reset" aria-label="Вернуть исходный вид"><svg viewBox="0 0 24 24"><path d="M3 4v7h7M3.3 10a9 9 0 1 1 1 7"/></svg></button></footer></main>
 <dialog><button id="close" aria-label="Закрыть">×</button><article></article></dialog>
 <script src="../tenebrion/three.min.js"></script><script>
@@ -49,11 +50,11 @@ const data=[
 ['Нижний резервуар','За стенкой','Сначала слышно, как кто-то просит закрыть окно. Несколько человек смеются. Женщина благодарит за ужин.</p><p>Голоса накладываются друг на друга. Среди них всё ещё можно различить детский.</p><p>«Почему мама так долго не возвращается?»']]
 ;
 const el=s=>document.querySelector(s),field=el('#field'),nav=el('nav'),dlg=el('dialog'),btn=el('#action')
-const reduce=matchMedia('(prefers-reduced-motion: reduce)');let goal=0,secret=false,hover=-1
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');let detail=0,goal=0,secret=false,hover=-1
 function choose(i){secret=i===9;let [title,sub,t]=data[i];el('article').innerHTML='<small>'+sub+'</small><h2>'+title+'</h2><p>'+t+'</p>';dlg.showModal()}
 el('#close').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};dlg.onclose=()=>secret=false
 data.slice(0,9).forEach(([title,sub],i)=>{let b=document.createElement('button');b.innerHTML='<span>'+title+'</span><small>'+sub+'</small>';b.onclick=()=>choose(i);b.onpointerenter=()=>hover=i;b.onpointerleave=()=>hover=-1;nav.append(b)})
-function set(n){goal=n;btn.lastChild.textContent=['Раскрыть отражение','К разделам','Общий вид'][n];el('#menu').setAttribute('aria-expanded',n===2)}
+function set(n){detail=0;goal=n;btn.lastChild.textContent=['Раскрыть отражение','К разделам','Общий вид'][n];el('#menu').setAttribute('aria-expanded',n===2)}
 btn.onclick=()=>set(goal===2?0:2);el('#menu').onclick=btn.onclick;el('#look').onclick=()=>set(goal===1?2:1);el('#reset').onclick=()=>set(0)
 try{init()}catch(e){console.error(e);field.querySelector('canvas')?.remove();let fallback=()=>{set(goal===2?0:2);nav.style.cssText='visibility:visible;opacity:1;background:#0c080ed9;display:grid;grid-template-columns:1fr 1fr;overflow:auto';nav.hidden=goal!==2;nav.style.display=goal===2?'grid':'none';for(let b of nav.children)b.style.cssText='position:relative;inset:auto;transform:none;width:100%;padding:0 4px;min-height:62px;font-size:15px;align-items:start;text-align:left'};btn.onclick=el('#menu').onclick=el('#look').onclick=fallback;el('#reset').onclick=()=>{set(0);nav.style.display='none'}}
 function init(){
@@ -175,7 +176,7 @@ function finishWalls(){
  float off=smoothstep(.01,.22,outage-hash(vec2(k,1.))*.45);
  light*=mix(vec3(.52,.5,.5),vec3(.026,.015,.022),off);
  if(hash(vec2(k,21.))>.79 && floorId>.69)light=vec3(1.,.065,.044)*(.54+outage*.36)*glass;
- col*=1.-.49*off;}
+ if(off>.98 && hash(vec2(k,21.))<.17)light=vec3(.97,.94,.87)*glass*float(floor(grid.y)==2. && floor(grid.x)==1.);col*=1.-.49*off;}
  col+=light*(1.-dusk);
  col=mix(col,vec3(.23),.11*smoothstep(-1.,4.,-pos.z));
  float lum=dot(col,vec3(.25,.65,.1));
@@ -249,6 +250,27 @@ box(q,milk,0,.92,-.239,.337,.063,.021,1);beacon(q,0,1.26,0)
 for(let k=0;k<4;k++)box(q,k%2?0x994335:steel,.02,.092,-.54-k*.223,.491,.181,.196)
 }}
 function path(t){let a=-1.52+t*2.67;return [4.96*Math.sin(a),.694+.238*Math.sin(a*2.8),4.96*Math.cos(a)]}
+const atlas=['rooms.webp','glass.webp'].map(url=>{let t=new T.TextureLoader().load(url,()=>dirty=true);t.colorSpace=T.SRGBColorSpace;return t})
+function pane(p,i,x,y,z,w,h,flip=false,lit=.76,shape=new T.PlaneGeometry(w,h),crop=1){
+ let uv=shape.attributes.uv
+ for(let k=0;k<uv.count;k++)uv.setXY(k,((i%2)+.014+.972*uv.getX(k))/2,((1-((i>>1)%2))+.5+(.5-uv.getY(k))*(flip?1:-1)*.97*crop)/2)
+ let o=new T.Mesh(shape,new T.MeshBasicMaterial({map:atlas[i>>2],color:new T.Color().setScalar(lit),side:T.DoubleSide}));o.position.set(x,y,z);p.add(o);return o
+}
+function cab(p,s,low,j){
+ let x=(j%2?1:-1)*.067
+ let win=pane(p,low?5:4,x,.013,s*.094,.266,.143,low,(low?.74:1.55)*(j%3===0?.55:1),undefined,.61)
+ let uv=win.geometry.attributes.uv
+ for(let k=0;k<uv.count;k++)uv.setY(k,uv.getY(k)+(low?.086:.028))
+ if(j%2)win.scale.x=-1
+ for(let d of [-1,1]){
+ box(p,iron,x+d*.134,.012,s*.098,.011,.147,.009)
+ box(p,d>0?milk:coal,x,d*.071+.014,s*.098,.27,.005,.007,+(d>0))
+ box(p,coal,-x*2.52+d*.043,.004,s*.096,.083,.176,.007)
+ box(p,steel,-x*2.52+d*.043,.026,s*.101,.057,.091,.007)
+ box(p,iron,-x*2.52+d*.043,.024,s*.106,.046,.078,.006)}
+ box(p,coal,x,.014,s*.1,.008,.143,.007)
+ box(p,steel,0,-.076,s*.095,.57,.012,.007)
+}
 function railway(p,below){
 for(let k=0;k<66;k++){
 let A=path(k/66),B=path((k+1)/66)
@@ -267,7 +289,7 @@ let car=group(p);cars.push(car)
 box(car,ice,0,0,0,.579,.202,.182);box(car,coal,0,.098,0,.48,.044,.138)
 for(let s of [-1,1]){
 box(car,red,0,-.047,s*.084,.568,.021,.01)
-for(let k=0;k<7;k++)box(car,milk,(k-3)*.079,.016,s*.098,.062,.105,.009,1)}
+cab(car,s,below,j)}
 if(!j){globe(car,milk,.292,0,0,.071,1);halo(car,.319,.025,0,.65,0xffffff,.77)}}
 trains.push({below,cars})
 }
@@ -286,7 +308,7 @@ for(let j=0;j<cnt;j++){
  building(p(z>1?3:x<0?1:2),x,z,W*(.68+rand()*.46),H,W*.924,m)
 }}
 port(p(5));railway(p(3),m)
-for(let k=0;k<3;k++)cyl(city,[coal,iron,steel][k],0,-.114+k*.046,0,10.69-k*.04,.052)
+for(let k=0;k<3;k++)obj(city,new T.CylinderGeometry(.5,.5,1,128),[coal,iron,steel][k],0,-.114+k*.046,0,10.69-k*.04,.052,10.69-k*.04)
 for(let j=0;j<172;j++){let a=tau*j/172
 box(city,j%7===0?amber:iron,5.346*Math.sin(a),-.068,5.346*Math.cos(a),.045,.076,.04,+(j%7===0))}
 }
@@ -512,6 +534,168 @@ for(let i=0;i<5;i++){
  pipe(abyss,0x090909,[[X,2.1,2.11],[X+.031,3.48,2.08],[X+.09,4.14+i*.086,2.024],[X+.78,4.16+i*.113,2.001],[-.49,3.79,1.91]],.011)
 }
 
+const islands=[[[33.296,129.408],[33.191,129.421],[33.082,129.446],[32.952,129.521],[32.825,129.615],[32.712,129.708],[32.61,129.815],[32.536,129.985],[32.472,130.165],[32.399,130.315],[32.319,130.448],[32.186,130.436],[32.047,130.409],[31.877,130.333],[31.706,130.255],[31.56,130.22],[31.418,130.202],[31.284,130.292],[31.159,130.4],[31.085,130.541],[31.03,130.686],[31.083,130.9],[31.152,131.015],[31.237,131.126],[31.339,131.234],[31.45,131.333],[31.557,131.415],[31.67,131.491],[31.808,131.577],[31.955,131.661],[32.113,131.744],[32.276,131.821],[32.439,131.889],[32.602,131.946],[32.754,131.988],[32.903,132.013],[33.028,132.014],[33.15,132],[33.275,131.906],[33.394,131.793],[33.504,131.624],[33.601,131.44],[33.685,131.266],[33.767,131.114],[33.886,130.986],[33.928,131.131],[33.925,131.279],[33.911,131.442],[33.896,131.628],[33.886,131.817],[33.888,131.99],[33.905,132.157],[33.944,132.306],[33.996,132.449],[34.059,132.592],[34.128,132.734],[34.199,132.879],[34.266,133.026],[34.325,133.182],[34.376,133.34],[34.416,133.485],[34.453,133.632],[34.537,133.967],[34.612,134.313],[34.64,134.477],[34.659,134.636],[34.666,134.774],[34.659,134.902],[34.597,135.079],[34.429,135.104],[34.244,135.116],[34.039,135.109],[33.849,135.121],[33.75,135.2],[33.66,135.29],[33.579,135.406],[33.513,135.531],[33.481,135.662],[33.465,135.793],[33.546,135.999],[33.629,136.11],[33.73,136.219],[33.848,136.335],[33.973,136.452],[34.102,136.574],[34.229,136.698],[34.348,136.823],[34.455,136.953],[34.539,137.083],[34.606,137.218],[34.647,137.354],[34.671,137.494],[34.684,137.64],[34.686,137.789],[34.681,137.942],[34.671,138.095],[34.649,138.4],[34.641,138.549],[34.64,138.697],[34.65,138.837],[34.668,138.976],[34.696,139.117],[34.73,139.258],[34.766,139.399],[34.806,139.538],[34.85,139.673],[34.899,139.804],[34.951,139.928],[35.009,140.046],[35.069,140.151],[35.138,140.253],[35.239,140.375],[35.354,140.491],[35.475,140.593],[35.602,140.679],[35.722,140.734],[35.843,140.774],[35.966,140.741],[36.09,140.693],[36.217,140.638],[36.344,140.6],[36.468,140.637],[36.592,140.689],[36.725,140.77],[36.859,140.854],[36.997,140.924],[37.142,140.976],[37.307,140.985],[37.478,140.975],[37.656,140.948],[37.834,140.925],[38.009,140.933],[38.174,140.959],[38.285,141.021],[38.387,141.096],[38.49,141.195],[38.588,141.305],[38.784,141.538],[38.88,141.648],[38.979,141.748],[39.077,141.823],[39.181,141.885],[39.309,141.926],[39.442,141.952],[39.574,141.959],[39.707,141.954],[39.849,141.937],[39.992,141.914],[40.275,141.861],[40.439,141.824],[40.606,141.781],[40.772,141.732],[40.933,141.674],[41.077,141.612],[41.207,141.538],[41.299,141.457],[41.379,141.369],[41.435,141.128],[41.428,140.982],[41.404,140.834],[41.365,140.685],[41.314,140.542],[41.26,140.419],[41.195,140.306],[41.116,140.205],[41.026,140.114],[40.922,140.036],[40.809,139.971],[40.688,139.919],[40.563,139.883],[40.437,139.879],[40.309,139.89],[40.168,139.924],[40.025,139.966],[39.877,140.009],[39.728,140.044],[39.582,140.058],[39.439,140.055],[39.309,140.028],[39.181,139.987],[39.045,139.935],[38.911,139.875],[38.778,139.807],[38.648,139.734],[38.526,139.658],[38.41,139.579],[38.31,139.507],[38.216,139.426],[38.109,139.303],[38.008,139.165],[37.916,139.01],[37.827,138.858],[37.748,138.75],[37.664,138.646],[37.453,138.398],[37.23,138.131],[37.125,137.997],[37.028,137.862],[36.947,137.736],[36.882,137.61],[36.827,137.391],[36.887,137.268],[36.963,137.148],[37.085,137.041],[37.203,136.936],[37.305,136.724],[37.161,136.554],[37.017,136.469],[36.854,136.392],[36.661,136.311],[36.461,136.231],[36.257,136.148],[36.058,136.062],[35.88,135.976],[35.721,135.88],[35.616,135.782],[35.527,135.678],[35.498,135.436],[35.528,135.309],[35.573,135.18],[35.626,135.044],[35.676,134.905],[35.711,134.758],[35.732,134.608],[35.735,134.455],[35.729,134.299],[35.711,133.949],[35.673,133.582],[35.647,133.4],[35.616,133.221],[35.58,133.053],[35.536,132.892],[35.491,132.752],[35.433,132.618],[35.339,132.474],[35.227,132.34],[35.104,132.23],[34.978,132.123],[34.858,132.007],[34.75,131.884],[34.675,131.764],[34.611,131.639],[34.551,131.505],[34.493,131.37],[34.435,131.236],[34.374,131.106],[34.309,130.988],[34.233,130.878],[34.134,130.781],[34.024,130.693],[33.909,130.617],[33.796,130.541],[33.695,130.454],[33.604,130.354],[33.539,130.191],[33.489,130.013],[33.457,129.815],[33.42,129.629],[33.361,129.512],[33.296,129.408]],[[32.989,132.363],[32.872,132.506],[32.769,132.667],[32.727,132.844],[32.705,133.015],[32.828,133.087],[32.967,133.151],[33.135,133.208],[33.29,133.28],[33.383,133.398],[33.461,133.526],[33.5,133.66],[33.522,133.793],[33.444,133.899],[33.351,134.001],[33.268,134.102],[33.201,134.203],[33.255,134.312],[33.324,134.421],[33.44,134.539],[33.571,134.644],[33.687,134.713],[33.806,134.766],[33.981,134.712],[34.149,134.638],[34.217,134.539],[34.273,134.431],[34.325,134.294],[34.36,134.152],[34.365,133.904],[34.269,133.797],[34.157,133.695],[34.043,133.596],[33.945,133.493],[33.967,133.356],[34.005,133.213],[34.041,133.066],[34.06,132.924],[33.998,132.814],[33.921,132.708],[33.814,132.601],[33.694,132.505],[33.581,132.43],[33.464,132.371],[33.339,132.335],[33.214,132.314],[33.1,132.332],[32.989,132.363]],[[42.564,139.818],[42.39,139.79],[42.21,139.781],[42.019,139.789],[41.835,139.818],[41.696,139.88],[41.57,139.955],[41.473,140.177],[41.451,140.327],[41.446,140.485],[41.457,140.648],[41.485,140.807],[41.528,140.942],[41.585,141.067],[41.694,141.154],[41.816,141.231],[41.982,141.288],[42.158,141.334],[42.33,141.381],[42.487,141.44],[42.59,141.522],[42.679,141.611],[42.667,141.822],[42.611,141.952],[42.538,142.084],[42.448,142.228],[42.351,142.373],[42.253,142.52],[42.16,142.668],[42.082,142.807],[42.022,142.946],[41.995,143.184],[42.067,143.306],[42.155,143.424],[42.291,143.527],[42.443,143.62],[42.602,143.715],[42.755,143.817],[42.88,143.933],[42.988,144.06],[43.041,144.201],[43.078,144.35],[43.097,144.523],[43.104,144.701],[43.107,144.88],[43.113,145.056],[43.125,145.212],[43.151,145.356],[43.262,145.543],[43.389,145.579],[43.526,145.602],[43.702,145.592],[43.882,145.561],[44.052,145.516],[44.208,145.456],[44.385,145.321],[44.312,145.122],[44.21,144.998],[44.099,144.87],[44.022,144.744],[43.961,144.613],[43.982,144.441],[44.024,144.265],[44.096,144.083],[44.174,143.91],[44.265,143.659],[44.314,143.532],[44.368,143.405],[44.433,143.272],[44.51,143.143],[44.606,143.021],[44.715,142.903],[44.852,142.771],[44.996,142.64],[45.141,142.51],[45.279,142.381],[45.393,142.264],[45.489,142.148],[45.551,141.968],[45.397,141.832],[45.255,141.784],[45.098,141.748],[44.772,141.672],[44.636,141.645],[44.5,141.623],[44.342,141.608],[44.181,141.596],[44.019,141.583],[43.861,141.564],[43.716,141.539],[43.582,141.501],[43.48,141.446],[43.389,141.381],[43.319,141.154],[43.325,141.009],[43.345,140.859],[43.367,140.707],[43.379,140.558],[43.333,140.312],[43.242,140.197],[43.134,140.089],[43.002,139.997],[42.859,139.92],[42.715,139.861],[42.564,139.818]]]
+// Rain-slicked street grid
+const traffic=[],radii=[1.57,2.32,3.075,3.8,4.418,5.06]
+for(let low of [0,1]){
+let p=low?abyss:deck
+let tex=texture(1536,1536,(c,n)=>{
+ c.fillStyle=low?'#070809':'#333438';c.fillRect(0,0,n,n)
+ c.translate(n/2,n/2);c.scale(n/10.7,n/10.7)
+ for(let r of radii){
+ for(let [w,t] of [[.28,'#17171b'],[.205,'#626267'],[.184,'#141517'],[.009,'#99999b']]){
+ c.beginPath();c.arc(0,0,r,0,tau);c.lineWidth=w;c.strokeStyle=t;c.setLineDash(w<.01?[.073,.06]:[]);c.stroke()}
+ }
+ for(let i=0;i<16;i++){
+ c.rotate(tau/16);c.fillStyle='#111114';c.fillRect(-.08,1.42,.16,3.74)
+ for(let r of radii)for(let f of [-1,1])for(let j=0;j<6;j++){c.fillStyle='#aeada8';c.fillRect(.127*f,r-.071+j*.026,.057*f,.011)}
+ }
+ for(let g of facades.values())for(let [x,z,w,h,d] of g){let b=c.createRadialGradient(x,z,0,x,z,w*.94);b.addColorStop(0,'black');b.addColorStop(1,'#0000');c.fillStyle=b;c.fillRect(x-w,z-w,w*2,w*2)}
+ for(let j=0;j<28000;j++){c.fillStyle=j%3?'#0003':'#fff1';c.fillRect(rand()*10.7-5.35,rand()*10.7-5.35,rand()*.044,.008)}
+})
+let surface=new T.Mesh(new T.CircleGeometry(5.35,144),new T.MeshPhongMaterial({map:tex,color:low?0x38383c:0xffffff,bumpMap:tex,bumpScale:.022,specular:low?0x838388:0x424245,shininess:47}))
+surface.rotation.x=-Math.PI/2;surface.position.y=.012;p.add(surface)
+for(let i=0;i<112;i++){
+ let a=i*tau/112
+ function rim(r,y,c,w,h,d,m=0,dx=0){box(p,c,r*Math.sin(a)+dx*Math.cos(a),y,r*Math.cos(a)-dx*Math.sin(a),w,h,d,m,0,a)}
+ rim(5.29,.032,iron,.289,.199,.158);rim(5.29,.135,steel,.293,.016,.18)
+ rim(5.37,.024,coal,.19,.085,.026)
+ if(i%4===0)rim(5.38,.093,milk,.113,.013,.024,1)
+ if(i%8===1){for(let k of [-1,1])rim(5.4,.046,steel,.016,.279,.025,0,k*.066)
+ for(let j=0;j<6;j++)rim(5.42,-.07+j*.044,ice,.145,.01,.018)}
+}
+if(low)continue
+for(let j=0;j<14;j++){
+ let a=group(deck),r=radii[j%6]
+ box(a,iron,0,.056,r,.131,.055,.066)
+ for(let s of [-1,1]){box(a,milk,.067,.053,r+s*.021,.017,.024,.016,1);box(a,red,-.066,.054,r+s*.022,.015,.017,.016,1)}
+ halo(a,.106,.069,r,.259,0xffffff,.75);traffic.push(a)
+}
+for(let j=0;j<76;j++){
+ let a=j*2.39,r=4.88-rand()*.08,x=r*Math.sin(a),z=r*Math.cos(a)
+ if(x>2.7&&z>-.5)continue
+ cyl(deck,iron,x,.08,z,.019,.16);globe(deck,0x28332e,x,.158,z,.116+rand()*.11)
+}
+for(let j=0;j<4;j++){
+ let x=2.94+j*.26
+ box(deck,coal,x,.14,1.2,.23,.26,.88);box(deck,steel,x,.286,1.2,.251,.051,.906)
+ for(let k=0;k<9;k++)box(deck,iron,x,.315,.823+k*.09,.24,.02,.026)
+ for(let k=0;k<4;k++)box(deck,k%3?iron:red,x,.086,1.81+k*.169,.236,.13,.142)
+}
+box(deck,0x030711,3.31,.026,2.66,1.78,.022,.29)
+for(let k of [-1,1]){box(deck,steel,3.31,.049,2.66+k*.16,1.81,.062,.032);box(deck,iron,3.31+k*.54,.106,2.66,.25,.053,.491)}
+}
+// Diet and archipelago
+let hall=group(root),chart=group(root)
+for(let k=0;k<5;k++)box(hall,steel,0,-1.32+.061*k,0,6.6-k*.12,.063,2.14-.12*k)
+for(let s of [-1,1]){
+ box(hall,ice,s*1.78,-.59,0,2.51,1.07,1.14)
+ for(let i=0;i<10;i++){
+ let x=s*(.87+.216*i)
+ box(hall,coal,x,-.59,.589,.139,.83,.03)
+ for(let y of [-.88,-.54,-.22])box(hall,milk,x,y,.608,.084,.144,.034,1)
+ box(hall,ice,x-.083,-.59,.661,.068,.88,.166)}
+ for(let y of [-1,-.078,.04])box(hall,y?ice:steel,s*1.81,y,0,2.64,.077,1.49)
+}
+box(hall,ice,0,-.264,0,1.58,1.74,1.61)
+box(hall,coal,0,-.539,.836,1.26,1.19,.08)
+for(let i=-3;i<=3;i++)box(hall,0xeeeeee,i*.194,-.53,.929,.107,1.21,.16,1)
+for(let k=0;k<9;k++)box(hall,k%2?steel:ice,0,.619+.095*k,0,1.724-.158*k,.097,1.76-.159*k)
+for(let k=-2;k<=2;k++)box(hall,coal,k*.218,.336,.811,.119,.292,.05)
+function xy(lat,lon){let u=(lon-137)*.329,v=(lat-37)*.41;return [u*.88+v*.47,v*.88-u*.47]}
+for(let ring of islands){
+ let shape=new T.Shape(ring.map(q=>new T.Vector2(...xy(...q))))
+ let geo=new T.ExtrudeGeometry(shape,{depth:.162,bevelSegments:2,bevelSize:.014,bevelThickness:.028})
+ chart.add(new T.Mesh(geo,new T.MeshPhongMaterial({color:0xb1b1b2,flatShading:true})))
+}
+for(let i=0;i<7;i++)globe(chart,ice,-3.48+i*.117,-1.25+i*.115,.13,.057+i%3*.033,1)
+for(let [x,y] of [[-3.42,-1.19],...[ [33.59,130.4],[34.68,135.5],[35.68,139.76],[38.27,140.88],[43.06,141.35]].map(q=>xy(...q))])beacon(chart,x,y,.261,.71)
+// Recessed apartments
+let rooms=group(abyss,2.52,2.47,2.63),growth=group(abyss,-3.32,2.2,1.15)
+box(rooms,coal,0,-.55,-.33,1.18,3.83,.56)
+for(let i=0;i<3;i++){
+ let y=(i-1)*.86
+ pane(rooms,i,0,y,.001,.87,.806,true,.88)
+ for(let s of [-1,1]){
+ box(rooms,iron,s*.503,y,.051,.157,.862,.292)
+ box(rooms,steel,s*.426,y,.16,.019,.814,.073)
+ box(rooms,coal,s*.299,y,.139,.016,.807,.047)
+ box(rooms,iron,0,y+s*.407,.078,1.194,.058,.477)}
+ box(rooms,ice,0,y-.368,.128,.31,.016,.036,1)
+ for(let k=0;k<11;k++)box(rooms,coal,(k-5)*.084,y+.308,.295,.009,.21,.012)
+ box(rooms,steel,0,y+.213,.297,.941,.019,.022)
+ halo(rooms,0,y-.35,.15,.57,0xfffafa,.23)
+}
+for(let j=0;j<2;j++)cyl(rooms,iron,-.601-j*.054,-.51,.222,.037,3.72)
+let back=group(abyss,0,2.29,-3.66);back.rotation.y=Math.PI
+let mask=new T.PlaneGeometry(3.21,3.55,42,42),pos=mask.attributes.position
+for(let i=0;i<pos.count;i++){
+ let x=pos.getX(i),y=pos.getY(i)
+ pos.setZ(i,.64*Math.exp(-x*x*1.41-y*y*.66)+.24*Math.exp(-x*x*23-y*y*4))}
+pane(back,3,0,0,.084,3,3,true,.56,mask)
+for(let s of [-1,1])for(let i=0;i<4;i++){
+ let x=s*(1.25+i*.226)
+ box(back,coal,x,-.18,.21,.209,4.14,.55)
+ for(let j=0;j<17;j++)box(back,j%6?iron:red,x,j*.217-1.96,.5,.195,.037,.05,+(j%6===0))}
+for(let k=0;k<45;k++){
+ let x=(k%2?1:-1)*(.78+rand()*.83)
+ pipe(back,0x080808,[[x,-2,.54],[x*.95,-.6,.68],[x+.07,1.23,.56],[x-.12,1.98+rand()*.61,.32]],.005+rand()*.012)}
+for(let i=0;i<15;i++){
+ box(growth,coal,0,i*.123,0,.53,.127,.52)
+ box(growth,iron,0,i*.123,.27,.54,.026,.067,0,0,i*.116)
+ if(i===11)box(growth,milk,0,i*.123+.054,.27,.067,.053,.02,1)
+}
+box(abyss,0x101010,-2.801,3.51,1.36,1.15,.501,.491)
+for(let j=0;j<10;j++){
+ let y=1.36+j*.252
+ box(abyss,iron,-2.24,y,1.836,.71,.043,.461,0,0,.151*j)
+ beam(abyss,steel,[-2.61,y,2],[-2.61,y+.253,2],.013)
+ beam(abyss,iron,[-2.61,y,2],[-2.07,y+.251,2],.029)
+}
+for(let j=0;j<76;j++){
+ function loop(k){let a=k*tau/76;return [2.28*Math.sin(a),1.32+.46*Math.sin(2*a),2.37+.53*Math.cos(a)]}
+ beam(abyss,coal,loop(j),loop(j+1),.124);beam(abyss,steel,loop(j).map((v,i)=>i===1?v+.067:v),loop(j+1).map((v,i)=>i===1?v+.067:v),.018)}
+let prints=group(abyss,-3.54,1.86,2.04)
+box(prints,coal,0,-.4,0,.89,2.93,.32)
+for(let j=0;j<7;j++)for(let f of [-1,1]){
+ let y=j*.39-1.68
+ if(j===4||j===3&&f===1)pane(prints,7,f*.19,y,.171,.35,.37,true,.9)
+ else box(prints,iron,f*.19,y,.17,.317,.3,.018)}
+// Condensate on the underside
+let seep=group(abyss),oil=new T.InstancedMesh(new T.SphereGeometry(1,9,8),new T.MeshPhongMaterial({color:0x030304,specular:0x858587,shininess:38}),108)
+oil.frustumCulled=false;seep.add(oil)
+let leaks=Array.from({length:36},(_,i)=>[[-2.28,1.55,2.54,-3.5][i%4]+rand()*.42-.21,[1.76,1.69,2.82,2.32][i%4],[3.82,4.18,3.73,2.87][i%4],.26+rand()*.97,.018+rand()*.035,rand()])
+function drip(time){
+ leaks.forEach(([x,z,y,l,r,f],i)=>{
+ let u=(time*(.43+.31*f)+f*16)%1
+ function drop(j,h,w,d){q.position.set(x,h,z);q.rotation.set(0,0,0);q.scale.set(w,d,w);q.updateMatrix();oil.setMatrixAt(i*3+j,q.matrix)}
+ drop(0,y+l*.43,r,l*.59);drop(1,y+l,r*(.58+u),r*(1+u*2));drop(2,y+l+u*u*1.39,r*1.26*(1-u**6),r*(1.42+u*2)*(1-u**6))})
+ oil.instanceMatrix.needsUpdate=true
+}
+// Ribbed reservoir
+let patina=texture(1024,128,(c,w,h)=>{
+ c.fillStyle='#414044';c.fillRect(0,0,w,h)
+ for(let i=0;i<6000;i++){c.fillStyle=i%4?'#0002':'#75403025';c.fillRect(rand()*w,rand()*h,rand()*2,rand()*48)}
+ for(let i=0;i<21000;i++){c.fillStyle=i%2?'#ffffff24':'#0004';c.fillRect(rand()*w,rand()*h,1,1)}
+});patina.wrapS=T.RepeatWrapping;patina.repeat.x=4
+Object.assign(drum.material,{map:patina,bumpMap:patina,bumpScale:.035,color:new T.Color(0xdddddd)})
+for(let side of [-1,1]){
+ let rim=new T.Mesh(new T.TorusGeometry(4.99,.052,8,144),new T.MeshPhongMaterial({color:0x67696a}));rim.rotation.x=Math.PI/2;rim.position.y=side*.398;tank.add(rim)}
+for(let i=-1;i<=1;i++){
+ let a=i*.182,p=group(tank,5.02*Math.sin(a),0,5.02*Math.cos(a));p.rotation.y=a
+ for(let k=0;k<2;k++){let rim=new T.Mesh(new T.TorusGeometry(.341-.048*k,.037,9,56),new T.MeshPhongMaterial({color:k?0x28272a:0x898787}));rim.position.z=.103+k*.019;p.add(rim)}
+ for(let j=0;j<12;j++)globe(p,ice,.343*Math.sin(j*tau/12),.343*Math.cos(j*tau/12),.143,.039)
+ let glass=new T.CircleGeometry(.297,52)
+ if(i===1)pane(p,6,0,0,.104,1,1,false,.86,glass)
+ else{let t=texture(180,180,(c)=>{c.fillStyle='#030304';c.fillRect(0,0,180,180);if(i<0)for(let y=72;y<180;y++){c.fillStyle=y===72?'#acadb3':'#313338';c.fillRect(0,y,180,1);c.fillStyle='#ffffff38';c.fillRect(rand()*170,y,rand()*42,1)}})
+ let port=new T.Mesh(glass,new T.MeshBasicMaterial({map:t}));port.position.z=.115;p.add(port)}
+}
+for(let s of [-1,1]){
+ let p=group(tank,s*1.63,0,4.74);p.rotation.y=s*.331
+ let t=texture(384,132,c=>{c.fillStyle='#1b1617';c.fillRect(0,0,384,132);c.fillStyle='#de4040';c.fillRect(0,0,384,12);c.font='bold 47px sans-serif';c.textAlign='center';c.fillStyle='#dfdfdf';c.fillText('立入禁止',192,69);c.font='24px monospace';c.fillText('RESERVOIR   /   06',192,110)})
+ let sign=new T.Mesh(new T.PlaneGeometry(.767,.271),new T.MeshBasicMaterial({map:t}));sign.position.z=.082;p.add(sign)
+ box(p,red,0,.259,.091,.248,.041,.045,1);halo(p,0,.259,.134,.784,0xff1212,.64)
+}
 let lamps=[]
 for(let {p,g,m,list} of batch.values()){
 let mat=m?new T.MeshBasicMaterial:new T.MeshPhongMaterial({shininess:24,specular:0x353942})
@@ -554,6 +738,10 @@ const move=(a,b,d)=>a+Math.max(-d,Math.min(b-a,d))
 function resize(){w=field.clientWidth;h=field.clientHeight;mob=!matchMedia('(min-aspect-ratio:11/10) and (min-width:761px)').matches;R.setPixelRatio(Math.min(1.75,devicePixelRatio));R.setSize(w,h);dirty=true}
 const ray=new T.Raycaster,pts=new Map
 let start,drag=false
+const lens=el('#lens'),stairs=el('#stairs')
+const views=[null,[2.52,-2.61,2.77,2.18,3.54,.02,-.116],[0,1.087,4.96,1.04,1,0,0],[0,-1.087,4.96,1.04,1,0,0],[1.92,-4.41,2,3.38,4,0,.061],[0,-2.43,-3.85,4.52,5,0,Math.PI],[0,-1.342,5,4.62,2.4,0,0],[0,.2,0,11.8,12,.94,-.21]]
+function visit(i){reset();set(i===6?1:0);detail=i;dirty=true}
+lens.onclick=()=>visit((detail+1)%views.length)
 function gap(){let [a,b]=pts.values();return Math.hypot(a.x-b.x,a.y-b.y)}
 canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pts.set(e.pointerId,e);start=e;drag=pts.size>1}
 canvas.onpointermove=e=>{let old=pts.get(e.pointerId);if(!old)return;let g=pts.size===2?gap():0;pts.set(e.pointerId,e);if(Math.hypot(start.x-e.x,start.y-e.y)>6)drag=true
@@ -561,7 +749,7 @@ if(!drag||stage>.001)return
 if(g)aim=Math.min(3.2,Math.max(.67,aim*gap()/g))
 else{turn+=(e.x-old.x)*.011;pitch=Math.max(-.35,Math.min(.94,pitch+(e.y-old.y)*.007))}}
 canvas.onpointercancel=e=>pts.delete(e.pointerId)
-canvas.onpointerup=e=>{pts.delete(e.pointerId);if(drag||!start)return;let r=canvas.getBoundingClientRect()
+canvas.onpointerup=e=>{pts.delete(e.pointerId);if(drag||!start)return;if(detail===6&&phase>.95&&Math.abs(e.y-canvas.getBoundingClientRect().top-h/2)<h*.14){choose(9);return}if(detail){visit(0);return}let r=canvas.getBoundingClientRect()
 ray.setFromCamera({x:(e.x-r.left)/w*2-1,y:1-(e.y-r.top)/h*2},C)
 let hit=ray.intersectObjects([...fleet,...(tank.visible?[tank]:[]),deck],true).find(a=>!a.object.isSprite)
 if(hit){let a=hit.object;while(a.parent!==root)a=a.parent
@@ -585,8 +773,20 @@ nav.style.opacity=smooth(opacity);nav.style.visibility=opacity?'visible':'hidden
 let a=smooth(phase),b=smooth(stage),v=mob?b:0,desk=mob?0:b
 let sc=mix(Math.min(w/11.34,h/11.96),Math.min(w/11.96,h/17.64),a)*zoom
 sc=mix(sc,Math.min(w*.409/11.5,h/17.64),desk)
+let view=views[detail]
+lens.hidden=menu||stage>0
+if(lens.dataset.i!=detail){lens.dataset.i=detail;lens.querySelector('span').textContent=detail?('0'+detail+' / 07'):''}
+if(view)sc=Math.min(w/view[3],h/view[4])*zoom
 C.left=-w/2/sc;C.right=-C.left;C.top=h/2/sc;C.bottom=-C.top;C.updateProjectionMatrix()
 root.rotation.set(mix(pitch,.029,b),(.016*Math.sin(age*.44)+turn)*(1-b),0,'XYZ')
+root.position.set(0,0,0)
+if(view){
+ root.rotation.set(view[5]+pitch-.077,view[6]+turn,0)
+ let pt=new V(...view)
+ if(detail===6)pt.y=-1.342*a
+ else pt.y+=Math.sign(pt.y)*2.628*a
+ root.position.copy(pt.applyQuaternion(root.quaternion)).negate()
+}
 let inv=root.quaternion.clone().invert(),hh=nav.children[0].getBoundingClientRect().height
 let sep=.149+a*2.628
 const route=mob?stage:0,openLane=smooth(route/.31),sort=smooth((route-.26)/.423)
@@ -640,7 +840,25 @@ fleet.forEach((g,i)=>{
  g.position.copy(center.sub(anchor))
  }else if(!mob)nav.children[i].style.top=((i%2?(.143+Math.floor(i/2)*.238):(.101+Math.floor(i/2)*.199))*100)+'%'
 })
+let morph=smooth((route-.285)/.362)
+for(let [n,o] of [[1,hall],[2,chart]]){
+ o.visible=morph>.002
+ if(!o.visible)continue
+ let g=fleet[n],d=new V(...offsets[n]).multiply(g.scale).applyEuler(g.rotation)
+ o.position.copy(g.position).add(d)
+ g.position.addScaledVector(d,morph);g.scale.multiplyScalar(1-morph);g.visible=morph<.998
+ o.rotation.x=n===1?.193:.06
+ o.scale.setScalar(morph*Math.min(w*.296/(n===1?6.6:7.18),hh*.81/(n===1?3.16:3.74))/sc)
+}
 let local=age%31
+stairs.hidden=!!view||menu||!mob||reduce.matches
+let stair=(age%24)*.67
+stairs.style.top=(29+Math.floor(stair)*4.5)+'%'
+stairs.style.opacity=.38*Math.sin(Math.PI*(stair%1))**2
+growth.scale.y=.68+.41*smooth((zoom-1)/1.4)
+seep.visible=openLane<.92
+if(seep.visible){drip(age);seep.scale.y=1-openLane;seep.position.y=openLane*3.1}
+traffic.forEach((g,i)=>g.rotation.y=age*(.13+i%4*.033)+i*2.39)
 let cut=smooth((local-4)/2.8)*(1-smooth((local-12)/2.4))
 let appear=smooth((local-6.64)/1.69)*(1-smooth((local-11.18)/.59))
 liftLight.value=local<7?-2+(local-2)*2.12:-10
@@ -655,7 +873,7 @@ warning.forEach((g,i)=>g.material.opacity=(.42-cut*.33)*(.78+.191*Math.sin(age*3
 mirror.position.x+=cut*.19*(1-openLane)
 mirror.rotation.z-=.042*cut*(1-openLane)
 
-ride(age,v<.98)
+ride(detail===2||detail===3?2.99+((age+1.16)%12-6)*.024:age,v<.98)
 for(let [mat,p] of lamps)mat.color.setScalar((p===fleet[8]||p===fleet[4] ? .52:1)*(1-.91*dim)*(hover>=0&&p===fleet[hover]?1.8:1))
 beacons.forEach((b,i)=>b.material.opacity=(.71+.28*Math.sin(age*3+i))*(1-dim))
 key.intensity=2.1-1.92*dim
