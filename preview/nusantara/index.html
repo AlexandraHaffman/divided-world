@@ -100,9 +100,9 @@ box(p,lit,x,y+h-.056,s*(d/2+.056),w+.1,.029,.045,1)
 for(let k=0;k<4;k++)box(p,lit,x+s*(w/2+.02),y+h*.51,(k-1.5)*d*.238,.035,h*.61,d*.132,1)}
 if(!roof)return
 for(let s of [-1,1]){
-let point=(t,u)=>[x+(t-.5)*(w+.51),y+h+.029+.39*(1-u)**1.5+(.57-.23*u)*Math.abs(t*2-1)**3.6,s*(d+.51)*.5*u]
-skin(p,0x352325,seq(20,t=>seq(5,u=>point(t,u))))
-for(let j=0;j<=16;j++)rail(p,j%4?0x724635:gold,seq(4,u=>point(j/16,u)),j%4?.013:.027)
+let point=(t,u)=>[x+(t-.5)*(w+.51),y+h+.029+.39*(1-u)**1.5+(.69-.24*u)*Math.abs(t*2-1)**3.6,s*(d+.51)*.5*u]
+skin(p,0x291e23,seq(20,t=>seq(5,u=>point(t,u))))
+for(let j=0;j<=16;j++)rail(p,j%4?0x724635:gold,seq(4,u=>point(j/16,u)),j%4?.017:.031)
 for(let f of [0,1])rail(p,gold,seq(22,t=>point(t,f)),.044)
 for(let f of [0,1])rail(p,cream,seq(6,u=>point(f,u)),.038)
 }}
@@ -116,56 +116,154 @@ for(let i=0;i<13;i++){let [X,Y,Z]=curve((i+.5)/14,0);if(Y-y>.16)box(p,lit,X,(Y+y
 }
 skin(p,c,seq(18,t=>[-1,1].map(s=>[x+w*(t-.5),y+.15+h*(1-smooth((t-.39)*1.69)),s*d/2*(1-.38*t*t)])))
 box(p,navy,x-w*.49,y+h/2,0,.071,h,d);box(p,c,x,y,0,w,.063,d*.646)}
+const mechanisms=[]
+function band(p,x,y,w,d,h,c=white,light=lit){
+function ring(t,k){
+let a=t*tau,r=Math.sin(a),z=Math.cos(a)
+return [x+w*.5*Math.sign(r)*Math.abs(r)**.62*(1-.12*k)-k*.122,y+k*h+.059*r**4,d*.5*Math.sign(z)*Math.abs(z)**.64*(1-.11*k)]}
+let glass=skin(p,0x214959,[seq(48,t=>ring(t,0)),seq(48,t=>ring(t,1))],92)
+glass.material.specular.setHex(0x9bd5ff)
+for(let k of [0,1]){
+let edge=seq(48,t=>ring(t,k));rail(p,k?c:brass,edge,k?.086:.056)
+skin(p,k?c:navy,[edge,edge.map(()=>[x,y+k*h,0])])
+}
+for(let j=0;j<36;j++){
+let t=j/36,A=ring(t,0),B=ring(t,1)
+beam(p,j%3?0x30292b:gold,A,B,.025)
+if(j%6===1){let u=ring(t+.008,.08),v=ring(t+.024,.92);u[2]*=1.029;v[2]*=1.029;beam(p,0x78a4ab,u,v,.034)}
+if(j%5!==0){
+let a=ring(t+.004,.16),b=ring(t+.022,.16),u=ring(t+.004,.42),v=ring(t+.022,.42)
+for(let r of [a,b,u,v])r[2]*=1.018
+beam(p,light,a,b,.025,1)
+if(j%3===0)beam(p,0x9cc8d9,u,v,.017,1)
+}}
+}
+function hoop(p,x,y,z,r,c,w=.023,rx=0,ry=0){
+let m=new T.Mesh(new T.TorusGeometry(r,w,5,48),new T.MeshPhongMaterial({color:c,specular:0xefe1a4}))
+m.position.set(x,y,z);m.rotation.set(rx,ry,0);p.add(m);return m}
 function build(i){
 let p=group(root);fleet.push(p);let side=i%2?1:-1;p.userData.index=i
 let v=group(p);v.scale.x=side
-let tone=[teak,red,navy,sea,0x275564,0x1e6671,0x454954,0x361721,0x662737,navy][i]
-let colors=[red,tone,brass,navy,white,teak],ys=[-.664,-.455,-.207,-.151,.034,.117],sweep=[.51,.713,.88,.916,.988,1]
+let tone=[0x903429,0xd7b378,0x215e80,0x2a5a45,0xb54923,0x078795,0x798da5,0x261726,0xf5dfcc,0xe5e4d3][i]
+const edge=[lit,lit,0x73caff,0xafec79,lit,0x51f9ff,0xa8d9ff,0xff483a,0xff77c4,lit][i]
+let l=[.96,1,.91,.94,1,.94,1.04,1.07,1.05,1][i],depth=[1.05,1,.72,.83,1.26,.94,.87,.61,.77,.82][i]
+let colors=[i===7?red:tone,tone,0x142232,brass,i===7?red:i===6?0x8596a7:white,teak],ys=[-.683,-.479,-.322,-.139,-.086,.072,.126],sweep=[.39,.7,.87,.96,.985,.995,1]
 function hull(t,k,s){
-let nose=t**4
-return [-2.13+(4.29+.48*sweep[k])*t+.68*(k===0?1:k===1?.4:0)*(1-2*t),ys[k]+(.39*nose+.085*(1-t)**3)*sweep[k],s*.886*(.89+.19*Math.sin(Math.PI*t)-.87*t**3)*sweep[k]]}
+let nose=t**(i===7?5:3.74),a=sweep[k],aft=(1-t)**3
+return [l*(-2.15+4.82*t+1.24*(1-a)*(1-2.67*t)+(.1+.08*depth)*aft*(1-a)),ys[k]*depth+((i===4?.23:i===7?.19:.428)*nose+.101*aft)*a-.062*Math.sin(t*Math.PI)*(1-a),s*.865*(.864+.211*Math.sin(Math.PI*t)-.85*t**3)*a]}
 for(let s of [-1,1]){
-for(let j=0;j<5;j++)skin(v,colors[j],[seq(20,t=>hull(t,j,s)),seq(20,t=>hull(t,j+1,s))])
-for(let j of [1,3,5])rail(v,j===3?0xffbc53:gold,seq(20,t=>hull(t,j,s)),.034,j===3?1:0)
-let bars=seq(21,t=>hull(t,5,s).map((a,k)=>a+(k===1?.157:0)))
-rail(v,gold,bars,.019)
-for(let j=0;j<21;j++){
-let t=j/21;beam(v,cream,hull(t,5,s),bars[j],.014)
-let [X,Y,Z]=hull(t,2,s)
-if(j>1&&j<18)box(v,j%3?lit:0xffebaa,X,Y-.1,Z+s*.006,.124,.057,.058,1)
+for(let j=0;j<6;j++){
+let panel=skin(v,colors[j],[seq(28,t=>hull(t,j,s)),seq(28,t=>hull(t,j+1,s))],75)
+if(j===2)panel.material.specular.setHex(0x72aeca)}
+for(let j of [1,4,6])rail(v,j===4?edge:gold,seq(22,t=>hull(t,j,s)),j===4?.018:.025,j===4?1:0)
+let bars=seq(22,t=>hull(t,6,s).map((a,k)=>a+(k===1?.138:0)))
+rail(v,i===6?navy:gold,bars,.016)
+for(let j=0;j<22;j++){
+let t=j/22;beam(v,cream,hull(t,6,s),bars[j],.014)
+if(j>1&&j<19){let A=hull(t,2,s),B=hull(t+.033,2,s);for(let z of [A,B]){z[1]+=.063;z[2]*=1.052}beam(v,j%4?edge:0xffe6ba,A,B,.033,1)}
 }
-for(let j=0;j<4;j++){let [X,Y,Z]=hull(.19+j*.185,2,s);halo(v,X,Y,Z,.826,0xff8e26,.47)}
+for(let j=0;j<3;j++){let [X,Y,Z]=hull(.19+j*.251,2,s);halo(v,X,Y,Z,.82,edge,.443)}
 }
-for(let j of [0,5])skin(v,j?0x955636:navy,seq(20,t=>[-1,1].map(s=>hull(t,j,s))))
+for(let j of [0,6])skin(v,j?0x925434:navy,seq(28,t=>[-1,1].map(s=>hull(t,j,s))))
 for(let t of [0,1])skin(v,tone,ys.map((y,j)=>[-1,1].map(s=>hull(t,j,s))))
-let pink=0xf35583
-if([0,1,2,3,9].includes(i)){
-palace(v,-.365,.143,2.77,1.18,.44,i!==1&&i!==0)
-if(i<2)palace(v,-.51,.625,i?2.16:1.858,1.024,i?.57:.42)
-if(i===2||i===3)palace(v,1.164,.167,.621,.744,.32)
-if(i===3)for(let k of [-1,1])box(v,red,.14,.586,k*.71,.71,.075,.22)
+const pink=0xf35583,anim=[]
+mechanisms.push(t=>{for(let fn of anim)fn(t)})
+function lift(parent,x,y,z,dist){let q=group(parent,x,y,z);anim.push(t=>q.position.y=y+dist*t);return q}
+function tree(x,z,h){garden(v,x,z,h,pink)}
+function flag(p,x,y,h,c){cyl(p,gold,x,y+h/2,0,.033,h);skin(p,c,seq(12,t=>[0,1].map(k=>[x-.58*t,y+h-.29*k*(1-.44*t)-t*.101,.106*Math.sin(6*t)])))}
+if(i===0){
+band(v,-.2,.144,3.38,1.44,.339,brass)
+for(let j=0;j<3;j++){
+let deck=lift(v,-.25,.45+.235*j,0,j*.206)
+let cap=group(deck);cap.scale.y=.68
+palace(cap,0,0,2.073-.607*j,1.06-j*.24,.365)
+if(j===2){cyl(deck,gold,0,.866,0,.055,.636);globe(deck,lit,0,1.23,0,.109,1)}}
+for(let s of [-1,1])tree(1.562,s*.29,.921)
+}else if(i===1){
+band(v,-.12,.148,3.69,1.47,.424)
+let roof=lift(v,-.32,.56,0,.211)
+palace(roof,0,0,2.56,1.038,.555)
+for(let s of [-1,1]){
+let wing=group(v,0,.476,s*.42);wing.scale.set(.6,.654,.51)
+palace(wing,.616,0,2.212,.884,.413)
+anim.push(t=>wing.position.z=s*(.42+.355*t))
+for(let j=-3;j<=3;j++)cyl(v,white,j*.388-.346,.741,s*.632,.058,.803)
+tree(1.625,s*.319,.63)}
+}else if(i===2){
+band(v,-.084,.15,3.54,1.35,.298,white,edge)
+for(let j=0;j<6;j++){
+let x=-1.477+j*.56,h=[.61,.912,1.564,1.187,.79,.51][j],z=j%2?.13:-.13
+let tower=group(v,x,.398,z)
+cyl(tower,0x19587c,0,h*.5,0,.389,h)
+for(let k=0;k<6;k++){
+let t=k*tau/6;box(tower,0xffd871,Math.cos(t)*.191,h*.5,Math.sin(t)*.191,.028,h,.028,1)}
+for(let k=1;k<=4;k++)cyl(tower,k===4?cream:brass,0,k*h/4,0,.444,.051)
+obj(tower,fir,0x4ab8b8,0,h+.153,0,.508,.352,.508)
+globe(tower,lit,0,h+.341,0,.062,1)
+anim.push(t=>tower.scale.y=.394+.606*t)}
+for(let k of [-1,1])rail(v,gold,seq(22,t=>[t*3.1-1.618,.52+.23*Math.sin(t*5*Math.PI)**2,k*.423]),.039)
+}else if(i===3){
+for(let j=0;j<3;j++){
+let deck=lift(v,-.64+j*.311,.16+.309*j,0,j*.121)
+let w=2.485-j*.664
+band(deck,0,0,w,1.256-j*.132,.322,teak)
+for(let s of [-1,1])for(let f=0;f<10;f++)obj(deck,ball,[0x406329,0x648120,0xc35349,0x84a834][f%4],(f-4.5)*w/10,.368,s*(.587-j*.065),.294,.178,.239)
+if(j===2)for(let k of [-1,1])palm(deck,k*.324,0,k>0?.952:.687,.337)}
+tree(1.21,.38,1.084);tree(1.625,-.12,.822);tree(-1.628,.211,.861)
 }else if(i===4){
-for(let k=0;k<4;k++)for(let j=0;j<3;j++)box(v,[0x964438,0xb87a3b,0x336470][(k+j)%3],-.38+k*.5,.34,j*.419-.42,.481,.376,.381)
-for(let a of [-.61,.71]){for(let k of [-1,1])beam(v,gold,[a,.16,k*.63],[a,1.25,k*.678],.072);box(v,gold,a,1.28,0,.145,.12,1.889);box(v,lit,a,1.23,.81,.11,.056,.117,1)}
-yacht(v,-1.34,.18,1.21,1.26,.782)
+for(let k=0;k<5;k++)for(let j=0;j<3;j++)for(let z=0;z<(k%2?1:2);z++)box(v,[0xae4034,0xe8a945,0x327283][(k+j+z)%3],-.796+k*.491,.307+z*.337,j*.401-.401,.471,.314,.385)
+for(let k of [-1,1]){
+let x=k*.747,q=group(v,x,.944,0)
+for(let s of [-1,1])beam(v,0xe8a144,[x+.22*s,.175,s*.597],[x,.953,0],.112)
+for(let s of [-1,1])beam(q,0xf4ab4d,[-.213,s*.082,0],[1.257,0,0],.078)
+let cable=group(q,1.26,0,0);cyl(cable,ink,0,-.225,0,.021,.45);box(cable,lit,0,-.469,0,.114,.092,.107,1)
+anim.push(t=>{q.rotation.z=k*(.136+t*.927)+(k<0?Math.PI:0);cable.rotation.z=-q.rotation.z})}
+band(v,-1.51,.162,.75,1.21,.889);band(v,-1.51,1.034,.877,1.303,.215)
 }else if(i===5){
-yacht(v,-.85,.158,2,1.38,.655)
-for(let k of [-1,1]){cyl(v,0x1d7f87,.704,.484,k*.365,.688,.633);for(let y of [.23,.419,.672,.79])cyl(v,y===.419?0x6cf8f5:cream,.704,y,k*.365,.712,.047,y===.419?1:0);globe(v,0x76ece2,.704,.817,k*.365,.525);halo(v,.704,.75,k*.57,1.23,0x00ffea,.58)}
-globe(v,white,-1.39,1.23,0,.493)
-}else if(i===6||i===7){
-let c=i===6?0x718291:0x361827
-yacht(v,-.39,.162,2.76,1.27,.538,c);box(v,c,-.75,.91,0,.738,.45,.845)
-box(v,sea,-.732,1.06,0,.798,.146,.891)
-for(let j=0;j<2;j++){let x=-1.447+j*.823;cyl(v,c,x,.786,0,.119,1.28);box(v,brass,x,1.34,0,.51,.061,.419);globe(v,white,x,1.51,0,.236)}
-for(let j of [1.32,-1.797]){cyl(v,c,j,.336,0,.576,.307);beam(v,navy,[j,.426,0],[j+.673,.61,0],.085)}
-if(i===7){box(v,red,-.963,.877,0,.11,.141,1.36);box(v,red,-1.17,1.285,0,.66,.387,.063)}
+yacht(v,-.904,.166,2.104,1.364,.603)
+let lab=lift(v,.646,.819,0,.416)
+cyl(v,sea,.646,.461,0,1.452,.648)
+globe(lab,0x147e89,0,0,0,1.363)
+for(let j=-2;j<3;j++)cyl(lab,j?edge:white,0,j*.237,0,Math.sqrt(.69**2-(j*.237)**2)*2,.042,j?1:0)
+for(let k=0;k<4;k++)hoop(lab,0,0,0,.699,white,.022,0,k*.785)
+halo(lab,0,.192,.657,1.98,0x19ffdd,1.197)
+for(let k of [-1,1]){cyl(v,white,-1.383,.651,k*.407,.097,1.003);globe(v,white,-1.383,1.134,k*.407,.348)}
+}else if(i===6){
+let c=0x8195a9
+box(v,c,-.49,.244,0,3.356,.23,1.281)
+band(v,-.493,.35,1.622,1.094,.43,c,edge)
+band(v,-.707,.809,1.083,.822,.258,c,edge)
+let radar=lift(v,-.849,1.16,0,.602)
+cyl(v,c,-.849,1.244,0,.13,.895);box(radar,c,0,.028,0,1.03,.256,.301);box(radar,edge,0,.029,.161,.859,.054,.03,1)
+cyl(radar,white,0,.234,0,.064,.412);globe(radar,white,0,.443,0,.206)
+for(let j of [1.315,-1.752]){cyl(v,c,j,.429,0,.552,.27);for(let k of [-1,1])beam(v,c,[j,.48,k*.069],[j+Math.sign(j)*.702,.681,k*.069],.081)}
+}else if(i===7){
+yacht(v,-.132,.163,3.84,1.36,.349,0x3c2c39)
+for(let s of [-1,1]){
+let fin=group(v,-.675,.481,s*.414)
+skin(fin,0xb82326,[[[-.886,0,0],[.75,0,0]],[[-1.28,1.188,0],[-.918,1.102,0]]])
+beam(fin,gold,[-1.28,1.188,0],[.75,0,0],.045)
+anim.push(t=>fin.rotation.x=s*(1.281-.929*t))
+beam(v,red,[-1.852,.173,s*.821],[2.25,.243,s*.51],.086)
+beam(v,edge,[-1.53,.174,s*.885],[1.57,.232,s*.698],.032,1)}
+band(v,-.17,.476,1.58,.961,.259,black,edge)
+flag(v,-.426,.61,.772,red)
+}else if(i===8){
+yacht(v,-.58,.17,3.026,1.461,.425)
+band(v,-.986,.715,1.778,1.109,.282,white,pink)
+box(v,white,1.286,.223,0,1.187,.165,.818);box(v,0x3cdeef,1.286,.321,0,1.048,.053,.729,1)
+let ring=group(v,-.527,.968,0)
+anim.push(t=>{ring.rotation.x=1.38-t*1.19;ring.position.y=.974+.398*t})
+for(let r of [.563,.766])hoop(ring,0,0,0,r,0xf05792,.053)
+for(let j=0;j<16;j++){let a=tau*j/16;let x=.746*Math.cos(a),y=.746*Math.sin(a);globe(ring,pink,x,y,0,.131,1);beam(ring,gold,[x*.726,y*.726,0],[x,y,0],.035)}
+for(let s of [-1,1]){tree(1.064,s*.502,.714);box(v,pink,-.54,.209,s*.721,2.912,.065,.044,1);halo(v,-.391,.966,s*.611,2.24,pink,.772)}
 }else{
-yacht(v,-.667,.178,2.7,1.34,.44);yacht(v,-.95,.741,1.87,.922,.331)
-box(v,white,1.08,.246,0,1.197,.131,.816);box(v,0x3cdeef,1.08,.321,0,1.048,.053,.729,1)
-for(let s of [-1,1]){box(v,pink,-.54,.185,s*.723,2.912,.051,.041,1);halo(v,.19,.42,s*.646,1.52,pink,.74)}}
-for(let s of [-1,1])if(i!==6&&i!==7){
-if(i!==4)garden(v,i===2||i===3?-1.77:1.565,s*.354,.655+.203*rand(),pink)
-if(i!==4&&i!==5)garden(v,-1.87,s*.532,.526+rand()*.227,0xff6832)}
+band(v,-.141,.135,3.707,1.385,.364)
+for(let k=0;k<3;k++){
+let q=lift(v,-.272-k*.229,.495+k*.253,0,k*.101)
+band(q,0,0,2.976-.639*k,1.26-k*.158,.257,white)
+if(k===2)flag(q,-.246,.221,.606,red)}
+for(let k of [-1,1])tree(1.577,k*.284,.732)}
 let arm=group(root);arms.push(arm)
 for(let s of [-1,1]){for(let k of [0,.151,-.163])rail(arm,k?brass:cream,seq(12,t=>[t,.237*Math.sin(t*1.77)+k,s*.184]),k?.031:.06)
 for(let j=0;j<9;j++){let t=j/9;box(arm,gold,t,.237*Math.sin(t*1.77),s*.184,.017,.333,.032)}}
@@ -211,10 +309,19 @@ for(let s of [-1,1]){
 skin(keel,red,seq(20,t=>seq(16,u=>K(t,u*s))))
 skin(keel,0x54211b,seq(20,t=>[K(t,s),[0,-9.27+t*4.74,2.77-5.01*t]]))
 for(let f of [.97,.878])rail(keel,f===.97?cream:gold,seq(24,t=>K(t,f*s)),f===.97?.076:.043)
+function inlay(t,u,d=.058){let p=K(t,s*u);p[2]+=d;return p}
 for(let j=0;j<4;j++){
-let y=.885-j*.183
-let curve=seq(34,u=>{let a=u*8.15-1.24,r=(1-u)*.437;let p=K(y+Math.sin(a)*r*(.217-j*.029),s*(.437+r*Math.cos(a)));p[2]+=.066;return p})
-line(keel,cream,curve,.078-j*.014)}
+let y=.873-j*.185
+let flower=seq(52,u=>{let a=u*9.39-1.42,r=(1-u)*.449;return inlay(y+Math.sin(a)*r*(.211-j*.022),.423+r*Math.cos(a))})
+line(keel,0x54211b,flower,.099-j*.016)
+line(keel,0xffdb94,flower.map(([x,y,z])=>[x,y,z+.055]),.076-j*.014)
+globe(keel,cream,...flower.at(-1),.18-j*.031)
+for(let f of [-1,1]){
+let points=seq(18,u=>inlay(y-.117+.114*u,.35+f*.23*Math.sin(u*2.7)+u*.11,.111))
+line(keel,gold,points,.029-j*.004)}
+}
+rail(keel,cream,seq(34,t=>inlay(.18+t*.82,.113+.067*Math.sin(t*23))),.024)
+for(let k=0;k<26;k++)globe(keel,lit,...inlay(.42+k*.022,.805,.081),.047)
 for(let k=1;k<7;k++){let t=k/7;beam(keel,gold,K(t,s),[0,-9.27+(t+.1)*4.74,2.77-5.01*(t+.1)],.057)}
 }
 rail(keel,gold,seq(18,t=>K(t,0)),.061)
@@ -239,7 +346,7 @@ Object.assign(key.shadow.camera,{left:-12,right:12,top:12,bottom:-12,near:1,far:
 R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.shadowMap.autoUpdate=false
 sun(0xc9d8fa,1.85,-6,3,-6);sun(0xffb873,.35,-5,1,6)
 
-let w,h,mob,phase=0,stage=0,opacity=0,turn=0,pitch=.204,zoom=1,aim=1,age=0,last=0,dim=0,dirty=true
+let w,h,mob,phase=0,stage=0,opacity=0,turn=0,pitch=.178,zoom=1,aim=1,age=0,last=0,dim=0,dirty=true
 const move=(a,b,d)=>a+Math.max(-d,Math.min(b-a,d))
 function resize(){w=field.clientWidth;h=field.clientHeight;mob=!matchMedia('(min-aspect-ratio:11/10) and (min-width:761px)').matches;R.setPixelRatio(Math.min(1.75,devicePixelRatio));R.setSize(w,h);dirty=true}
 const ray=new T.Raycaster,pts=new Map
@@ -259,15 +366,15 @@ if(a===keel){choose(10);return}
 if(a!==mast&&goal!==0){choose(a.userData.index);return}}
 btn.click()}
 canvas.onwheel=e=>{if(!stage)aim=Math.max(.67,Math.min(3.2,aim*Math.exp(-e.deltaY*.001)))}
-function reset(){aim=1;turn=0;pitch=.204}
+function reset(){aim=1;turn=0;pitch=.178}
 el('#reset').onclick=()=>{reset();set(0)}
 function draw(dt){
 age+=dt;let menu=goal===2
-if(menu||goal===0&&stage>0){aim=1;turn=move(turn,0,dt*6);pitch=move(pitch,.204,dt*2)}
+if(menu||goal===0&&stage>0){aim=1;turn=move(turn,0,dt*6);pitch=move(pitch,.178,dt*2)}
 zoom=move(zoom,aim,dt*3)
 opacity=move(opacity,+(menu&&stage===1),dt/.37)
 if(!opacity&&!menu){stage=move(stage,0,dt/1.48)}
-else if(menu&&phase===1)stage=move(stage,1,dt/1.32)
+else if(menu&&phase===1)stage=move(stage,1,dt/1.56)
 if(goal>0||stage===0)phase=move(phase,+(goal>0),dt/(goal?1.64:1.88))
 dim=move(dim,+secret,dt*1.7)
 if(opacity===0&&stage===0&&nav.scrollTop)nav.scrollTop=0
@@ -285,27 +392,29 @@ axis.scale.setScalar(Math.max(.001,1-a*1.8));axis.visible=a<.55;keel.matrixAutoU
 if(!mob)nav.style.setProperty('--side',Math.max(100,w*.479-sc*6.79)+'px')
 fleet.forEach((g,i)=>{
 let row=i>>1,s=i%2?1:-1,y=mix(3.92-row*1.844,4.26-row*2.15,a),x=mix(1.038,4.234,a),z=(s>0?-.085:.085)*(1-a)
-g.position.set(s*x,y,z);g.rotation.set(0,-s*mix(1.49,.224,a),0)
+g.position.set(s*x,y,z);g.rotation.set(0,-s*mix(1.49,.152,a),0)
 let arm=arms[i];arm.position.set(.153*s,y-.263,0);arm.scale.set(s*Math.max(.04,x-2.12)*small,small,small);arm.visible=small>.002&&a>.33
 let size=1
+let unfold=.24*smooth((phase-.28)/.72)+.76*smooth((stage-.044-(i%3)*.039)/.854)
+mechanisms[i](unfold)
 if(mob&&v>0){
-let cy=(i+.5)*hh-nav.scrollTop+6,sz=Math.min(w*.352/4.99,hh/2.95)
-let point=new V((-w*.307)/sc,(h/2-cy-.34*sz)/sc,0).applyQuaternion(inv)
+let cy=(i+.5)*hh-nav.scrollTop+6,sz=Math.min(w*.352/4.99,hh/[3.48,3.14,3.04,3.03,3.3,3.03,3.19,2.88,3.05,3.01][i])
+let point=new V((-w*.307)/sc,(h/2-cy-[.844,.63,.781,.795,.591,.646,.829,.466,.815,.783][i]*sz)/sc,0).applyQuaternion(inv)
 g.position.lerp(point,v)
-if(s>0)g.position.z+=Math.sin(Math.PI*v)*3.1
-g.rotation.y=mix(g.rotation.y,s>0?-Math.PI+.173:.173,v)
-g.rotation.x=.16*v
+if(s>0){g.position.z+=Math.sin(Math.PI*v)*3.1;g.rotation.z=-.064*Math.sin(Math.PI*v)}
+g.rotation.y=mix(g.rotation.y,[.396,-.597,.097,-.414,.183,-.343,.12,-.27,.418,-.564][i],v)-s*Math.sin(v*Math.PI)*.471
+g.rotation.x=[.112,.146,.207,.243,.142,.19,.174,.241,.287,.184][i]*v
 size=mix(1,sz/sc,v)
 }else if(!mob)nav.children[i].style.top=(h*.5-(y+.18)*sc)+'px'
-g.scale.set(mix(1.37,1,a),mix(1.064,1,a),1).multiplyScalar(size*(hover===i&&opacity>.96?1.044:1))
+g.scale.set(mix(1.37,1,a),mix(1.02,.755,a)+.245*v,1-.115*a*(1-v)).multiplyScalar(size*(hover===i&&opacity>.96?1.044:1))
 let l=links[i];l.visible=dim>.01
 if(l.visible){let p=l.geometry.attributes.position;p.setXYZ(0,0,-5.24,2.24);p.setXYZ(1,...g.position.toArray());p.needsUpdate=true;l.material.opacity=dim*.87}
 })
 key.intensity=3.25-2.96*dim
-let stamp=[turn,pitch,phase,stage,hover,w,h].join('|');R.shadowMap.needsUpdate=stamp!==R.lastStamp;R.lastStamp=stamp
+let stamp=[turn,pitch,phase,stage,hover,w,h,nav.scrollTop].join('|');R.shadowMap.needsUpdate=stamp!==R.lastStamp;R.lastStamp=stamp
 R.render(S,C)
 }
-function tick(t){let dt=Math.min(.11,(t-last)/1000);last=t;draw(dt);requestAnimationFrame(tick)}
+function tick(t){let dt=Math.min(.11,(t-last)/1000);last=t;let frozen=stage===1&&opacity===1&&goal===2&&!secret&&!dim;let k=[w,h,hover,nav.scrollTop].join("/");if(!frozen||k!==tick.prev||dirty)draw(dt);tick.prev=frozen?k:null;dirty=false;requestAnimationFrame(tick)}
 resize();new ResizeObserver(resize).observe(field);draw(0);el('#still').hidden=true
 requestAnimationFrame(tick)
 }
