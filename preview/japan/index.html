@@ -75,7 +75,7 @@ function beacon(p,x,y,z,s=.5){
  globe(p,signal,x,y,z,.052,1);beacons.push(halo(p,x,y,z,s,0xff1616))}
 function pipe(p,c,points,r=.034){
 let curve=new T.CatmullRomCurve3(points.map(t=>new V(...t)))
-let a=new T.Mesh(new T.TubeGeometry(curve,32,r,7,false),new T.MeshPhongMaterial({color:c,specular:0x9ca8b8,shininess:47}));p.add(a)}
+let a=new T.Mesh(new T.TubeGeometry(curve,32,r,7,false),new T.MeshPhongMaterial({color:c,specular:0x72808c,shininess:34}));p.add(a)}
 function tower(p){
 for(let j=0;j<10;j++){
  let a=tau*j/10,x=.727*Math.sin(a),z=.727*Math.cos(a)
@@ -83,7 +83,7 @@ for(let j=0;j<10;j++){
  box(p,milk,x,.199,z,.38,.068,.372,1)
 }
 let R=y=>.075+.43*(1-y/4.15)**2
-cyl(p,0x897a71,0,1.98,0,.215,3.8)
+cyl(p,0xd4b68f,0,1.98,0,.215,3.8)
 for(let j=0;j<10;j++){
  let point=(n,k)=>[Math.cos(tau*n/10)*R(k),k,Math.sin(tau*n/10)*R(k)]
  for(let k=0;k<16;k++){
@@ -99,31 +99,122 @@ for(let [y,r] of [[3.09,.61],[3.93,.435]]){
 cyl(p,ice,0,4.59,0,.109,.92)
 for(let j=0;j<7;j++)cyl(p,j%2?milk:steel,0,4.3+.095*j,0,.149,.061,j%2)
 cyl(p,iron,0,5.067,0,.045,.36);beacon(p,0,5.264,0,.89)
-for(let k=0;k<3;k++)halo(p,0,.48+k*.917,.317,1.41,0xffb875,.44)
+for(let i=0;i<33;i++){
+ let y=i*.094+.084
+ let r=R(y)*2.02
+ cyl(p,i%4?0x88857c:ice,0,y,0,r,.012)
+ if(i%4===0)cyl(p,milk,0,y+.021,0,r,.013,1)}
+for(let k=0;k<3;k++)halo(p,0,.48+k*.917,.317,1.41,p===fleet[4]?0xef2012:0xffbd78,p===fleet[4]?.73:.38)
 }
-function building(p,x,z,W,H,D,below){
-let c=[0x566270,0x2a3644,0x495767,0x232e3b,0x323d49][Math.floor(rand()*5)]
-box(p,c,x,H/2,z,W,H,D)
-box(p,steel,x,H,z,W+.022,.031,D+.022)
-for(let i=0;i<3;i++)box(p,i?iron:coal,x+W*(rand()-.5)*.64,H+.045,z+D*(rand()-.5)*.5,W*.254,.086+rand()*.082,D*.37)
-let n=Math.max(2,Math.floor(W/.119)),floors=Math.ceil(H/.126),hot=rand(),type=rand()
-for(let k=0;k<floors;k++){
- let y=(k+.52)*H/floors
- for(let s of [-1,1]){
- let Z=z+s*(D/2+.006)
- if(type>.48)box(p,coal,x,y,Z,W*.956,.076,.012)
- for(let j=0;j<n;j++){
- if(rand()<(below?.24:.325))box(p,rand()<hot?(rand()<.52?amber:milk):0xb2d3f0,x+W*((j+.5)/n-.5),y,Z+s*.011,W/n*.638,.037+rand()*.02,.008,1)}
- if(k%2===0&&type<.49)box(p,iron,x,y-.041,Z,W+.017,.015,.04)
- if(rand()<.38)box(p,rand()>.5?0x9ab3cf:milk,x+s*(W/2+.006),y,z,.014,.042,D*(rand()*.51+.122),1)
+// Repeatable facade atlases, separate lit glazing from the stonework.
+const facades=new Map(),dusk={value:0},outage={value:0},tide={value:0}
+function wall(p,x,z,W,H,D,m,type,id){
+ if(!facades.has(p))facades.set(p,[])
+ let A=facades.get(p)
+ A.push([x,z,W,H,D,m,type,id])
+}
+function finishWalls(){
+ for(let [p,L] of facades){
+ let under=p===fleet[8]
+ let g=cube.clone(),data=[]
+ let mat=new T.ShaderMaterial({uniforms:{dusk,outage,tide,under:{value:+under}},vertexShader:`
+ attribute vec4 info;
+ varying vec3 pos,n,world;
+ varying vec4 id;
+ varying vec2 st;
+ void main(){
+ vec4 local=instanceMatrix*vec4(position,1.);
+ pos=local.xyz;
+ world=(modelMatrix*local).xyz;
+ n=normalMatrix*normal;
+ id=info;
+ st=uv*vec2(abs(normal.x)>.5?info.z:info.x,info.y);
+ gl_Position=projectionMatrix*modelViewMatrix*local;}`,
+ fragmentShader:`
+ varying vec3 pos,n,world;varying vec4 id;varying vec2 st;
+ uniform float dusk,outage,tide,under;
+ float hash(vec2 p){vec3 a=fract(vec3(p.xyx)*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
+ void main(){
+ float k=id.w;
+ vec2 grid=st*vec2(1./.074,1./.093);
+ vec2 a=floor(grid)+vec2(k*71.,k*37.);
+ vec2 f=fract(grid);
+ float room=hash(a),floorId=hash(vec2(k,a.y));
+ float streak=hash(vec2(k,floor(st.x*134.)));
+ float noise=hash(floor(pos.xy*155.+pos.z*13.));
+ float edge=min(st.x,id.x-st.x);
+ vec3 col=mix(vec3(.085,.096,.106),vec3(.25,.275,.298),hash(vec2(k,7.)));
+ float side=clamp(dot(n,normalize(vec3(-.8,.2,.44))),0.,1.);
+ float damp=.49+.47*side+.15*streak+.1*noise;
+ float band=step(.16,f.y)*step(f.y,.84);
+ float glass=band*step(.119,f.x)*step(f.x,.898);
+ float lintel=smoothstep(.86,.99,f.y);
+ float sky=.26+.74*smoothstep(.015,1.65,pos.y+.21*abs(pos.x));
+ float sp=pow(abs(sin(n.x*3.+pos.x*1.7+.13*pos.y+pos.z*.418)),14.);
+ col*=damp*(1.-glass*.61)+lintel*.34;
+ col+=vec3(.13,.161,.18)*sp*(glass+.28)*streak;
+ col*=sky*(1.-under*.48);
+ float density=.115+floorId*.176+.225*step(.88,floorId);
+ float powered=step(room,density)*step(.074,edge+.057);
+ vec3 warm=mix(vec3(1.,.565,.26),vec3(1.,.88,.655),hash(a.yx));
+ vec3 bulb=mix(warm,vec3(.68,.81,.9),step(.59,hash(a+11.)));
+ float blinds=.4+.6*step(hash(a+19.)*.6,f.y);
+ float mullion=.41+.59*step(.059,abs(f.x-.48));
+ float intensity=.4+.84*hash(a-3.);
+ vec3 light=powered*bulb*intensity*blinds*mullion*(glass+.108);
+ if(under>.5){
+ float off=smoothstep(.01,.22,outage-hash(vec2(k,1.))*.45);
+ light*=mix(vec3(.52,.5,.5),vec3(.026,.015,.022),off);
+ if(hash(vec2(k,21.))>.79 && floorId>.69)light=vec3(1.,.065,.044)*(.54+outage*.36)*glass;
+ col*=1.-.49*off;}
+ col+=light*(1.-dusk);
+ col=mix(col,vec3(.22,.25,.27),.12*smoothstep(-1.,4.,-pos.z));
+ gl_FragColor=vec4(col,1.);}`})
+ let o=new T.InstancedMesh(g,mat,L.length)
+ L.forEach(([x,z,w,h,d,m,type,id],i)=>{
+ data.push(w,h,d,id)
+ o.setMatrixAt(i,new T.Matrix4().makeScale(w,h,d).setPosition(x,h/2,z))})
+ g.setAttribute('info',new T.InstancedBufferAttribute(new Float32Array(data),4));p.add(o)
  }}
-if(H>1.32){
- for(let f of [-1,1]){
- for(let t=0;t<5;t++)box(p,t%2?iron:steel,x+f*(W*.5+.005),H*.5,z+D*(t-2)*.193,.018,H,.015)
- for(let t=1;t<6;t++)box(p,iron,x,H*t/6,z,W+.022,.023,D+.023)}
-
- for(let s of [-1,1])box(p,steel,x+s*W*.43,H/2,z+D/2+.024,.017,H,.02)
- cyl(p,ice,x,H+.125,z,.018,.25);beacon(p,x,H+.261,z,.49)}
+function building(p,x,z,W,H,D,m){
+let id=Math.floor(rand()*10000),type=id%5
+if(m&&id%8===0)H*=1.24
+wall(p,x,z,W,H,D,m,type,id)
+let rim=m?0x37414a:0x626e74
+box(p,coal,x,H,z,W+.022,.046,D+.02)
+for(let s of [-1,1]){
+ box(p,rim,x+s*W*.49,H+.039,z,.022,.07,D+.025)
+ box(p,rim,x,H+.039,z+s*D*.496,W,.07,.023)
+ box(p,iron,x+s*W*.496,H*.5,z+D*.512,.019,H,.024)
+ if(type===0||type===3){
+ for(let f=0;f<6;f++)box(p,iron,x+W*(f/5-.5),H*.5,z+s*D*.501,.014,H,.035)
+ }else if(type===2){
+ for(let t=.194;t<H-.03;t+=.186){
+ box(p,rim,x,t,z+s*D*.561,W+.047,.028,.098)
+ box(p,coal,x,t+.041,z+s*D*.63,W,.034,.014)
+ for(let f of [-1,0,1])box(p,steel,x+f*W*.45,t+.04,z+s*D*.626,.009,.079,.011)}
+ }else{
+ box(p,0x29323a,x+s*.362*W,H*.5,z+D*.52,.065,H,.083)
+ for(let t=.24;t<H;t+=.31)box(p,steel,x+s*.362*W,t,z+D*.59,.06,.021,.031)
+ }}
+let x1=x-W*.156,z1=z+D*.091
+box(p,iron,x1,H+.079,z1,W*.45,.156,D*.5)
+for(let k=0;k<4;k++)box(p,coal,x1,H+.019+k*.036,z1+D*.26,W*.426,.018,.024)
+for(let k=0;k<3;k++){
+ let Z=z+D*(k-1)*.243
+ box(p,rim,x+W*.273,H+.048,Z,W*.235,.097,D*.198)
+ cyl(p,coal,x+W*.273,H+.103,Z,.067,.017)}
+if(H>1.28){
+ if(type===1||type===3){
+ let h=.18+.33*rand()
+ box(p,iron,x,H+h*.5,z,W*.738,h,D*.782)
+ for(let k=0;k<4;k++)box(p,k===2?0xa9bbc0:coal,x,H+h-.041*k,z,W*.766,.02,D*.804,+(k===2&&!m))
+ H+=h}
+ for(let k=0;k<3;k++){
+ let X=x+W*(k-1)*.19,h=k===1?.31:.11
+ cyl(p,steel,X,H+h*.5,z,.016,h)
+ if(k===1){beacon(p,X,H+h,z,.63);beam(p,iron,[X,H+h*.63,z],[X+.155,H,z],.007)}}
+}else if(id%3===0){globe(p,milk,x,H+.075,z+D*.5,.047,1);halo(p,x,H+.075,z+D*.54,.76,m?0xd72621:0xffae5c,.48)}
 }
 function port(p){
 for(let j=0;j<3;j++){
@@ -135,7 +226,12 @@ beam(q,red,[s*.239,0,-.213],[s*.139,.796,.161],.037)
 beam(q,red,[s*.174,.83,0],[s*.129,1.24,0],.037)
 beam(q,ice,[s*.129,1.24,0],[s*.169,.862,1.18],.011)
 beam(q,iron,[s*.129,1.24,0],[s*.169,.862,-.532],.017)
-box(q,red,s*.163,.835,.329,.046,.078,1.73)}
+for(let k=0;k<10;k++){
+ let t=-.51+k*.164
+ beam(q,0xe68754,[s*.163,.81,t],[s*.163,.928,t+.146],.015)
+ box(q,0x913329,s*.163,.931,t+.077,.021,.023,.174)}
+ beam(q,red,[s*.17,.131,-.19],[s*.17,.684,.18],.029)
+ box(q,red,s*.163,.835,.329,.046,.078,1.73)}
 box(q,red,0,1.209,0,.282,.065,.112);box(q,ice,0,.933,-.384,.41,.186,.266)
 box(q,milk,0,.92,-.239,.337,.063,.021,1);beacon(q,0,1.26,0)
 for(let k=0;k<4;k++)box(q,k%2?0x994335:steel,.02,.092,-.54-k*.223,.491,.181,.196)
@@ -168,12 +264,13 @@ seed=801
 let lower=fleet[8],city=m?lower:deck
 let p=i=>m&&i!==0?lower:fleet[m?4:i]
 tower(p(0))
-for(let [cnt,r,W] of [[11,1.43,.568],[18,2.52,.598],[26,3.59,.589],[32,4.29,.452]]){
+for(let [cnt,r,W] of [[10,1.19,.47],[17,1.94,.511],[23,2.71,.499],[29,3.44,.491],[36,4.14,.466],[41,4.67,.315]]){
 for(let j=0;j<cnt;j++){
  seed=801+cnt*631+j*19187;let a=tau*(j+.21)/cnt,x=r*Math.sin(a),z=r*Math.cos(a)
  if(x>3.01&&z>-.64||x>2.65&&z>1.98)continue
- let H=(.35+rand()**1.5*2.43)*(z>1?.42:1)*(r>4?.49:1)
- if(z<0&&j%4===0)H+=.856
+ let H=(.286+rand()**1.33*2.56)*(z>1?.41:1)*(r>4.5?.24:r>4?.57:1)
+ if(z<0&&j%4===0)H+=.72
+ if(Math.abs(x)<.68)H*=.55; if(z>1&&x<1.6)H*=.67; if(z<0&&x>1&&x<2.1&&r<2.1)H=3.33;
  building(p(z>1?3:x<0?1:2),x,z,W*(.68+rand()*.46),H,W*.924,m)
 }}
 port(p(5));railway(p(3),m)
@@ -181,6 +278,7 @@ for(let k=0;k<3;k++)cyl(city,[coal,iron,steel][k],0,-.114+k*.046,0,10.69-k*.04,.
 for(let j=0;j<172;j++){let a=tau*j/172
 box(city,j%7===0?amber:iron,5.346*Math.sin(a),-.068,5.346*Math.cos(a),.045,.076,.04,+(j%7===0))}
 }
+finishWalls()
 for(let i of [4,8])fleet[i].scale.y=-1
 let rail=fleet[6],pipes=fleet[7]
 for(let k=0;k<5;k++){
@@ -206,7 +304,7 @@ for(let j=0;j<20;j++){
  cyl(pipes,iron,x,-1.16,z,.092,1.36)
  cyl(pipes,steel,x,-1.65,z,.155,.162)
 }
-const drum=new T.Mesh(new T.CylinderGeometry(4.96,4.96,1.17,96),new T.MeshPhongMaterial({color:0x151b21,specular:0x778697,shininess:27}));tank.add(drum)
+const drum=new T.Mesh(new T.CylinderGeometry(4.96,4.96,1.17,96),new T.MeshPhongMaterial({color:0x151b21,specular:0x8c9395,shininess:48}));tank.add(drum)
 for(let s of [-1,1])for(let i=0;i<3;i++)cyl(tank,i===0?steel:coal,0,s*(.564-.055*i),0,9.992-.025*i,.038)
 for(let k=0;k<72;k++){
  let a=tau*k/72,X=4.966*Math.sin(a),Z=4.966*Math.cos(a)
@@ -225,9 +323,146 @@ for(let s of [-1,1]){
  cyl(tank,iron,0,s*.627,0,9.78,.086)
  cyl(tank,coal,0,s*.709,0,9.57,.097)
 }
+const abyss=fleet[8],mirror=fleet[4],mists=[],warning=[]
+// Extra service shafts only visible below the waterline
+for(let [x,z,height,width] of [[-2.27,1.42,3.98,.49],[1.53,1.33,4.32,.56],[3.57,.72,2.77,.41],[-3.65,1.63,2.26,.36]]){
+ box(abyss,0x101419,x,height/2,z,width,height,.476)
+ for(let s of [-1,1]){
+ box(abyss,0x36393c,x+s*width*.46,height/2,z+.226,.036,height,.098)
+ for(let k=0;k<4;k++){
+ let Z=z+(k-1.6)*.09
+ box(abyss,iron,x+s*width*.511,height/2,Z,.045,height,.021)}
+ }
+ for(let k=0;k<height/.132;k++){
+ let Y=k*.132
+ box(abyss,0x191d21,x,Y,z+.247,width,.035,.044)
+ box(abyss,0x090c10,x,Y+.067,z+.251,width*.819,.07,.017)
+ if(k%8===1||k%8===2){
+ for(let f=-1;f<=1;f++)box(abyss,0xff2c19,x+f*width*.262,Y+.063,z+.262,width*.214,.052,.025,1)
+ warning.push(halo(abyss,x,Y+.073,z+.39,.888,0xff0a00,.58))}
+ }
+ for(let k=0;k<12;k++){
+ let X=x+(rand()-.5)*width,Z=z+(rand()-.5)*.436
+ let h=.17+rand()**3*1.11
+ cyl(abyss,k%3?0x0f1418:iron,X,height+h*.5,Z,.013+rand()*.041,h)
+ if(k%6===0)globe(abyss,signal,X,height+h,Z,.032,1)}
+}
+for(let s of [-1,1]){
+ for(let j=0;j<6;j++){
+ let l=s<0?2.27:1.53,r=s<0?3.65:3.57
+ let sag=3.78+rand()*.92
+ pipe(abyss,0x0a0d11,[[s*l,3.6-rand(),1.42],[s*(l+.131),sag-.23,1.42],[s*(l+.472),sag,1.4],[s*(r-.19),sag-.56,1.2],[s*r,2.16,.83]],.009+rand()*.013)}
+}
+for(let j=0;j<26;j++){
+ let x=rand()*8.4-4.2,h=1.6+rand()*2.2
+ cyl(abyss,coal,x,h*.5,-.4,.039,h)
+}
+for(let j=0;j<40;j++){
+ let a=tau*j/40
+ let X=4.98*Math.sin(a),Z=4.98*Math.cos(a)
+ for(let h of [-.47,.47]){
+ let x=5.006*Math.sin(a),z=5.006*Math.cos(a)
+ box(tank,0x2d3539,x,h,z,.428,.025,.052,0,0,a)
+ for(let k of [-1,1])globe(tank,steel,x+k*.166*Math.cos(a),h,z-k*.166*Math.sin(a),.045)
+ }
+ if(j%4===0){
+ let q=group(tank,X,0,Z);q.rotation.y=a
+ for(let k=0;k<7;k++)box(q,0x12161a,0,k*.041-.128,.018,.34,.026,.057)
+ box(q,iron,0,.187,.041,.37,.018,.071)}
+}
+const vapor=texture(256,128,(c,w,h)=>{
+ for(let j=0;j<1100;j++){
+ let x=(rand()+rand()+rand())*w/3,y=(rand()+rand()+rand())*h/3,r=rand()*28+2
+ let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(255,255,255,.16)');g.addColorStop(1,'rgba(255,255,255,0)')
+ c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)}
+ c.globalCompositeOperation="destination-in"
+ c.translate(w*.5,h*.5);c.scale(1,.5)
+ let mask=c.createRadialGradient(0,0,0,0,0,w*.5)
+ for(let [f,a] of [[0,1],[.47,.72],[.75,.28],[1,0]])mask.addColorStop(f,'rgba(255,255,255,'+a+')')
+ c.fillStyle=mask;c.fillRect(-w/2,-w/2,w,w)
+})
+function fog(p,x,y,z,w,h,color,alpha,add=false){
+ let g=new T.Sprite(new T.SpriteMaterial({map:vapor,color,transparent:true,opacity:alpha,depthWrite:false,blending:add?T.AdditiveBlending:T.NormalBlending}))
+ g.scale.set(w,h,1);g.position.set(x,y,z);p.add(g);mists.push({g,x,y,alpha})}
+for(let i=0;i<8;i++){
+ let x=(i%2?1:-1)*(.5+rand()*3.6)
+ fog(abyss,x,2.63+rand()*1.74,2.03+rand()*1.68,6.45,2.88,0x0e171b,.218)
+ fog(abyss,x,2.1+rand()*1.92,.1,4.89,2.41,0x9e2619,.21,true)
+ fog(deck,x,.2+rand()*1.7,1.5+rand()*2.78,4.7,1.35,0x78838a,.134,true)
+}
+fog(abyss,0,3.99,-1,10.6,4.35,0x8c1d16,.63,true)
+fog(abyss,.2,4.17,4.3,9.3,2.95,0x0c1218,.167)
+fog(deck,0,2.44,-3,11.93,4.38,0x87919b,.276,true)
+fog(tank,-2.05,.86,3.3,6.17,.82,0x839295,.283,true)
+fog(tank,2.51,.82,3.28,5.84,1.02,0x687987,.24,true)
+// Screen space rain remains independent of model orbit
+const drops=new T.BufferGeometry(),lines=[]
+for(let j=0;j<1090;j++){
+ let x=rand()*2-1,y=rand()*2-1,a=rand()
+ lines.push(x,y,a,x,y,a)}
+drops.setAttribute('position',new T.Float32BufferAttribute(lines,3))
+drops.setAttribute('indexInPair',new T.Float32BufferAttribute(Array.from({length:lines.length/3},(_,i)=>i%2),1))
+const rain=new T.LineSegments(drops,new T.ShaderMaterial({transparent:true,depthWrite:false,depthTest:false,uniforms:{time:tide},vertexShader:`
+ attribute float indexInPair;uniform float time;
+ varying float level;
+ void main(){
+ float r=position.z;
+ float tip=indexInPair;
+ float y=mod(position.y-time*(.46+r*.77),2.)-1.;
+ gl_Position=vec4(position.x+.051*y-.008*sin(time*.27)+.001*tip,y+tip*(.012+r*.022),0.,1.);
+ level=.02+.128*r*r;}`,fragmentShader:`varying float level;void main(){gl_FragColor=vec4(.71,.81,.82,level);}`}))
+rain.frustumCulled=false;rain.renderOrder=900;S.add(rain)
+
+for(let m=0;m<2;m++){
+ let p=m?abyss:fleet[3]
+ // Service lane and ferry terminal
+ for(let k=0;k<32;k++){
+ let a=(k-15)*.065,x=4.47*Math.sin(a),z=4.47*Math.cos(a)
+ let y=.158+.13*rand()
+ box(p,0x353b40,x,y*.5,z,.272,y,.211,0,0,a)
+ box(p,iron,x,y+.015,z,.288,.031,.228,0,0,a)
+ for(let j=0;j<4;j++){
+ let t=a+(j-1.5)*.014
+ box(p,rand()>.42?(m?0xb57058:rand()>.43?0xffdb9c:0xbac8bb):coal,4.583*Math.sin(t),.077,4.583*Math.cos(t),.052,.065,.016,1,0,a)}
+ if(k%3===0){
+ let X=4.69*Math.sin(a),Z=4.69*Math.cos(a)
+ cyl(p,iron,X,.16,Z,.017,.32)
+ box(p,0xffddb1,X,.315,Z,.093,.019,.032,1,0,a)
+ halo(p,X,.28,Z+.023,.643,m?0xea2a17:0xff9a32,m?.36:.65)}
+ }
+ for(let k=0;k<31;k++){
+ let u=k/31,A=path(u),B=path(u+1/31)
+ if(k%2===0){
+ let [x,y,z]=A
+ box(p,iron,x,y+.317,z,.021,.64,.025)
+ beam(p,steel,[x-.1,y+.63,z],[x+.11,y+.63,z],.019)
+ }
+ for(let s of [-1,1])beam(p,0x242529,[A[0]+s*.065,A[1]+.62,A[2]],[B[0]+s*.065,B[1]+.62,B[2]],.009)
+ }
+}
+// Roof service access and insulated runs
+for(let [x,z,height,width] of [[-2.27,1.42,3.98,.49],[1.53,1.33,4.32,.56],[3.57,.72,2.77,.41],[-3.65,1.63,2.26,.36]]){
+ for(let f of [-1,1]){
+ let X=x+width*.56*f
+ cyl(abyss,0x35404a,X,height/2,z+.211,.032,height)
+ for(let y=.4;y<height;y+=.4)box(abyss,iron,X,y,z+.218,.074,.029,.081)
+ }
+ for(let k=0;k<9;k++){
+ let X=x+(rand()-.5)*width,Z=z+rand()*.45-.22
+ let h=.17+rand()*.29
+ box(abyss,0x1e2224,X,height+h*.5,Z,.087,h,.092)
+ }
+}
+for(let j=0;j<23;j++){
+ let x=rand()*6.15-3,z=rand()*2.2-1.3,dy=2.06+rand()*2
+ let x1=x+(rand()-.5)*1.78
+ pipe(abyss,0x151a1b,[[x,.47,z],[x,dy*.71,z],[x+.045,dy,z],[x1,dy+.214,z-.1],[x1,.561,z-.22]],.008+rand()*.01)
+}
+
 let lamps=[]
 for(let {p,g,m,list} of batch.values()){
 let mat=m?new T.MeshBasicMaterial:new T.MeshPhongMaterial({shininess:24,specular:0x353942})
+if(p===mirror){mat.color.setHex(0xb74936);for(let item of list)item[1].multiply(new T.Color(m?0xff3220:0xc87672))}
 let a=new T.InstancedMesh(g,mat,list.length);list.forEach(([mx,c],i)=>{a.setMatrixAt(i,mx);a.setColorAt(i,c)})
 if(m)lamps.push([mat,p])
 else mat.onBeforeCompile=shader=>{
@@ -240,8 +475,8 @@ outgoingLight*=ao*(.76+grain*.38);
 p.add(a)}
 batch.clear()
 function sun(c,n,x,y,z){let a=new T.DirectionalLight(c,n);a.position.set(x,y,z);S.add(a);return a}
-let key=sun(0xffeccd,2.24,5,8,6)
-sun(0xb6cbde,2.05,-5,4,-3);sun(0xc6def1,.44,-4,-1,4)
+let key=sun(0xede6d9,2.24,5,8,6)
+sun(0xb6cbde,2.05,-5,4,-3);sun(0xc6def1,.32,-4,-1,4)
 S.add(new T.HemisphereLight(0xdbecff,0x444753,.75))
 function ride(time,shown){
  for(let {below,cars} of trains){
@@ -291,7 +526,7 @@ dim=move(dim,+secret,dt*1.7)
 if(opacity===0&&stage===0&&nav.scrollTop)nav.scrollTop=0
 nav.style.opacity=smooth(opacity);nav.style.visibility=opacity?'visible':'hidden';nav.inert=!menu||opacity<.95
 let a=smooth(phase),b=smooth(stage),v=mob?b:0,desk=mob?0:b
-let sc=mix(Math.min(w/11.73,h/11.96),Math.min(w/11.96,h/17.64),a)*zoom
+let sc=mix(Math.min(w/11.34,h/11.96),Math.min(w/11.96,h/17.64),a)*zoom
 sc=mix(sc,Math.min(w*.409/11.5,h/17.64),desk)
 C.left=-w/2/sc;C.right=-C.left;C.top=h/2/sc;C.bottom=-C.top;C.updateProjectionMatrix()
 root.rotation.set(mix(pitch,.029,b),(.016*Math.sin(age*.44)+turn)*(1-b),0,'XYZ')
@@ -321,10 +556,20 @@ fleet.forEach((g,i)=>{
  }else if(!mob)nav.children[i].style.top=((i%2?(.143+Math.floor(i/2)*.238):(.101+Math.floor(i/2)*.199))*100)+'%'
  let spread=1+v*(i===0||i===4?1.12:i===1||i===2?.168:0);g.scale.set(size*spread,(i===4||i===8)?-size:size,size)
 })
+let cut=smooth((age%29-6)/3)*(1-smooth((age%29-13)/2))
+tide.value=age;outage.value=cut;dusk.value=dim
+rain.visible=v<.5&&!reduce.matches
+mists.forEach(({g,x,y,alpha},j)=>{
+ g.position.x=x+.57*Math.sin(age*.22+j*1.613);g.position.y=y+.089*Math.cos(age*.46+j*2)
+ g.material.opacity=alpha*(1-v)*(.924+.095*Math.sin(age*.433+j))})
+warning.forEach((g,i)=>g.material.opacity=(.54+cut*.53)*(.78+.191*Math.sin(age*3+i*.415)))
+mirror.position.x+=cut*.17*(1-v)
+mirror.rotation.z-=.042*cut*(1-v)
+
 ride(age,v<.98)
-for(let [mat,p] of lamps)mat.color.setScalar((p===fleet[8]||p===fleet[4] ? .42:1)*(1-.91*dim)*(hover>=0&&p===fleet[hover]?1.8:1))
+for(let [mat,p] of lamps)mat.color.setScalar((p===fleet[8]||p===fleet[4] ? .52:1)*(1-.91*dim)*(hover>=0&&p===fleet[hover]?1.8:1))
 beacons.forEach((b,i)=>b.material.opacity=(.71+.28*Math.sin(age*3+i))*(1-dim))
-key.intensity=2.24-2.017*dim
+key.intensity=1.83-1.63*dim
 R.render(S,C)
 }
 function tick(t){let dt=Math.min(.25,(t-last)/1000);last=t;let frozen=(mob&&stage===1&&opacity===1&&goal===2&&!secret&&!dim);let k=[w,h,hover,nav.scrollTop].join("/");if(!frozen||k!==tick.prev||dirty)draw(dt);tick.prev=frozen?k:null;dirty=false;requestAnimationFrame(tick)}
