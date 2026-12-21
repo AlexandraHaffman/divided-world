@@ -30,6 +30,13 @@ nav{background:linear-gradient(90deg,transparent 25%,#03030387 50%)}nav small{co
 dialog{background:linear-gradient(140deg,#1d1d1e,#090909);border-color:#722c2c}article small{color:#ef7c7c}
 @media(max-width:355px){footer{gap:4px}#action{width:calc(100vw - 106px);font-size:14px;gap:6px}main{grid-template-columns:minmax(0,1fr)}}
 #lens{position:absolute;top:0;right:3%;z-index:3;filter:drop-shadow(0 1px 3px #000)}#lens svg{vertical-align:middle}#lens span{font:12px Arial;letter-spacing:2px;margin-right:8px}#stairs{position:absolute;left:1%;top:29%;width:2.4%;height:1%;background:#ffe9cf;box-shadow:0 0 15px white;pointer-events:none}
+dialog{max-height:92dvh;overflow:auto;overscroll-behavior:contain}
+dialog figure{margin:0 -10px 12px;position:relative;background:radial-gradient(ellipse,#29292b70,transparent 71%)}
+dialog figure canvas{display:block;position:static;width:100%;height:auto;aspect-ratio:1.75;touch-action:none}
+dialog figcaption{font:12px Arial;letter-spacing:.04em;text-align:center;color:#bbb5b6}
+dialog:has(figure){padding:29px 21px 19px}
+dialog:has(figure) h2{margin-bottom:5px;font-size:clamp(20px,5.8vw,25px)}
+dialog:has(figure) article p{margin:12px 0 0;font-size:clamp(15px,2.2dvh,17px)}
 </style>
 <body hidden><script>document.body.hidden=!admitted</script><main><header><a href="../../#f7" aria-label="К фракциям"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg></a><img src="../../assets/home/orbit13/japan.webp" alt=""><button id="menu" aria-label="Разделы"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M7 19h15"/></svg></button><h1>Япония</h1></header>
 <div id="field"><i id="stairs" hidden></i><button id="lens" hidden aria-label="Рассмотреть детали по очереди"><span></span><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22M7 10h6M10 7v6"/></svg></button><img id="still" alt="Отражение" src="city.webp"><nav aria-label="Разделы"></nav></div>
@@ -51,7 +58,7 @@ const data=[
 ;
 const el=s=>document.querySelector(s),field=el('#field'),nav=el('nav'),dlg=el('dialog'),btn=el('#action')
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');let detail=0,goal=0,secret=false,hover=-1
-function choose(i){secret=i===9;let [title,sub,t]=data[i];el('article').innerHTML='<small>'+sub+'</small><h2>'+title+'</h2><p>'+t+'</p>';dlg.showModal()}
+let exhibit=()=>{};function choose(i){secret=i===9;let [title,sub,t]=data[i];el('article').innerHTML='<small>'+sub+'</small><h2>'+title+'</h2><p>'+t+'</p>';dlg.showModal();exhibit(i)}
 el('#close').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};dlg.onclose=()=>secret=false
 data.slice(0,9).forEach(([title,sub],i)=>{let b=document.createElement('button');b.innerHTML='<span>'+title+'</span><small>'+sub+'</small>';b.onclick=()=>choose(i);b.onpointerenter=()=>hover=i;b.onpointerleave=()=>hover=-1;nav.append(b)})
 function set(n){detail=0;goal=n;btn.lastChild.textContent=['Раскрыть отражение','К разделам','Общий вид'][n];el('#menu').setAttribute('aria-expanded',n===2)}
@@ -597,30 +604,270 @@ box(deck,0x030711,3.31,.026,2.66,1.78,.022,.29)
 for(let k of [-1,1]){box(deck,steel,3.31,.049,2.66+k*.16,1.81,.062,.032);box(deck,iron,3.31+k*.54,.106,2.66,.25,.053,.491)}
 }
 // Diet and archipelago
-let hall=group(root),chart=group(root)
-for(let k=0;k<5;k++)box(hall,steel,0,-1.32+.061*k,0,6.6-k*.12,.063,2.14-.12*k)
+const hall=group(root),chart=group(root),lock=group(root)
+const modules={1:hall,2:chart,7:lock},viewAngles={1:[.41,-.39],2:[1.015,-.051],7:[.39,-.49]}
+const dimensions={1:[9.06,5.25],2:[8.51,4.88],7:[7.92,5.05]}
+const keepSeed=seed;seed=3036
+// Stone podium, paired courts, arcades and central keep
+{
+const p=hall,ash=0xbebdb7,limestone=0xe0ded6,graphite=0x323134
+function block(c,x,y,z,w,h,d,m=0){box(p,c,x,y,z,w,h,d,m)}
+function tree(x,z,h){
+ cyl(p,iron,x,-1.23+h*.32,z,.034,h*.64)
+ for(let j=0;j<4;j++)obj(p,ball,j===3?0x51534d:0x30312e,x+Math.sin(j*2.1)*.063,-1.23+h*(.62+.087*j),z+Math.cos(j*2.1)*.046,.23-j*.019,.24,.188)
+}
+for(let [y,w,d,c] of [[-1.49,7.44,4.45,iron],[-1.402,7.51,4.51,steel],[-1.318,7.358,4.39,graphite],[-1.255,7.25,4.31,iron]])block(c,0,y,0,w,.092,d)
+block(0x28282a,0,-1.199,1.562,7.18,.024,.432)
+for(let k=-15;k<=15;k++)block(ice,k*.222,-1.182,1.56,.105,.008,.01)
 for(let s of [-1,1]){
- box(hall,ice,s*1.78,-.59,0,2.51,1.07,1.14)
- for(let i=0;i<10;i++){
- let x=s*(.87+.216*i)
- box(hall,coal,x,-.59,.589,.139,.83,.03)
- for(let y of [-.88,-.54,-.22])box(hall,milk,x,y,.608,.084,.144,.034,1)
- box(hall,ice,x-.083,-.59,.661,.068,.88,.166)}
- for(let y of [-1,-.078,.04])box(hall,y?ice:steel,s*1.81,y,0,2.64,.077,1.49)
+ let x=1.89*s
+ for(let z of [-1.486,.259]){
+ block(ash,x,-.602,z,2.428,1.106,.738)
+ for(let [y,c,h] of [[-1.114,steel,.14],[-.985,limestone,.056],[-.149,ash,.055],[-.074,iron,.033],[.006,limestone,.072]])block(c,x,y,z,2.576,h,.864)
+ block(iron,x,.06,z,2.392,.069,.709)
+ for(let j=0;j<10;j++){
+ let X=s*(.87+.211*j)
+ for(let f of [-1,1]){
+ let Z=z+.378*f
+ block(graphite,X,-.563,Z,.143,.741,.036)
+ for(let i=0;i<3;i++)block((i+j)%3===0?ice:milk,X,-.8+i*.242,Z+f*.023,.075,.163,.018,1)
+ block(ash,X-.087,-.581,Z+f*.069,.053,.797,.151)
+ for(let y of [-.931,-.19])block(limestone,X-.087,y,Z+f*.078,.08,.063,.17)}
+ }
+ for(let j=0;j<5;j++)block(steel,x-.82+j*.405,.138,z,.268,.116,.341)
+ }
+ for(let x of [s*2.997,s*.886]){
+ block(ash,x,-.61,-.614,.476,1.118,2.28)
+ block(steel,x,-.026,-.614,.538,.092,2.46)
+ for(let j=0;j<12;j++){
+ block(iron,x+s*.242,-.56,-1.591+j*.178,.027,.742,.112)
+ for(let i=0;i<3;i++)block(ice,x+s*.259,-.8+i*.229,-1.591+j*.178,.017,.127,.046,1)}
+ }
+ for(let z of [-1.486,.287]){
+ let X=s*3.009
+ block(ash,X,-.561,z,.722,1.315,.929)
+ block(limestone,X,.093,z,.831,.099,1.019)
+ block(iron,X,.181,z,.694,.096,.846)
+ for(let i=-1;i<=1;i++)for(let f of [-1,1]){
+ block(graphite,X+.165*i,-.468,z+f*.477,.109,.845,.028)
+ for(let j=0;j<3;j++)block(ice,X+.165*i,j*.242-.706,z+f*.496,.054,.181,.018,1)}
+ }
+ for(let i=0;i<9;i++){
+ tree(s*(1.105+i*.257),1.109,.324+rand()*.255)
+ tree(3.488*s,-1.767+i*.371,.413+rand()*.167)
+ if(i%2===0)tree(s*(1.049+i*.284),1.932,.269+rand()*.23)}
+ block(steel,2.109*s,-1.137,2.098,2.93,.11,.08)
+ for(let i=0;i<27;i++)block(i%5?iron:ash,s*(.689+i*.111),-1.009,2.09,.026,i%5?.21:.256,.048)
+ for(let i=0;i<4;i++){
+ let X=s*(.668+i*.913)
+ block(steel,X,-1.054,2.083,.116,.353,.128);globe(p,milk,X,-.829,2.083,.096,1)
+ halo(p,X,-.807,2.101,.372,0xffeee0,.63)}
+ for(let i=0;i<4;i++){let X=s*(1.03+i*.58);globe(p,milk,X,-.975,.893,.047,1);halo(p,X,-.704,.86,.776,0xffffee,.28)}
 }
-box(hall,ice,0,-.264,0,1.58,1.74,1.61)
-box(hall,coal,0,-.539,.836,1.26,1.19,.08)
-for(let i=-3;i<=3;i++)box(hall,0xeeeeee,i*.194,-.53,.929,.107,1.21,.16,1)
-for(let k=0;k<9;k++)box(hall,k%2?steel:ice,0,.619+.095*k,0,1.724-.158*k,.097,1.76-.159*k)
-for(let k=-2;k<=2;k++)box(hall,coal,k*.218,.336,.811,.119,.292,.05)
-function xy(lat,lon){let u=(lon-137)*.329,v=(lat-37)*.41;return [u*.88+v*.47,v*.88-u*.47]}
-for(let ring of islands){
- let shape=new T.Shape(ring.map(q=>new T.Vector2(...xy(...q))))
- let geo=new T.ExtrudeGeometry(shape,{depth:.162,bevelSegments:2,bevelSize:.014,bevelThickness:.028})
- chart.add(new T.Mesh(geo,new T.MeshPhongMaterial({color:0xb1b1b2,flatShading:true})))
+for(let j=0;j<11;j++)block(j%2?steel:ash,0,-1.18+.035*j,1.419-j*.049,1.371-j*.014,.041,.488)
+block(ash,0,-.367,-.215,1.612,1.692,1.817)
+block(iron,0,-.319,.735,1.325,1.037,.195)
+for(let j=-3;j<=3;j++){
+ let X=.191*j
+ for(let k=0;k<3;k++)block(ice,X,-.613+k*.304,.838,.105,.23,.033,1)
+ block(limestone,X-.089,-.309,.962,.069,1.063,.135)
+ for(let y of [-.776,.143])block(ash,X-.089,y,.965,.13,.076,.212)}
+for(let j=0;j<4;j++)block(j%2?ash:steel,0,.209+.062*j,.102,1.789-j*.044,.071,1.987-j*.04)
+block(ash,0,.717,-.117,1.287,.647,1.271)
+for(let s of [-1,1])for(let i=-2;i<=2;i++){
+ for(let j of [0,1]){
+ let x=.208*i,z=s*.643
+ block(iron,j?z:x,.72,(j?x:z)-.117,j?.043:.134,.443,j?.134:.043)
+ block(milk,j?z*1.04:x,.72,(j?x:z*1.04)-.117,j?.02:.065,.371,j?.065:.02,1)
+ }}
+for(let i=0;i<10;i++){
+ let w=1.55-i*.132
+ block(i%2?ash:steel,0,1.048+i*.078,-.117,w,.084,w)
+ block(limestone,0,1.081+i*.078,-.117,w+.025,.016,w+.025)}
+cyl(p,ice,0,2.049,-.117,.021,.582)
+block(0xffffff,.181,2.223,-.117,.348,.227,.015,1)
+obj(p,rod,signal,.181,2.223,-.117,.145,.026,.145,1,Math.PI/2)
 }
-for(let i=0;i<7;i++)globe(chart,ice,-3.48+i*.117,-1.25+i*.115,.13,.057+i%3*.033,1)
-for(let [x,y] of [[-3.42,-1.19],...[ [33.59,130.4],[34.68,135.5],[35.68,139.76],[38.27,140.88],[43.06,141.35]].map(q=>xy(...q))])beacon(chart,x,y,.261,.71)
+// Exaggerated relief over the site's existing island outlines
+{
+let p=chart
+function xy(lat,lon){let u=(lon-137)*.329,v=(lat-37)*.41;return [u*.88+v*.47-.196,-(v*.88-u*.47-.46)]}
+let rings=islands.map(r=>r.map(q=>xy(...q)))
+for(let j=0;j<7;j++){
+ let x=-3.86+j*.152,z=2.117-j*.117,k=j%3===0?.088:.051
+ rings.push(Array.from({length:11},(_,n)=>[x+Math.sin(n*tau/11)*k*1.6,z+Math.cos(n*tau/11)*k]))}
+const density=39,nx=332,nz=186
+const stamp=document.createElement('canvas');stamp.width=nx;stamp.height=nz
+const ctx=stamp.getContext('2d',{willReadFrequently:true})
+ctx.translate(nx/2,nz/2);ctx.scale(density,density)
+for(let ring of rings){
+ ctx.beginPath();ring.forEach(([x,z])=>ctx.lineTo(x,z));ctx.closePath()
+ ctx.lineWidth=.043;ctx.fill();ctx.stroke()}
+let mask=ctx.getImageData(0,0,nx,nz).data
+let dist=new Float32Array(nx*nz)
+for(let i=0;i<dist.length;i++)dist[i]=mask[i*4+3]>100?99:0
+for(let dir of [1,-1])for(let n=0;n<dist.length;n++){
+ let i=dir===1?n:dist.length-1-n
+ if(dist[i])dist[i]=Math.min(dist[i],1+dist[i-dir],1+dist[i-nx*dir],1.414+dist[i-dir*(nx+1)],1.414+dist[i-dir*(nx-1)])}
+const ix=(x,z)=>Math.round(nx/2+x*density)+nx*Math.round(nz/2+z*density)
+const at=(x,z)=>dist[ix(x,z)]||0
+const phases=Array.from({length:12},()=>rand()*tau)
+function relief(x,z,d){
+ let r=.0
+ for(let j=0;j<4;j++){
+ let a=phases[j],f=5.8*2**j,t=x*Math.cos(a)+z*Math.sin(a),s=x*Math.sin(a)-z*Math.cos(a)
+ r+=(1-Math.abs(Math.sin(t*f+1.6*Math.sin(f*s*.59+phases[j+4])+phases[j+8])))*.524/(1<<j)}
+ return .015+.051*Math.min(d,3)+Math.min(1,d/13)*(.142+r*.692)}
+let points=[],shades=[],indices=[],ids=new Int32Array(nx*nz).fill(-1)
+for(let k=nx;k<nx*(nz-1);k++){
+ let d=dist[k],x=(k%nx-nx/2)/density,z=(Math.floor(k/nx)-nz/2)/density
+ if(!d&&!dist[k-1]&&!dist[k+1]&&!dist[k-nx]&&!dist[k+nx])continue
+ let h=d?relief(x,z,d):-.257
+ ids[k]=points.length/3
+ points.push(x,h,z)
+ let color=.056+.124*rand()+.17*h+smooth((h-.632)/.308)*.38
+ if(!d)color=.023
+ shades.push(color*.93,color*.98,color*1.03)
+}
+for(let i=nx+1;i<ids.length;i++){
+ let a=ids[i],b=ids[i-1],c=ids[i-nx],d=ids[i-nx-1]
+ if(Math.min(a,b,c)>=0)indices.push(a,c,b)
+ if(Math.min(b,c,d)>=0)indices.push(b,c,d)}
+let land=new T.BufferGeometry
+land.setAttribute('position',new T.Float32BufferAttribute(points,3))
+land.setAttribute('color',new T.Float32BufferAttribute(shades,3))
+land.setIndex(indices);land.computeVertexNormals()
+p.add(new T.Mesh(land,new T.MeshPhongMaterial({vertexColors:true,flatShading:true,shininess:8,specular:0x151515,side:T.DoubleSide})))
+let [fx,fz]=xy(35.36,138.73)
+let mountain=new T.CylinderGeometry(.046,.347,.954,31,16,true)
+let verts=mountain.attributes.position,colors=[]
+for(let j=0;j<verts.count;j++){
+ let y=verts.getY(j),a=Math.atan2(verts.getZ(j),verts.getX(j))
+ let r=.996+.095*Math.sin(a*16)+.064*Math.cos(a*7)
+ verts.setXYZ(j,verts.getX(j)*r,y,verts.getZ(j)*r)
+ let c=y>.055+.072*Math.cos(a*13)+rand()*.067?1.38:.185
+ colors.push(c,c,c)}
+mountain.setAttribute('color',new T.Float32BufferAttribute(colors,3));mountain.computeVertexNormals()
+let fuji=new T.Mesh(mountain,new T.MeshPhongMaterial({vertexColors:true,flatShading:true,side:T.DoubleSide}))
+fuji.position.set(fx,.758,fz);p.add(fuji)
+const seaTex=texture(1024,640,(c,W,H)=>{
+ c.translate(W/2,H/2);c.scale(114,114)
+ for(let ring of rings){
+ c.beginPath();ring.forEach(([x,z])=>c.lineTo(x,z));c.closePath()
+ for(let k=21;k>0;k--){
+ c.lineWidth=k*.075;c.strokeStyle='rgba(16,19,24,.135)';c.stroke()}
+ for(let j=0;j<4;j++){
+ c.lineWidth=.011;c.setLineDash([.038,.017+j*.013]);c.strokeStyle='rgba(202,214,220,'+(.87-j*.18)+')';c.stroke()
+ c.translate(.012,.017)}
+ c.translate(-.048,-.068);c.setLineDash([])}
+ c.globalCompositeOperation='source-atop'
+ for(let i=0;i<6000;i++){
+ c.fillStyle=i%8?'#d9e8f625':'#f8fffe85';c.fillRect(9*rand()-4.5,5.6*rand()-2.8,rand()*.093,.008)}
+})
+let sea=new T.Mesh(new T.PlaneGeometry(8.982,5.614),new T.MeshBasicMaterial({map:seaTex,transparent:true,depthWrite:false,side:T.DoubleSide}))
+sea.rotation.x=-Math.PI/2;sea.position.y=-.088;p.add(sea)
+for(let i=0;i<6100;i++){
+ let x=rand()*7.95-4,z=rand()*4.32-2.16,d=at(x,z)
+ if(d<1||d>6)continue
+ let y=relief(x,z,d)+.019
+ box(p,i%4?milk:ice,x,y,z,.022,.037,.021,1)
+ if(i%5===0)box(p,steel,x+.023,y+.019,z,.035,.137,.037)}
+let locations=[[-3.86,2.117],...[[33.59,130.4],[34.68,135.5],[35.68,139.76],[38.27,140.88],[43.06,141.35]].map(q=>xy(...q))]
+for(let [x,z] of locations){
+ let y=relief(x,z,at(x,z))+.272
+ cyl(p,red,x,y-.161,z,.026,.376,1);globe(p,signal,x,y,z,.106,1);halo(p,x,y,z,.671,0xff1010,.953)
+ for(let j=0;j<32;j++){
+ let X=x+.33*(rand()-.5),Z=z+.33*(rand()-.5),d=at(X,Z)
+ if(d===0)continue
+ let h=.036+rand()*.117,Y=relief(X,Z,d)
+ box(p,iron,X,Y+h/2,Z,.026,h,.025);box(p,milk,X,Y+h,Z,.027,.02,.026,1)}}
+for(let [l1,l2] of [[[34.61,135],[34.24,134.62]],[[34.49,133.78],[34.25,133.82]],[[41.19,140.39],[41.45,140.25]]]){
+ let [x,z]=xy(...l1),[u,v]=xy(...l2)
+ beam(p,ice,[x,.211,z],[u,.211,v],.025,1)
+ for(let t of [.22,.78])cyl(p,ice,mix(x,u,t),.168,mix(z,v,t),.023,.438)
+ pipe(p,steel,[[x,.214,z],[mix(x,u,.22),.382,mix(z,v,.22)],[(x+u)/2,.255,(z+v)/2],[mix(x,u,.78),.382,mix(z,v,.78)],[u,.214,v]],.009)}
+for(let i=0;i<12;i++){
+ let [x,z]=rings[i%3][Math.floor(rand()*rings[i%3].length)]
+ let cloud=new T.Sprite(new T.SpriteMaterial({map:vapor,opacity:.32,depthWrite:false,color:0xbbc5c6}))
+ cloud.position.set(x,.563,z);cloud.scale.set(1.37,.346,1);p.add(cloud)}
+}
+// Flood control works, inspection walkways and pressure gates
+{
+const p=lock,slate=0x42464a,stain=0x25282b
+function ring(x,y,z,r,thick,c=steel){
+ let o=new T.Mesh(new T.TorusGeometry(r,thick,7,32),new T.MeshPhongMaterial({color:c,shininess:67,specular:0x808080}))
+ o.position.set(x,y,z);p.add(o)}
+box(p,coal,0,-1.244,0,6.422,.383,3.396)
+box(p,iron,0,-1.126,0,6.559,.156,3.54)
+for(let j=0;j<3;j++){
+ let x=(j-1)*1.323
+ box(p,0x141418,x,-1.012,.845,1.097,.058,1.953)
+ for(let k=0;k<34;k++)box(p,k%5?0x434349:ice,x+(rand()-.5)*.622,-.975,rand()*1.732,.064+rand()*.37,.009,.021,+(k%7===0))
+ box(p,slate,x,-.29,-.15,1.213,1.453,.581)
+ box(p,coal,x,-.32,.161,1.064,1.229,.116)
+ for(let k=0;k<10;k++)box(p,k%2?iron:slate,x,-.849+k*.119,.232,.992,.101,.116)
+ for(let s of [-1,1])beam(p,steel,[x-.451,-.286+s*.5,.304],[x+.451,-.286-s*.5,.304],.043)
+ ring(x,-.247,.354,.267,.032,0xcd2a26)
+ for(let i=0;i<6;i++)beam(p,red,[x,-.247,.354],[x+.258*Math.cos(i*tau/6),-.247+.258*Math.sin(i*tau/6),.354],.028)
+ globe(p,ice,x,-.247,.369,.115)
+ box(p,iron,x,.509,-.15,1.176,.222,.687)
+ for(let k=-2;k<=2;k++)box(p,signal,x+k*.167,.526,.21,.128,.045,.02,1)
+ halo(p,x,.529,.24,.699,0xff0808,.55)
+ box(p,slate,x,.854,-.15,.584,.469,.487)
+ cyl(p,steel,x,1.114,-.15,.47,.093)
+}
+for(let i=0;i<4;i++){
+ let x=(i-1.5)*1.325
+ box(p,iron,x,-.866,.697,.171,.394,2.361)
+ box(p,steel,x,-.653,.697,.213,.062,2.388)
+ box(p,slate,x,-.047,-.134,.221,2.117,1.026)
+ box(p,steel,x,.966,-.137,.298,.155,1.109)
+ for(let z of [-.49,.192])cyl(p,ice,x,1.363,z,.087,.83)
+ box(p,iron,x,1.771,-.136,.186,.126,.856)
+ for(let k=0;k<4;k++)box(p,red,x,.862-k*.198,.399,.152,.073,.028)
+ globe(p,signal,x,1.903,-.134,.094,1)
+ halo(p,x,1.913,-.134,.63,0xff0a00,.82)}
+for(let s of [-1,1]){
+ let x=s*2.646
+ box(p,slate,x,-.026,-.67,1.047,2.163,1.553)
+ box(p,iron,x,1.062,-.67,1.136,.153,1.71)
+ for(let j=0;j<5;j++){
+ let Z=-1.273+j*.286
+ box(p,iron,x+s*.544,-.062,Z,.084,2.14,.049)
+ for(let k=0;k<9;k++)box(p,k===8?milk:coal,x+s*.537,-.81+k*.184,Z+.134,.034,.092,.218,+(k===8))
+}
+for(let j=0;j<7;j++){
+ let X=x-.466+j*.154
+ box(p,steel,X,1.225,-.004,.016,.29,.02)
+ for(let k of [-.5,.008])box(p,steel,X+k*.05,1.391,-.004,.195,.02,.02)}
+for(let i=0;i<6;i++)box(p,i%2?ice:milk,x+(i-2.5)*.15,.768,.12,.099,.206,.042,1)
+ for(let k=0;k<2;k++){
+ let X=x+(k-.5)*.458
+ cyl(p,iron,X,1.398,-.986,.341,.554)
+ for(let y of [1.22,1.617])cyl(p,steel,X,y,-.986,.388,.058)
+ pipe(p,k?steel:iron,[[X,1.716,-.99],[X,1.91,-.966],[X,1.914,-.349],[X,1.131,-.313]],.066)
+ pipe(p,k?steel:iron,[[X,.389,.044],[X,.418,.647],[X,.344,.899],[X,-.725,.953]],.149)
+ for(let y of [-.73,-.528,.214]){
+ cyl(p,iron,X,y,.95,.354,.073)
+ cyl(p,steel,X,y+.038,.95,.361,.017)
+ for(let j=0;j<8;j++)globe(p,steel,X+.174*Math.cos(j*tau/8),y,.95+.174*Math.sin(j*tau/8),.032)}
+ for(let j=0;j<5;j++)cyl(p,j%2?red:coal,X,-.147+j*.032,.95,.31,.033)
+ }
+ box(p,slate,x,-.713,1.447,1.045,.621,.529)
+ for(let i=0;i<2;i++){
+ let X=x+(i-.5)*.467
+ obj(p,rod,0x111111,X,-.711,1.733,.348,.073,.348,0,Math.PI/2)
+ ring(X,-.711,1.764,.186,.033)
+ for(let j=-1;j<=1;j++)box(p,steel,X+j*.078,-.711,1.778,.017,.273,.014)}
+}
+for(let z of [-.842,-.448]){
+ box(p,steel,0,1.412,z,4.667,.054,.086)
+ box(p,iron,0,1.157,z,4.667,.068,.096)
+ for(let k=0;k<21;k++)box(p,steel,-2.16+k*.213,1.293,z,.017,.266,.017)}
+box(p,iron,0,1.131,-.661,4.515,.056,.562)
+for(let i=-8;i<=8;i++)box(p,ice,i*.245,1.094,-.376,.098,.039,.037,1)
+}
+seed=keepSeed;for(let i=0;i<149;i++)rand()
 // Recessed apartments
 let rooms=group(abyss,2.52,2.47,2.63),growth=group(abyss,-3.32,2.2,1.15)
 box(rooms,coal,0,-.55,-.33,1.18,3.83,.56)
@@ -989,6 +1236,76 @@ btn.click()}
 canvas.onwheel=e=>{if(!stage)aim=Math.max(.67,Math.min(3.2,aim*Math.exp(-e.deltaY*.001)))}
 function reset(){aim=1;turn=0;pitch=.077}
 el('#reset').onclick=()=>{reset();set(0)}
+const studio=new T.Scene(),lensCam=new T.OrthographicCamera(-1,1,1,-1,.1,80)
+lensCam.position.z=23
+studio.add(new T.HemisphereLight(0xfff9f2,0x646570,1.08))
+for(let [x,y,z,c,power] of [[-5,7,3,0xfffcf6,2.4],[2,3,-4,0xe7eeff,1.6],[4,2,3,0xffede5,.48]]){
+ let l=new T.DirectionalLight(c,power);l.position.set(x,y,z);studio.add(l)}
+const silhouettes6=new Map()
+function measureModel(i,o,rot,aspect){
+ if(!silhouettes6.has(i)){
+ let samples=[]
+ o.traverse(child=>{
+ if(!child.isMesh||child.material.transparent)return
+ let mat=new T.Matrix4(),v=new T.Vector3(),geo=child.geometry
+ if(!geo.boundingBox)geo.computeBoundingBox()
+ let {min,max}=geo.boundingBox
+ child.updateMatrix()
+ if(i===2&&!child.isInstancedMesh&&geo.attributes.position.count>2000){
+ let pts=geo.attributes.position
+ for(let k=0;k<pts.count;k+=4)samples.push(pts.getX(k),pts.getY(k),pts.getZ(k))
+ return}
+ for(let k=0;k<(child.isInstancedMesh?child.count:1);k++){
+ if(child.isInstancedMesh)child.getMatrixAt(k,mat);else mat.copy(child.matrix)
+ for(let j=0;j<8;j++){
+ v.set(j&1?min.x:max.x,j&2?min.y:max.y,j&4?min.z:max.z).applyMatrix4(mat)
+ samples.push(v.x,v.y,v.z)}}})
+ silhouettes6.set(i,new Float32Array(samples))}
+ const points=silhouettes6.get(i),m=new T.Matrix4().makeRotationFromEuler(new T.Euler(...rot,0,'XYZ')).elements
+ let L=100,B=100,R=-100,U=-100
+ for(let j=0;j<points.length;j+=3){
+ let x=points[j],y=points[j+1],z=points[j+2],u=x*m[0]+y*m[4]+z*m[8],v=x*m[1]+y*m[5]+z*m[9]
+ L=Math.min(L,u);R=Math.max(R,u);B=Math.min(B,v);U=Math.max(U,v)}
+ return [-(L+R)/2,-(U+B)/2,Math.max(R-L,(U-B)*aspect,dimensions[i][0]*.91)*1.082]
+}
+let plate=null
+function arrange(i,o,tilt,yaw){
+ o.rotation.set(tilt,yaw,0,'XYZ')
+}
+window.addEventListener('resize',()=>{if(plate){plate.pending=true;dirty=true}})
+dlg.addEventListener('close',()=>plate=null)
+exhibit=i=>{
+ if(!modules[i])return
+ let c=document.createElement('canvas'),frame=document.createElement('figure')
+ c.tabIndex=0;c.setAttribute('aria-label',data[i][0]+'. Вращение пальцем или клавишами со стрелками')
+ frame.append(c)
+ let cap=document.createElement('figcaption');cap.textContent='↔  Повернуть модель';frame.append(cap)
+ el('article h2').after(frame)
+ let info=plate={i,c,rot:viewAngles[i].slice(),pending:true},start=null
+ function spin(dx,dy){
+ info.rot[0]=Math.max(.06,Math.min(1.46,info.rot[0]+dy*.008));info.rot[1]+=dx*.012;info.pending=true;dirty=true}
+ c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);start=e}
+ c.onpointermove=e=>{if(!start||start.pointerId!==e.pointerId)return;spin(e.clientX-start.clientX,e.clientY-start.clientY);start=e}
+ c.onpointercancel=c.onlostpointercapture=c.onpointerup=()=>start=null
+ c.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();spin((e.key==='ArrowRight')*16-(e.key==='ArrowLeft')*16,(e.key==='ArrowDown')*15-(e.key==='ArrowUp')*15)}}
+ dirty=true
+}
+function drawExhibit(){
+ if(!plate?.pending||!dlg.open)return
+ const {i,c,rot}=plate,o=modules[i],cw=c.clientWidth,ch=c.clientHeight
+ if(!cw||!ch)return
+ let density=Math.min(R.getPixelRatio(),canvas.width/cw,canvas.height/ch)
+ let W=c.width=Math.floor(cw*density),H=c.height=Math.floor(ch*density)
+ let [cx,cy,span]=measureModel(i,o,rot,W/H)
+ lensCam.left=-span/2;lensCam.right=span/2;lensCam.top=span*H/W*.5;lensCam.bottom=-lensCam.top;lensCam.updateProjectionMatrix()
+ let pos=o.position.clone(),orientation=o.quaternion.clone(),scale=o.scale.clone(),vis=o.visible
+ studio.add(o);o.position.set(cx,cy,0);o.scale.setScalar(1);o.visible=true;arrange(i,o,...rot)
+ let viewport=R.getViewport(new T.Vector4)
+ R.setViewport(0,0,W/R.getPixelRatio(),H/R.getPixelRatio());R.render(studio,lensCam)
+ c.getContext('2d').drawImage(canvas,0,canvas.height-H,W,H,0,0,W,H)
+ R.setViewport(viewport);root.add(o);o.position.copy(pos);o.quaternion.copy(orientation);o.scale.copy(scale);o.visible=vis
+ plate.pending=false
+}
 function draw(dt){
 if(!reduce.matches)age+=dt;else dt=2;let menu=goal===2
 if(menu||stage>0){turn=Math.atan2(Math.sin(turn),Math.cos(turn));aim=1;turn=move(turn,0,dt*8);pitch=move(pitch,.077,dt*2)}
@@ -1071,14 +1388,14 @@ fleet.forEach((g,i)=>{
  }else if(!mob)nav.children[i].style.top=((i%2?(.143+Math.floor(i/2)*.238):(.101+Math.floor(i/2)*.199))*100)+'%'
 })
 let morph=smooth((route-.285)/.362)
-for(let [n,o] of [[1,hall],[2,chart]]){
+for(let [n,o] of [[1,hall],[2,chart],[7,lock]]){
  o.visible=morph>.002
  if(!o.visible)continue
  let g=fleet[n],d=new V(...offsets[n]).multiply(g.scale).applyEuler(g.rotation)
  o.position.copy(g.position).add(d)
  g.position.addScaledVector(d,morph);g.scale.multiplyScalar(1-morph);g.visible=morph<.998
- o.rotation.x=n===1?.193:.06
- o.scale.setScalar(morph*Math.min(w*.296/(n===1?6.6:7.18),hh*.81/(n===1?3.16:3.74))/sc)
+ arrange(n,o,...viewAngles[n]);o.position.y+=morph*(n===1?.371:n===7?-.119:-.216)*Math.min(w*.326/dimensions[n][0],hh*.938/dimensions[n][1])/sc
+ o.scale.setScalar(morph*Math.min(w*.326/dimensions[n][0],hh*.938/dimensions[n][1])/sc)
 }
 let local=age%31
 stairs.hidden=!!view||menu||!mob||reduce.matches
@@ -1127,7 +1444,7 @@ ride(detail===2||detail===3?2.99+((age+1.16)%12-6)*.024:age,v<.98)
 for(let [mat,p] of lamps)mat.color.setScalar((p===fleet[8]||p===fleet[4] ? .52:1)*(1-.91*dim)*(hover>=0&&p===fleet[hover]?1.8:1))
 beacons.forEach((b,i)=>b.material.opacity=(.71+.28*Math.sin(age*3+i))*(1-dim))
 key.intensity=2.1-1.92*dim
-R.render(S,C);reflect(sc,a,b)
+drawExhibit();R.render(S,C);reflect(sc,a,b)
 }
 function tick(t){let dt=Math.min(.25,(t-last)/1000);last=t;let frozen=(mob&&stage===1&&opacity===1&&goal===2&&!secret&&!dim);let k=[w,h,hover,nav.scrollTop].join("/");if(!frozen||k!==tick.prev||dirty)draw(dt);tick.prev=frozen?k:null;dirty=false;requestAnimationFrame(tick)}
 resize();new ResizeObserver(resize).observe(field);draw(0);el('#still').hidden=true
