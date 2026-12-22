@@ -279,10 +279,40 @@ if(type===0){
 }
 }
 
+const transitLevels=[5.55,6.83];
 function building(x,y,z,w,h,d,hero=0){
 if(!hero)return block(x,y,z,w,h,d);if(hero===1)return sails(x,y,z);if(hero===3)return spire(x,y,z);let stages=hero?hero==1?[.43,.25,.13,.09,.055]:hero==3?[.56,.12,.08]:[.22,.47,.12,.065]:[.81,.16],level=y;
 for(let [i,f] of stages.entries()){
 if(hero==1)x+=.066;let a=w*(1-i*.14),b=d*(1-i*.14),l=h*f;
+// The tower shell is built around two continuous bores, including the rear portals.
+const station=hero===2&&i===1;
+if(station){
+ const wall=(a-.406)/2;
+ for(const d of [-1,1])box(x+d*(.203+wall/2),level,z,wall,l,b,0x223650,true);
+ let floor=level;
+ for(const trackY of transitLevels){
+  const bottom=trackY-.115,top=trackY+.323;
+  box(x,floor,z,.406,bottom-floor,b,0x223650,true);
+  box(x,bottom,z,.41,.026,b+.14,steel);
+  box(x,top-.027,z,.41,.027,b+.14,dark);
+  for(const d of [-1,1]){
+   box(x+d*.194,bottom,z,.02,top-bottom,b,0x071325);
+   box(x+d*.18,trackY+.204,z,.016,.018,b,0x17edaff);
+   const face=z+d*(b/2+.059);
+   box(x,bottom-.053,face,.555,.057,.218,metal);
+   box(x,top,face,.55,.051,.157,gold);
+   box(x,top-.029,face,.432,.026,.162,0x186edff);
+   for(const j of [-1,1]){
+    box(x+j*.223,bottom,face,.052,top-bottom,.129,metal);
+    box(x+j*.193,bottom+.025,face+d*.067,.014,.366,.022,lit);
+    rod(V(x+j*.178,top-.113,face),V(x+j*.11,top-.029,face),.028,edge);
+    box(x+j*.262,bottom+.051,face+d*.066,.025,.048,.015,0x1ffaa30)
+   }
+  }
+  floor=top
+ }
+ box(x,floor,z,.406,level+l-floor,b,0x223650,true);
+}else
 box(x,level,z,a,l,b,hero?0x223650:[0x344962,0x444854,0x25344b,0x233349][Math.floor(R()*4)],true);
 if(hero==2){
 for(let dir=0;dir<4;dir++){
@@ -291,6 +321,7 @@ for(let j of [-1,1])for(let n=0;n<3;n++){
 let side=L*j*(.26+.032*n),X=x+C(A)*side+S(A)*(D*.5+.035),Z=z-S(A)*side+C(A)*(D*.5+.035);
 box(X,level,Z,.024,l+.067*n,.094,n===2?gold:edge,false,A)}
 for(let j of [-1,1]){
+if(station&&dir%2===0)continue;
 let pos=(side,h)=>V(x+C(A)*L*side+S(A)*(D*.5+.066),level+h,z-S(A)*L*side+C(A)*(D*.5+.066));
 rod(pos(.22*j,.02),pos(.16*j,.27*l),.033,gold);
 rod(pos(.16*j,.27*l),pos(0,.35*l),.031,metal)}
@@ -307,9 +338,9 @@ let cnt=hero?8:2;
 for(let j=0;j<=cnt;j++){
 let p=j/cnt-.5,rr=hero?(j%2?.022:.046):.014;
 for(let s of [-1,1]){
-box(x+p*a,level,z+s*b/2,rr,l+.024,rr*1.6,j%2?steel:metal);
+if(!station||Math.abs(p*a)>.23)box(x+p*a,level,z+s*b/2,rr,l+.024,rr*1.6,j%2?steel:metal);
 box(x+s*a/2,level,z+p*b,rr*1.6,l+.024,rr,j%2?steel:metal);
-if(hero&&j%2==0)box(x+p*a,level+l*.72,z+s*(b/2+rr*.84),.009,l*.28,.01,lit)}}
+if(hero&&j%2==0&&(!station||Math.abs(p*a)>.23))box(x+p*a,level+l*.72,z+s*(b/2+rr*.84),.009,l*.28,.01,lit)}}
 level+=l;box(x,level-.038,z,a+.04,.04,b+.04,hero?edge:metal);
 if(hero){box(x,level-.067,z,a+.018,.019,b+.018,lit);for(let j of [-1,1])for(let k of [-1,1])prism(x+j*a*.49,level,z+k*b*.49,.048,.22,.002,4,gold)}
 }
@@ -526,7 +557,7 @@ for(let j of [-1,1]){let o=jet();o.scale.setScalar(.9);o.rotation.y=j<0?pi:0;mov
 label(5);
 let tracks=[];
 function route(fn,count,len,dir,speed,posts=false){
-let N=168,rails=[];
+const express=fn===skyExpress;let N=express?336:168,rails=[];
 for(let [off,y,r,h] of [[0,0,.065,steel],[0,-.045,.04,dark],[-.061,.023,.011,edge],[.061,.023,.011,edge],[0,.06,.008,lit]]){
 let g=new T.BufferGeometry(),pts=new Float32Array((N+1)*12),ix=[];
 for(let i=0;i<N;i++)for(let j=0;j<4;j++){let a=4*i+j,b=4*i+(j+1)%4;ix.push(a,a+4,b,b,a+4,b+4)}
@@ -534,6 +565,9 @@ g.setAttribute('position',new T.BufferAttribute(pts,3));g.setIndex(ix);let mesh=
 let cars=[];for(let i=0;i<count;i++)for(let j=0;j<len;j++){
 box(0,0,0,.36,.125,.139,len===7?0xe1eaff:0xc0c8ce);box(0,.044,0,.366,.058,.143,0x112e4c);box(0,.024,0,.362,.014,.144,len===7?0x1a6efff:0x358eff);
 for(let s of [-1,1]){for(let k=-2;k<=2;k++)box(.059*k,.058,s*.072,.038,.03,.004,0xffdc97);box(.18*s,.026,0,.007,.024,.094,j===0?lit:0xff6644)}
+if(express){box(0,.122,0,.346,.016,.129,edge);
+ for(let d of [-1,1])box(0,.099,d*.073,.343,.012,.008,0x18bdeff);
+ if(!j)box(.18,.062,0,.014,.04,.113,0x1deffff)}
 if(len===7){box(0,.135,0,.346,.016,.143,0x1b8edff);box(0,.082,0,.324,.039,.148,0x1ffbb55)}let o=flush();parts.pop();cars.push([o,i/count,j])}
 let supports=[];
 if(posts)for(let i=0;i<12;i++){box(0,0,0,.034,1,.034,metal);box(0,.92,0,.075,.08,.08,gold);supports.push(flush());parts.pop()}
@@ -543,18 +577,44 @@ if(old!==e){old=e;let a=[],b=[];
 for(let i=0;i<=N;i++){let t=i*2*pi/N;a.push(fn(t,e));let v=fn(t+.001,e).sub(fn(t-.001,e));b.push(V(v.z,0,-v.x).normalize())}
 for(let [g,pts,off,y,r] of rails){for(let i=0;i<=N;i++)for(let j=0;j<4;j++){let m=12*i+j*3,l=off+(j<2?r:-r);pts[m]=a[i].x+b[i].x*l;pts[m+1]=a[i].y+y+(j==0||j==3?r*.63:-r*.63);pts[m+2]=a[i].z+b[i].z*l}g.attributes.position.needsUpdate=true}
 supports.forEach((o,i)=>{let p=fn(i*pi/6,e),b=V(p.x,0,p.z).normalize().multiplyScalar(4.09);b.y=-1.69*e;o.position.copy(b);o.scale.y=p.distanceTo(b);o.quaternion.setFromUnitVectors(V(0,1,0),p.sub(b).normalize())})}
-phase+=speed*dt*dir;
-for(let [o,start,j] of cars){let t=phase+start*2*pi;for(let k=0;k<j;k++)t-=dir*.388/fn(t+.005,e).distanceTo(fn(t-.005,e))*.01;
+phase+=speed*dt*dir*(express?24/expressPath.getLength():1);
+for(let [o,start,j] of cars){let t=phase+start*2*pi;if(express)t-=j*.39*2*pi/expressPath.getLength();else for(let k=0;k<j;k++)t-=dir*.388/fn(t+.005,e).distanceTo(fn(t-.005,e))*.01;
 let p=fn(t,e),v=fn(t+.001,e).sub(fn(t-.001,e)).normalize();o.position.copy(p);o.position.y+=.05;o.rotation.set(0,-Math.atan2(v.z,v.x),Math.asin(v.y),"YXZ")}
 })}
 label(6);
 route((t,e)=>V(3.92*S(t),-1.05-1.69*e,3.92*C(t)),4,7,-1,.37);
 route((t,e)=>V((4.32+.01*e)*S(t),.27-1.69*e,4.32*C(t)),4,4,1,.21);
 label(5);
-route((t,e)=>V((4.26-2.94*e)*S(t),(2.72+1.16*S(t-.28)+.22*S(2*t+.45))*(1-e)+e*3.98,(3.98-2.71*e)*C(t)-.61*e),3,5,-1,.22,false);
+route((t,e)=>V((4.29-2.97*e)*S(t),(3.03+1.56*S(t-.28)+.29*S(2*t+.45))*(1-e)+e*3.98,(3.98-2.71*e)*C(t)-.61*e),3,5,-1,.22,false);
 route((t,e)=>V((3.91-2.4*e)*S(t),(2.42-.86*S(t+.08)+.25*C(2*t))*(1-e)+e*.84,(3.64-2.2*e)*C(t)-.35*e),3,4,1,.3,false);
 label(6);
-route((t,e)=>V((2.83-1.47*e)*S(t),5.53+.47*S(t)+2.68*e,(1.65-.36*e)*C(t)-.27-.34*e),2,3,-1,.32);
+// Both passes point towards the front. Each outer lobe changes level
+// before entering the next bore at the back. Coordinates follow the tower trays.
+let railState=-1,expressPath;
+function skyExpress(t,k){
+ if(k!==railState){
+  railState=k;
+  let points=[],rise=2.68*k;
+  for(let side of [-1,1]){
+   let low=transitLevels[0]+rise,high=transitLevels[1]+rise;
+   let from=side<0?low:high,to=side<0?high:low;
+   let cx=1.92+2.24*k,cz=-.61-.14*k;
+   const add=(x,y,z)=>points.push(V(side*x,y,z));
+   for(const dz of [-.98,-.49,0,.49,.98])add(0,from,cz+dz);
+   add(.19,from+.02,.99);add(.78,from+.12*side,1.56);
+   add(cx,from+.23*side,1.78);add(cx+1.04,from+.11*side,1.34);
+   add(cx+1.49,from*.64+to*.36,.35);
+   add(cx+1.33,from*.28+to*.72,-.93);
+   add(cx+.62,to-.11*side,-1.81);add(cx-.34,to-.19*side,-2.14);
+   add(.57,to-.09*side,-2.16-.14*k);add(.12,to,-1.93-.14*k)
+  }
+  expressPath=new T.CatmullRomCurve3(points,true,'centripetal');
+  expressPath.arcLengthDivisions=540
+ }
+ return expressPath.getPointAt(((t/(2*pi))%1+1)%1)
+}
+route(skyExpress,4,4,1,.344);
+
 label(1);
 for(let j of [-1,1]){
 route((t,e)=>V(j*(1.92+2.24*e)+1.08*S(t),4.03+j*.23+.14*C(t)+2.68*e,1.02*C(t)+.18*e),1,3,j,.51)}
@@ -719,7 +779,7 @@ for(const o of [...world.children])trays[o.userData.slot??6].add(o);
 world.add(...trays);
 const layout=[
  [0,1.56,0,8.5,4.87,.28,-.35],
- [0,6.07,-.53,5.9,9.16,.14,-.38],
+ [0,6.07,-.53,7.36,9.16,.14,-.38],
  [0,4.61,0,6.6,6.42,.22,-.32],
  [2.28,1.24,2.43,2.62,3.09,.24,-.43],
  [-1.85,.44,2.54,2.92,1.94,.54,-.27],
