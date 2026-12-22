@@ -12,8 +12,15 @@ body{background-color:#071017;background-image:linear-gradient(#01061049,#030813
 #note strong{margin:0 auto 5px}
 @media(max-height:700px){main{padding-top:10px}footer{bottom:12px}#note{bottom:63px}}
 @media(max-height:550px){#list button{font-size:12px;min-height:26px}#list #island8{font-size:13px}small{display:none}h1{font-size:18px;margin:0}footer{bottom:3px}#nav{bottom:15%}}
-body::before{content:'';position:fixed;inset:0;pointer-events:none;background:inherit;opacity:0;filter:blur(3px) brightness(.64) saturate(.8);transition:opacity .84s ease}
-body.spread::before{opacity:1}
+#vista{position:fixed;inset:0;overflow:hidden;pointer-events:none;background:#04101a}
+#vista>*{position:absolute;inset:0;display:block;transform-origin:50% 34%}
+#vista .ruins{background:linear-gradient(#01061049,#03081322 50%,#01060c81),url(wide.webp?v=7) center/cover}
+@media (max-aspect-ratio:1/1){#vista .ruins{background:linear-gradient(#0106105c,#03081329 50%,#01060c8c),url(tall.webp?v=7) center/cover}}
+#vista picture{opacity:0;background:#03101c}
+#vista img{width:100%;height:100%;object-fit:cover;opacity:.8}
+#vista picture:after{content:"";position:absolute;inset:0;background:linear-gradient(#03101a21,transparent 17%,#030f1940 67%,#02091863)}
+#vista .haze{inset:-22%;opacity:0;background:radial-gradient(ellipse 52% 19% at 20% 56%,#9fb5c084,transparent),radial-gradient(ellipse 48% 24% at 74% 26%,#7993a081,transparent),radial-gradient(ellipse 66% 22% at 70% 78%,#506c8285,transparent)}
+
 #list button{text-shadow:0 1px 3px #01070c,0 1px 6px #000,0 1px 11px #000}
 
 #return{position:fixed;z-index:3;top:max(7px,calc(env(safe-area-inset-top) - 13px));left:max(5px,env(safe-area-inset-left));padding:0 10px;display:flex;align-items:center;min-height:44px;text-decoration:none;color:#dae4ee;font-size:12px;gap:6px;text-shadow:0 1px 5px #000}
@@ -23,13 +30,17 @@ body.spread::before{opacity:1}
 #return b{font-weight:400}
 #load{position:fixed;top:44%;left:10%;width:80%;text-align:center;pointer-events:none;color:#dbd4c7;letter-spacing:1px}
 #gallery{position:fixed;inset:0;text-align:center;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;padding:max(22px,env(safe-area-inset-top)) 0 max(18px,env(safe-area-inset-bottom));background:#02101b44}
-#art{width:100%;height:100%;background:url(cover.webp) center/contain no-repeat}
-#art.single{align-self:center;justify-self:center;width:min(99vw,65vh);height:auto;max-height:100%;aspect-ratio:600/656;background:url(islands.webp) 0 0/400% 300% no-repeat}
+#art{width:100%;height:100%;background:url(cover.webp?v=8) center/contain no-repeat}
+#art.single{align-self:center;justify-self:center;width:min(99vw,65vh);height:auto;max-height:100%;aspect-ratio:600/656;background:url(islands.webp?v=8) 0 0/400% 300% no-repeat}
 #stillCaption{margin:8px 0 14px;color:#e3d6c0}
 #strip{display:flex;justify-content:center;gap:7px}
 #strip button{font-size:20px}
 #strip select{max-width:65vw;padding:0 12px;color:#fff;background:#08151ded;border-radius:22px;border:1px solid #aebfc553;font:16px Georgia}
 @media(max-height:650px){#art.single{width:min(99vw,54vh)}#gallery{padding:9px 0}}
+#gallery:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#04142239,#02081269),url(night-wide.webp) center/cover;opacity:0;transition:opacity 1.15s ease,transform 1.4s ease;transform:scale(1.09)}
+@media(max-aspect-ratio:1/1){#gallery:before{background-image:linear-gradient(#04142239,#02081269),url(night-tall.webp)}}
+#gallery.viewing:before{opacity:1;transform:scale(1)}
+@media(prefers-reduced-motion:reduce){#gallery:before{transition:none;transform:none}}
 </style><a id="return" href="../../#f6" aria-label="К фракциям"><span>←</span><b>К фракциям</b></a><div id="load">Архипелаг собирается…</div>
 <main><small>АРХИПЕЛАГ　 /　2061</small><h1>БЕЛАЯ ЗОНА</h1><div id="list" hidden></div><div id="nav" hidden><button id="prev">‹</button><button id="next">›</button></div><div id="note"></div><footer><button id="flip" aria-label="Обратная сторона">↻</button><button id="open"></button><button id="pause" aria-label="Пауза">Ⅱ</button></footer></main>
 <script>
@@ -37,7 +48,7 @@ function fail(){
  const e=document.getElementById("load")
  if(!e)return
  e.remove()
- document.querySelectorAll("main,canvas").forEach(x=>x.hidden=true)
+ document.querySelectorAll("main,canvas,#vista").forEach(x=>x.hidden=true)
  const panel=document.createElement("section")
  panel.id='gallery'
  panel.innerHTML='<header><small>АРХИПЕЛАГ　/　2061</small><h1>БЕЛАЯ ЗОНА</h1></header><div id="art"></div><div id="stillCaption" aria-live="polite"></div><div id="strip"><button aria-label="Предыдущий остров">‹</button><select aria-label="Выбрать остров"></select><button aria-label="Следующий остров">›</button></div>'
@@ -47,6 +58,7 @@ function fail(){
  let menu=panel.querySelector('select'),art=panel.querySelector('#art')
  names.forEach((v,i)=>menu.add(new Option(v,i)))
  function show(i){
+ panel.classList.toggle('viewing',!!i)
  menu.selectedIndex=i
  let k=i-1
  art.className=i?'single':''
@@ -58,4 +70,4 @@ function fail(){
  show(0)
 }
 addEventListener("error",fail)
-</script><script src="../tenebrion/three.min.js" onerror="fail()"></script><script src="archipelago.js?v=7" onerror="fail()"></script></html>
+</script><script src="../tenebrion/three.min.js" onerror="fail()"></script><script src="archipelago.js?v=8" onerror="fail()"></script></html>

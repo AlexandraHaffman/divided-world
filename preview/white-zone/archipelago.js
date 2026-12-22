@@ -15,12 +15,26 @@ field.flipY=false;field.generateMipmaps=false;field.minFilter=T.LinearFilter
 earth.wrapS=earth.wrapT=T.MirroredRepeatWrapping;earth.anisotropy=4
 mat.onBeforeCompile=shader=>{
  shader.uniforms.weather={value:weather};shader.uniforms.earth={value:earth};shader.uniforms.field={value:field}
- shader.uniforms.closeLight=closeLight
- shader.fragmentShader='uniform float closeLight;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
+ shader.uniforms.searchDirs={value:searchDirs};shader.uniforms.closeLight=closeLight
+ shader.fragmentShader='uniform vec3 searchDirs[3]; uniform float closeLight;\n'+shader.fragmentShader.replace('#include <opaque_fragment>',`
  float rangeFog=smoothstep(27.5,33.8,vViewPosition.z);
  float skyLevel=smoothstep(-4.2,4.4,vViewPosition.y);
  float air=(.063+.24*rangeFog)*(1.-.78*closeLight);
  vec3 haze=mix(vec3(.006,.014,.023),vec3(.017,.029,.041),skyLevel);
+ // Illuminate the actual surfaces inside the beam, with a penumbra increasing with distance.
+ if(abs(site-2.)<.1||abs(site-4.)<.1||abs(site-11.)<.1){
+  vec3 axis=site<3.?searchDirs[0]:site<5.?searchDirs[1]:searchDirs[2];
+  vec3 lamp=abs(site-4.)<.1?vec3(.79,.695,.45):vec3(.88,.695,site>10.?.125:-.3);
+  vec3 toPoint=localPos-lamp;
+  float t=dot(axis,toPoint);
+  float w=.024+.152*max(0.,t);
+  vec3 off=(toPoint-t*axis)/w;
+  float d2=dot(off,off);
+  float intensity=exp(-1.3*d2)+.18*exp(-.38*d2);
+  float facing=.14+.86*abs(dot(normalize(localN),axis));
+  float power=intensity*facing*smoothstep(.044,.12,t)*smoothstep(-.05,.01,localPos.y)/(1.+t*t);
+  outgoingLight+=power*vec3(1.,.82,.52)*(.21+diffuseColor.rgb*4.85);
+ }
  vec3 l=outgoingLight;
  float lowDeck=smoothstep(-.4,3.8,vViewPosition.y)*(1.-closeLight);
  l+=diffuseColor.rgb*vec3(.054,.089,.129)*lowDeck*(.55+.45*max(normal.y,0.));
@@ -94,6 +108,90 @@ const layout=[
 [-1.991,-.042,.415,.922],[1.973,.21,.23,.907],[-.764,-3.882,.78,1.068],[1.539,-2.36,.27,.898],
 [-2.466,-2.11,-.068,.43],[0,.305,-.51,.616],[1.462,.916,-2.39,.721],[-1.54,1.09,-2.22,.663],[-1.306,-2.809,-2.43,.59]]
 let beams=[],falls=[]
+// Moving searchlights. All three are expressed in the local coordinates of their island.
+const searchDirs=[V(),V(),V()]
+const lampClock={value:0}
+function mountSearchlight(site,x,z){
+ const origin=V(x,.695,z),dir=searchDirs[beams.length]
+ pole(x,z,.015,.657,steel)
+ pole(x,z,.038,.019,black,.654)
+ const head=new T.Group()
+ head.position.copy(origin);parent.add(head)
+ for(const [radius,height,depth,color] of [[.039,.083,.0,0x3c474c],[.047,.015,.041,0x927c5d],[.039,.005,.051,0xfff2c9]]){
+ const part=new T.Mesh(new T.CylinderGeometry(radius,radius,height,12).rotateX(pi/2),new T.MeshStandardMaterial({color,roughness:.7,emissive:depth>.05?0xffefcf:0}))
+ part.position.z=depth;head.add(part)
+ }
+ glow(V(x,.695,z),.34,0xffe6be)
+ const mat=new T.ShaderMaterial({
+ uniforms:{axis:{value:dir},clock:lampClock,dust:{value:weather}},
+ transparent:true,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide,
+ vertexShader:`
+ uniform vec3 axis;
+ varying vec2 uv0;
+ varying float pathLength;
+ void main(){
+   vec3 d=mat3(modelViewMatrix)*axis;
+   float s=length(d);d/=s;
+   float k=length(d.xy);
+   vec2 along=k>.001?d.xy/k:vec2(1.,0.);
+   float len=1.0/max(.46,-axis.y);
+   float f=mix(-.11,len+.36,uv.y);
+   float width=.08+.27*max(f,0.);
+   float side=(uv.x-.5)*width*2.;
+   vec3 camPos=(modelViewMatrix*vec4(0.,0.,0.,1.)).xyz;
+   vec2 q=along*(f*k+(uv.y-.5)*.51*(1.-k))+vec2(-along.y,along.x)*side;
+   camPos+=s*vec3(q,clamp(f,0.,len)*d.z);
+   uv0=vec2(dot(q,along),side);pathLength=k;
+   gl_Position=projectionMatrix*vec4(camPos,1.);
+ }`,
+ fragmentShader:`
+ varying vec2 uv0;
+ varying float pathLength;
+ uniform vec3 axis;
+ uniform sampler2D dust;
+ uniform float clock;
+ void main(){
+   float k=max(.001,pathLength);
+   float t0=uv0.x/k;
+   float end=.695/max(.35,-axis.y);
+   float a=clamp(t0,0.,end);
+   float depth=.029+.159*a;
+   float scatter=0.;
+   float span=min(1.,depth*1.72/k);
+   for(int j=0;j<9;j++){
+     float t=a+span*(float(j)-4.)*.25;
+     float w=.022+.128*max(0.,t);
+     vec2 offset=vec2(uv0.x-k*t,uv0.y)/w;
+     float r2=dot(offset,offset);
+     float decay=smoothstep(.01,.08,t)*(1.-smoothstep(.84,1.07,t/end));
+     scatter+=exp(-2.2*r2)*decay/(1.+2.65*max(t,0.));
+   }
+   vec2 mist=uv0*vec2(.82,1.4)+vec2(-clock*.033,clock*.023);
+   float grain=texture2D(dust,mist).r;
+   float motes=texture2D(dust,mist*2.7+clock*.018).g;
+   float fog=.52+.56*grain+.36*motes;
+   float v=clamp(scatter*.178*fog,0.,.39);
+   gl_FragColor=vec4(1.,.899,.714,v);
+ }`
+ })
+ // Sample a soft section through the illuminated air. Opaque roofs and walls depth-test it.
+ let volume=new T.Mesh(new T.PlaneGeometry(1,1,1,18),mat)
+ volume.position.copy(origin);volume.frustumCulled=false;parent.add(volume)
+ beams.push({site,head,origin,dir})
+}
+function sweep(time){
+ lampClock.value=time
+ for(let {site,head,origin,dir} of beams){
+ let k=sin(time*(site===1?.71:site===3?.57:.65)+site*1.7)
+ let j=cos(time*.41+site)
+ if(site===1)dir.set(-.04+.48*k,.015,.18+.48*j)
+ if(site===3)dir.set(-.27+.29*j,.04,.37+.33*k)
+ if(site===10)dir.set(-.03+.64*k,.028,.53+.18*j)
+ dir.sub(origin).normalize()
+ head.quaternion.setFromUnitVectors(V(0,0,1),dir)
+ }
+}
+
 function geoRand(t){let x=sin(t*42.326+7.13)*25265.26;return x-Math.floor(x)}
 function ledge(i,rings,base){
 let wild=[0,3,7,11].includes(i),wet=i==8,green=wild?0x687449:0x626044
@@ -392,9 +490,8 @@ for(let j=0;j<17;j++){
  if(i===4){for(let j=0;j<4;j++){let x=-.74+j*.35;pole(x,-.35,.013,.76,stone);for(let y of [.23,.43,.61]){rod(V(x,y,-.35),V(x+.33,y,-.35),.014,steel);rod(V(x,y,-.35),V(x+.33,y+.16,-.35),.008,steel)}}
  for(let k=0;k<9;k++)box(r()*.82-.41,.68,.16,.08,.084,rust,0,r())}
  if(i===1||i===3||i===10){
- let x=i==3?.79:.88,z=i==3?.45:-.3
- pole(x,z,.017,.68,steel);box(x,z,.098,.079,.057,white,.66);glow(V(x,.69,z),.3,0xffe6a3)
- let beam=new T.Mesh(new T.ConeGeometry(.29,1.68,24,1,true).translate(0,-.84,0),new T.MeshBasicMaterial({color:0xffeacc,transparent:true,opacity:.08,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide}));beam.position.set(x,.69,z);parent.add(beam);beams.push(beam)}
+ let x=i==3?.79:.88,z=i==3?.45:i==10?.125:-.3
+ mountSearchlight(i,x,z)}
  if(i==8||i==0)cascade(i)
 }
 function cascade(i){
@@ -1063,7 +1160,35 @@ const clamp=(v,l,h)=>max(l,min(h,v))
 const ids=[8,0,1,2,3,4,5,6,9,10,11]
 function size(){W=innerWidth;H=innerHeight;dusk.position.x=W/H<.95?-6:6;sky.position.x=W/H<.95?3:-3;U=min(W*.936/7.38,H*.726/10.47);gl.setPixelRatio(min(devicePixelRatio,2,1700/max(W,H)));gl.setSize(W,H);Object.assign(cam,{left:-W/2/U,right:W/2/U,top:H/2/U,bottom:-H/2/U});cam.updateProjectionMatrix()}
 size();onresize=size
-function state(m,i=8){document.body.classList.toggle('spread',m==1);
+// Push past the ruined railings into a second view of the same flooded valley.
+const vista=document.createElement('div')
+vista.id='vista'
+vista.innerHTML='<div class="ruins"></div><picture><source media="(max-aspect-ratio:1/1)" srcset="night-tall.webp"><img alt="" src="night-wide.webp" decoding="async"></picture><div class="haze"></div>'
+document.body.insertBefore(vista,gl.domElement)
+const [ruins,night,haze]=vista.children, moon=night.querySelector('img')
+let depth=0,departure=0,destination=0,started=0,ready=0,previousDepth=-1
+const quiet=matchMedia('(prefers-reduced-motion: reduce)')
+function travel(m){
+ departure=depth;destination=m===1?1:m===3?destination:0;started=elapsed
+}
+function atmosphere(dt){
+ const smooth=x=>x*x*x*(x*(6*x-15)+10)
+ let k=smooth(clamp((elapsed-started)/1.62,0,1))
+ depth=departure+(destination-departure)*k
+ if(moon.complete&&moon.naturalWidth)ready=min(1,ready+dt*1.6)
+ const alpha=depth*smooth(ready)
+ if(previousDepth===alpha)return
+ previousDepth=alpha
+ const move=quiet.matches?0:alpha
+ const fog=4*alpha*(1-alpha)
+ ruins.style.transform='scale('+(1+.255*move)+')'
+ night.style.opacity=alpha
+ night.style.transform='scale('+(quiet.matches?1:1+.105*(1-move))+')'
+ haze.style.opacity=quiet.matches?0:fog*.62
+ haze.style.transform='translate3d('+(move*17-9)+'%,'+(move*8-4)+'%,0)'
+}
+
+function state(m,i=8){travel(m);
 from=pieces.map(({g})=>[g.position.clone(),g.quaternion.clone(),g.scale.x]);oldRot=core.quaternion.clone();oldCore=core.scale.x;transition=elapsed;mode=m;focus=i;zoom=1;wait=elapsed+2;pitch=0;yaw=0;turn=0
 $('nav').hidden=m!=3;$('open').textContent=m==0?'Раскрыть':m==1?'Собрать':'К островам'
 $('note').innerHTML=m==3?'<strong>'+names[i]+'</strong>'+desc[i]:m==0?'Поверни архипелаг или выбери остров':''
@@ -1115,14 +1240,14 @@ let [a,b,c]=from[i];g.position.lerpVectors(a,p,t);g.scale.setScalar(max(.00001,T
 routes.forEach(({path,cars,len},index)=>{let phase=(clock*(index?.125:.113)+.39+index*.28)%2,mid=(phase<1?phase:2-phase)*1.01-.005
 cars.forEach((g,j)=>{let a=mid+(.5*(cars.length-1)-j)*.354/len;g.visible=a>.147&&a<.853;if(!g.visible)return;g.position.copy(path.getPointAt(a));let d=path.getTangentAt(a);g.rotation.set(0,-Math.atan2(d.z,d.x),Math.asin(d.y),'YXZ')})})
 trucks.forEach((g,i)=>{let a=(clock*.044+.32-i*.058)%1,d=highway.getTangentAt(a);g.position.copy(highwayAt(a,.052,.007));g.rotation.set(0,-Math.atan2(d.z,d.x),Math.asin(d.y),'YXZ')})
-beams.forEach((o,i)=>{let a=sin(clock*.49+2*i)*1.29;o.quaternion.setFromUnitVectors(V(0,-1,0),V(sin(a),-.34,cos(a)).normalize())})
+sweep(clock);atmosphere(dt)
 falls.forEach(o=>{o.uniforms.time.value=clock;o.uniforms.fade.value=T.MathUtils.lerp(o.uniforms.fade.value,mode==1?0:1,t);o.userData.fall.visible=o.uniforms.fade.value>.01})
 clouds.forEach((f,i)=>{f.position.set(2.1*sin(clock*.112+i*7.7),3.25-i*1.14+.09*sin(clock*.3+i),i%2?1.69:-.69);f.material.opacity=i%2?.17:.32})
 
 for(let [f,p,v] of mist){let t=(v+clock*.29)%1;f.position.copy(p).add(V(t*t*.34,t*.91,0));f.scale.setScalar(.23+t*.61);f.material.opacity=.39*(1-t)}
 closeLight.value=T.MathUtils.lerp(closeLight.value,mode==3?1:0,t)
  sun.intensity=1.41+.71*closeLight.value
- fill.intensity=.39+.28*closeLight.value
+ fill.intensity=.39+.28*closeLight.value;dusk.intensity=1.44-.86*depth;sky.intensity=2.74+.34*depth
  pools.forEach(f=>f());gl.render(scene,cam)}
 function frame(ms){draw(clamp((ms-prevTime)/1000,0,.12));prevTime=ms;requestAnimationFrame(frame)}
 state(0);draw(2);clock=0;wait=5;document.getElementById("load").remove();requestAnimationFrame(frame)
