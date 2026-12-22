@@ -10,7 +10,7 @@ gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFShadowMap;sun.castShadow=true;s
 let pos=[],col=[],cache={},mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.82,metalness:.15,side:T.DoubleSide,flatShading:true})
 let weather=new T.TextureLoader().load("weather.webp?v=7")
 weather.wrapS=weather.wrapT=T.MirroredRepeatWrapping;weather.anisotropy=4
-let field=new T.TextureLoader().load('field.webp?v=7'),earth=new T.TextureLoader().load('earth.webp?v=7')
+let field=new T.TextureLoader().load('field.webp?v=9'),earth=new T.TextureLoader().load('earth.webp?v=7')
 field.flipY=false;field.generateMipmaps=false;field.minFilter=T.LinearFilter
 earth.wrapS=earth.wrapT=T.MirroredRepeatWrapping;earth.anisotropy=4
 mat.onBeforeCompile=shader=>{
@@ -67,6 +67,11 @@ mat.onBeforeCompile=shader=>{
   diffuseColor.rgb*=mix(vec3(worn),mix(vec3(worn),dirt*dirt*7.3,.73),ground*(1.-wet));
   diffuseColor.rgb*=mix(vec3(1.),vec3(.91,.97,1.06),cliff);
   diffuseColor.rgb*=mix(1.,.51+ct*.93,1.-ground);
+ }
+ // Break up the olive paint with faded patches on the upper armour.
+ if(abs(site-2.)<.1&&localPos.x>-.73&&localPos.x<.075&&abs(localPos.z)<.76&&localPos.y>.046&&vColor.r<.61){
+  float mask=smoothstep(.43,.58,pat.g*.69+fine.g*.31);
+  diffuseColor.rgb*=mix(vec3(.71,.74,.72),vec3(1.46,1.36,1.24),mask);
  }
  if(wet>.5&&localPos.y<.024&&length(localPos.xz)<1.17)diffuseColor.rgb=vec3(.012,.082,.128)*(.53+fine.r);
  vec3 localField=vec3(1.,0.,0.);
@@ -752,18 +757,142 @@ function person(x,z,h,c,cloak=false){
  pole(x,z,h*.076,h*.134,cloak?0x2d2623:0x9c7961,h*.817,h*.073,6)
  pole(x,z,h*.083,h*.069,c,h*.94,.003,6)
 }
-function car(x,z,k=steel,tank=false,a=0){
- let y=a+.006
- if(tank){
- box(x,z,.281,.119,.052,k,y+.031)
+// Titans. Local coordinates in thousandths of an island unit, +X towards the parade.
+function armour(x,z,row){
+ const apc=row===2,paint=[0x87836c,0x747861,0x938967,0x777960,0x7d8269][row+2],
+ shade=0x535744,edge=0xb3a98b,iron=0x464741,rubber=0x212324,gap=0x0f1518,glass=0x497e88,
+ dz=apc?.001:.00092,
+ v=(a,h,b)=>V(x+a*.001,.003+h*.001,z+b*dz),
+ block=(a,h,b,l,t,w,col)=>box(x+a*.001,z+b*dz,l*.001,w*dz,t*.001,col,.003+h*.001),
+ tube=(a,b,w,col,n=7,t=w)=>rod(v(...a),v(...b),w*.001,col,n,t*.001),
+ lid=(a,h,b,r,t,k,r2=r)=>tube([a,h,b],[a,h+t,b],r,k,10,r2)
+ // Cross sections of the glacis, turret cheeks and rear bustle.
+ function shell(rings,col){
+  let prev
+  for(let [h,rear,front,w,cut,nose] of rings){
+   let p=[[rear,-w+cut],[rear+cut,-w],[front-nose,-w],[front,-w+nose*.63],[front,w-nose*.63],[front-nose,w],[rear+cut,w],[rear,w-cut]].map(([a,b])=>v(a,h,b))
+   if(prev)for(let i=0;i<8;i++){let j=(i+1)%8;quad(prev[j],prev[i],p[i],p[j],col,.59,1)}
+   prev=p
+  }
+  for(let i=2;i<8;i++)tri(prev[0],prev[i],prev[i-1],col)
+ }
+ function wheel(a,h,s,r,b,out){
+  let disk=(u,t,R,c,n)=>tube([a,h,s*u],[a,h,s*t],R,c,n)
+  disk(b,out,r,rubber,apc?16:10)
+  disk(out,out+2,r*(apc?.56:.78),apc?edge:paint,9)
+  disk(out+2,out+3,r*.41,iron,8)
+  disk(out+3,out+5,r*.22,edge,6)
+  if(apc)for(let i=0;i<16;i++){
+   let point=(t,o)=>v(a+(r+1)*cos(t),h+(r+1)*sin(t),s*o),q=i*pi/8
+   quad(point(q,b),point(q+.17,b),point(q+.25,out),point(q+.08,out),0x41403a)
+  }
+ }
+ function gun(h,a,dir,steps){
+  let start=a,tip=l=>[l,h+(l-start)*(apc?.135:.073),dir*(l-start)]
+  for(let [end,r,k,t=r] of steps){tube(tip(a),tip(end),r,k,9,t);a=end}
+ }
+ // Headlamps, tow eyes and thin identification bars.
  for(let s of [-1,1]){
- box(x,z+s*.068,.251,.032,.066,0x15191a,y+.003)
- for(let j=-2;j<=2;j++)rod(V(x+.048*j,y+.032,z+s*.081),V(x+.048*j,y+.032,z+s*.09),.021,0x504e39,8)
- box(x,z+s*.065,.273,.045,.016,k,y+.065)}
- pole(x-.026,z,.069,.043,k,y+.082,.051,8);pole(x-.045,z,.024,.016,steel,y+.123)
- rod(V(x+.008,y+.093,z),V(x+.232,y+.119,z),.008,black)
- pole(x-.061,z+.02,.002,.121,black,y+.108,.001,4)
- return}
+  let f=apc?216:207,b=s*(apc?57:87),h=apc?104:90
+  block(f-6,h,b,14,13,19,iron);block(f+2,h+3,b,3,7,12,0xffd385)
+  tube([f-9,h-25,b],[f+5,h-25,b],4,edge,5)
+  block(-203,82,b,6,9,13,0xa13d28)
+ }
+ if(apc){
+  shell([[34,-185,155,56,11,14],[88,-222,234,86,13,29],[102,-219,228,86,11,24],[139,-198,150,64,10,19]],paint)
+  shell([[136,-56,151,64,10,16],[166,-45,110,53,9,8]],paint)
+  for(let s of [-1,1]){
+   for(let a of [-159,-65,65,159])wheel(a,41,s,41,54,93)
+   block(0,86,s*85,422,7,10,shade)
+   block(0,91,s*89,419,3,5,edge)
+   // Side dismount door between axles, ports and steps.
+   block(0,37,s*81,44,53,8,iron);block(0,42,s*86,37,44,4,paint)
+   block(0,31,s*89,41,4,7,edge)
+   for(let a of [-144,-83,9,76]){
+    tube([a,116,s*71],[a,116,s*80],9,shade,7)
+    tube([a,116,s*80],[a,116,s*82],5,gap,7)
+   }
+   let pane=(b,t)=>v(153-41*t,140+26*t,s*b)
+   quad(pane(4,0),pane(46,0),pane(45,.93),pane(4,.93),0x142830)
+   quad(pane(4,.62),pane(46,.62),pane(45,.79),pane(4,.79),glass)
+   block(115,165,s*26,18,4,47,shade)
+   block(58,143,s*57,34,11,4,gap)
+   block(64,156,s*57,42,3,7,edge)
+   for(let a of [-151,-104])lid(a,139,s*29,21,5,shade)
+   tube([-189,131,s*58],[-72,131,s*58],5,iron)
+  }
+  lid(12,165,0,45,7,iron);lid(12,172,0,41,31,paint,26);lid(9,203,0,19,5,shade)
+  gun(188,37,.04,[[66,9,shade],[149,4,iron],[164,5,rubber]])
+  for(let i=0;i<7;i++)block(-184+i*7,140,0,4,4,86,gap)
+  for(let s of [-1,1]){
+   tube([6,138,s*69],[36,138,s*69],2,edge,5)
+   block(102,105,83*s,6,16,2,0xd4caae)
+   block(87,105,83*s,6,16,2,0xd4caae)
+  }
+  tube([-39,152,-34],[-55,266,-34],1.6,iron,4,.6)
+  return
+ }
+ shell([[24,-193,160,63,7,25],[75,-213,222,77,8,16],[105,-208,125,74,6,13]],paint)
+ for(let s of [-1,1]){
+  // Continuous track belt with angled returns, idlers and six recessed road wheels.
+  const path=[[-216,62],[-199,29],[-156,1],[153,1],[201,27],[218,63],[209,76],[-206,76]]
+  for(let i=0;i<path.length;i++){
+   let [a,h]=path[i],[b,t]=path[(i+1)%path.length],p=(l,w,d=0)=>v(a+l*(b-a),h+l*(t-h)+d,s*w)
+   quad(p(0,64),p(1,64),p(1,107),p(0,107),iron)
+   quad(p(0,107),p(1,107),p(1,107,7),p(0,107,7),rubber)
+   let n=Math.ceil(Math.hypot(b-a,t-h)/15)
+   if(i<5)for(let k=0;k<n;k++)quad(p(k/n,108),p((k+.68)/n,108),p((k+.68)/n,108,5),p(k/n,108,5),0x827962)
+  }
+  block(0,23,s*71,383,51,13,gap)
+  for(let i=0;i<6;i++)wheel(-137.5+i*55,33,s,26,73,102)
+  for(let a of [-190,190])wheel(a,54,s,21,73,102)
+  block(-4,74,s*86,421,14,50,shade)
+  for(let i=0;i<7;i++){
+   let a=-178+59*i,h=i==0||i==6?56:47
+   block(a,h,s*109,57,81-h,8,(i+row+4)%4===0?shade:paint)
+   block(a-11,78,s*113,29,4,4,edge)
+  }
+  for(let a of [-172,-112,132,187])block(a,88,s*87,52,10,38,paint)
+  for(let i=0;i<2;i++)block(-119+10*i,55,s*114,5,17,2,0xd7d1b3)
+  for(let a of [-184,-128]){lid(a,105,s*33,24,3,iron);for(let t=-14;t<17;t+=7)block(a+t,108,s*33,3,3,35,shade)}
+ }
+ // Glacis ribs, driver's hatch, removable armour and parade markings.
+ for(let s of [-1,1]){
+  for(let i=0;i<3;i++){
+   let f=147+23*i,h=106-7*i
+   quad(v(f,h,s*8),v(f+21,h-6.5,s*8),v(f+21,h-6.5,s*59),v(f,h,s*67),i==1?shade:paint,1.25,.78)
+   tube([f,h,s*9],[f,h,s*60],1.45,edge,4)
+  }
+  tube([210,79,s*47],[224,67,s*39],3,iron,5)
+  block(165,98,s*88,9,2,34,0xd4caae)
+  block(-151,134,s*65,13,7,9,0x993523)
+ }
+ lid(114,104,0,25,5,shade);block(130,109,0,8,7,26,iron);block(135,111,0,2,4,19,glass)
+ lid(-14,105,0,81,10,iron)
+ shell([[113,-135,74,68,17,32],[134,-147,95,89,13,48],[164,-127,50,65,15,28]],paint)
+ for(let s of [-1,1]){
+  block(-93,123,s*87,73,26,18,shade);block(-93,149,s*87,75,4,20,paint)
+  tube([-139,155,s*87],[-50,155,s*87],2,edge,4)
+  for(let i=0;i<4;i++){
+   let a=-51+i*25
+   quad(v(a,134,95*s),v(a+23,134,95*s),v(a+23,162,70*s),v(a,162,70*s),i==(row+3)%4?shade:paint,.58,1.22)
+   tube([a,135,94*s],[a+22,135,94*s],1.7,edge,4)
+  }
+  for(let i=0;i<3;i++)tube([46+i*10,133,s*(85-i*6)],[55+i*10,155,s*(91-i*6)],5,iron,6)
+  lid(-44,164,s*34,25,6,iron);lid(-44,170,s*34,23,5,paint)
+  block(-18,165,33*s,11,12,25,shade);block(-12,169,33*s,3,6,19,glass)
+ }
+ block(-144,124,0,29,28,131,shade)
+ for(let i=-1;i<=1;i++)block(-145,152,i*43,31,5,40,paint)
+ block(6,164,-31,30,19,28,paint);block(22,169,-31,3,12,23,gap);block(24,172,-31,2,6,18,glass)
+ tube([-109,160,47],[-121+row*4,264+row*8,48],1.8,iron,4,.65)
+ lid(-55,175,35,9,14,iron);block(-45,189,35,44,11,13,shade)
+ tube([-26,195,35],[35,195,35],3,iron)
+ block(73,121,0,56,32,41,shade)
+ gun(139,87,.039*row,[[124,16,iron,13],[140,13,paint],[230,9,shade,8],[238,10,edge],[271,12,iron],[282,11,paint,8],[364,7,shade,6],[378,9,iron],[383,9,edge],[384,6,gap]])
+}
+function car(x,z,k=steel,a=0){
+ let y=a+.006
  let van=zone==2||zone==6||zone==4||zone<0,W=.118
  box(x,z,.263,W,.057,k,y+.024);box(x,z,.27,.12,.012,black,y+.028)
  box(x+.029,z,.119,.108,.043,0x192630,y+.077);box(x+.029,z,.121,.113,.009,k,y+.119)
@@ -979,7 +1108,7 @@ if([9,10,11,7].includes(i))for(let j=0;j<rim.length;j+=7){
 
 for(let j=0;j<220;j++){let x=r()*2.5-1.25,z=r()*2.5-1.25;if(x*x+z*z>1.55||i==8)continue;let w=r()*.036;rubble(x,z,w,r()*3)}
 if(i==0){trunks();for(let j=0;j<161;j++){let a=r()*pi*2,b=.679+r()*.54,x=b*cos(a),z=b*sin(a);if((z<.35||abs(x)>.73)&&x*x+z*z<1.46&&!(x>.35&&z>-.22&&z<.6))pine(x,z,.143+r()*.58+max(-z,0)*.225)}hut(.5,.31,0xb37846);for(let j=0;j<12;j++)person(.23*cos(j*.52),.74+.17*sin(j*.52),.111,black,true);glow(P(0,.09,.74),.48,0xff842e);pole(0,.74,.065,.16,lit,0,0)}
-if(i==1){for(let j=-2;j<=2;j++){car(-.4,.27*j,0x636347,true);for(let k=0;k<8;k++)person(.2+.079*k,j*.24,.093,0x333625)}block(0,-.87,1.05,.32,2);pole(-.95,0,.013,.73,black);box(-.84,0,.22,.02,.13,red,.59)}
+if(i==1){for(let j=-2;j<=2;j++){armour(-.385-.031*j,.302*j+.044,j);for(let k=0;k<8;k++)person(.2+.079*k,j*.24,.093,0x333625)}block(0,-.87,1.05,.32,2);pole(-.95,0,.013,.73,black);box(-.84,0,.22,.02,.13,red,.59)}
 if(i==2){for(let x of [-.65,-.23,.19,.61])for(let z of [-.58,-.12,.34])hut(x,z,white);for(let j=0;j<4;j++)pole(.94,j*.19-.44,.082,.23,0x327798);car(-.32,.71,white);car(.33,.71,white);pole(-.91,.37,.012,.67,black);glow(P(-.91,.67,.37),.2)}
 if(i==3)yard()
 
@@ -994,7 +1123,7 @@ club()
 
 
 
-if(i==6){for(let j=0;j<21;j++)pine(r()*1.6-.8,-.67-r()*.14,.12+r()*.21);road(-.33,.1);road(.27,.23);for(let j=-1;j<2;j++){car(j*.56,.31,steel,false,.23);car(j*.56+.1,-.28,black,false,.1)}}
+if(i==6){for(let j=0;j<21;j++)pine(r()*1.6-.8,-.67-r()*.14,.12+r()*.21);road(-.33,.1);road(.27,.23);for(let j=-1;j<2;j++){car(j*.56,.31,steel,.23);car(j*.56+.1,-.28,black,false,.1)}}
 if(i==7){for(let x of [-.58,.22]){let p=P(x,.39,0),u=V(.25,.8,.42).normalize();pole(x,0,.056,.38,steel);rod(p,p.clone().addScaledVector(u,.16),.074,white,22,.34);rod(p,p.clone().addScaledVector(u,.42),.016,black);glow(p.clone().addScaledVector(u,.42))}block(.1,.49,.5,.28,1)}
 if(i==8)historyTown()
 if(i==9){for(let j=0;j<7;j++){let x=j==6?0:.66*cos(j*pi/3),z=j==6?0:.66*sin(j*pi/3),h=j==6?.93:.39;pole(x,z,.333,h,0x324958,0,.33,6);for(let a=0;a<h;a+=.103)pole(x,z,.343,.013,0x92bbc3,a,.343,6);pole(x,z,.29,.03,black,h,.29,6)}}
@@ -1211,9 +1340,9 @@ return i==7?8:i}
 window.addEventListener('pointerdown',e=>{if(e.target.closest('button,a'))return;let i=mode==1?hit(e.clientX,e.clientY):-1;drag={x:e.clientX,y:e.clientY,a:yaw,b:pitch,i,initial:pieces[i]?.angle||0,moved:false};wait=elapsed+5})
 window.addEventListener('pointermove',e=>{if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>5)drag.moved=true;if(mode==1){if(pieces[drag.i])pieces[drag.i].angle=drag.initial+dx*.022;return}yaw=drag.a+dx*.009;pitch=clamp(drag.b+dy*.009,-1.52,1.52)})
 window.addEventListener('pointerup',e=>{if(!drag)return;if(!drag.moved&&mode<2){let i=hit(e.clientX,e.clientY);if(i>=0)state(3,i)}drag=null})
-window.onpointercancel=()=>drag=null;onwheel=e=>{if(mode!=1)zoom=clamp(zoom*Math.exp(-e.deltaY*.001),.6,2.3)}
+window.onpointercancel=()=>drag=null;onwheel=e=>{if(mode!=1)zoom=clamp(zoom*Math.exp(-e.deltaY*.001),.6,mode==3&&focus==1?3.5:2.3)}
 let pinch=0
-gl.domElement.ontouchmove=e=>{if(mode!=1&&e.touches.length==2){let [a,b]=e.touches,v=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);if(pinch)zoom=clamp(zoom*v/pinch,.6,2.3);pinch=v;drag=null;e.preventDefault()}}
+gl.domElement.ontouchmove=e=>{if(mode!=1&&e.touches.length==2){let [a,b]=e.touches,v=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);if(pinch)zoom=clamp(zoom*v/pinch,.6,mode==3&&focus==1?3.5:2.3);pinch=v;drag=null;e.preventDefault()}}
 gl.domElement.ontouchend=()=>pinch=0
 let quat=(a,b)=>new T.Quaternion().setFromEuler(new T.Euler(a,b,0,'XYZ'))
 let tall=[[.5,.085,1.43],[.176,.214,.89],[.819,.223,.935],[.176,.389,.94],[.824,.409,.91],[.5,.913,1.08],[.815,.792,.9],[.50,.48,.134],[.5,.482,1.2],[.177,.778,.92],[.236,.586,.907],[.762,.611,.913]]
@@ -1235,7 +1364,9 @@ pieces[i].point=[X,Y,rad]
 if(labels[i]){
 let b=labels[i];b.style.transform='translate3d('+X+'px,'+(Y+rad*1.04+(H<550?7:12))+'px,0) translate(-50%,-50%)';b.style.opacity=clamp((t-.72)/.28,0,1);b.style.pointerEvents=t>.88?'auto':'none'}
 }
-if(mode==3){p=V(0,.1,0);rot=quat(.39+pitch,yaw-.24);sc=i==focus?zoom*2.1:.00001}
+if(mode==3){p=V(0,.1,0);rot=quat((focus==1?.605:.39)+pitch,yaw-(focus==1?.50:.24));sc=i==focus?zoom*2.1:.00001
+// Keep the motor pool under the camera when inspecting either side of the formation.
+if(i==1&&focus==1&&zoom>1)p.add(V(.42,-.082,-.070).applyQuaternion(rot).multiplyScalar((zoom-1)*2.1))}
 let [a,b,c]=from[i];g.position.lerpVectors(a,p,t);g.scale.setScalar(max(.00001,T.MathUtils.lerp(c,sc,t)));g.quaternion.slerpQuaternions(b,rot,t);g.visible=g.scale.x>.01})
 routes.forEach(({path,cars,len},index)=>{let phase=(clock*(index?.125:.113)+.39+index*.28)%2,mid=(phase<1?phase:2-phase)*1.01-.005
 cars.forEach((g,j)=>{let a=mid+(.5*(cars.length-1)-j)*.354/len;g.visible=a>.147&&a<.853;if(!g.visible)return;g.position.copy(path.getPointAt(a));let d=path.getTangentAt(a);g.rotation.set(0,-Math.atan2(d.z,d.x),Math.asin(d.y),'YXZ')})})
