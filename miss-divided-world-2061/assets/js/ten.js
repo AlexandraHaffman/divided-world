@@ -44,7 +44,7 @@ function line(s){
 el.innerHTML='<header><small>Нейтраль-Ат · 17 октября 2061 · 22:40</small><h1>Десять имён</h1><small>Полуфинал &nbsp; 20 → 10</small></header>'+
  '<nav><select aria-label="Сцены церемонии">'+parts.map(([t],i)=>'<option value="'+ids[i]+'">'+t+'</option>').join('')+'</select><a href="#protocol">Таблица ↓</a></nav>'+
  '<article class="twenty61">'+parts.map(([title,...lines],i)=>'<section id="'+ids[i]+'"><h2>'+title+'</h2>'+lines.map(line).join('\n')+'</section>').join('')+'</article>'+
- '<footer><a href="pantheon.html#roman">← Пантеон</a><a href="../chronology.html">Все главы</a><a href="top-10-archive.html">Архив · прежний отбор</a></footer>';
+ '<footer><a href="pantheon.html#roman">← Пантеон</a><a href="duets.html">Пять пар →</a><a href="../chronology.html">Все главы</a><a href="top-10-archive.html">Архив · прежний отбор</a></footer>';
 const select=el.querySelector('select');
 select.onchange=()=>{location.hash=select.value;document.getElementById(select.value).scrollIntoView({behavior:'instant'})};
 const sections=[...el.querySelectorAll('section')];

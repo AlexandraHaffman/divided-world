@@ -1,0 +1,94 @@
+html:has(#duets){scroll-behavior:auto}body:has(#duViewer[open]){overflow:hidden}
+#duets{max-width:1260px;width:100%;margin:auto;padding:0 clamp(16px,4vw,48px) 55px;font:16px/1.65 M,sans-serif;color:#f6eee3}
+#duets *{box-sizing:border-box}
+#duets :is(section,details,figure){scroll-margin-top:calc(var(--bar) + 115px)}
+#duets a,#duets button,#duViewer button{font:inherit;color:inherit;text-decoration:none;cursor:pointer}
+#duets button,#duViewer button{padding:0;background:none;border:0}
+#duets a:hover,#duets summary:hover,#duets button:hover{color:var(--ink)}
+#duets small,#duets .expand,#duets .by{display:block;color:var(--ink);font:13px/1.6 M,sans-serif;letter-spacing:.04em}
+#duets h1,#duets h2,#duets h3{line-height:1.13;color:#f8eedf;text-transform:none;text-wrap:balance;margin:0}
+#duets h1{font-size:clamp(44px,6.7vw,87px);margin:14px 0 25px}
+#duets h2{font-size:clamp(36px,5vw,62px);margin:12px auto 30px}
+#duets h3{font-size:clamp(24px,3vw,34px);margin:34px 0 18px}
+#duets .dn,#duets .go,#duets .jump,#duets .result,#duViewer footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#duets .dn{position:sticky;top:var(--bar);background:#0a1013f7;border-bottom:1px solid #fff2;z-index:6;font-size:14px;color:var(--ink);padding:4px 0}
+#duets .dn a,#duets .go a,#duets .jump a,#duets .expand{padding:12px 0}
+#duets select{border:0;background:#0a1013;color:#f6eee3;font:16px M,sans-serif;max-width:57%;height:44px;text-align:center}
+#duets .mast{text-align:center;padding:clamp(30px,5vh,80px) 0}
+#duets .mast h1{font-size:clamp(62px,8vw,108px);margin:4px auto 12px}
+#duets em{color:var(--ink);font-weight:400}
+#duets p{margin:0 0 .76em}
+#duets .mast p,#duets .dnfo,#duets .back{color:#bdc8ce;font:14px/1.65 M,sans-serif}
+#duets .shelf{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+#duets .shelf a{min-width:0;display:block}
+#duets .shelf img{width:100%;height:auto;display:block;border-radius:2px;box-shadow:0 14px 30px #0005;transition:transform .35s}
+@media(hover:hover){#duets .shelf a:hover img{transform:translateY(-7px)}}
+#duets .shelf small{margin-top:16px;font-size:12px;letter-spacing:0}
+#duets .shelf h2{font-size:clamp(21px,1.9vw,28px);margin:5px 0 18px}
+#duets .go{border-block:1px solid #fff2;color:var(--ink);padding:10px 0;margin:30px auto}
+#duets .go a:last-child{text-align:right}
+#duets .dnfo,#duets .rules,#duets .back{max-width:730px;margin:26px auto}
+#duets .hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6%;padding:36px 0}
+#duets .hero header p{font:clamp(18px,2vw,24px)/1.52 P,serif;color:#decfbe;max-width:24em}
+#duets .by{font-size:17px;margin-bottom:26px}
+#duets .photo{display:block;cursor:zoom-in;width:100%}
+#duets .photo img{display:block;width:100%;height:auto;max-height:82svh;object-fit:contain}
+#duets .hero img{max-height:67svh}
+#duets .jump{justify-content:center;gap:3vw;color:var(--ink);border-block:1px solid #fff2;position:sticky;top:calc(var(--bar) + 53px);background:#0a1013f7;z-index:5;font-size:14px}
+#duets section{margin:clamp(50px,7vw,92px) auto}
+#duets .read,#duets figcaption,#duets aside{max-width:690px;margin-inline:auto;font:20px/1.65 P,Georgia,serif}
+#duets .read p{margin:0 0 .7em}
+#duets details{border-top:1px solid #fff2}
+#duets summary{padding:20px 2px;cursor:pointer;list-style:none;font:21px/1.5 P,serif}
+#duets summary::-webkit-details-marker{display:none}
+#duets summary:before{content:'+';float:right;font:24px M;color:var(--ink)}
+#duets details[open] summary:before{content:'−'}
+#duets summary span{display:block;color:var(--ink);font:14px/1.6 M,sans-serif;margin-top:4px}
+#duets details>div{padding-bottom:20px}
+#duets #shoot{text-align:center}
+#duets figure{margin:0 auto clamp(55px,9vw,115px)}
+#duets figcaption{text-align:left;margin-top:24px}
+#duets figcaption h3{margin:3px 0 16px}
+#duets aside{background:#e8e1cd;color:#242b28;text-align:left;padding:26px;font:16px/1.7 M,sans-serif}
+#duets aside small{color:#396c66;margin-bottom:12px}
+#duets #table,#duets section:has(.numbers){max-width:780px}
+#duets .numbers{font:16px/1.5 M,sans-serif;font-variant-numeric:tabular-nums}
+#duets .numbers table{width:100%;border-collapse:collapse;min-width:0}
+#duets .numbers :is(td,th){border:0;border-bottom:1px solid #fff2;background:none;color:inherit;text-align:right;padding:14px 4px;letter-spacing:0;font:inherit;text-transform:none;white-space:normal}
+#duets .numbers th:first-child,#duets .numbers tbody th,#duets .numbers td:first-child+th{text-align:left}
+#duets .numbers thead,#duets .numbers p{color:#b6c1ca;font-size:.88em}
+#duets .numbers p{margin:25px 0 15px}
+#duets .numbers b,#duets .numbers a{color:var(--ink)}
+#duets .result{font:clamp(20px,3vw,28px) P;padding:14px 0}
+#duViewer{position:fixed;inset:0;margin:0;padding:0;background:#06090cfb;color:white;max-width:none;max-height:none;width:100vw;height:100dvh;border:0}
+#duViewer[open]{display:grid;grid-template-rows:52px minmax(0,1fr) 68px}
+#duViewer button{font:28px M;min-width:52px;min-height:48px}
+#duViewer .close{justify-self:end}
+#duViewer footer{padding:0 3vw;text-align:center;font:15px M}
+#duViewer>div{overflow:auto}
+#duViewer img{width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in}
+#duViewer .zoom img{width:auto;height:auto;max-width:none;min-width:130%;cursor:zoom-out}
+@media(max-width:850px){
+#duets .shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#duets .shelf a:last-child{grid-column:span 2;width:calc(50% - 7px);justify-self:center}
+#duets .shelf small{font-size:11px;margin-top:10px}
+#duets .shelf h2{font-size:21px}
+#duets .hero{display:flex;flex-direction:column;gap:20px;text-align:center;padding:22px 0 10px}
+#duets .hero img{max-height:54svh}
+#duets .hero h1{margin:5px 0 12px}
+#duets .by{font-size:14px;margin-bottom:12px}
+#duets .jump{gap:0;justify-content:space-between;font-size:clamp(10px,3.15vw,14px)}
+#duets .read,#duets figcaption{font-size:18px}
+#duets .go{font-size:14px}
+#duets .numbers{font-size:clamp(11px,3.4vw,16px)}
+#duets .numbers :is(td,th){padding:12px 2px}
+#duets .dn{font-size:13px;gap:4px}
+#duets .mast p{font-size:13px}
+#duets #shoot .photo{width:100vw;position:relative;left:50%;transform:translateX(-50%)}
+}
+@media(prefers-reduced-motion:reduce){#duets .shelf img{transition:none}}
+#duets .hero header{min-width:0;max-width:100%}
+#duets .numbers thead th:nth-child(2){text-align:left}
+#duets .mast+section{margin-top:0}
+#duets .read,#duets .hero,#duets figcaption{overflow-wrap:break-word}
+@media(max-width:415px){#duets .hero h1,#duets #shoot h2{font-size:10.35vw}#duets .mast h1{font-size:14vw}}
