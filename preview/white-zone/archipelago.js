@@ -1320,7 +1320,10 @@ function atmosphere(dt){
 function state(m,i=8){travel(m);
 from=pieces.map(({g})=>[g.position.clone(),g.quaternion.clone(),g.scale.x]);oldRot=core.quaternion.clone();oldCore=core.scale.x;transition=elapsed;mode=m;focus=i;zoom=1;wait=elapsed+2;pitch=0;yaw=0;turn=0
 $('nav').hidden=m!=3;$('open').textContent=m==0?'Раскрыть':m==1?'Собрать':'К островам'
-$('note').innerHTML=m==3?'<strong>'+names[i]+'</strong>'+desc[i]:m==0?'Поверни архипелаг или выбери остров':''
+if(m==3){
+ chapterLink($('note'),names[i])
+ $('note').append(document.createElement('br'),desc[i])
+}else $('note').textContent=m==0?'Поверни архипелаг или выбери остров':''
 $('flip').textContent=m==1?'↺':'↻';$('flip').ariaLabel=m==1?'Вернуть ракурс':'Повернуть'
 $('list').hidden=m!=1
 }
@@ -1380,5 +1383,5 @@ closeLight.value=T.MathUtils.lerp(closeLight.value,mode==3?1:0,t)
  sun.intensity=1.41+.71*closeLight.value
  fill.intensity=.39+.28*closeLight.value;dusk.intensity=1.44-.86*depth;sky.intensity=2.74+.34*depth
  pools.forEach(f=>f());gl.render(scene,cam)}
-function frame(ms){draw(clamp((ms-prevTime)/1000,0,.12));prevTime=ms;requestAnimationFrame(frame)}
+function frame(ms){if(!$('reader').open)draw(clamp((ms-prevTime)/1000,0,.12));prevTime=ms;requestAnimationFrame(frame)}
 state(0);draw(2);clock=0;wait=5;document.getElementById("load").remove();requestAnimationFrame(frame)

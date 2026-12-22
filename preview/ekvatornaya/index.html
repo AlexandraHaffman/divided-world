@@ -1,14 +1,6 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<script>
-let admitted=false
-try {
- const key='dwPreview:ekvatornaya',stamp=Number(sessionStorage.getItem(key))
- sessionStorage.removeItem(key)
- admitted=stamp>0 && Date.now()-stamp<120000 && Date.now()>=stamp
-} catch {}
-if(!admitted)location.replace('../../?gate=ekvatornaya#f12')
-</script>
+
 <title>Экваториальная сеть · Глаз бури</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#030914 url(storm-wide.webp) center /cover no-repeat;color:#fff4db;overflow:hidden;height:100vh;height:100dvh;font-family:Georgia,serif;user-select:none;-webkit-user-select:none}
@@ -31,24 +23,73 @@ button:hover{color:white;background:#ffd69712}button svg{width:22px;fill:none;st
 #sections button:is(:hover,:focus-visible){color:#ffd590}
 #sections[hidden]{display:none}
 @media(max-height:520px){#sections button{font-size:clamp(12px,3.8vh,17px);line-height:1.04}}
-</style>
-<body hidden><script>document.body.hidden=!admitted</script><header>
+body #contents{right:calc(4% + 50px);top:max(1.6%,env(safe-area-inset-top));height:48px;color:#fce5b5}
+body #reader{background:linear-gradient(145deg,#29251e,#121921 45%,#07121b)}
+#stop[hidden],footer[hidden]{display:none}
+@media(max-width:365px){body #contents{font-size:12px;gap:4px;right:calc(3% + 46px)}}
+</style><link rel="stylesheet" href="../reader.css?v=1">
+<body><header>
 <a id="back" href="../../#f12" aria-label="К фракциям"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5 3 12l7 7M3 12h18"/></svg></a><img src="../../assets/home/orbit13/ekvatornaya.webp" alt=""><h1>Экваториальная сеть</h1><small>Глаз бури</small>
 <button id="stop" aria-label="Пауза"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path id="playIcon" d="M9 8v8M15 8v8"/></svg></button></header>
 <div id="note">Загрузка модели…</div><div id="caption" aria-live="polite"></div>
 <nav id="sections" aria-label="Ярусы Экваториальной сети" hidden></nav>
 <footer><button id="reset" aria-label="Исходный ракурс"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg></button>
 <button id="expand">Раскрыть сеть</button><button id="minus" aria-label="Отдалить"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button><button id="plus" aria-label="Приблизить"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button></footer>
-<script src="../tenebrion/three.min.js"></script>
+<button id="contents" aria-haspopup="dialog">Разделы</button>
+<dialog id="reader" aria-labelledby="reader-title">
+<div class="rail"><span class="kicker">Экваториальная сеть</span><button class="list-link" hidden>Все разделы</button><button class="close-link" aria-label="Закрыть" autofocus>×</button></div>
+<div class="scroll"><div class="directory"><h2 id="reader-title" tabindex="-1">Разделы</h2></div>
+<article hidden>
+<div class="kicker">Экваториальная сеть　/　01 · 05</div>
+<h2 tabindex="-1" id="chapter1">Маркус Кросс</h2>
+<p>До того как Маркус Кросс научился останавливать ураганы, он вёл музыкальные передачи на небольшой радиостанции в Западной Африке. Сюда он попал после бегства из Граца. В эфире Маркус принимал звонки слушателей, а в засуху вызывал дождь над соседними полями.</p>
+<p>Когда война добралась до его нового дома, Кросс встал на защиту друзей. Вскоре за помощью к нему стали обращаться и другие общины.</p>
+<p>Сегодня голос Хозяина бурь по-прежнему звучит на «Экватор-FM». Студия находится в баре «Глаз Бури» на Капском полуострове. На полуострове Маркус живёт со своими жёнами Халимой и Захрой.</p>
+</article>
+<article hidden>
+<div class="kicker">Экваториальная сеть　/　02 · 05</div>
+<h2 tabindex="-1" id="chapter2">Экваториальный щит</h2>
+<p>В 2024 и 2025 годах в Африку прибывали мета-люди, спасавшиеся от преследований Тенебрии. Среди них были бывшие узники Граца. Начавшиеся на континенте столкновения переросли в долгую климатическую войну. Чтобы лишить противников снабжения, Маркус обрушивал на них смерчи, наводнения и засухи. В Западном Сахеле от последней засухи пострадали и мирные поселения.</p>
+<p>В ноябре 2039 года Кросс создал Экваториальный щит. Пояс ураганов и магнитных бурь вокруг континента сделал вторжение извне почти невозможным. Жители портов Атлантической цепи каждый день видят на горизонте тёмную стену Щита. Его ветры дают прибрежным поселениям электричество.</p>
+</article>
+<article hidden>
+<div class="kicker">Экваториальная сеть　/　03 · 05</div>
+<h2 tabindex="-1" id="chapter3">Устройство Сети</h2>
+<p>В пятнадцати контурах Экваториальной сети живут около 670 миллионов человек. Полисы, коммуны и сельскохозяйственные поселения ведут друг с другом торговлю и договариваются о взаимопомощи. Общей столицы у них нет. Для неформальных переговоров часто выбирают юг континента, где живёт Маркус.</p>
+<p>Границы его власти особенно хорошо видны на Ниле. Кросс регулирует осадки в верховьях реки и сдерживает паводки. Кто и сколько получит воды, решает сама Нильская линия. Ни одному полису здесь не позволено одновременно контролировать водохранилища, медицинские службы и вооружённую охрану.</p>
+</article>
+<article hidden>
+<div class="kicker">Экваториальная сеть　/　04 · 05</div>
+<h2 tabindex="-1" id="chapter4">Жизнь внутри Щита</h2>
+<p>В Западном Сахеле по «Экватор-FM» передают расписание дождей. Маркус отводит пыльные бури и направляет сюда дождевые фронты. И всё же города обязаны уметь обходиться без его помощи. В некоторых поселениях часть построек можно разобрать и перевезти вслед за водой и пастбищами.</p>
+<p>В Гвинейском поясе от Маркуса ждут прямо противоположного. Здесь он уводит ливни в океан, чтобы люди успели собрать урожай и отремонтировать дороги.</p>
+<p>О том, как живут в разных полисах и как добраться из одного в другой, рассказывает Захра Кросс. Из поездок она привозит репортажи и материалы для дорожного атласа Сети.</p>
+</article>
+<article hidden>
+<div class="kicker">Экваториальная сеть　/　05 · 05</div>
+<h2 tabindex="-1" id="chapter5">Внешний мир</h2>
+<p>Суда из портов Атлантической цепи выходят в открытый океан в погодные «окна». Маркус объявляет, когда в стене штормов откроется проход. По другую сторону континента, у берегов Суахилийской линии, за движением судов следят диспетчерские союзы портов.</p>
+<p>В Индийском океане полосы постоянных штормов чередуются с обширными участками спокойной воды. Вокруг населённых островов Кросс поддерживает защищённые участки и открывает пути морским конвоям. С материком Мадагаскар и соседние поселения связывают также авиация и подводные кабели.</p>
+</article>
+</div>
+<div class="pager" hidden><button class="prev">←</button><button class="next"></button></div>
+</dialog><script src="../reader.js?v=1"></script><script src="../tenebrion/three.min.js"></script>
 <script>
+function noModel(){
+ document.getElementById('note').textContent='Для осмотра модели нужен WebGL.'
+ document.getElementById('stop').hidden=true
+ document.querySelector('footer').hidden=true
+ document.getElementById('contents').click()
+}
 (()=>{
-if(!admitted)return
+
+if(!window.THREE){noModel();return}
 const $=s=>document.getElementById(s),T=THREE,{PI:P,sin:S,cos:C,pow,abs,sqrt}=Math,V=(...a)=>new T.Vector3(...a),mix=(a,b,t)=>a+(b-a)*t,clamp=(x,l=0,h=1)=>Math.min(h,Math.max(l,x))
 let seed=210621,R=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
 const scene=new T.Scene(),camera=new T.OrthographicCamera(-4,4,6,-6,.1,80),world=new T.Group()
 scene.add(world)
 let renderer
-try{renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'})}catch(e){$('note').textContent='Для осмотра модели откройте страницу в браузере с WebGL.';return}
+try{renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'})}catch(e){noModel();return}
 const canvas=renderer.domElement;document.body.append(canvas)
 const key=new T.DirectionalLight(0xffddaa,1.74),rim=new T.DirectionalLight(0xaccbff,1.36),flash=new T.DirectionalLight(0xdac6ff,0)
 key.position.set(-5,9,5);rim.position.set(1,3,-7);flash.position.set(3,5,0)
@@ -659,7 +700,7 @@ function layout(){
 }
 function label(){
  $('expand').textContent=selected>=0?'Все ярусы':opening?'Общий вид':'Раскрыть сеть'
- $('caption').textContent=selected<0?'':titles[selected]
+ if(selected<0)$('caption').replaceChildren();else chapterLink($('caption'),titles[selected])
  $('playIcon').setAttribute('d',pause?'M10 7l7 5-7 5z':'M9 8v8M15 8v8')
  $('stop').setAttribute('aria-label',pause?'Продолжить':'Пауза')
 }
@@ -692,7 +733,7 @@ canvas.onwheel=e=>{e.preventDefault();aim=clamp(aim*Math.exp(-e.deltaY*.001),.7,
 const heading=document.querySelectorAll("header img,header h1,header small")
 function tick(now){
  requestAnimationFrame(tick)
- if(document.hidden)return
+ if(document.hidden||$('reader').open)return
  const dock=opening&&p===1&&selected<0&&aim===1?1:0
  if(slide===dock&&!dirty&&pause&&p===opening&&turn===null&&Math.abs(zoom-aim)<.001&&Math.abs(focus-(selected<0?0:4.12-2.06*selected))<.001){last=now;return}
  if(now-last<16)return
