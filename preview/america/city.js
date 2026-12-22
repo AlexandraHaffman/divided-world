@@ -789,7 +789,9 @@ go.onclick=()=>{toggleMenu(false);zoom=1;panX=panY=0;goal=1-goal;autoDock=goal?.
 pause.onclick=()=>play(!stop);
 reset.onclick=()=>{angles.forEach(a=>a.yaw=a.tilt=0);gestures.clear();toggleMenu(false);spin=true;yaw=-.065;tilt=.255;zoom=1;panX=panY=0;paint(0)};
 let el=renderer.domElement,touches=new Map(),dist=()=>{let [a,b]=touches.values();return Math.hypot(a.x-b.x,a.y-b.y)},scale=(n,x=vw/2,y=vh/2)=>{let prev=zoom;zoom=Math.min(6,Math.max(1,n));let delta=(camera.top-camera.bottom)*(1-prev/zoom);panX+=(x-vw/2)*delta/vh;panY+=(vh/2-y)*delta/vh;if(zoom===1)panX=panY=0;else spin=false;paint(0)};
+let pendingChapter=null;
 el.onpointerdown=a=>{
+ pendingChapter=null;
  autoDock=0;
  if(menuOn){
   const i=Math.floor((a.clientY-topEdge)/rowHeight);
@@ -819,7 +821,11 @@ el.onpointercancel=el.onlostpointercapture=a=>{touches.delete(a.pointerId);gestu
 el.onpointerup=a=>{
  const g=gestures.get(a.pointerId);
  gestures.delete(a.pointerId);touches.delete(a.pointerId);
- if(g&&!g.drag&&menuOn&&!gestures.size&&Math.hypot(a.clientX-g.x,a.clientY-g.y)<=5)chapter(g.i)
+ if(g&&!g.drag&&menuOn&&!gestures.size&&Math.hypot(a.clientX-g.x,a.clientY-g.y)<=5)pendingChapter=g.i
+};
+el.onclick=()=>{
+ const i=pendingChapter;pendingChapter=null;
+ if(i!==null&&menuOn&&!viewer.open)chapter(i)
 };
 el.onwheel=a=>{autoDock=0;if(menuOn)toggleMenu(false);scale(zoom*Math.exp(-a.deltaY*.001),a.clientX,a.clientY)};
 el.ondblclick=a=>{if(menuOn)return;if(zoom>1){scale(1);return}let h=camera.top-camera.bottom;panX=(a.clientX-vw/2)*h/vh;panY=(vh/2-a.clientY)*h/vh;scale(3.1)};
