@@ -248,7 +248,7 @@ if(K.w>.5&&K.w<1.5)c=(K.rgb+vec3(.045,.095,.105))*lampMask*(.95+.045*sin(time*1.
  float wellV=(1.-smoothstep(11.,17.,abs(l.x-53.)))*(smoothstep(29.,34.,l.z)*(1.-smoothstep(36.,49.,l.z)))*(1.-smoothstep(46.,56.,abs(l.y+17.)));
  c*=1.-.66*wellV;
  c+=vec3(.07,.21,.33)*wellV*exp(-abs(l.y+18.-40.*sin(.34*time))*.19);
- vec2 pV=l.xy-vec2(85.,50.7);
+ vec2 pV=l.xy-vec2(85.,47.1);
  float signV=exp(-.093*length(vec3(max(abs(pV)-vec2(7.,8.),0.),l.z-53.)));
  float bandV=exp(-.17*abs(pV.y-7.))+exp(-.22*abs(pV.y+1.));
  if(K.w<5.5)c+=vec3(.008,.48,.66)*signV*(.33+.52*bandV+.21*sky+.08*sin(time*1.6))*(.55+.58*brushed);
@@ -512,16 +512,12 @@ for(let y of [31,63])B(edge,19,y,51,27,.56,2)
 for(let i=0;i<13;i++)B(iron,19,33+2.32*i,51,25,.4,.32)
 end(doors)
 // Outline of assets/home/orbit13/forge.webp relative to (222,184)
-const badgePath=new T.Shape([[18,73],[73,18],[347,18],[289,87],[98,87],[98,138],[262,138],[205,205],[98,205],[98,294],[18,377]].map(([x,y])=>new T.Vector2((x-182.5)*.058,(197.5-y)*.058)))
+const badgePath=new T.Shape([[18,73],[73,18],[347,18],[289,87],[98,87],[98,138],[262,138],[205,205],[98,205],[98,294],[18,377]].map(([x,y])=>new T.Vector2((x-182.5)*.063,(197.5-y)*.063)))
 const badge=new T.ExtrudeGeometry(badgePath,{depth:1.55,bevelEnabled:true,bevelSize:.14,bevelThickness:.14,bevelSegments:2})
 badge.setIndex(Array.from({length:badge.attributes.position.count},(_,i)=>i))
-shape(0x73edff,19,50.7,51.57,1,1,1,6,0,0,0,badge)
+shape(0x73edff,19,47.1,51.57,1,1,1,6,0,0,0,badge)
 end(doors)
-let neon=glow(doors,18,51,54,39,0x1acaff,.48);anim.push(t=>neon.material.opacity=.46+.055*S(t*1.6))
-const mark=document.createElement('canvas');mark.width=640;mark.height=160
-let pen=mark.getContext('2d');pen.fillStyle='#a2f6ff';pen.font='900 148px sans-serif';pen.textAlign='center';pen.fillText('FORGE',320,135,628)
-let word=new T.Mesh(new T.PlaneGeometry(24,6.3),new T.MeshBasicMaterial({map:new T.CanvasTexture(mark),transparent:true}))
-doors.add(word);word.position.set(19,36,52.4)
+let neon=glow(doors,18,47,54,39,0x1acaff,.48);anim.push(t=>neon.material.opacity=.46+.055*S(t*1.6))
 panorama(doors,-12,46,43,20,12)
 
 for(let z of [-26,-15,-4,7,18,29]){
@@ -538,7 +534,7 @@ for(let i of [-1,1])B(iron,20+i*3,-68,47,1,3,19)
 B(red,20,-68,47,5.6,1,18,2);B(red,20,-69.8,56,5.65,4,1,2);B(red,20,-55,39,5.6,27,1,2);B(black,20,-53,31,16,26,4)
 end(doors)
 glow(doors,20,-56,41,30);glow(doors,20,-67,50,21)
-const order=[0,5,4,6,3,2,7]
+const order=[0,2,3,4,5,6,7]
 function robot(g,x,y,z,offset){
  pipe(iron,x,y+1,z,4,2);end(g)
  let a=G(),b=G();g.add(a);a.position.set(x,y+2,z);a.add(b);b.position.y=5.8
@@ -1168,7 +1164,7 @@ function resize(){
  W=innerWidth;H=innerHeight;mobile=W/H<=.9
  camera.left=-W/2;camera.right=W/2;camera.top=H/2;camera.bottom=-H/2;camera.position.set(0,0,700);camera.lookAt(0,0,0);camera.updateProjectionMatrix()
  renderer.setPixelRatio(Math.min(2,devicePixelRatio,1740/Math.max(W,H)));renderer.setSize(W,H)
- listW=Math.min(W*.96,H*.69,660);left=(W-listW)/2;topY=H*(H<460?.1:mobile&&H>630?.18:.165);row=(H*(H<460?.85:.86)-topY)/8
+ listW=Math.min(W*.96,H*.82,820);left=(W-listW)/2;topY=H*(H<460?.1:mobile&&H>630?.18:.165);row=(H*(H<460?.85:.86)-topY)/8
  Object.assign(nav.style,{width:listW+'px',height:(row*8)+'px',left:left+'px',top:topY+'px'})
 }
 resize();addEventListener('resize',resize)
@@ -1189,31 +1185,32 @@ let scrolls=Array(8).fill(0)
 panel.addEventListener('scroll',()=>{if(focus>=0)scrolls[focus]=panel.scrollTop})
 function paint(u,t){
  time.value=t;heat.value=1+.13*S(4*t);alarm.value=u>.002&&u<.44&&!reduce?.5+.5*S(10*t):.1
- let a=smooth((u-.065)/.39),b=smooth((u-.625)/.375),det=focus>=0
- let yaw=mix(.68,.31,a)+spin+.085*S(.37*t),view=q(mix(.217,.116,a),yaw)
- let scale=Math.min(W*.91/mix(202,229,a),H*.70/201)*zoom
- let center=mix(28,76,a)
+ let a=smooth((u-.04)/.40),b=smooth((u-.36)/.64),turn=smooth((u-.345)/.605),det=focus>=0
+ let yaw=mix(.68,.31,a)+(spin+.085*S(.37*t))*(1-turn)+.87*turn,view=q(mix(.217,.105,a),yaw)
+ let scale=Math.min(W*.865/mix(202,229,a),H*.70/201)*zoom
+ let center=mix(28,69,a)
  let shut=1-smooth((u-.03)/.145)
  mistIn.value=det?.18:.31*(1-b);mistOut.value=.31*shut;mistSteel.value=det?.22:.18*a*(1-b);pressureV.value=.50*smooth((u-.095)/.055)*(1-smooth((u-.22)/.13))
  gantry.visible=auxiliary.visible=shut>.025&&!det&&b<.08;gantry.scale.setScalar(shut);auxiliary.scale.setScalar(shut);gantry.position.y=auxiliary.position.y=-68*(1-shut);auxiliary.position.x=24*(1-shut);gantry.position.x=-25*(1-shut);quay.visible=shut>.01&&!det&&b<.08;quay.scale.x=.01+.99*shut;doors.position.x=24+42*shut;doors.scale.x=.015+.985*shut;doors.visible=shut>.008&&!det&&b<.08
- tracks.visible=a>.03&&b<.78&&!det;tracks.position.x=23;tracks.scale.x=1-smooth(b/.8)
+ tracks.visible=a>.03&&u<.67&&!det;tracks.position.x=23;tracks.scale.x=1-smooth((u-.422)/.25)
  for(let i=0;i<8;i++){
- let h=parts[i],l=order.indexOf(i),isBase=i===1,sub=smooth((u-.105-.013*l)/.273),lerp=det?1:smooth((b-.016*i)/.88)
- let x=isBase?0:67+(72+4*S(l*2))*sub+1.6*S(sub*pi*3)*sub
+ let h=parts[i],l=order.indexOf(i),isBase=i===1,sub=smooth((u-.075-.009*l)/.302),lerp=det?1:b
+ let x=isBase?0:67+(72+4*S(l*2))*sub
  if(!isBase)rails[l].forEach((m,k)=>{let len=(x-61)/2.86;m.scale.x=len;m.position.x=(k%3)*.93*len})
  let y=isBase?0:57-l*20
  let p=V((x-center)*scale,y*scale,0).applyQuaternion(view);p.y-=H*.014+scale*4
- let size=isBase?row*.94/171:Math.min(row*.845/39,listW*.27/101)
+ let size=isBase?row*.92/171:Math.min(row*(i===0?.85/58:.90/41),listW*.28/104)
  let tx=left+listW*.16-W/2,ty=H/2-topY-row*(i+.5)
  if(det){tx=mobile?0:-W*.193;ty=mobile?H*.29:0;size=Math.min(W*(mobile?.89:.48)/(isBase?90:108),H*(mobile?.327:.71)/(isBase?183:65))*zoom}
  h.visible=!det||focus===i
  h.position.copy(p).lerp(V(tx,ty-size*(isBase?2:i===0?12:6),0),lerp)
- h.scale.setScalar(mix(scale,size,lerp))
- h.quaternion.copy(view).slerp(q(isBase?.16:.285,(isBase?.54:.31)+(det?spin+.11*S(t*.4):0)),lerp)
+ h.scale.setScalar(mix(scale,size,det?1:isBase?smooth((u-.395)/.32):lerp))
+ if(det)h.quaternion.copy(q(isBase?.16:.285,(isBase?.54:.31)+spin+.11*S(t*.4)))
+ else h.quaternion.copy(q(mix(.217,.105,a)+(isBase?.035:.105)*b,yaw-(isBase?.43:.055)*b))
  }
  parts.forEach((g,i)=>{g.updateMatrix();zoneMatrices[i].copy(g.matrix).invert()})
  anim.forEach(fn=>fn(t))
- nav.style.visibility=b>.83?'visible':'hidden';nav.style.opacity=smooth((b-.83)/.17)
+ nav.style.visibility=u>.745?'visible':'hidden';nav.style.opacity=smooth((u-.745)/.24)
  pause.hidden=!(u>0&&u<1)
  inspect.hidden=u>.001||opened||det;plume.visible=(a>.43&&b<.86)||det;pour.visible=shut>.65&&!det
  let close=smooth(inspection)*(det?0:1);camera.position.set(0,0,700);camera.zoom=1
@@ -1236,10 +1233,10 @@ canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pointers.set(e.po
 canvas.onpointermove=e=>{if(!pointers.has(e.pointerId))return;pointers.set(e.pointerId,[e.clientX,e.clientY]);if(pointers.size===2)zoom=Math.max(.65,Math.min(2.4,pinch*dist()));else if(drag)spin=drag[2]+(e.clientX-drag[0])*.009}
 canvas.onpointerup=e=>{pointers.delete(e.pointerId);let d=drag;drag=null;if(!d||Math.hypot(e.clientX-d[0],e.clientY-d[1])>7)return
  if(!panel.hidden){if(focus===-1)hide();return}
- if(progress>.42&&progress<.79){
+ if(progress>=.745&&progress<1)return; if(progress>.33&&progress<.745){
  let ray=new T.Raycaster();ray.setFromCamera(new T.Vector2(2*e.clientX/W-1,1-2*e.clientY/H),camera)
  for(const hit of ray.intersectObjects(parts,true)){let obj=hit.object;if(obj.isSprite)continue;let visible=true;for(let n=obj;n;n=n.parent)if(!n.visible)visible=false;if(!visible)continue;while(obj&&obj.parent!==scene)obj=obj.parent
- if(parts.includes(obj)){freeze(true);return show(parts.indexOf(obj))}}}
+ if(parts.includes(obj)){return show(parts.indexOf(obj))}}}
  toggle()}
 canvas.onpointercancel=e=>{pointers.delete(e.pointerId);drag=null}
 canvas.onwheel=e=>{zoom=Math.min(2.4,Math.max(.65,zoom*Math.exp(-e.deltaY*.001)))}
@@ -1254,7 +1251,7 @@ function frame(ms){
  if(!drag&&panel.hidden&&progress===1&&opened&&ms-last<100)return; if(ms-last<(drag||progress!==+opened?16:42))return
  let dt=Math.min(.17,(ms-last)/1000);last=ms
  inspection=clamp(inspection+dt*(closeCrane?1:-1)*1.48);if(!reduce&&!paused)clock+=dt
- if(panel.hidden&&!paused&&!drag&&pointers.size===0)progress=clamp(progress+(opened?1:-1)*dt/(reduce?.15:progress>.46&&progress<.62?14:7))
+ if(panel.hidden&&!paused&&!drag&&pointers.size===0)progress=clamp(progress+(opened?1:-1)*dt/(reduce?.15:opened?3.35:3.05))
  if(reduce||paused){const key=[W,H,focus,progress,spin,zoom,clock,opened,inspection].join();if(key===idleKey)return;idleKey=key}else idleKey=null;paint(progress,clock)}
 paint(0,0);requestAnimationFrame(frame)
 
