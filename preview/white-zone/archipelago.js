@@ -1292,7 +1292,7 @@ size();onresize=size
 // Push past the ruined railings into a second view of the same flooded valley.
 const vista=document.createElement('div')
 vista.id='vista'
-vista.innerHTML='<div class="ruins"></div><picture><source media="(max-aspect-ratio:1/1)" srcset="night-tall.webp"><img alt="" src="night-wide.webp" decoding="async"></picture><div class="haze"></div>'
+vista.innerHTML='<div class="ruins"></div><picture><source media="(max-aspect-ratio:1/1)" srcset="night-tall.webp?v=11"><img alt="" src="night-wide.webp?v=11" decoding="async"></picture><div class="haze"></div>'
 document.body.insertBefore(vista,gl.domElement)
 const [ruins,night,haze]=vista.children, moon=night.querySelector('img')
 let depth=0,departure=0,destination=0,started=0,ready=0,previousDepth=-1
@@ -1319,7 +1319,7 @@ function atmosphere(dt){
 
 function state(m,i=8){travel(m);
 from=pieces.map(({g})=>[g.position.clone(),g.quaternion.clone(),g.scale.x]);oldRot=core.quaternion.clone();oldCore=core.scale.x;transition=elapsed;mode=m;focus=i;zoom=1;wait=elapsed+2;pitch=0;yaw=0;turn=0
-$('nav').hidden=m!=3;$('open').textContent=m==0?'Раскрыть':m==1?'Собрать':'К островам'
+$('nav').hidden=m!=3;$('open').textContent=m==0?'Разделы':m==1?'Собрать':'К островам'
 if(m==3){
  chapterLink($('note'),names[i])
  $('note').append(document.createElement('br'),desc[i])

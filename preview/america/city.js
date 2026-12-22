@@ -96,6 +96,7 @@ if(surf.z<1.5){
  float glint=pow(max(0.,dot(facing,normalize(vec3(-.39,.12,.91)))),mix(90.,11.,rough));
  spec+=vec3(.47,.415,.34)*glint*(1.-rough)*litPart;
  c=(diffuse+spec*(.48+.52*litPart))*(1.-.43*cover);
+ c*=mix(vec3(1.),vec3(.59,.65,.71),smoothstep(-.16,.45,loc.y));
  if(loc.y<-.3)c+=vec3(.079,.086,.099)*(.56+panel.r)+vec3(.073,.043,.018)*exp(-abs(loc.y+1.18)*3.2);
 }
 if(p.x>=0.){vec2 a=fract(p);float r=fract(52.982*fract(dot(floor(p),vec2(.06711056,.00583715))));vec2 b=min(a,1.-a);
@@ -839,13 +840,14 @@ alignTrays(m,H);
 camera.left=-H*ratio/2+panX;camera.right=H*ratio/2+panX;camera.top=H/2+panY;camera.bottom=-H/2+panY;camera.updateProjectionMatrix();shade(k+2*m);renderer.render(scene,camera)}
 function run(t){let dt=last?Math.min(.08,(t-last)/1000):0;last=t;if(!reading&&!document.hidden){
  const before=dock;
- dock+=Math.sign(+menuOn-dock)*Math.min(Math.abs(+menuOn-dock),dt*1.13);
- if(!stop&&(!dock||menuOn)){e+=Math.sign(goal-e)*Math.min(Math.abs(goal-e),dt/1.94);
+ dock+=Math.sign(+menuOn-dock)*Math.min(Math.abs(+menuOn-dock),dt/(menuOn?1.4:1.04));
+ if(menuOn){const fade=Math.max(0,Math.min(1,(dock-.62)/.38));nav.style.opacity=fade;nav.inert=dock<.94}
+ if(!stop&&(!dock||menuOn)){e+=Math.sign(goal-e)*Math.min(Math.abs(goal-e),dt/(goal?1.65:1.36));
  if(autoDock&&e===1&&(autoDock-=dt)<=0)toggleMenu(true)}
  if(!stop||before!==dock)paint(stop?0:dt)
  }requestAnimationFrame(run)}
 function play(b){stop=b;pause.textContent=b?'▷':'Ⅱ';pause.setAttribute('aria-label',b?'Продолжить':'Пауза')}
-go.onclick=()=>{toggleMenu(false);zoom=1;panX=panY=0;goal=1-goal;autoDock=goal?.54:0;play(false);go.textContent=goal?'Собрать город':'Раскрыть город'};
+go.onclick=()=>{toggleMenu(false);zoom=1;panX=panY=0;goal=1-goal;autoDock=goal?.15:0;play(false);go.textContent=goal?'Собрать город':'Разделы'};
 pause.onclick=()=>play(!stop);
 reset.onclick=()=>{angles.forEach(a=>a.yaw=a.tilt=0);gestures.clear();toggleMenu(false);spin=true;yaw=-.065;tilt=.255;zoom=1;panX=panY=0;paint(0)};
 let el=renderer.domElement,touches=new Map(),dist=()=>{let [a,b]=touches.values();return Math.hypot(a.x-b.x,a.y-b.y)},scale=(n,x=vw/2,y=vh/2)=>{let prev=zoom;zoom=Math.min(6,Math.max(1,n));let delta=(camera.top-camera.bottom)*(1-prev/zoom);panX+=(x-vw/2)*delta/vh;panY+=(vh/2-y)*delta/vh;if(zoom===1)panX=panY=0;else spin=false;paint(0)};

@@ -32,7 +32,7 @@ article p{font:clamp(16px,2.3vw,19px)/1.58 Georgia;color:#d4dfeb}
 #chapters button{min-height:0;padding:0;line-height:1.13}
 #chapters small{line-height:1.2}
 #chapters[hidden]{transition:none}
-body.listing #chapters{transition:opacity .45s .31s}
+body.listing #chapters{transition:none}
 #chapters button:before{content:'';position:absolute;left:0;width:1px;height:1px}
 @media(min-width:741px){#chapters{left:54%;width:min(40%,420px)}}
 @media(max-height:680px){#chapters small{display:none}}
@@ -45,7 +45,7 @@ body.listing #chapters{transition:opacity .45s .31s}
 <nav id="chapters" aria-label="Разделы" hidden></nav>
 <dialog aria-labelledby="heading"><button id="close" aria-label="Закрыть">×</button><article></article></dialog>
 <div id="loading" role="status">Единая Америка · 2061</div>
-<footer><button id="reset" aria-label="Исходный ракурс"><svg viewBox="0 0 24 24"><path d="M3 9V3m0 6h6M3 9a9 9 0 1 1 1 8"/></svg></button><button id="go">Раскрыть город</button><button id="pause" aria-label="Пауза">Ⅱ</button></footer>
+<footer><button id="reset" aria-label="Исходный ракурс"><svg viewBox="0 0 24 24"><path d="M3 9V3m0 6h6M3 9a9 9 0 1 1 1 8"/></svg></button><button id="go">Разделы</button><button id="pause" aria-label="Пауза">Ⅱ</button></footer>
 <script>
 const chapters=[
 ['История','Американский кризис','В июле 2020 года в Америке начался кризис. В столичном округе Национальной гвардии офицеры гибли и пропадали без вести. К 2022 году командование перешло к Адриану Гилберту. За эти два года он ни разу не получил официального повышения.','На побережье Чесапикского залива Гилберт и флотский офицер Арнольд Хольцер вместе проводили операции против вооружённых банд. В 2018 году через его руки прошли документы на задержание Хольцера. Он оставил их без движения.'],
@@ -59,7 +59,7 @@ const menu=document.querySelector('#menu'),nav=document.querySelector('#chapters
 let menuOn=false,reading=false,dock=0,autoDock=0,selected=0;
 function toggleMenu(on){
  menuOn=on;document.body.classList.toggle('listing',on);autoDock=0;menu.setAttribute('aria-expanded',String(on));menu.textContent=on?'К городу':'Разделы';
- nav.hidden=!on;nav.inert=!on;
+ nav.hidden=!on;nav.inert=!on||!!window.cityReady;nav.style.opacity=on&&window.cityReady?0:1;
  if(on&&window.cityReady){zoom=1;panX=panY=0}
 }
 function chapter(i){
@@ -83,4 +83,4 @@ function fallback(){
  nav.style.cssText='left:8%;width:84%;background:#061020f5;padding:0 6%;overflow-y:auto;justify-content:safe center'
 }
 window.addEventListener('error',evt=>{if(!window.cityReady&&evt.message)fallback()});
-</script><script src="../tenebrion/three.min.js" onerror="fallback()"></script><script src="city.js?v=10" onerror="fallback()"></script></html>
+</script><script src="../tenebrion/three.min.js" onerror="fallback()"></script><script src="city.js?v=11" onerror="fallback()"></script></html>

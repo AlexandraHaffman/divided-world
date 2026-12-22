@@ -37,8 +37,8 @@ body{background-color:#071017;background-image:linear-gradient(#01061049,#030813
 #strip button{font-size:20px}
 #strip select{max-width:65vw;padding:0 12px;color:#fff;background:#08151ded;border-radius:22px;border:1px solid #aebfc553;font:16px Georgia}
 @media(max-height:650px){#art.single{width:min(99vw,54vh)}#gallery{padding:9px 0}}
-#gallery:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#04142239,#02081269),url(night-wide.webp) center/cover;opacity:0;transition:opacity 1.15s ease,transform 1.4s ease;transform:scale(1.09)}
-@media(max-aspect-ratio:1/1){#gallery:before{background-image:linear-gradient(#04142239,#02081269),url(night-tall.webp)}}
+#gallery:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#04142239,#02081269),url(night-wide.webp?v=11) center/cover;opacity:0;transition:opacity 1.15s ease,transform 1.4s ease;transform:scale(1.09)}
+@media(max-aspect-ratio:1/1){#gallery:before{background-image:linear-gradient(#04142239,#02081269),url(night-tall.webp?v=11)}}
 #gallery.viewing:before{opacity:1;transform:scale(1)}
 @media(prefers-reduced-motion:reduce){#gallery:before{transition:none;transform:none}}
 @media(max-width:520px){main small,#gallery small{letter-spacing:1.5px;font-size:9px}}
@@ -150,4 +150,4 @@ function fail(){
  show(0)
 }
 addEventListener("error",fail)
-</script><script src="../tenebrion/three.min.js" onerror="fail()"></script><script src="archipelago.js?v=10" onerror="fail()"></script></html>
+</script><script src="../tenebrion/three.min.js" onerror="fail()"></script><script src="archipelago.js?v=11" onerror="fail()"></script></html>

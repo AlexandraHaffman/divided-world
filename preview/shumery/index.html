@@ -39,12 +39,14 @@ body:before{opacity:var(--dim,.55)}
 header,h1,nav button,footer,nav small{text-shadow:0 1px 4px #000,0 0 11px #000}
 @media(min-aspect-ratio:1/1){body{--hall:url(hall-wide.webp)}}
 @media(max-aspect-ratio:1/1){body:before{background:linear-gradient(90deg,#06070a83,#05040733 30%,#04050a66 68%,#040407dd)}}
+a[aria-label="К фракциям"]{display:inline-flex!important;align-items:center;width:auto!important;gap:6px;white-space:nowrap;text-decoration:none;font:12px Arial!important;letter-spacing:.03em}a[aria-label="К фракциям"] svg{flex:none;width:22px;height:22px}nav button{touch-action:pan-y}
 </style><body>
-<header><a id="returnHome" href="../../#f10" aria-label="К фракциям"><svg viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></a><button id="home" aria-label="Исходный ракурс"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button><img src="../../assets/home/orbit13/shumery.webp" alt="Медальон Междуречья"><h1><span>Конфедерация</span>Междуречья</h1><button id="menu" aria-label="Разделы"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button></header>
+<header><a id="returnHome" href="../../#f10" aria-label="К фракциям"><svg viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span>К фракциям</span></a><button id="home" aria-label="Исходный ракурс"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button><img src="../../assets/home/orbit13/shumery.webp" alt="Медальон Междуречья"><h1><span>Конфедерация</span>Междуречья</h1><button id="menu" aria-label="Разделы"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button></header>
 <img id="still" src="ziggurat.webp" alt="Зиккурат"><div id="fallback">Для интерактивного просмотра откройте файл в браузере с WebGL</div>
 <nav hidden aria-label="Разделы"></nav><nav id="directory" hidden aria-label="Девять полисов"></nav>
 <aside hidden><button id="close" aria-label="Закрыть">×</button><div id="kicker"></div><h2></h2><p></p><div id="cities" hidden></div><div id="steps"><button id="prev" aria-label="Назад">←</button><button id="all">Все разделы</button><button id="next" aria-label="Далее">→</button></div></aside>
 <footer hidden><div id="hint"></div><div><button id="less" aria-label="Уменьшить">−</button><button id="action"><svg viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span></span></button><button id="more" aria-label="Увеличить">＋</button></div></footer>
+<script src="../tiers.js?v=1"></script>
 <script src="../tenebrion/three.min.js"></script><script>
 (()=>{
 const T=THREE,$=s=>document.querySelector(s),S=new T.Scene,C=new T.OrthographicCamera(-1,1,1,-1,.1,110),R=new T.WebGLRenderer({antialias:true,alpha:true}),canvas=R.domElement;
@@ -410,7 +412,7 @@ vec2 uvB=face*vec2(4.05,9.55)+.063*(stoneN.gb-.5);
 uvB.x+=mod(floor(uvB.y),2.)*.5;
 vec2 f=fract(uvB);
 vec2 df=min(f,1.-f)*vec2(2.2,1.);
-float crumbled=.12*max(0.,.61-stoneN.g)+.051*stoneN.b;
+float crumbled=.19*max(0.,.61-stoneN.g)+.051*stoneN.b;
 float dist=min(df.x,df.y)-crumbled;
 float seam=smoothstep(-.032,.078,dist);
 float tile=fract(sin(dot(floor(uvB),vec2(19.72,54.32)))*4391.6);
@@ -418,7 +420,7 @@ float aa=1.-smoothstep(.29,1.3,length(fwidth(uvB)));
 float rim=(1.-smoothstep(.06,.126,dist))*seam*step(.5,f.y);
 float pit=smoothstep(.04,.31,stoneN.g);
 float grit=.68+.48*stoneN.g+.19*stoneN.b;
-float stain=.62+.52*stoneN.r+.20*streak;
+float stain=.46+.61*stoneN.r+.31*streak;
 float body=grit*stain*(.65+.35*pit)*mix(.97,(.68+.54*tile)*(.39+.61*seam+.39*rim),aa);
 vec3 weather=mix(vec3(.74,.82,.83),vec3(1.11,1.03,.96),smoothstep(.08,.75,stoneN.r));
 float occ=0.;
@@ -456,13 +458,14 @@ let pause=0,draining=0,mode='shut',section=-1,city=-1,u=0,shift=0,focus=0,turn=0
 let move=(x,y,n)=>x+Math.min(n,Math.max(-n,y-x))
 function size(){R.setPixelRatio(Math.min(innerWidth<680?1.65:2,devicePixelRatio));R.setSize(innerWidth,innerHeight)}
 onresize=size;size()
+const rowMotion=tierControl(()=>(mode==='menu'||mode==='list')&&shift===1,()=>$(mode==='menu'?'nav':'#directory').children);
 function frame(dt){
 age+=dt;clock.value=age;
 let w=innerWidth,h=innerHeight,m=w<=h,top=$('header').getBoundingClientRect().bottom+8,read=section>=0,bottom=read&&m?$('aside').offsetHeight+26:$('footer').offsetHeight+Math.max(14,.025*h);
 let menu=mode==='menu',column=menu||mode==='list',target=mode!=='shut'
 pause=column&&u>=.999?pause+dt:0
-shift=move(shift,+(column&&pause>=.49),dt*1.03)
-if(target||shift===0)u=move(u,+target,dt*.565)
+shift=move(shift,+(column&&pause>=.06),dt/(column?1.49:1.05))
+if(target||shift===0)u=move(u,+target,dt/(target?1.65:1.35))
 let a=smooth(u),b=smooth(shift);focus=move(focus,+read,dt*1.7)
 let f=smooth(focus)
 zoom=mix(zoom,aim,Math.min(1,dt*7))
@@ -477,6 +480,7 @@ root.position.set((width-w)/2/scale,(bottom-top)/2/scale+mix(.94,.48,a),0)
 dust.rotation.z=age*.003;root.rotation.set(mix(tilt,.407,b),-.678+turn*(1-b)+.038*Math.sin(age*.49),0,'XYZ')
 for(let j=0;j<4;j++){let x=j*tau/4+.7854,r=1.49*smooth(u*2.35);bases[j].position.set(Math.sin(x)*r,-1.62*a,Math.cos(x)*r);bases[j].scale.y=1-.093*a}
 let ac=smooth((u-.22)/.78)
+bases.forEach((g,j)=>g.rotation.y=j*tau/4+b*rowMotion.yaw[1]);emblem.rotation.y=b*rowMotion.yaw[1];core.rotation.y=b*rowMotion.yaw[2]
 core.visible=ac>.02;core.scale.setScalar(ac*(section===2?1.39:1.266));core.position.y=mix(-.43,1.06,ac)
 wheels.forEach((g,i)=>{g.rotation.set(i===0?1.52:i*.77+.047,i===0?.025:i*.63+age*(.12+i*.048),i*.486+age*.111)})
 haloMesh.rotation.y=age*.32;spark.position.copy(core.position);spark.intensity=ac*10
@@ -531,6 +535,7 @@ let sc=mix(unit*(slot===0?1.13:.978),solo,v)
 let destY=mix(rowY(row,5,gap)+dy,rowY(i,9,step),v)
 align(g,cx+dx*(1-v),destY+(i===0?.73:-.05)*sc,sc,b,slot===0?-1.5:1)
 g.rotation.y=mix(g.rotation.y,.09+slot*.23*(1-v),b)
+g.rotation.y+=b*mix(rowMotion.yaw[row],rowMotion.yaw[5+i],v)
 })
 let bs=colWidth/15.6*(1-v),wy=rowY(1,5,gap)-2*bs
 for(let g of bases){align(g,cx,wy,bs);g.visible=v<.997}
@@ -541,7 +546,7 @@ align(core,cx,mid,radius/4.2);core.visible=v<.997
 spark.position.copy(core.position);spark.intensity*=1-.94*b
 haze.visible=b<.32
 }else emblem.visible=false
-let stamp=[shift,directory,u,turn,tilt,city,section,agenda,Math.floor(age*5)].join('/')
+let stamp=[rowMotion.version,shift,directory,u,turn,tilt,city,section,agenda,Math.floor(age*5)].join('/')
 R.shadowMap.needsUpdate=stamp!==R.lastStamp;R.lastStamp=stamp
 R.render(S,C)
 }
@@ -554,7 +559,7 @@ if((next==='menu'||next==='list')&&mode!=='shut')pause=.5;
 $('#menu').setAttribute('aria-expanded',String(next==='menu'||next==='list'))
 mode=next;$('footer').classList.toggle('column',mode==='menu'||mode==='list');section=s;city=i;let read=s>=0
 $('footer').hidden=read;$('aside').hidden=!read;$('#cities').hidden=true;
-$('#action span').textContent=next==='shut'?'Раскрыть зиккурат':next==='wide'?'К разделам':next==='list'?'Все разделы':'Общий вид';
+$('#action span').textContent=next==='shut'?'Разделы':next==='wide'?'К разделам':next==='list'?'Все разделы':'Общий вид';
 $('#hint').textContent=next==='shut'?'Поверните зиккурат или выберите полис':next==='wide'?'Выберите полис или коснитесь сферы':'';
 if(read){
 $('#kicker').textContent=i>=0?'Полис 0'+(i+1)+' / 09':'Раздел 0'+(s+1)+' / 05';

@@ -22,9 +22,11 @@ main,h1{z-index:1}h1{z-index:2}header{z-index:3}h1{text-shadow:0 2px 18px #01101
 main:before{content:"";position:absolute;inset:-16% 0;opacity:var(--dim,0);background:radial-gradient(ellipse 42% 72% at 50% 50%,#02111af5 0%,#021320d9 44%,transparent 100%);pointer-events:none}
 #list small{color:#a7dce1}#list{text-shadow:0 1px 6px #000}
 @media(max-width:780px){main:before{background:radial-gradient(ellipse 79% 60% at 54% 50%,#031421f5 0%,#041529ce 51%,transparent 96%)}h1{top:12%}}
-header a{color:inherit;text-decoration:none;min-height:44px;display:flex;align-items:center;gap:8px}header{top:max(2%,env(safe-area-inset-top))}@media(max-width:355px){header a{letter-spacing:1px}header button{letter-spacing:1px}}</style>
-<body><header><a href="../../#f5" aria-label="К фракциям"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Разделённый мир</a><button id="menu">Разделы ☰</button></header><h1>Тихая Гавань</h1>
-<main><div id="stage"><nav id="list" aria-label="Разделы Гавани"></nav></div></main><div id="hint"></div><footer><button id="go">Раскрыть каплю</button></footer><aside hidden><button id="close" aria-label="Закрыть">×</button><article></article></aside>
+header a{color:inherit;text-decoration:none;min-height:44px;display:flex;align-items:center;gap:8px}header{top:max(2%,env(safe-area-inset-top))}@media(max-width:355px){header a{letter-spacing:1px}header button{letter-spacing:1px}}html,body{overflow:clip}main{overflow:clip}#list{touch-action:pan-y}nav button{touch-action:pan-y}
+</style>
+<body><header><a href="../../#f5" aria-label="К фракциям"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12H3m8-8-8 8 8 8"/></svg>К фракциям</a><button id="menu">Разделы ☰</button></header><h1>Тихая Гавань</h1>
+<main><div id="stage"><nav id="list" aria-label="Разделы Гавани"></nav></div></main><div id="hint"></div><footer><button id="go">Разделы</button></footer><aside hidden><button id="close" aria-label="Закрыть">×</button><article></article></aside>
+<script src="../tiers.js?v=1"></script>
 <script src="../tenebrion/three.min.js"></script>
 <script>
 const $=s=>document.querySelector(s),stage=$('#stage'),T=THREE,ren=new T.WebGLRenderer({antialias:false,alpha:true}),scene=new T.Scene(),cam=new T.PerspectiveCamera(2*Math.atan(560/1500)*180/Math.PI,1/1.12,1,5000)
@@ -532,7 +534,7 @@ C+=large*vec3(.013,.159,.124)*(.3+.7*light)*thickness;
 C+=large*vec3(.09,.27,.25)*pow(sat(.66*light+detail*.29),3.)*shoal;
 C*=mix(vec3(1.),vec3(.72,.93,.87)*(.72+.28*light),large);
 vec2 magnify=vec2(ray.x,-ray.y)*.104*thickness;
-uv=mix(uv,q+magnify+vec2(.0028*detail,.0015*wave)*smoothstep(.28,.65,local.y),large);
+uv=mix(uv,q+magnify+vec2(.0042*detail,.0028*wave)*(.3+.7*thickness),large);
 
 vec4 tex=texture2D(pic,uv);
 float toe8=pow(rim,6.)*smoothstep(2.,21.,x);
@@ -544,11 +546,17 @@ float mirror=boundary*smoothstep(.285,.42,local.y)*(1.-smoothstep(.48,.93,local.
 vec4 ref=texture2D(pic,q+large*magnify+vec2(detail*.007,(2.*(local.y-.33)+.037*wave+.020*detail)*rr/1120.));
 C=mix(C,pow(ref.rgb,vec3(.55))*vec3(.5,.8,.82),mirror*ref.a*.51);
 
-C=mix(C,pow(max(vec3(0.),tex.rgb),vec3(.51))*vec3(1.05,1.03,1.),tex.a);
+vec3 town=pow(max(vec3(0.),tex.rgb),vec3(.51))*vec3(1.05,1.03,1.);
+float pathLength=large*(.34+.48*thickness+.42*deep);
+vec3 transmittance=exp(-vec3(1.34,.635,.48)*pathLength);
+float townCaustic=pow(sat(.48+.32*detail+.19*wave),5.)*light;
+vec3 drowned=town*transmittance+(1.-transmittance)*(.31*C+vec3(.006,.092,.114));
+drowned+=large*vec3(.08,.27,.25)*townCaustic;
+C=mix(C,drowned,tex.a);
 C*=1.-.16*tex.a*smoothstep(.03,.34,local.y);
 float wet=boundary*smoothstep(.32,.68,local.y+.028*detail+.02*wave);
 C=mix(C,vec3(.014,.22,.253)+vec3(.015,.13,.14)*light,wet*tex.a*.48);
-C+=vec3(.48,.81,.82)*exp(-sq((local.y-.37-.019*wave-.016*detail)/.013))*tex.a*light*.57;
+C+=vec3(.48,.81,.82)*exp(-sq((local.y-.37-.019*wave-.016*detail)/.013))*tex.a*light*.29;
 float clearEdge=exp(-x/(29.*s));
 float flute=.5+.5*cos(24.*n.y+4.*n.x+wave*.68+time*.37);
 C*=1.-large*clearEdge*(.58-.24*flute);
@@ -688,7 +696,7 @@ if(i===0){reef.visible=closed>.001;reef.scale.set(1,closed,1)}
 let depth=newZ*closed,dist=1-depth/1500
 o.visible=focus<0||focus===i
 o.position.set((x-500)*dist,(560-y-offset-9+closed*7+align*7)*dist,depth)
-o.rotation.set(.33-closed*(y-560)*.00043,spin*(1-closed)+theta+Math.sin(time*.28+i)*.09+(i%2?.46:-.39)+t*.22+closed*(x-500)*.00029,0)
+o.rotation.set(.33-closed*(y-560)*.00043,spin*(1-closed)+align*rowMotion.yaw[row]+theta+Math.sin(time*.28+i)*.09+(i%2?.46:-.39)+t*.22+closed*(x-500)*.00029,0)
 o.scale.setScalar(z*.0092*dist*ratio*(1+closed*[.48,.46,.48,.43,.38,.47,.45][i]))})
 streams(t,time);
 if(manual||lineUp<1||cacheTime<0||time-cacheTime>.38||spin!==cacheSpin){
@@ -700,10 +708,10 @@ let box=stage.getBoundingClientRect(),ar=portrait?863/1823:1672/941,ww=Math.max(
 U.size.value.set(box.width/ww,box.height/hh,.5+(box.left+box.width*.5-innerWidth*.5)/ww,.5-(box.top+box.height*.5-innerHeight*.5)/hh)}
 resize();onresize=resize
 function flow(u){return u*u*(3-2*u)-.039*Math.sin(4*Math.PI*u)*Math.sin(Math.PI*u)**2}
-function paint(u,time){render(flow(Math.min(1,u*6/3.65)),time,Math.min(1,Math.max(0,(6*u-4.12)/1.88)))}
+function paint(u,time){render(flow(Math.min(1,u/.515)),time,Math.min(1,Math.max(0,(u-.515)/.485)))}
 let last=0;function frame(ms){requestAnimationFrame(frame);if(manual||document.hidden)return;
 if(progress===1&&opened&&focus<0&&ms-last<100&&!drag)return;
-let dt=Math.min(.6,(ms-last)/1000);last=ms;tm+=dt;progress=Math.max(0,Math.min(1,progress+(opened?1:-1)*dt/(matchMedia('(prefers-reduced-motion: reduce)').matches?.12:6)));paint(progress,tm)}requestAnimationFrame(frame)
+let dt=Math.min(.6,(ms-last)/1000);last=ms;tm+=dt;progress=Math.max(0,Math.min(1,progress+(opened?1:-1)*dt/(matchMedia('(prefers-reduced-motion: reduce)').matches?.12:opened?3.2:2.4)));paint(progress,tm)}requestAnimationFrame(frame)
 const place=['Пальма-Джумейра · Дубай','Атолл Баа · Мальдивы','Большая Ялта · Крым','Зеленоградск · Балтика','Свольвер · Лофотены','Порт-Блэр · Южный Андаман','Санья · Хайнань']
 const names=['Дом лазури','Дом кораллов','Дом кипарисов','Дом янтаря','Дом фьордов','Дом муссонов','Дом жемчуга','История','Хозяйка','Под защитой Гавани']
 const copy=[
@@ -723,11 +731,12 @@ const stories=[copy[7],copy[8],'Каждым поселением ведают �
 const rows=order.map((i,k)=>'<button onclick="show('+i+')"><small>0'+(k+1)+'　'+names[i]+'</small>'+titles[i]+'</button>').join('')
 $('#list').innerHTML=rows
 let panel=$('aside'),article=$('article')
+const rowMotion=tierControl(()=>lineUp===1&&opened&&panel.hidden,()=>$('#list').children,()=>{cacheTime=-1;paint(progress,tm)},()=>{let r=stage.getBoundingClientRect();return r.left+r.width*.32});
 function zoom(i){focus=i;document.body.classList.toggle('zoom',i>=0);resize();paint(progress,tm)}
 function hide(){panel.hidden=true;zoom(-1)}
 function show(i){panel.hidden=false;panel.scrollTop=0;zoom(i==null?-1:i);article.innerHTML=i==null?'<small>ТИХАЯ ГАВАНЬ</small><h2>Семь разделов</h2>'+rows:'<small>'+names[i].toUpperCase()+' · '+place[i].toUpperCase()+'</small><h2>'+titles[i]+'</h2><p>'+stories[i]+'</p><p>'+copy[i]+'</p><button onclick="hide()">Вернуться к Гавани</button>'}
 $('#close').onclick=hide;$('#menu').onclick=()=>show()
-function toggle(){last=performance.now();opened=!opened;$('#go').textContent=opened?'Собрать каплю':'Раскрыть каплю';$('#hint').textContent=''}
+function toggle(){last=performance.now();opened=!opened;$('#go').textContent=opened?'Собрать каплю':'Разделы';$('#hint').textContent=''}
 $('#go').onclick=toggle
 stage.onpointerdown=e=>{if(e.target.closest("button"))return;drag=[e.clientX,e.clientY,spin];stage.setPointerCapture(e.pointerId)}
 stage.onpointermove=e=>{if(drag)spin=drag[2]+(e.clientX-drag[0])*.013}

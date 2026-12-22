@@ -27,14 +27,15 @@ body #contents{right:calc(4% + 50px);top:max(1.6%,env(safe-area-inset-top));heig
 body #reader{background:linear-gradient(145deg,#29251e,#121921 45%,#07121b)}
 #stop[hidden],footer[hidden]{display:none}
 @media(max-width:365px){body #contents{font-size:12px;gap:4px;right:calc(3% + 46px)}}
+a[aria-label="К фракциям"]{display:inline-flex!important;align-items:center;width:auto!important;gap:6px;white-space:nowrap;text-decoration:none;font:12px Arial!important;letter-spacing:.03em}a[aria-label="К фракциям"] svg{flex:none;width:22px;height:22px}nav button{touch-action:pan-y}
 </style><link rel="stylesheet" href="../reader.css?v=1">
 <body><header>
-<a id="back" href="../../#f12" aria-label="К фракциям"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5 3 12l7 7M3 12h18"/></svg></a><img src="../../assets/home/orbit13/ekvatornaya.webp" alt=""><h1>Экваториальная сеть</h1><small>Глаз бури</small>
+<a id="back" href="../../#f12" aria-label="К фракциям"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5 3 12l7 7M3 12h18"/></svg><span>К фракциям</span></a><img src="../../assets/home/orbit13/ekvatornaya.webp" alt=""><h1>Экваториальная сеть</h1><small>Глаз бури</small>
 <button id="stop" aria-label="Пауза"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path id="playIcon" d="M9 8v8M15 8v8"/></svg></button></header>
 <div id="note">Загрузка модели…</div><div id="caption" aria-live="polite"></div>
 <nav id="sections" aria-label="Ярусы Экваториальной сети" hidden></nav>
 <footer><button id="reset" aria-label="Исходный ракурс"><svg viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg></button>
-<button id="expand">Раскрыть сеть</button><button id="minus" aria-label="Отдалить"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button><button id="plus" aria-label="Приблизить"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button></footer>
+<button id="expand">Разделы</button><button id="minus" aria-label="Отдалить"><svg viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button><button id="plus" aria-label="Приблизить"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></svg></button></footer>
 <button id="contents" aria-haspopup="dialog">Разделы</button>
 <dialog id="reader" aria-labelledby="reader-title">
 <div class="rail"><span class="kicker">Экваториальная сеть</span><button class="list-link" hidden>Все разделы</button><button class="close-link" aria-label="Закрыть" autofocus>×</button></div>
@@ -73,7 +74,8 @@ body #reader{background:linear-gradient(145deg,#29251e,#121921 45%,#07121b)}
 </article>
 </div>
 <div class="pager" hidden><button class="prev">←</button><button class="next"></button></div>
-</dialog><script src="../reader.js?v=1"></script><script src="../tenebrion/three.min.js"></script>
+</dialog><script src="../tiers.js?v=1"></script>
+<script src="../reader.js?v=1"></script><script src="../tenebrion/three.min.js"></script>
 <script>
 function noModel(){
  document.getElementById('note').textContent='Для осмотра модели нужен WebGL.'
@@ -167,8 +169,22 @@ function build(k){
  for(let s of [-1,1]){
  let edge=x=>s*width(x,k),bank=x=>river(x,k)+s*rw(x)
  strip(x=>[[x,bank(x),0],[x,edge(x),0]],[0x5c5131,0x29354a,0x564633,0x57752f,0x364554][k])
- strip(x=>[[x,edge(x),0],[x,edge(x)*.94,-.115]],dark)
- strip(x=>[[x,edge(x)*.94,-.115],[x,0,-.28*width(x,k)]],0x3c2b21)
+ // The rock shares the surface coordinates in all three morph targets.
+ const cliff=(j)=>{
+  const x=6.6*j/100,w=width(x,k),z=edge(x),r=S(j*1.47+k*3+s)*.06+S(j*.41-k)*.08,
+   d=w*(.94+.14*S(j*.27+k)+.065*C(j*1.21));
+  return [[x,z,0],[x,z*.94,-.134],[x,z*(.88+r*.57),-.134-.18*d],
+   [x,z*(.83+r),-.14-d*(.38+r*.35)],[x,z*(.69+r),-.14-d*.59],
+   [x,z*(.41+r),-.14-d*(.78+r*.34)],[x,0,-.14-d]];
+ };
+ const strata=[[dark,0x563c24],[0x3e482a,0x4d4729],[0x583f30,0x735640],[0x3b322d,0x4c3b32],[0x302a29,0x403530],[0x211f20,0x29211f]];
+ let prev=cliff(0);
+ for(let j=1;j<=100;j++){
+  const next=cliff(j);
+  strata.forEach((colors,h)=>quad(prev[h],next[h],next[h+1],prev[h+1],colors[+(S(j*4.29+h*.91+k)>.21)]));
+  prev=next
+ }
+
  for(let h of [0,-.078,-.12]){
  id=h===0?1:0;strip(x=>[[x,edge(x)*(1+h*.42),h],[x,edge(x)*(1+(h-.012)*.42),h-.012]],h===0?0xb27d44:gold)
  }
@@ -672,6 +688,7 @@ const pins=titles.map((title,k)=>{
  el.onclick=()=>inspect(k);menu.append(el);return el
 })
 function spacing(){return Math.min(.138,(.463-58/Hview)/2.5)}
+const rowMotion=tierControl(()=>opening&&slide===1&&selected<0,()=>pins,()=>{prevSlide=-1;dirty=true});
 function layout(){
  if(prevSlide===slide)return
  prevSlide=slide
@@ -689,6 +706,7 @@ function layout(){
   const y=4.12-2.06*k
   let sz=mix(1,scale,t)
   g.scale.setScalar(sz)
+  g.rotation.y=t*rowMotion.yaw[k]
   g.position.y=t*((2-k)*step/(unit*C(.24))-.15-y*scale)
   if(!menu.hidden){
    const b=pins[k],alpha=smooth((slide-.67-k*.032)/.20)
@@ -699,7 +717,7 @@ function layout(){
  })
 }
 function label(){
- $('expand').textContent=selected>=0?'Все ярусы':opening?'Общий вид':'Раскрыть сеть'
+ $('expand').textContent=selected>=0?'Все ярусы':opening?'Общий вид':'Разделы'
  if(selected<0)$('caption').replaceChildren();else chapterLink($('caption'),titles[selected])
  $('playIcon').setAttribute('d',pause?'M10 7l7 5-7 5z':'M9 8v8M15 8v8')
  $('stop').setAttribute('aria-label',pause?'Продолжить':'Пауза')
@@ -716,7 +734,7 @@ function span(){let [a,b]=[...fingers.values()];return Math.hypot(a.x-b.x,a.y-b.
 canvas.onpointerdown=e=>{turn=null;canvas.setPointerCapture(e.pointerId);fingers.set(e.pointerId,e);moved=fingers.size>1?20:0;if(fingers.size===2)dist=span()}
 canvas.onpointermove=e=>{let old=fingers.get(e.pointerId);if(!old)return;fingers.set(e.pointerId,e)
  if(fingers.size===2){let v=span();aim=clamp(aim*v/Math.max(1,dist),.7,5);dist=v;return}
- let dx=e.x-old.x,dy=e.y-old.y;moved+=abs(dx)+abs(dy);dirty=true;yaw+=dx*.009;pitch=clamp(pitch+dy*.004,-.18,.87);hold=6}
+ let dx=e.x-old.x,dy=e.y-old.y;moved+=abs(dx)+abs(dy);dirty=true;if(slide===1)return;yaw+=dx*.009;pitch=clamp(pitch+dy*.004,-.18,.87);hold=6}
 canvas.onpointercancel=e=>fingers.delete(e.pointerId)
 canvas.onpointerup=e=>{fingers.delete(e.pointerId);if(moved>7||fingers.size)return
  let ray=new T.Raycaster();ray.setFromCamera(new T.Vector2(e.x/Wview*2-1,1-e.y/Hview*2),camera)
@@ -746,9 +764,9 @@ function tick(now){
  let delta=Math.atan2(S(turn-yaw),C(turn-yaw))
  if(reduce||abs(delta)<.002){yaw=turn;turn=null}else yaw+=delta*(1-Math.exp(-dt*5))
  }else if(!pause&&!opening&&!fingers.size&&hold<0)yaw+=dt*.025
- if(opening||slide===0||reduce)p=reduce?opening:clamp(p+(opening?1:-1)*dt/6.0)
+ if(opening||slide===0||reduce)p=reduce?opening:clamp(p+(opening?1:-1)*dt/(opening?1.65:1.35))
  const goal=opening&&p===1&&selected<0&&aim===1?1:0
- slide=reduce?goal:clamp(slide+(goal?dt/1.26:-dt/((selected>=0||aim!==1) ? .46 : 1.05)))
+ slide=reduce?goal:clamp(slide+(goal?dt/1.55:-dt/((selected>=0||aim!==1) ? .46 : 1.05)))
  let u=smooth((p-.06)/.43);phase.value=u;world.scale.x=1+.22*u*clamp(Wview/Hview-.53,0,1)
  layout()
  for(let m of morphs){let d=detail(m.userData.k);m.morphTargetInfluences[0]=u*(1-d);m.morphTargetInfluences[1]=u*d}

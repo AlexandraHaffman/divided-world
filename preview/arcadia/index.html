@@ -46,10 +46,12 @@ aside{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#826b88 #
 @media(min-aspect-ratio:9/10) and (max-width:740px){aside{width:53%}article h2{font-size:20px;overflow-wrap:anywhere}#lands button{font-size:14px}article p{font-size:15px}}
 @media(max-height:460px){nav button{line-height:.98;font-size:12px}}
 @media(max-width:370px){nav button{font-size:14px}nav small{letter-spacing:.1em}}
-header a{display:flex;align-items:center;gap:7px;min-height:44px;color:inherit;text-decoration:none;pointer-events:auto}header a:focus-visible{outline:1px solid currentColor}</style>
-<body><header><a href="../../#f3" aria-label="К фракциям"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Разделённый мир</a><button id="menu">Разделы ☰</button></header><h1>АРКАДИЯ</h1>
-<div id="stage" aria-label="Купол Аркадии"></div><nav></nav><footer><button id="go">Раскрыть Купол</button><button id="pause" aria-label="Пауза" hidden>Ⅱ</button></footer>
+header a{display:flex;align-items:center;gap:7px;min-height:44px;color:inherit;text-decoration:none;pointer-events:auto}header a:focus-visible{outline:1px solid currentColor}nav button{touch-action:pan-y}
+</style>
+<body><header><a href="../../#f3" aria-label="К фракциям"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12H3m8-8-8 8 8 8"/></svg>К фракциям</a><button id="menu">Разделы ☰</button></header><h1>АРКАДИЯ</h1>
+<div id="stage" aria-label="Купол Аркадии"></div><nav></nav><footer><button id="go">Разделы</button><button id="pause" aria-label="Пауза" hidden>Ⅱ</button></footer>
 <aside hidden><button id="close" aria-label="Закрыть">×</button><article></article></aside>
+<script src="../tiers.js?v=1"></script>
 <script src="../tenebrion/three.min.js"></script><script>
 const $=q=>document.querySelector(q),stage=$('#stage')
 let chapter=-1
@@ -726,9 +728,10 @@ const clamp=x=>Math.min(1,Math.max(0,x))
 let spins=[-63,140,194,40,-14,-117],dia=[84,145,116,112,191,143],cy=[-1,4,0,23,0,0],spots=[]
 let quats=(a,x,y)=>new T.Quaternion().setFromEuler(new T.Euler(x,y,a,'ZXY'))
 const smooth=x=>x<=0?0:x>=1?1:x*x*(3-2*x),mix=(a,b,t)=>a+(b-a)*t
+const rowMotion=tierControl(()=>panel.hidden&&progress===1&&opened,()=>nav.children,()=>paint(progress,clock),()=>left+listW*.315);
 function paint(t,time){
  tm.value=time;phase3.value=time;amp3.value=reduce?0:1
- let a=smooth(t/.46),b=smooth((t-.665)/.335),det=focus>=0,phi=spin+.085*S(time*.41)
+ let a=smooth(t/.46),b=smooth((t-.52)/.48),det=focus>=0,phi=spin+.085*S(time*.41)
  let scale=Math.min(W*.923/(mix(206,266,a)+216*a*a*(1-a)),H*.64/mix(206,248,a))*zoom,Y=-.017*H-6*a*scale
  orrery(time,a);let ax=quats(0,.206,phi)
  let spot=y=>V(0,y*scale,0).applyQuaternion(ax).add(V(0,Y,0))
@@ -739,7 +742,7 @@ function paint(t,time){
  let frac=det?1:b
  h.visible=g.visible=!det||focus===i
  let tilt=i===1||i===4||i===2||i===5?.38:.23
- h.quaternion.copy(ax).slerp(quats(0,tilt,det?phi:.12),frac)
+ h.quaternion.copy(ax).slerp(quats(0,tilt,det?phi:.12+rowMotion.yaw[i]),frac)
  if(i===0||i===5)h.rotateY(time*(i===0?.18:-.16))
  h.scale.setScalar(mix(scale,size,frac))
  h.position.copy(spot(offset)).lerp(V(tx,ty-size*cy[i],0),frac)
@@ -771,7 +774,7 @@ function show(i){
 function hide(){chapter=-1;panel.hidden=true;focus=-1;zoom=1;spin=0;document.body.classList.remove('focus');paint(progress,clock)}
 $('#menu').onclick=()=>show(-1);$('#close').onclick=hide
 nav.onclick=article.onclick=e=>{let b=e.target.closest('button');if(b){show(+b.dataset.id)}}
-function toggle(){freeze(false);opened=!opened;zoom=1;go.textContent=opened?'Собрать Купол':'Раскрыть Купол'}
+function toggle(){freeze(false);opened=!opened;zoom=1;go.textContent=opened?'Собрать Купол':'Разделы'}
 go.onclick=toggle
 let pointers=new Map(),dist=()=>{let [a,b]=[...pointers.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])},pinch
 canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);drag=[e.clientX,e.clientY,spin];if(pointers.size===2){pinch=zoom/dist();drag=null}}
@@ -797,7 +800,7 @@ function frame(ms){
  if(!drag&&panel.hidden&&progress===1&&opened&&ms-last<100)return; if(ms-last<(drag||progress!==+opened?16:42))return
  let dt=Math.min(.17,(ms-last)/1000);last=ms
  if(!reduce&&!paused)clock+=dt
- if(panel.hidden&&!paused&&!drag&&pointers.size===0)progress=clamp(progress+(opened?1:-1)*dt/(reduce?.15:progress>.46&&progress<.595?18:progress>.7&&progress<.74?16:6.25))
+ if(panel.hidden&&!paused&&!drag&&pointers.size===0)progress=clamp(progress+(opened?1:-1)*dt/(reduce?.15:opened?3.2:2.4))
  if(reduce||paused){const key=[W,H,focus,progress,spin,zoom,clock,opened].join();if(key===idleKey)return;idleKey=key}else idleKey=null;paint(progress,clock)}
 paint(0,0);requestAnimationFrame(frame)
 

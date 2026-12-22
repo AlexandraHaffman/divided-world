@@ -15,13 +15,15 @@ nav span{padding:5px 0 5px 23px;width:100%;position:relative;height:100%;display
 nav small{display:none}nav button:last-child span{border:none}
 footer{display:flex;align-items:center;justify-content:center;gap:12px;padding:4px 0}#action{display:flex;align-items:center;justify-content:center;gap:11px;width:clamp(222px,63vw,300px);height:clamp(48px,6dvh,60px);font:500 clamp(15px,1.9dvh,20px) Arial;border:1px solid #e8aa77;border-radius:4px;background:linear-gradient(115deg,#5b3124ee,#311921eb);box-shadow:0 3px 20px #0009}#look,#reset{display:grid;place-items:center;filter:drop-shadow(0 2px 3px black)}
 dialog{background:linear-gradient(145deg,#2c1820f7,#0d0e17fc);border:1px solid #dc946c87;color:inherit;width:min(460px,92vw);padding:34px 26px 26px;box-shadow:0 10px 60px #000b;border-radius:6px}dialog::backdrop{background:#04040970}#close{position:absolute;right:4px;top:0;font:26px Arial}h2{font-weight:400;margin:12px 0;font-size:26px}article p{font-size:18px;line-height:1.45}article small{font:12px Arial;color:#f5ae81;letter-spacing:.18em;text-transform:uppercase}
-@media(min-aspect-ratio:11/10) and (min-width:761px){main{background-image:linear-gradient(#05060d33,#0a060fb0 55%,#0906115c 86%),url(harbor-wide.webp)}nav{overflow:hidden;pointer-events:none}nav button{pointer-events:auto;position:absolute;transform:translateY(-50%);height:17%;min-height:0;width:var(--side);left:1%;font-size:min(1.74vw,3.3dvh);text-align:right;justify-content:center;flex-direction:column;align-items:end;padding:0 26px 0 0}nav span{width:auto;height:auto;display:block;padding:0;border:none}nav small{display:block;color:#ffdac5;font: min(1.12vw,2.1dvh) Arial;margin-top:6px}nav button:nth-child(odd) span:before{left:auto;right:-21px;top:50%}nav button:nth-child(even){text-align:left;left:auto;right:1%;align-items:start;padding:0 0 0 26px}nav button:nth-child(even) span:before{left:-21px;top:50%}}
+@media(min-aspect-ratio:11/10) and (min-width:761px){main{background-image:linear-gradient(#05060d33,#0a060fb0 55%,#0906115c 86%),url(harbor-wide.webp)}nav{max-width:760px;margin:auto}nav button{min-height:44px;height:max(46px,10%)}}
 @media(max-height:540px){header img{display:none}h1{font-size:19px}footer{padding:0}#action{height:42px}main{padding:4px 0}nav small{display:none}}
+a[aria-label="К фракциям"]{display:inline-flex!important;align-items:center;width:auto!important;gap:6px;white-space:nowrap;text-decoration:none;font:12px Arial!important;letter-spacing:.03em}a[aria-label="К фракциям"] svg{flex:none;width:22px;height:22px}nav button{touch-action:pan-y}
 </style>
-<body><main><header><a href="../../#f8" aria-label="К фракциям"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg></a><img src="../../assets/home/orbit13/nusantara.webp" alt=""><button id="menu" aria-label="Разделы"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M7 19h15"/></svg></button><h1><span>Республика</span>Нусантара</h1></header>
+<body><main><header><a href="../../#f8" aria-label="К фракциям"><svg viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></svg><span>К фракциям</span></a><img src="../../assets/home/orbit13/nusantara.webp" alt=""><button id="menu" aria-label="Разделы"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M7 19h15"/></svg></button><h1><span>Республика</span>Нусантара</h1></header>
 <div id="field"><img id="still" alt="Флотилия" src="fleet.webp"><nav aria-label="Разделы"></nav></div>
-<footer><button id="look" aria-label="Оставить флотилию раскрытой"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="7"/></svg></button><button id="action"><svg viewBox="0 0 24 24"><path d="M1 7l11-5 11 5-11 5zM1 12l11 5 11-5M1 17l11 5 11-5"/></svg><span>Раскрыть флотилию</span></button><button id="reset" aria-label="Вернуть исходный вид"><svg viewBox="0 0 24 24"><path d="M3 4v7h7M3.3 10a9 9 0 1 1 1 7"/></svg></button></footer></main>
+<footer><button id="look" aria-label="Оставить флотилию раскрытой"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="7"/></svg></button><button id="action"><svg viewBox="0 0 24 24"><path d="M1 7l11-5 11 5-11 5zM1 12l11 5 11-5M1 17l11 5 11-5"/></svg><span>Разделы</span></button><button id="reset" aria-label="Вернуть исходный вид"><svg viewBox="0 0 24 24"><path d="M3 4v7h7M3.3 10a9 9 0 1 1 1 7"/></svg></button></footer></main>
 <dialog><button id="close" aria-label="Закрыть">×</button><article></article></dialog>
+<script src="../tiers.js?v=1"></script>
 <script src="../tenebrion/three.min.js"></script><script>
 (()=>{
 const data=[
@@ -42,7 +44,7 @@ let goal=0,secret=false,hover=-1
 function choose(i){secret=i===10;let [title,sub,t]=data[i];el('article').innerHTML='<small>'+sub+'</small><h2>'+title+'</h2><p>'+t+'</p>';dlg.showModal()}
 el('#close').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};dlg.onclose=()=>secret=false
 data.slice(0,10).forEach(([title,sub],i)=>{let b=document.createElement('button');b.innerHTML='<span>'+title+'</span><small>'+sub+'</small>';b.onclick=()=>choose(i);b.onpointerenter=()=>hover=i;b.onpointerleave=()=>hover=-1;nav.append(b)})
-function set(n){goal=n;btn.lastChild.textContent=['Раскрыть флотилию','К разделам','Общий вид'][n];el('#menu').setAttribute('aria-expanded',n===2)}
+function set(n){goal=n;btn.lastChild.textContent=['Разделы','К разделам','Общий вид'][n];el('#menu').setAttribute('aria-expanded',n===2)}
 btn.onclick=()=>set(goal===2?0:2);el('#menu').onclick=btn.onclick;el('#look').onclick=()=>set(goal===1?2:1);el('#reset').onclick=()=>set(0)
 try{init()}catch(e){console.error(e);field.querySelector('canvas')?.remove();let fallback=()=>{set(goal===2?0:2);nav.style.cssText='visibility:visible;opacity:1;background:#0c080ed9;display:grid;grid-template-columns:1fr 1fr;overflow:auto';nav.hidden=goal!==2;nav.style.display=goal===2?'grid':'none';for(let b of nav.children)b.style.cssText='position:relative;inset:auto;transform:none;width:100%;padding:0 4px;min-height:62px;font-size:15px;align-items:start;text-align:left'};btn.onclick=el('#menu').onclick=el('#look').onclick=fallback;el('#reset').onclick=()=>{set(0);nav.style.display='none'}}
 function init(){
@@ -456,7 +458,7 @@ if(surface>.5&&surface<1.5){
  outgoingLight=outgoingLight*.25+reflected*.225+vec3(.064,.135,.17)*edge;
  outgoingLight+=amber*glow*(.09+.23*tex.b)*energy;
 }else{
- float polished=surface>1.5?1.:.53;
+ float polished=surface>1.5?.72:.38;
  outgoingLight*=.45+.73*tex.g+.23*tex.b;
  outgoingLight+=polished*(.28+.93*tex.g)*(.36*reflected+.31*edge)*(sqrt(base)+.063);
 }
@@ -469,7 +471,8 @@ if(surface>3.5){
  outgoingLight*=1.-.41*smoothstep(.479,.497,cut)*detail;
  outgoingLight+=vec3(.165,.102,.049)*detail*smoothstep(.462,.479,cut)*(1.-smoothstep(.479,.5,cut));
 }
-outgoingLight*=energy;
+float salt=smoothstep(.22,.62,.56*tex.r+.44*tex.g);
+outgoingLight*=energy*mix(vec3(.64,.59,.56),vec3(1.05,1.02,.99),salt);
 #include <opaque_fragment>`)}
 return mat}
 root.traverse(o=>{
@@ -479,7 +482,7 @@ let type=[0x214959,0x142737,0x142232].includes(c)?3:[teak,0x925434,0x291e23,0x54
 coat(mat,type);o.castShadow=!o.isSprite;o.receiveShadow=true
 })
 for(let {p,g,m,list} of batch.values()){
-let mat=m?new T.MeshBasicMaterial:coat(new T.MeshPhongMaterial({shininess:47,specular:0x5f4636}),0)
+let mat=m?new T.MeshBasicMaterial:coat(new T.MeshPhongMaterial({shininess:26,specular:0x5f4636}),0)
 let a=new T.InstancedMesh(g,mat,list.length);list.forEach(([mx,c],i)=>{a.setMatrixAt(i,mx);a.setColorAt(i,c)});a.castShadow=a.receiveShadow=!m;p.add(a)}
 batch.clear()
 S.add(new T.HemisphereLight(0xfff0d7,0x6a6b93,.49))
@@ -489,9 +492,9 @@ Object.assign(key.shadow.camera,{left:-10,right:10,top:10,bottom:-10,near:1,far:
 R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.shadowMap.autoUpdate=false
 sun(0xd3e4ff,3.04,-5,2,-7);sun(0xffaa55,.38,-6,1,7)
 
-let w,h,mob,phase=0,stage=0,opacity=0,turn=0,pitch=.178,zoom=1,aim=1,age=0,last=0,dim=0,dirty=true
+let w,h,phase=0,stage=0,opacity=0,turn=0,pitch=.178,zoom=1,aim=1,age=0,last=0,dim=0,dirty=true
 const move=(a,b,d)=>a+Math.max(-d,Math.min(b-a,d))
-function resize(){w=field.clientWidth;h=field.clientHeight;mob=!matchMedia('(min-aspect-ratio:11/10) and (min-width:761px)').matches;R.setPixelRatio(Math.min(1.75,devicePixelRatio));R.setSize(w,h);dirty=true}
+function resize(){w=field.clientWidth;h=field.clientHeight;R.setPixelRatio(Math.min(1.75,devicePixelRatio));R.setSize(w,h);dirty=true}
 const ray=new T.Raycaster,pts=new Map
 let start,drag=false
 function gap(){let [a,b]=pts.values();return Math.hypot(a.x-b.x,a.y-b.y)}
@@ -511,20 +514,21 @@ btn.click()}
 canvas.onwheel=e=>{if(!stage)aim=Math.max(.67,Math.min(3.2,aim*Math.exp(-e.deltaY*.001)))}
 function reset(){aim=1;turn=0;pitch=.178}
 el('#reset').onclick=()=>{reset();set(0)}
+const rowMotion=tierControl(()=>goal===2&&opacity===1,()=>nav.children,()=>{dirty=true},()=>innerWidth/2-Math.min(w,760)*.12);
 function draw(dt){
 age+=dt;let menu=goal===2
 if(menu||goal===0&&stage>0){aim=1;turn=move(turn,0,dt*6);pitch=move(pitch,.178,dt*2)}
 zoom=move(zoom,aim,dt*3)
-opacity=move(opacity,+(menu&&stage===1),dt/.37)
-if(!opacity&&!menu){stage=move(stage,0,dt/1.48)}
-else if(menu&&phase===1)stage=move(stage,1,dt/1.56)
-if(goal>0||stage===0)phase=move(phase,+(goal>0),dt/(goal?1.64:1.88))
+opacity=move(opacity,+(menu&&stage===1),dt/.22)
+if(!opacity&&!menu){stage=move(stage,0,dt/.98)}
+else if(menu&&phase===1)stage=move(stage,1,dt/1.33)
+if(goal>0||stage===0)phase=move(phase,+(goal>0),dt/(goal?1.64:1.20))
 dim=move(dim,+secret,dt*1.7)
 if(opacity===0&&stage===0&&nav.scrollTop)nav.scrollTop=0
 nav.style.opacity=smooth(opacity);nav.style.visibility=opacity?'visible':'hidden';nav.inert=!menu||opacity<.95
-let a=smooth(phase),b=smooth(stage),v=mob?b:0,desk=mob?0:b
+let a=smooth(phase),b=smooth(stage),v=b
 let sc=mix(Math.min(w/9.26,h/18.66),Math.min(w/15.55,h/20.17),a)*zoom
-sc=mix(sc,Math.min(w*.49/14.61,h/19.91),desk)
+
 C.left=-w/2/sc;C.right=-C.left;C.top=h/2/sc;C.bottom=-C.top;C.updateProjectionMatrix()
 root.rotation.set(mix(pitch,.05,b),(.76*(1-a)+.028*Math.sin(age*.44)+turn)*(1-b),0,'XYZ')
 let inv=root.quaternion.clone().invert()
@@ -532,7 +536,7 @@ let small=Math.max(.001,1-smooth(v*1.41))
 mast.scale.setScalar(small);keel.scale.set((1-.727*a)*small,small,small);keel.position.z=mix(.76,-2.025,a)*small;keel.position.y=.91*(1-a);keel.scale.x*=1+.068*(1-a);mast.scale.y*=.953+.047*a
 mast.visible=keel.visible=small>.002
 axis.scale.setScalar(Math.max(.001,1-a*1.8));axis.visible=a<.55;keel.matrixAutoUpdate=false;keel.updateMatrix();keel.matrix.elements[6]=.392*(1-a)*small;keel.matrix.elements[14]+=1.776*(1-a)*small;let hh=nav.children[0].getBoundingClientRect().height
-if(!mob)nav.style.setProperty('--side',Math.max(100,w*.479-sc*6.98)+'px')
+
 fleet.forEach((g,i)=>{
 let id=order[i],row=i>>1,s=i%2?1:-1,y=mix(3.92-row*1.844,4.43-row*2.242,a),x=mix(1.038,4.234,a),z=(s>0?-.085:.085)*(1-a)
 g.position.set(s*x,y,z);g.rotation.set(0,-s*mix(1.53,.152,a),0)
@@ -540,21 +544,22 @@ let arm=arms[i];arm.position.set(.153*s,y-.263,0);arm.scale.set(s*Math.max(.04,x
 let size=1
 let unfold=.24*smooth((phase-.28)/.72)+.76*smooth((stage-.044-(i%3)*.039)/.854)
 mechanisms[i](unfold)
-if(mob&&v>0){
-let cy=(i+.5)*hh-nav.scrollTop+6,sz=Math.min(w*.352/5.33,hh/[3.89,3.14,3.04,3.03,3.3,3.03,3.19,2.88,3.05,3.01][id])
-let point=new V((-w*.307)/sc,(h/2-cy-[1.055,.63,.781,.795,.591,.646,.829,.466,.815,.783][id]*sz)/sc,0).applyQuaternion(inv)
+if(v>0){
+let cy=(i+.5)*hh-nav.scrollTop+6,sz=Math.min(Math.min(w,760)*.352/5.33,hh/[3.89,3.14,3.04,3.03,3.3,3.03,3.19,2.88,3.05,3.01][id])
+let point=new V((-Math.min(w,760)*.307)/sc,(h/2-cy-[1.055,.63,.781,.795,.591,.646,.829,.466,.815,.783][id]*sz)/sc,0).applyQuaternion(inv)
 g.position.lerp(point,v)
 if(s>0){g.position.z+=Math.sin(Math.PI*v)*3.1;g.rotation.z=-.064*Math.sin(Math.PI*v)}
 g.rotation.y=mix(g.rotation.y,-s*[.396,.597,.097,.414,.183,.343,.12,.27,.418,.564][id],v)-s*Math.sin(v*Math.PI)*.471
 g.rotation.x=[.112,.146,.207,.243,.142,.19,.174,.241,.287,.184][id]*v
+g.rotation.y+=rowMotion.yaw[i]*v
 size=mix(1,sz/sc,v)
-}else if(!mob)nav.children[i].style.top=(h*.5-(y+.18)*sc)+'px'
+}
 g.scale.set(mix(1.305,.96,a),mix(1.02,.724,a)+.245*v,1-.115*a*(1-v)).multiplyScalar(size*(hover===i&&opacity>.96?1.044:1))
 let l=links[i];l.visible=dim>.01
 if(l.visible){let p=l.geometry.attributes.position;p.setXYZ(0,0,-5.24,2.24);p.setXYZ(1,...g.position.toArray());p.needsUpdate=true;l.material.opacity=dim*.87}
 })
 key.intensity=3.8-3.49*dim;night.value=1-.61*dim
-let stamp=[turn,pitch,phase,stage,hover,w,h,nav.scrollTop].join('|');R.shadowMap.needsUpdate=stamp!==R.lastStamp;R.lastStamp=stamp
+let stamp=[rowMotion.version,turn,pitch,phase,stage,hover,w,h,nav.scrollTop].join('|');R.shadowMap.needsUpdate=stamp!==R.lastStamp;R.lastStamp=stamp
 R.render(S,C)
 }
 function tick(t){let dt=Math.min(.11,(t-last)/1000);last=t;let frozen=stage===1&&opacity===1&&goal===2&&!secret&&!dim;let k=[w,h,hover,nav.scrollTop].join("/");if(!frozen||k!==tick.prev||dirty)draw(dt);tick.prev=frozen?k:null;dirty=false;requestAnimationFrame(tick)}

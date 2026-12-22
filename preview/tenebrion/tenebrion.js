@@ -1360,7 +1360,7 @@ $('sheetTop').onpointerdown=e=>{sy=e.clientY;$('sheetTop').setPointerCapture(e.p
 $('sheetTop').onpointerup=e=>{if(e.target.closest('button'))return;if(e.clientY-sy>50){if(large)reading(false);else go(-2)}else if(sy-e.clientY>42&&sel>=0)reading(true)}
 function toggle(value){
  if(!webgl){go(-1);return}
- split=value;zoom=1;tilt=.125;document.body.classList.toggle('separated',value);$('split').setAttribute('aria-pressed',value);$('split').querySelector('span').textContent=value?'Общий вид':'Выбрать раздел'
+ split=value;zoom=1;tilt=.125;document.body.classList.toggle('separated',value);$('split').setAttribute('aria-pressed',value);$('split').querySelector('span').textContent=value?'Общий вид':'Разделы'
  $('points').hidden=!value;$('guide').style.display=value?'block':'none';refresh();request()
 }
 $('split').onclick=()=>toggle(!split)
@@ -1389,6 +1389,7 @@ function run(){
  const marker=new T.Mesh(new T.OctahedronGeometry(.101),new T.MeshBasicMaterial({color:0xffedb5}))
  marker.scale.y=1.6;marker.visible=false;tiers[2].add(marker)
  const pins=mainKeys.map((key,i)=>{const a=document.createElement('button');a.className='pin';a.innerHTML='<i></i><span>'+(book[key].title)+'</span>';a.onclick=()=>go(key);$('points').appendChild(a);return a})
+const rowMotion=tierControl(()=>split&&sel===-2&&!transition,()=>pins,()=>request());
  const widths=[2.88,3.46,4.52,9.86,3.56,5.48,2.86],heights=[2.34,3.2,2.54,9.44,2.43,2.05,2.73]
  let shadowKey="",step=0,clock=0,running=!matchMedia("(prefers-reduced-motion: reduce)").matches,elapsed=0
  let W,H,U,CY,portrait,frame=0,goal,vals,now=0,focused=-1
@@ -1428,14 +1429,14 @@ function run(){
  }
  const next=inspecting?3:goal[5]?2:goal[4]?1:0
  if(next!==layout){
-   const duration=next===3||layout===3?680:next===2?820:layout===2?650:next===1?1420:1080
+   const duration=next===3||layout===3?680:next===2?820:layout===2?650:next===1?3200:2400
    transition=motion?null:{from:vals.slice(),start:t,duration}
    layout=next
  }
  const progress=transition?Math.min(1,(t-transition.start)/transition.duration):1
  const f=motion?1:1-Math.exp(-dt*9.4)
  vals=vals.map((v,i)=>{
-   if(transition&&i<6)return transition.from[i]+(goal[i]-transition.from[i])*ease(progress)
+   if(transition&&i<6)return transition.from[i]+(goal[i]-transition.from[i])*ease(i===0&&next===1&&transition.from[4]<.01?Math.max(0,(progress-.51)/.49):progress)
    let d=goal[i]-v;diff+=Math.abs(d)
    return Math.abs(d)<.00025?goal[i]:v+d*f
  })
@@ -1449,6 +1450,7 @@ function run(){
  let away=focused>=0&&i!==focused?Math.sign(order.indexOf(focused)-order.indexOf(i))*15*z:0
  let t=order.indexOf(i),pos=(3-t)*step/s,sz=Math.min(W*.384/widths[i],step*.835/heights[i])/s
  g.rotation.x=bend*ex
+ g.rotation.y=rowMotion.yaw[t]*ex*(1-z)
  g.scale.setScalar(scale[i]*(1-ex)+ex*((1-z)*sz+z))
  g.position.y=(height[i]+.36)*(1-ex)+ex*pos*(1-z)+away
  const pixels=s*g.scale.x
@@ -1458,7 +1460,7 @@ function run(){
  drive(ex,z,order);works(elapsed,ex,z,focused,sel,dt,motion)
  if(split&&level===-1){
  pins.forEach((p,i)=>{
- const reveal=ease(Math.min(1,Math.max(0,(ex*(1-z)-.43-i*.046)/.29)))
+ const reveal=ease(Math.min(1,Math.max(0,(ex*(1-z)-.79-i*.01)/.14)))
  p.style.opacity=reveal
  p.style.pointerEvents=reveal>.35?'auto':'none'
  p.style.transform='translate('+((1-reveal)*10)+'px,-50%)'
@@ -1469,7 +1471,7 @@ function run(){
  }
  marker.visible=sel>=10&&sel<=26
  if(marker.visible){let a=(sel-10)*Math.PI*2/17;marker.position.set(2.019*Math.sin(a),-.326-centre[2],2.019*Math.cos(a))}
- const key=[works.moving,rot,bend,Math.round(ex*18),Math.round(z*12),focused,sel,micro.map(g=>+g.visible).join("")].join(',')
+ const key=[rowMotion.version,works.moving,rot,bend,Math.round(ex*18),Math.round(z*12),focused,sel,micro.map(g=>+g.visible).join("")].join(',')
  if(shadows && key!==shadowKey){
    shadowKey=key
    scene.overrideMaterial=depth
@@ -1497,7 +1499,7 @@ function run(){
  if(inspecting){panX=Math.min(.42*W,Math.max(-.42*W,panX+dx/2));panY=Math.min(.4*H,Math.max(-.4*H,panY+dy/2))}
  let d=dist();zoom=Math.max(.68,Math.min(inspecting?3.6:2.4,zoom*d/Math.max(1,prev)));prev=d}
  else{if(Math.hypot(a.x-start[0],a.y-start[1])>5)drag=true
- if(drag){yaw+=dx*.009;tilt=Math.max(-.34,Math.min(.94,tilt+dy*.005))}}
+ if(drag&&(!split||level>=0)){yaw+=dx*.009;tilt=Math.max(-.34,Math.min(.94,tilt+dy*.005))}}
  request()
  }
  cv.onpointercancel=e=>{active.delete(e.pointerId);drag=true}

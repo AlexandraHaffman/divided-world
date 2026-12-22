@@ -78,10 +78,12 @@ header img{border-radius:50%;filter:drop-shadow(0 1px 9px #ce793544)}
 @media(orientation:portrait){#sections button{font-size:clamp(14px,min(4.55vw,2.82dvh),23px)}}
 @media(max-height:550px) and (orientation:landscape){#sections button{font-size:min(3.9dvh,16px)}#sections{max-height:100%}#toggle{width:192px}}
 @media(prefers-reduced-motion:reduce){#sections.ready button{animation:none}}
-</style><body><a id="returnHome" href="../../#f11" aria-label="К фракциям"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></a><button id="toc" aria-label="Разделы" aria-controls="sections" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
-<div id="backup"><input type=checkbox id="mode" aria-label="Раскрыть шахту"><img class="shut" alt="Австралийский протекторат" src="view0.webp"><label for="mode" class="shut">Раскрыть шахту ↓</label><img class="spread" alt="Австралийский протекторат" src="view1.webp"><label for="mode" class="spread">Собрать шахту ↑</label><span>Предпросмотр · для вращения нужен WebGL</span></div><header><img src="../../assets/home/orbit13/australia.webp" alt="Медальон Протектората"><h1><span>Австралийский</span> протекторат</h1></header>
-<nav id="sections" aria-label="Разделы Протектората"></nav><footer><div id="hint">Запуск системы питания</div><div><button id="replay" aria-label="Повторить запуск" title="Повторить запуск"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button><button id="toggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span>Раскрыть шахту</span></button><button id="reset" title="Исходный ракурс" aria-label="Исходный ракурс"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 12a7 7 0 1 0 14 0 7 7 0 1 0-14 0M11 12h2"/></svg></button></div></footer>
+html,body{overflow:clip}body{position:fixed;inset:0}#sections{grid-template-columns:minmax(0,1fr)}#sections button{min-width:0;white-space:normal;overflow-wrap:anywhere}#sections:before{inset:-5% 0 -5% -5%}a[aria-label="К фракциям"]{display:inline-flex!important;align-items:center;width:auto!important;gap:6px;white-space:nowrap;text-decoration:none;font:12px Arial!important;letter-spacing:.03em}a[aria-label="К фракциям"] svg{flex:none;width:22px;height:22px}nav button{touch-action:pan-y}
+</style><body><a id="returnHome" href="../../#f11" aria-label="К фракциям"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span>К фракциям</span></a><button id="toc" aria-label="Разделы" aria-controls="sections" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+<div id="backup"><input type=checkbox id="mode" aria-label="Разделы"><img class="shut" alt="Австралийский протекторат" src="view0.webp"><label for="mode" class="shut">Разделы</label><img class="spread" alt="Австралийский протекторат" src="view1.webp"><label for="mode" class="spread">Собрать шахту ↑</label><span>Предпросмотр · для вращения нужен WebGL</span></div><header><img src="../../assets/home/orbit13/australia.webp" alt="Медальон Протектората"><h1><span>Австралийский</span> протекторат</h1></header>
+<nav id="sections" aria-label="Разделы Протектората"></nav><footer><div id="hint">Запуск системы питания</div><div><button id="replay" aria-label="Повторить запуск" title="Повторить запуск"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button><button id="toggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><span>Разделы</span></button><button id="reset" title="Исходный ракурс" aria-label="Исходный ракурс"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 12a7 7 0 1 0 14 0 7 7 0 1 0-14 0M11 12h2"/></svg></button></div></footer>
 <aside hidden><button id="close" aria-label="Закрыть">×</button><div class="tag"></div><h2></h2><div id="command" hidden><button>Штаб</button><button>История</button><button>Связи</button></div><p></p><button id="detail">Крупный план</button><div id="nav"></div></aside>
+<script src="../tiers.js?v=1"></script>
 <script src="../tenebrion/three.min.js"></script><script>
 (()=>{
 
@@ -89,7 +91,7 @@ const T=THREE,$=s=>document.querySelector(s),S=new T.Scene,C=new T.OrthographicC
 document.body.append(R.domElement);
 function group(p,x=0,y=0,z=0){let a=new T.Group;p.add(a);a.position.set(x,y,z);return a}
 let tracks=[],root=group(S),towers=[],floors=[],lamps=[],hits=[],levels=[5.62,4.01,2.47,.685,-1.124,-3.012,-5.155],seed=682,rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
-let iron=0x424a55,black=0x171d24,edge=0x89939b,red=0xda371b,rust=0x8e2015,brass=0xc08440,gold=0xf9b337;
+let iron=0x424a55,black=0x171d24,edge=0x89939b,red=0x9b3928,rust=0x722f21,brass=0xc08440,gold=0xf9b337;
 const cube=new T.BoxGeometry,rod=new T.CylinderGeometry(.5,.5,1,12),orb=new T.SphereGeometry(.5,20,12),q=new T.Object3D,up=new V(0,1,0),batches=new Map;
 function mesh(p,g,c,x,y,z,w,h,d,angle=0,lit=-1){
 let key=p.id+'/'+g.id+'/'+lit;if(!batches.has(key))batches.set(key,{p,g,lit,arr:[]});q.position.set(x,y,z);q.scale.set(w,h,d);if(typeof angle=='number')q.rotation.set(0,0,angle);else q.quaternion.copy(angle);q.updateMatrix();batches.get(key).arr.push([q.matrix.clone(),new T.Color(c).multiplyScalar(.77+rand()*.32)])}
@@ -105,7 +107,7 @@ function beacon(p,x,y,z){cyl(p,black,x,y,z,.075,.36);cyl(p,0xff361c,x,y+.2,z,.08
 for(let side of [-1,1]){
 let a=group(root);towers.push(a);
 let x=side*2.7;
-const steel=0xce3824,lip=0xf66439,dull=0x82251a;
+const steel=0x8e3930,lip=0xb45437,dull=0x5c2822;
 function rivet(X,Y,Z){
 box(a,0x451b14,X,Y,Z,.079,.079,.023,.785)
 box(a,0xb69983,X,Y,Z+.018,.052,.054,.032,.785)}
@@ -530,13 +532,13 @@ const data=[
 ['Энергетика','Собственные месторождения урана питают атомную отрасль Протектората. На ветреном западе работают солнечные станции и ветропарки, а на Тасмании электричество дают реки. У правительственных уровней Канберры есть автономные резервы.'],
 ['Вооружённые силы','Дарвин следит за морем и прикрывает северное побережье от высадки десанта. В Таунсвилле базируется флот и ремонтируют военную технику. На суше в распоряжении Бера есть роботизированные войска.']];
 let panel=$('aside'),canvas=R.domElement,open=false,sel=-1,u=0,yaw=-.154,pitch=.118,zoom=1,slide=0,age=0,last=0,door=0,base=0;
-const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),smooth=x=>clamp(x)**2*(3-2*clamp(x)),move=(x,y,n)=>x+clamp(y-x,-n,n),mobile=()=>innerWidth<=innerHeight||(innerWidth<=760&&innerHeight>=550);
-function layout(){let w=innerWidth,h=innerHeight;R.setPixelRatio(Math.min(2,devicePixelRatio));R.setSize(w,h);C.position.set(0,0,50);C.updateProjectionMatrix()}
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),smooth=x=>clamp(x)**2*(3-2*clamp(x)),move=(x,y,n)=>x+clamp(y-x,-n,n),mobile=()=>document.documentElement.clientWidth<=document.documentElement.clientHeight||(document.documentElement.clientWidth<=760&&document.documentElement.clientHeight>=550);
+function layout(){let w=document.documentElement.clientWidth,h=document.documentElement.clientHeight;R.setPixelRatio(Math.min(2,devicePixelRatio));R.setSize(w,h);C.position.set(0,0,50);C.updateProjectionMatrix()}
 onresize=layout;layout();
 const headquarters=['Верховный командующий Алистер Бер руководит Протекторатом из Канберры. Под Парламентским холмом размещены правительственные уровни с отдельными запасами воды, продовольствия и энергии.','В 2044 году генерал Бер поднял восстание против Единой Америки. В ответ метрополия нанесла по Австралии ядерный удар. Бер сохранил командование и объединил уцелевшие военные комплексы и убежища в Протекторат.','Протекторат сотрудничает с Аркадией и Джамахирией Нар. Единую Америку Бер считает ответственной за гибель прежней Австралии. У Кораллового моря после столкновений с Нусантарой приходится договариваться об обмене задержанными экипажами.'];
 function tab(n){$('p').textContent=headquarters[n];[...$('#command').children].forEach((a,i)=>a.className=i===n?'chosen':'')}
 ;[...$('#command').children].forEach((a,i)=>a.onclick=()=>tab(i))
-function update(){$('#toggle span').textContent=sel>=0?'Все ярусы':open?'Общий вид':'Раскрыть шахту';$('#toc').setAttribute('aria-expanded',open&&sel<0);panel.hidden=sel<0;$('footer').hidden=mobile()&&sel>=0;if(sel>=0){$('.tag').textContent='Уровень 0'+sel;$('h2').textContent=data[sel][0];$('p').textContent=data[sel][1];$('#command').hidden=sel!==0;if(sel===0)tab(0);[...$('#nav').children].forEach((a,i)=>a.className=i===sel?'active':'')}}
+function update(){$('#toggle span').textContent=sel>=0?'Все ярусы':open?'Общий вид':'Разделы';$('#toc').setAttribute('aria-expanded',open&&sel<0);panel.hidden=sel<0;$('footer').hidden=mobile()&&sel>=0;if(sel>=0){$('.tag').textContent='Уровень 0'+sel;$('h2').textContent=data[sel][0];$('p').textContent=data[sel][1];$('#command').hidden=sel!==0;if(sel===0)tab(0);[...$('#nav').children].forEach((a,i)=>a.className=i===sel?'active':'')}}
 let inspect=false,amount=0,focused=0;
 $('#detail').onclick=()=>{inspect=!inspect;$('#detail').textContent=inspect?'Общий вид':'Крупный план';zoom=1}
 function select(i){zoom=1;open=true;sel=i;update();panel.scrollTop=0}
@@ -552,7 +554,7 @@ function changeView(show){
 $('#toggle').onclick=()=>changeView(!open||sel>=0)
 $('#toc').onclick=()=>changeView(!open||sel>=0)
 $('#close').onclick=()=>changeView(true)
-$('#reset').onclick=()=>{yaw=-.154;pitch=.118;zoom=1}
+$('#reset').onclick=()=>{rowMotion.yaw.fill(0);yaw=-.154;pitch=.118;zoom=1}
 $('#replay').onclick=()=>{changeView(false);age=0;cab.position.y=4.954}
 function syncMenu(ready){
  if(ready===menuReady)return
@@ -564,17 +566,18 @@ let ray=new T.Raycaster,pointers=new Map,start,dist;
 const gap=()=>{let [a,b]=pointers.values();return Math.hypot(a.x-b.x,a.y-b.y)}
 canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,e);start={x:e.x,y:e.y,drag:pointers.size>1};if(pointers.size==2)dist=gap()}
 canvas.onpointermove=e=>{let a=pointers.get(e.pointerId);if(!a)return;pointers.set(e.pointerId,e);if(pointers.size==2){let g=gap();zoom=clamp(zoom*g/Math.max(1,dist),.7,menuReady?1:2.4);dist=g;return}
-if(Math.hypot(e.x-start.x,e.y-start.y)>5)start.drag=true;if(start.drag){yaw+=(e.x-a.x)*.009;pitch=clamp(pitch+(e.y-a.y)*.005,-.55,.61)}}
+if(Math.hypot(e.x-start.x,e.y-start.y)>5)start.drag=true;if(start.drag&&!menuReady){yaw+=(e.x-a.x)*.009;pitch=clamp(pitch+(e.y-a.y)*.005,-.55,.61)}}
 canvas.onpointercancel=e=>pointers.delete(e.pointerId);
-canvas.onpointerup=e=>{pointers.delete(e.pointerId);if(!start||start.drag)return;ray.setFromCamera({x:e.x/innerWidth*2-1,y:1-e.y/innerHeight*2},C);let a=ray.intersectObjects(hits,false)[0];if(a&&a.object.parent.visible){select(hits.indexOf(a.object));if(sel===0&&root.worldToLocal(a.point).y>6.1)tab(2)}else if(sel>=0)$('#close').click();else $('#toggle').click()}
+canvas.onpointerup=e=>{pointers.delete(e.pointerId);if(!start||start.drag)return;ray.setFromCamera({x:e.x/document.documentElement.clientWidth*2-1,y:1-e.y/document.documentElement.clientHeight*2},C);let a=ray.intersectObjects(hits,false)[0];if(a&&a.object.parent.visible){select(hits.indexOf(a.object));if(sel===0&&root.worldToLocal(a.point).y>6.1)tab(2)}else if(sel>=0)$('#close').click();else $('#toggle').click()}
 canvas.onwheel=e=>zoom=clamp(zoom*Math.exp(-e.deltaY*.001),.7,menuReady?1:2.4)
+const rowMotion=tierControl(()=>open&&sel<0&&phase===1,()=>labels);
 function frame(dt){
 age+=dt;
-const w=innerWidth,h=innerHeight,m=mobile(),head=$('header').getBoundingClientRect().bottom+3,
+const w=document.documentElement.clientWidth,h=document.documentElement.clientHeight,m=mobile(),head=$('header').getBoundingClientRect().bottom+3,
 foot=h<550?57:Math.max(75,h*.026+64),compact=h<550&&w>h;
 const index=open&&sel<0;
-phase=move(phase,+(index&&u>=.997),dt*1.39)
-if(open||phase===0)u=move(u,+open,dt*.63);if(reduce.matches){phase=+index;u=+open}
+phase=move(phase,+(index&&u>=.997),dt/(index?1.55:1.05))
+if(open||phase===0)u=move(u,+open,dt/(open?1.65:1.35));if(reduce.matches){phase=+index;u=+open}
 slide=move(slide,+(sel>=0),dt*2);
 const v=smooth(u),f=smooth(slide),t=smooth(phase),space=h-head-foot;
 if(sel>=0){$('footer').hidden=m;base=panel.offsetHeight+22}
@@ -591,7 +594,7 @@ if(t>0){
 syncMenu(phase>.94&&index)
 let width=w*(1-(m?0:.43*f)),scale=Math.min((h-head-bottom)/15.59,width/(8.42+4.94*v));
 const mix=(a,b,k)=>a+(b-a)*k;
-let atlasScale=Math.min(span/13.36,step/1.89);
+let atlasScale=Math.min(span/8.17,step/2.42);
 let stretch=Math.max(1,step/(1.79*atlasScale));
 let sy=mix(1,stretch,t),detail=smooth(amount),blend=detail;
 scale=mix(scale,atlasScale,t);
@@ -599,18 +602,22 @@ scale=mix(scale,Math.min(width/5.16,(h-head-bottom)/4.3),blend)*zoom;
 C.left=-w/2/scale;C.right=-C.left;C.top=h/2/scale;C.bottom=-C.top;C.updateProjectionMatrix();
 const origin=mix((bottom-head)/2-.89*scale,h/2-top-step*3.5-.25*scale*sy,t)
 root.position.set(mix((width-w)/2,cx-w/2,t)/scale,origin/scale,0);
-root.scale.set(.893-.067*v,sy,.926);root.rotation.set(mix(pitch,.069,t),yaw+(reduce.matches?0:Math.sin(age*.44)*.043),0,'YXZ');
+root.scale.set(.893-.067*v,sy,.926);root.rotation.set(mix(pitch,.069,t),yaw+(1-t)*(reduce.matches?0:Math.sin(age*.44)*.043),0,'YXZ');
 cross.scale.z=1-.45*smooth(u*1.6);cross.scale.x=.806-.454*smooth(u*1.6);tracks.forEach((a,j)=>{a.scale.x=.598+j*.066+(.771-j*.013)*smooth(u*1.6);a.position.y=.73*(1-[.84,.85,1.05,.89,1.13,1.18][j])});towers.forEach((a,j)=>{let k=j?1:-1;a.position.x=k*(.162+2.874*smooth(u*1.6));a.rotation.z=k*(.141-.044*v)})
-floors.forEach((a,i)=>{a.scale.x=[.854,.698,.752,.829,.883,.932,1][i]*(1-v)+v;a.scale.y=[1,.84,.85,1.05,.89,1.13,1.18][i];if(i)a.position.x=(i%2?1:-1)*2.704*smooth((u-.17-i*.035)/.62)})
+const retract=1-smooth((phase-.12)/.65);
+for(const beam of towers){beam.scale.x=beam.scale.z=Math.max(.001,retract);beam.visible=retract>.002}
+cross.scale.x*=retract;cab.visible=retract>.002;cab.scale.x=cab.scale.z=Math.max(.001,retract);
+for(const rail of tracks)rail.scale.x*=retract
+floors.forEach((a,i)=>{a.scale.x=[.854,.698,.752,.829,.883,.932,1][i]*(1-v)+v;a.scale.y=[1,.84,.85,1.05,.89,1.13,1.18][i];if(i)a.position.x=(i%2?1:-1)*2.704*(1-t)*smooth((u-.17-i*.035)/.62)})
 // Keep the rooms legible while the shaft extends to meet the index rows.
 const fullness=Math.pow(sy,-.59)
 floors.forEach((g,i)=>{
  let y=mix(levels[i],.25+(3-i)*1.79,t);
- g.position.y=y;g.scale.y*=fullness;
+ g.position.y=y;g.rotation.y=rowMotion.yaw[i]*t;g.scale.y*=fullness;
  if(i)tracks[i-1].position.y=y-levels[i]+.75-.746*g.scale.y
 })
 cab.scale.y=fullness;cross.position.y=t*(.25+3*1.79-5.62);
-let isolate=blend>.87;floors.forEach((g,j)=>g.visible=!isolate||focused===j);tracks.forEach((g,j)=>g.visible=!isolate||focused===j+1);cross.visible=!isolate||focused===0;
+let isolate=blend>.87;floors.forEach((g,j)=>g.visible=!isolate||focused===j);tracks.forEach((g,j)=>g.visible=retract>.002&&(!isolate||focused===j+1));cross.visible=retract>.002&&(!isolate||focused===0);
 if(blend){let at=floors[focused].position.clone().multiply(root.scale).applyEuler(root.rotation);root.position.x-=blend*at.x;root.position.y-=blend*(at.y-.89+(focused===0?.55:0))}
 let dest=sel<0?4.954-.285*t:levels[sel],delta=Math.abs(cab.position.y-dest);door=move(door,+(delta<.04&&sel>=0),dt*3);if(door==0)cab.position.y=move(cab.position.y,dest,dt*6.3);doors.forEach((a,j)=>a.position.x=(j?1:-1)*(.117+.196*smooth(door)))
 let power=[3.15,2.79,2.42,2.06,1.73,.65,1.34,1.35].map((t,i)=>smooth((age-t)/.55)*(sel<0?1:i===sel?1.32:i==7?1:.28));power.push(.56+.44*Math.cos(age*4));

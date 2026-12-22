@@ -46,10 +46,12 @@ aside{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#826b88 #
 @media(min-aspect-ratio:9/10) and (max-width:740px){aside{width:53%}article h2{font-size:20px;overflow-wrap:anywhere}#lands button{font-size:14px}article p{font-size:15px}}
 @media(max-height:460px){nav button{line-height:.98;font-size:12px}}
 @media(max-width:370px){nav button{font-size:14px}nav small{letter-spacing:.1em}}
-header a{display:flex;align-items:center;gap:7px;min-height:44px;color:inherit;text-decoration:none;pointer-events:auto}header a:focus-visible{outline:1px solid currentColor}</style>
-<body><header><a href="../../#f4" aria-label="К фракциям"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Разделённый мир</a><button id="menu">Разделы ☰</button></header><h1>РАКШАСЫ</h1>
-<div id="stage" aria-label="Четыре цитадели"></div><nav></nav><footer><button id="go">Раскрыть цитадели</button><button id="pause" aria-label="Пауза" hidden>Ⅱ</button></footer>
+header a{display:flex;align-items:center;gap:7px;min-height:44px;color:inherit;text-decoration:none;pointer-events:auto}header a:focus-visible{outline:1px solid currentColor}nav button{touch-action:pan-y}
+</style>
+<body><header><a href="../../#f4" aria-label="К фракциям"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12H3m8-8-8 8 8 8"/></svg>К фракциям</a><button id="menu">Разделы ☰</button></header><h1>РАКШАСЫ</h1>
+<div id="stage" aria-label="Четыре цитадели"></div><nav></nav><footer><button id="go">Разделы</button><button id="pause" aria-label="Пауза" hidden>Ⅱ</button></footer>
 <aside hidden><button id="close" aria-label="Закрыть">×</button><article></article></aside>
+<script src="../tiers.js?v=1"></script>
 <script src="../tenebrion/three.min.js"></script><script>
 const T=THREE, $=x=>document.querySelector(x), scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,.1,5000),renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'high-performance'})
 const canvas=renderer.domElement; $('#stage').append(canvas)
@@ -84,7 +86,10 @@ color+=vec3(.17,.072,.022)*wear+.046*step(.89,fleck)*sun;
 color+=vec3(.12,.105,.08)*step(.94,f.y)*step(.6,grain);
 color+=vec3(.085,.075,.061)*pow(max(0.,dot(n,normalize(vec3(-.25,.78,.65)))),9.)*(grain+.1);
 color+=vec3(.14,.125,.14)*edge*(.4+sun)+vec3(.09,.04,.12)*max(0.,-n.y);
-color+=vec3(.068,.022,.092)*exp(-abs(P.y+32.)*.034)*(.36+.64*side);
+float ash=smoothstep(.22,.74,.43*ridge+.36*block+.21*grain);
+color*=mix(vec3(.48,.43,.49),vec3(1.02,.96,.93),ash);
+color+=vec3(.116,.047,.014)*smoothstep(.76,.97,patina)*ridge*sun;
+color+=vec3(.095,.025,.134)*exp(-abs(P.y+32.)*.034)*(.36+.64*side);
 float g3=hash(floor(vec2(P.x+.61*P.z,P.y)*vec2(.85,.116)));
 float band3=fract((P.y+.06*P.z)*.185);
 float stain=smoothstep(.64,.99,g3)*(1.-band3);
@@ -802,8 +807,9 @@ function weather(tm,l,detail,a){
  }
 }
 
+const rowMotion=tierControl(()=>panel.hidden&&progress===1&&opened,()=>nav.children,()=>paint(progress,clock),()=>left+listW*.315);
 function paint(t,tm){
- let a=ease(t/.48),b=ease((t-.53)/.19),l=ease((t-.74)/.26),angle=(spin-.084*(1-a)+.066*S(tm*.42))*(1-l)
+ let a=ease(t/.38),b=ease((t-.36)/.2),l=ease((t-.56)/.44),angle=(spin-.084*(1-a)+.066*S(tm*.42))*(1-l)
  let scale=Math.min(W*.947/mix(335,516,a),H*.675/mix(405,433,a))*zoom
  let center=toWorld(0,-H*.012-scale*mix(10,1,a))
  let detail=focus>=0
@@ -811,7 +817,7 @@ function paint(t,tm){
  let o=parts[i],P=closed[i].map((n,j)=>mix(n,openPos[i][j],a)),[cx,cy]=centers[i]
  P[1]+=(i<3?(-46+(i===1?21:0))*(1-a):0)+b*[ -42,53,0,0,0,0,0][i]+S(tm*.89+i)*1.6
  let pt=new T.Vector3(...P).applyAxisAngle(new T.Vector3(0,1,0),angle).multiplyScalar(scale).add(center)
- o.rotation.y=angle+.045*S(tm*.62+i)+l*.22
+ o.rotation.y=angle+.045*S(tm*.62+i)+l*(.22+rowMotion.yaw[order.indexOf(i)])
  let s=Math.min(row*.91,listW*.27)/diam[i]
  let target=toWorld(left+listW*.15-W/2,H/2-topY-row*(order.indexOf(i)+.5))
  if(detail){
@@ -844,7 +850,7 @@ function paint(t,tm){
  let j=detail?focus:[3,4,5,6,0,3,5][i%7],h=parts[j],s=h.scale.x
  o.visible=detail||l<1
  o.position.copy(h.position).add(toWorld(s*(65*S(i*19+tm*.13)+centers[j][0]),s*((j===0?-90:j===1?10:-53)+23*C(i*9+tm*.18)),s*(i%2?70:-65)))
- o.scale.set(173*s,109*s,1);o.material.opacity=detail?.024:(1-l)*.115;o.material.rotation=.4*S(i+tm*.13)
+ o.scale.set(173*s,109*s,1);o.material.opacity=detail?.024:(1-l)*.208;o.material.rotation=.4*S(i+tm*.13)
  })
  light.forEach((o,i)=>{
  let j=[1,4,0,5][i],h=parts[j],s=h.scale.x
@@ -869,7 +875,7 @@ function show(i,domain=1){
 function hide(){chapter=-1;panel.hidden=true;focus=-1;zoom=1;spin=0;document.body.classList.remove('focus');paint(progress,clock)}
 $('#menu').onclick=()=>show(-1);$('#close').onclick=hide
 nav.onclick=article.onclick=e=>{let b=e.target.closest('button');if(b){if(b.dataset.land!=null)land(+b.dataset.land);else show(+b.dataset.id)}}
-function toggle(){freeze(false);opened=!opened;zoom=1;go.textContent=opened?'Собрать цитадели':'Раскрыть цитадели'}
+function toggle(){freeze(false);opened=!opened;zoom=1;go.textContent=opened?'Собрать цитадели':'Разделы'}
 go.onclick=toggle
 let pointers=new Map(),dist=()=>{let [a,b]=[...pointers.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])},pinch
 canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);drag=[e.clientX,e.clientY,spin];if(pointers.size===2){pinch=zoom/dist();drag=null}}
@@ -895,7 +901,7 @@ function frame(ms){
  if(!drag&&panel.hidden&&progress===1&&opened&&ms-last<100)return; if(ms-last<(drag||progress!==+opened?16:42))return
  let dt=Math.min(.17,(ms-last)/1000);last=ms
  if(!reduce&&!paused)clock+=dt
- if(panel.hidden&&!paused&&!drag&&pointers.size===0)progress=clamp(progress+(opened?1:-1)*dt/(reduce?.15:progress>.48&&progress<.53?28:progress>.7&&progress<.74?16:6.25))
+ if(panel.hidden&&!paused&&!drag&&pointers.size===0)progress=clamp(progress+(opened?1:-1)*dt/(reduce?.15:opened?3.2:2.4))
  paint(progress,clock)}
 paint(0,0);requestAnimationFrame(frame)
 

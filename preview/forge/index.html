@@ -49,10 +49,12 @@ aside{overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#826b88 #
 h1{font-family:Georgia;letter-spacing:.4em;text-indent:.4em}nav button{font-size:clamp(14px,min(4.3vw,2.4vh),26px)}nav small,article small{color:#e3bb79}article p b{color:#fad092}#go{background:#071220e8;border-color:#e4b66d99}
 @media(max-height:660px){nav small{display:none}nav button{font-size:14px}}
 @media(max-height:475px){nav button{font-size:12px}footer{bottom:0}}
-#inspect{pointer-events:auto;font:11px Arial;letter-spacing:.13em;text-transform:uppercase;vertical-align:middle;border:1px solid #e4b66d99;min-height:48px;color:#ffdc91;background:#071220e8;margin-left:7px;padding:0 12px}@media(max-width:410px){#go{padding:0 10px;font-size:10px;letter-spacing:.13em}#inspect{padding:0 8px;font-size:10px}}@media(max-height:460px){#inspect{min-height:36px}}header a{display:flex;align-items:center;gap:7px;min-height:44px;color:inherit;text-decoration:none;pointer-events:auto}header a:focus-visible{outline:1px solid currentColor}</style>
-<body><header><a href="../../#f2" aria-label="К фракциям"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12H3m8-8-8 8 8 8"/></svg>Разделённый мир</a><button id="menu">Разделы ☰</button></header><h1>FORGE</h1>
-<div id="stage" aria-label="Промышленный комплекс FORGE"></div><nav></nav><footer><button id="go">Раскрыть комплекс</button><button id="pause" aria-label="Пауза" hidden>Ⅱ</button></footer>
+header a{display:flex;align-items:center;gap:7px;min-height:44px;color:inherit;text-decoration:none;pointer-events:auto}header a:focus-visible{outline:1px solid currentColor}nav button{touch-action:pan-y}
+</style>
+<body><header><a href="../../#f2" aria-label="К фракциям"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12H3m8-8-8 8 8 8"/></svg>К фракциям</a><button id="menu">Разделы ☰</button></header><h1>FORGE</h1>
+<div id="stage" aria-label="Промышленный комплекс FORGE"></div><nav></nav><footer><button id="go">Разделы</button><button id="pause" aria-label="Пауза" hidden>Ⅱ</button></footer>
 <aside hidden><button id="close" aria-label="Закрыть">×</button><article></article></aside>
+<script src="../tiers.js?v=1"></script>
 <script src="../tenebrion/three.min.js"></script><script>
 const $=q=>document.querySelector(q),stage=$('#stage')
 let chapter=-1
@@ -1169,23 +1171,24 @@ function resize(){
 }
 resize();addEventListener('resize',resize)
 const clamp=x=>Math.min(1,Math.max(0,x)),smooth=x=>clamp(x)**2*(3-2*clamp(x)),mix=(a,b,t)=>a+(b-a)*t
-let closeCrane=false,inspection=0
-let inspect=document.createElement('button')
-inspect.id='inspect';inspect.textContent='Кран';inspect.setAttribute('aria-pressed','false')
-go.after(inspect)
-function watchCrane(on){
- closeCrane=on;spin=0;zoom=1
- inspect.textContent=on?'Общий вид':'Кран';inspect.setAttribute('aria-pressed',String(on))
- if(reduce||paused)inspection=+on
- paint(progress,clock)
-}
-inspect.onclick=()=>watchCrane(!closeCrane)
+
+
+
+
+
+
+
+
+
+
+
 const q=(x,y)=>new T.Quaternion().setFromEuler(new T.Euler(x,y,0,'XYZ'))
 let scrolls=Array(8).fill(0)
 panel.addEventListener('scroll',()=>{if(focus>=0)scrolls[focus]=panel.scrollTop})
+const rowMotion=tierControl(()=>panel.hidden&&progress===1&&opened,()=>nav.children,()=>paint(progress,clock),()=>left+listW*.315);
 function paint(u,t){
  time.value=t;heat.value=1+.13*S(4*t);alarm.value=u>.002&&u<.44&&!reduce?.5+.5*S(10*t):.1
- let a=smooth((u-.04)/.40),b=smooth((u-.36)/.64),turn=smooth((u-.345)/.605),det=focus>=0
+ let a=smooth((u-.04)/.40),b=smooth((u-.48)/.52),turn=smooth((u-.345)/.605),det=focus>=0
  let yaw=mix(.68,.31,a)+(spin+.085*S(.37*t))*(1-turn)+.87*turn,view=q(mix(.217,.105,a),yaw)
  let scale=Math.min(W*.865/mix(202,229,a),H*.70/201)*zoom
  let center=mix(28,69,a)
@@ -1206,15 +1209,15 @@ function paint(u,t){
  h.position.copy(p).lerp(V(tx,ty-size*(isBase?2:i===0?12:6),0),lerp)
  h.scale.setScalar(mix(scale,size,det?1:isBase?smooth((u-.395)/.32):lerp))
  if(det)h.quaternion.copy(q(isBase?.16:.285,(isBase?.54:.31)+spin+.11*S(t*.4)))
- else h.quaternion.copy(q(mix(.217,.105,a)+(isBase?.035:.105)*b,yaw-(isBase?.43:.055)*b))
+ else h.quaternion.copy(q(mix(.217,.105,a)+(isBase?.035:.105)*b,yaw+rowMotion.yaw[i]*b-(isBase?.43:.055)*b))
  }
  parts.forEach((g,i)=>{g.updateMatrix();zoneMatrices[i].copy(g.matrix).invert()})
  anim.forEach(fn=>fn(t))
  nav.style.visibility=u>.745?'visible':'hidden';nav.style.opacity=smooth((u-.745)/.24)
  pause.hidden=!(u>0&&u<1)
- inspect.hidden=u>.001||opened||det;plume.visible=(a>.43&&b<.86)||det;pour.visible=shut>.65&&!det
- let close=smooth(inspection)*(det?0:1);camera.position.set(0,0,700);camera.zoom=1
- if(close>0){let aim=V(-57,-29,3).multiplyScalar(base.scale.x).applyQuaternion(base.quaternion).add(base.position);camera.position.x=aim.x*close;camera.position.y=aim.y*close;camera.zoom=mix(1,Math.min(W*.905/80,H*.66/86)/scale*zoom,close)}camera.updateProjectionMatrix()
+plume.visible=(a>.43&&b<.86)||det;pour.visible=shut>.65&&!det
+
+ camera.position.set(0,0,700);camera.zoom=1;camera.updateProjectionMatrix()
  renderer.render(scene,camera)
 }
 function show(i){
@@ -1226,7 +1229,7 @@ function show(i){
 function hide(){chapter=-1;panel.hidden=true;focus=-1;zoom=1;spin=0;document.body.classList.remove('focus');paint(progress,clock)}
 $('#menu').onclick=()=>show(-1);$('#close').onclick=hide
 nav.onclick=article.onclick=e=>{let b=e.target.closest('button');if(b){show(+b.dataset.id)}}
-function toggle(){closeCrane=false;inspect.textContent="Кран";inspect.setAttribute("aria-pressed","false");if(reduce)inspection=0;freeze(false);opened=!opened;zoom=1;go.textContent=opened?'Собрать комплекс':'Раскрыть комплекс'}
+function toggle(){freeze(false);opened=!opened;zoom=1;go.textContent=opened?'Собрать комплекс':'Разделы'}
 go.onclick=toggle
 let pointers=new Map(),dist=()=>{let [a,b]=[...pointers.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])},pinch
 canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);drag=[e.clientX,e.clientY,spin];if(pointers.size===2){pinch=zoom/dist();drag=null}}
@@ -1240,7 +1243,7 @@ canvas.onpointerup=e=>{pointers.delete(e.pointerId);let d=drag;drag=null;if(!d||
  toggle()}
 canvas.onpointercancel=e=>{pointers.delete(e.pointerId);drag=null}
 canvas.onwheel=e=>{zoom=Math.min(2.4,Math.max(.65,zoom*Math.exp(-e.deltaY*.001)))}
-onkeydown=e=>{if(e.key==='Escape'){if(panel.hidden)watchCrane(false);else hide()}}
+onkeydown=e=>{if(e.key==='Escape')hide()}
 let paused=false
 let pause=$('#pause')
 function freeze(stop){paused=stop;pause.textContent=paused?'▷':'Ⅱ';pause.setAttribute('aria-label',paused?'Продолжить':'Пауза')}
@@ -1250,9 +1253,9 @@ function frame(ms){
  requestAnimationFrame(frame);if(manual||document.hidden)return
  if(!drag&&panel.hidden&&progress===1&&opened&&ms-last<100)return; if(ms-last<(drag||progress!==+opened?16:42))return
  let dt=Math.min(.17,(ms-last)/1000);last=ms
- inspection=clamp(inspection+dt*(closeCrane?1:-1)*1.48);if(!reduce&&!paused)clock+=dt
- if(panel.hidden&&!paused&&!drag&&pointers.size===0)progress=clamp(progress+(opened?1:-1)*dt/(reduce?.15:opened?3.35:3.05))
- if(reduce||paused){const key=[W,H,focus,progress,spin,zoom,clock,opened,inspection].join();if(key===idleKey)return;idleKey=key}else idleKey=null;paint(progress,clock)}
+if(!reduce&&!paused)clock+=dt
+ if(panel.hidden&&!paused&&!drag&&pointers.size===0)progress=clamp(progress+(opened?1:-1)*dt/(reduce?.15:opened?3.2:2.4))
+ if(reduce||paused){const key=[W,H,focus,progress,spin,zoom,clock,opened,rowMotion.version].join();if(key===idleKey)return;idleKey=key}else idleKey=null;paint(progress,clock)}
 paint(0,0);requestAnimationFrame(frame)
 
 
