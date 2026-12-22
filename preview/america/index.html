@@ -1,0 +1,75 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#030b17"><script>let admitted=false;try{const key='dwPreview:america',t=Number(sessionStorage.getItem(key));sessionStorage.removeItem(key);admitted=t>0&&Date.now()-t>=0&&Date.now()-t<120000}catch{}if(!admitted)location.replace('../../?gate=america#f0')</script><title>Единая Америка · Разделённый мир</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#03070e;color:#eef6ff;font:12px Arial;overflow:hidden;user-select:none}canvas{position:absolute;inset:0;touch-action:none}#sky{width:100%;height:100%}header,footer{position:absolute;width:100%;text-align:center;pointer-events:none}header{top:max(5%,env(safe-area-inset-top))}small{font:10px Arial;letter-spacing:.39em;color:#9eb6cd;text-transform:uppercase}h1{font:normal clamp(22px,min(6vw,5.2vh),62px) Georgia;letter-spacing:.14em;text-transform:uppercase;margin:1.6vh 0;text-shadow:0 2px 15px #091220}footer{bottom:max(4%,env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:12px}button{pointer-events:auto;color:#dfecff;background:#06111dbb;border:1px solid #7295b488;border-radius:50px;min-width:46px;height:46px;cursor:pointer;font:17px Arial}button:hover{background:#1b3349}#go{letter-spacing:.15em;font-size:11px;text-transform:uppercase;padding:0 23px;border-color:#accce9}button svg{vertical-align:middle;width:19px;fill:none;stroke:currentColor;stroke-width:1.4} @media(max-height:500px){header{top:3%;text-align:left;padding-left:3%}small{font-size:8px}h1{font-size:15px}footer{bottom:4%;justify-content:end;padding-right:3%}button{height:40px;min-width:40px}#go{padding:0 12px}}
+html,body{height:100%;margin:0;overscroll-behavior:none}
+body{background:#030b17 url(wide.webp) center/100% 100% no-repeat}
+@media(max-aspect-ratio:1/1){body{background-image:url(tall.webp)}}
+body:before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 50% 50%,#284b6b45 0%,transparent 55%,#01050c44),linear-gradient(transparent 70%,#01081470)}
+header{top:max(5.3%,env(safe-area-inset-top))}h1{font-size:clamp(20px,min(6vw,4.7vh),60px);margin:1vh 0}
+#bar{position:fixed;z-index:3;top:max(8px,env(safe-area-inset-top));left:3%;right:3%;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+#bar>*{pointer-events:auto;font:12px Arial;letter-spacing:.07em;color:#d9e8f6;text-decoration:none;background:transparent;border:none;height:44px;display:flex;align-items:center;padding:0 6px}
+#bar a:before{content:'←';font-size:22px;margin-right:8px}
+#bar button:after{content:'☰';margin-left:9px;font-size:16px}
+#bar button[aria-expanded=true]:after{content:'×';font-size:23px}
+#chapters{position:fixed;left:63%;top:20%;bottom:18%;width:min(33%,384px);display:flex;flex-direction:column;justify-content:center;gap:1vh;transition:opacity .32s,transform .52s}
+#chapters[hidden]{opacity:0;pointer-events:none;visibility:hidden;transform:translateX(15px)}
+#chapters button{font:clamp(17px,2.4vw,27px) Georgia;min-height:44px;height:auto;padding:.95vh 0 1.3vh;border:none;border-bottom:1px solid #82a1bf51;background:transparent;border-radius:0;text-align:left;color:#e6eff9}
+#chapters button:hover,#chapters button:focus-visible{color:#ffdc94;border-color:#ffc46c}
+#chapters small,dialog small{display:block;color:#9bbbd8;font:10px Arial;letter-spacing:.18em;margin-bottom:6px}
+dialog{background:linear-gradient(145deg,#102337f7,#030b18fa);border:1px solid #5976948a;color:#e7f2ff;padding:0;width:min(620px,93vw);max-height:82dvh;border-radius:12px;box-shadow:0 28px 80px #0009}
+dialog::backdrop{background:#010610b8;backdrop-filter:blur(8px)}
+article{padding:42px clamp(24px,4.5vw,54px) 25px;user-select:text}
+article h2{font:normal clamp(27px,4vw,40px) Georgia;margin:15px 0}
+article p{font:clamp(16px,2.3vw,19px)/1.58 Georgia;color:#d4dfeb}
+#close{position:absolute;top:7px;right:7px;background:none;border:none;font-size:24px}
+#near{display:flex;justify-content:space-between;margin-top:24px}#near button{font-size:13px;padding:0 14px}
+#loading{position:fixed;top:49%;left:0;right:0;text-align:center;letter-spacing:.1em;color:#a8c8e8;pointer-events:none}
+@media(max-width:740px){header{top:max(8%,calc(env(safe-area-inset-top) + 52px))}header small{display:none}h1{font-size:clamp(17px,5.25vw,32px)}#bar{top:max(1%,env(safe-area-inset-top))}#chapters{left:54%;width:43%;top:17%;bottom:15%;gap:.6vh}#chapters button{font-size:clamp(15px,4.2vw,21px);line-height:1.13}#chapters small{font-size:8px;letter-spacing:.1em}footer{gap:7px}#go{padding:0 16px}}
+@media(max-height:600px){header{display:none}#bar{top:0}#chapters{top:13%;bottom:15%;overflow-y:auto;gap:0;justify-content:safe center}#chapters small{display:none}#chapters button{font-size:16px;padding:4px 0;min-height:40px}footer{justify-content:center;padding:0;bottom:2%}}
+@media(max-width:340px){#go{padding:0 10px;font-size:10px}}
+.detail header{visibility:hidden}.detail #bar{background:#030b17da;border-radius:22px;padding:0 10px}</style>
+<main aria-label="Интерактивная модель Единой Америки"></main>
+<header><small>Разделённый мир</small><h1>Единая Америка</h1></header>
+<div id="bar"><a href="../../#f0">К фракциям</a><button id="menu" aria-controls="chapters" aria-expanded="false">Разделы</button></div>
+<nav id="chapters" aria-label="Разделы" hidden></nav>
+<dialog aria-labelledby="heading"><button id="close" aria-label="Закрыть">×</button><article></article></dialog>
+<div id="loading" role="status">Единая Америка · 2061</div>
+<footer><button id="reset" aria-label="Исходный ракурс"><svg viewBox="0 0 24 24"><path d="M3 9V3m0 6h6M3 9a9 9 0 1 1 1 8"/></svg></button><button id="go">Раскрыть город</button><button id="pause" aria-label="Пауза">Ⅱ</button></footer>
+<script>
+const chapters=[
+['История','Американский кризис','В июле 2020 года в Америке начался кризис. В столичном округе Национальной гвардии офицеры гибли и пропадали без вести. К 2022 году командование перешло к Адриану Гилберту. За эти два года он ни разу не получил официального повышения.','На побережье Чесапикского залива Гилберт и флотский офицер Арнольд Хольцер вместе проводили операции против вооружённых банд. В 2018 году через его руки прошли документы на задержание Хольцера. Он оставил их без движения.'],
+['Власть','Адриан Гилберт','В августе 2023 года погиб Деймон Мур. Гилберт объявил чрезвычайное положение и взял под контроль армию и государственные учреждения. Порядок, введённый на время кризиса, определил устройство страны на десятилетия.','В 2061 году Гилберт занимает пост председателя правительства. Наука, промышленность и оборона остаются в сфере его личного контроля.'],
+['Бизнес','Компания «Эленис»','После кризиса Нимфея Эленис основала парфюмерную компанию. Со временем «Эленис» стала крупнейшей компанией отрасли и одним из символов благополучия Единой Америки.','С Гилбертом Нимфея познакомилась ещё в первые месяцы кризиса. Её знания экономики, права и политологии пригодились ему при восстановлении страны. Официальной должности в его правительстве она так и не получила.'],
+['Медиасеть','Харпер Вэнс','Каждый вечер миллионы зрителей включают «Голос Америки». Ведущая Харпер Вэнс задаёт тон разговорам о политиках и знаменитостях. От её оценки зависит, кого публика сочтёт героем, а кого осудит.','Особое место в эфире занимают расследования. За репутацией независимой журналистки Харпер скрывает тщательно поставленные сюжеты, способные уничтожить репутацию их героев.'],
+['Спорт и культура','Имидж нации','Спортивные соревнования, государственные праздники и художественные фильмы входят в сферу интересов Главного управления имиджа нации. Его директор Айзек Фримен начинал как политический консультант и публичный спикер.','В работе управления важна последовательность. Образ страны, который зритель видит на открытии соревнований, он узнаёт и в вечерних новостях, и в школьной программе.'],
+['Военные корпуса','«Земля» и «Луна»','Внутренним корпусом «Земля» командует генерал-полковник Джонас Блейк. Это самое многочисленное силовое формирование Единой Америки. Блейк начинал службу в штурмовых подразделениях и специализировался на операциях в городах.','За пределами страны сложные операции поручают Экспедиционному корпусу «Луна». Его командующий, генерал-полковник Рафаэль Монтальво, вырос в Медельине в семье потомственных военных и учёных.']
+];
+const menu=document.querySelector('#menu'),nav=document.querySelector('#chapters'),viewer=document.querySelector('dialog'),article=viewer.querySelector('article');
+let menuOn=false,reading=false,dock=0,autoDock=0,selected=0;
+function toggleMenu(on){
+ menuOn=on;autoDock=0;menu.setAttribute('aria-expanded',String(on));menu.textContent=on?'К городу':'Разделы';
+ nav.hidden=!on;nav.inert=!on;
+ if(on&&window.cityReady){zoom=1;panX=panY=0;tilt=.21;yaw=-.1}
+}
+function chapter(i){
+ selected=(i+chapters.length)%chapters.length;
+ const [name,sub,...paragraphs]=chapters[selected];
+ article.innerHTML='<small>0'+(selected+1)+'　/　'+sub+'</small><h2 id="heading">'+name+'</h2>'+paragraphs.map(x=>'<p>'+x+'</p>').join('')+'<div id="near"><button>← Назад</button><button>Далее →</button></div>';
+ const [prev,next]=article.querySelectorAll('button');prev.onclick=()=>chapter(selected-1);next.onclick=()=>chapter(selected+1);
+ reading=true;if(!viewer.open)viewer.showModal();viewer.scrollTop=0;viewer.querySelector('#close').focus()
+}
+chapters.forEach(([name,sub],i)=>{let b=document.createElement('button');b.innerHTML='<small>0'+(i+1)+'　/　'+sub+'</small>'+name;b.onclick=()=>chapter(i);nav.append(b)});
+viewer.onclose=()=>reading=false;
+viewer.querySelector('#close').onclick=()=>viewer.close();
+viewer.onclick=evt=>{if(evt.target===viewer)viewer.close()};
+menu.onclick=()=>toggleMenu(!menuOn);
+window.addEventListener('keydown',evt=>{if(evt.key==='Escape'&&!viewer.open&&menuOn)toggleMenu(false)});
+
+
+function fallback(){
+ document.querySelectorAll('main,footer,#loading,header').forEach(x=>x.style.display='none');
+ document.body.style.background="center / contain no-repeat url(poster.webp) #030b17";
+ nav.style.cssText='left:8%;width:84%;background:#061020f5;padding:0 6%;overflow-y:auto;justify-content:safe center'
+}
+window.addEventListener('error',evt=>{if(!window.cityReady&&evt.message)fallback()});
+</script><script src="../tenebrion/three.min.js" onerror="fallback()"></script><script src="city.js" onerror="fallback()"></script></html>
