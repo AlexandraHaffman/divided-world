@@ -27,7 +27,18 @@ article p{font:clamp(16px,2.3vw,19px)/1.58 Georgia;color:#d4dfeb}
 @media(max-width:740px){header{top:max(8%,calc(env(safe-area-inset-top) + 52px))}header small{display:none}h1{font-size:clamp(17px,5.25vw,32px)}#bar{top:max(1%,env(safe-area-inset-top))}#chapters{left:54%;width:43%;top:17%;bottom:15%;gap:.6vh}#chapters button{font-size:clamp(15px,4.2vw,21px);line-height:1.13}#chapters small{font-size:8px;letter-spacing:.1em}footer{gap:7px}#go{padding:0 16px}}
 @media(max-height:600px){header{display:none}#bar{top:0}#chapters{top:13%;bottom:15%;overflow-y:auto;gap:0;justify-content:safe center}#chapters small{display:none}#chapters button{font-size:16px;padding:4px 0;min-height:40px}footer{justify-content:center;padding:0;bottom:2%}}
 @media(max-width:340px){#go{padding:0 10px;font-size:10px}}
-.detail header{visibility:hidden}.detail #bar{background:#030b17da;border-radius:22px;padding:0 10px}</style>
+.detail header{visibility:hidden}.detail #bar{background:#030b17da;border-radius:22px;padding:0 10px}html,body{height:var(--view,100dvh)}body{position:relative}
+#chapters{display:grid;grid-template-rows:repeat(6,1fr);gap:0;bottom:auto;align-content:stretch;overflow:visible}
+#chapters button{min-height:0;padding:0;line-height:1.13}
+#chapters small{line-height:1.2}
+#chapters[hidden]{transition:none}
+body.listing #chapters{transition:opacity .45s .31s}
+#chapters button:before{content:'';position:absolute;left:0;width:1px;height:1px}
+@media(min-width:741px){#chapters{left:54%;width:min(40%,420px)}}
+@media(max-height:680px){#chapters small{display:none}}
+@media(max-height:450px){#chapters button{font-size:14px}}
+@media(max-width:740px){footer{bottom:max(2.3%,env(safe-area-inset-bottom))}header{top:max(8%,calc(env(safe-area-inset-top) + 52px))}}
+</style>
 <main aria-label="Интерактивная модель Единой Америки"></main>
 <header><small>Разделённый мир</small><h1>Единая Америка</h1></header>
 <div id="bar"><a href="../../#f0">К фракциям</a><button id="menu" aria-controls="chapters" aria-expanded="false">Разделы</button></div>
@@ -47,9 +58,9 @@ const chapters=[
 const menu=document.querySelector('#menu'),nav=document.querySelector('#chapters'),viewer=document.querySelector('dialog'),article=viewer.querySelector('article');
 let menuOn=false,reading=false,dock=0,autoDock=0,selected=0;
 function toggleMenu(on){
- menuOn=on;autoDock=0;menu.setAttribute('aria-expanded',String(on));menu.textContent=on?'К городу':'Разделы';
+ menuOn=on;document.body.classList.toggle('listing',on);autoDock=0;menu.setAttribute('aria-expanded',String(on));menu.textContent=on?'К городу':'Разделы';
  nav.hidden=!on;nav.inert=!on;
- if(on&&window.cityReady){zoom=1;panX=panY=0;tilt=.21;yaw=-.1}
+ if(on&&window.cityReady){zoom=1;panX=panY=0}
 }
 function chapter(i){
  selected=(i+chapters.length)%chapters.length;
@@ -68,8 +79,8 @@ window.addEventListener('keydown',evt=>{if(evt.key==='Escape'&&!viewer.open&&men
 
 function fallback(){
  document.querySelectorAll('main,footer,#loading,header').forEach(x=>x.style.display='none');
- document.body.style.background="center / contain no-repeat url(poster.webp) #030b17";
+ document.body.style.background="center / contain no-repeat url(poster.webp?v=8) #030b17";
  nav.style.cssText='left:8%;width:84%;background:#061020f5;padding:0 6%;overflow-y:auto;justify-content:safe center'
 }
 window.addEventListener('error',evt=>{if(!window.cityReady&&evt.message)fallback()});
-</script><script src="../tenebrion/three.min.js" onerror="fallback()"></script><script src="city.js" onerror="fallback()"></script></html>
+</script><script src="../tenebrion/three.min.js" onerror="fallback()"></script><script src="city.js?v=8" onerror="fallback()"></script></html>

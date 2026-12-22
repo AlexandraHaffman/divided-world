@@ -25,6 +25,7 @@ function initialIndex(){
  const fragment=location.hash?.slice(1)
  const requested=factions.findIndex(row=>row.fragment===fragment||row.key===fragment)
  if(requested>=0)return requested
+ if(!fragment&&!new URLSearchParams(location.search).has('gate'))return Math.floor(Math.random()*count)
  try{
   const saved=sessionStorage.getItem('dwActiveFaction')
   const old=factions.findIndex(row=>row.key===saved||row.fragment==='f'+saved)
