@@ -79,8 +79,8 @@ window.addEventListener('keydown',evt=>{if(evt.key==='Escape'&&!viewer.open&&men
 
 function fallback(){
  document.querySelectorAll('main,footer,#loading,header').forEach(x=>x.style.display='none');
- document.body.style.background="center / contain no-repeat url(poster.webp?v=8) #030b17";
+ document.body.style.background="center / contain no-repeat url(poster.webp?v=9) #030b17";
  nav.style.cssText='left:8%;width:84%;background:#061020f5;padding:0 6%;overflow-y:auto;justify-content:safe center'
 }
 window.addEventListener('error',evt=>{if(!window.cityReady&&evt.message)fallback()});
-</script><script src="../tenebrion/three.min.js" onerror="fallback()"></script><script src="city.js?v=8" onerror="fallback()"></script></html>
+</script><script src="../tenebrion/three.min.js" onerror="fallback()"></script><script src="city.js?v=9" onerror="fallback()"></script></html>

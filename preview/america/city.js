@@ -177,7 +177,7 @@ flush(0,-1.69);
 function tree(x,y,z){let h=.08+R()*.14;box(x,y,z,.014,h,.014,steel);prism(x,y+h*.32,z,.055,h,.01,5,R()<.5?0x527548:0x7d9852)}
 function sails(x,y,z){
 for(let side of [-1,1]){
-const N=24,L=40,H=side<0?4.47:5.09;
+const N=24,L=40,H=side<0?4.72:5.38;
 function point(i,j,u=0){
 let f=i/L,a=2*pi*j/N,b=.31*S(f*3.8)-.32,rx=(.335-.115*f+.047*S(5*f))*(1-.45*f**6),rz=(.57-.295*f+.072*S(6*f))*(1-.45*f**6);
 let dx=S(a)*(rx+u),dz=C(a)*(rz+u);
@@ -201,7 +201,7 @@ box(x+.09,y+h,z,.69,.131,.28,0x36668a,true);box(x+.09,y+h,z,.73,.021,.3,0x90dfff
 function spire(x,y,z){
 let n=16,base=.633;
 for(let i=0;i<5;i++){
-let r=base-.053*i,h=[1.11,.94,.87,.61,.41][i];
+let r=base-.053*i,h=[1.19,1.02,.92,.66,.43][i];
 prism(x,y,z,r,h,r-.024,n,0x294058,pi/n,true);
 for(let j=0;j<n;j++){
 let a=(j+.5)*pi/8,pt=(d,b)=>V(x+d*S(a),y+b,z+d*C(a));
@@ -356,11 +356,11 @@ if(k===1||k===2){
  prism(x,y+.045,zz+sign*w*.45,.041,.14,.012,5,0x759651)}}
 if(k<3){box(xx,y,zz,w*.84,[.5,.65,.66][k],w*.84,steel,true);
 for(let s of [-1,1])for(let m=-3;m<=3;m++){let x=xx+m*w*.134;box(x,y,zz+s*w*.425,.044,.51,.055,gold);tree(x,y,zz+s*w*.48)}}
-else {building(xx,y,zz,j?1.03:1.29,j?(j<0?4.12:4.29):7.37,j?1.02:1.21,j+2);
+else {building(xx,y,zz,j?1.03:1.29,j?(j<0?4.12:4.29):8.12,j?1.02:1.21,j+2);
 for(let s of [-1,1])for(let m of [-1,1])building(xx+s*.57,y,zz+m*.53,.32,1+R()*1.42,.34)}
 flush(dx,dy,j?.18:-.14).userData.slot=k===0?0:k===3?(j?2:1):6}
 }
-const moving=[],screens=[],pictures=['broadcast.webp','crest.webp','editions.webp'].map(url=>{let i=new Image;i.src=url;return i});
+const moving=[],screens=[],pictures=['broadcast.webp','editions.webp'].map(url=>{let i=new Image;i.src=url;return i});
 function detached(){let obj=flush();parts.pop();return obj}
 function screen(w,h,x,y,z,ang=0,rx=0,W=512,H=512){
  let c=document.createElement('canvas');c.width=W;c.height=H;
@@ -410,7 +410,7 @@ box(x,.55,z+.41,1.334,1.2,.045,dark);
 for(let i=0;i<2;i++){let X=2.9+i*.33;building(X,.03,1.98-i*.38,.44,1.26+i*.24,.44);box(X,.42,2.211-i*.38,.26,.45+i*.28,.018,0x215b93);for(let j=0;j<4;j++)box(X,.51+.083*j,2.225-i*.38,.15,.014,.01,lit)}
 flush(shift,down,.18);
 const main=screen(1.288,1.146,x,1.146,z+.437),side=screen(.74,1.15,x-.746,1.15,z,-pi/2,0,320,512);
-const captions=[['ХАРПЕР ВЭНС','ГОЛОС АМЕРИКИ'],['АДРИАН ГИЛБЕРТ','ОБРАЩЕНИЕ'],['ФУТБОЛ   2 : 1','ВТОРОЙ ТАЙМ'],['ВОЗДУШНЫЙ ПАРАД','ЕДИНАЯ АМЕРИКА'],['БАСКЕТБОЛ','СПОРТ'],['МОНОРЕЛЬС','ТРАНСПОРТ'],['ФИГУРНОЕ КАТАНИЕ','СПОРТ'],['В КАБИНЕ ПИЛОТА','АВИАЦИЯ'],['ЗАПУСК','КОСМОС'],['РЫНКИ','ФИНАНСЫ']];
+const captions=[['HARPER VANCE','VOICE OF AMERICA'],['ADRIAN GILBERT','NATIONAL ADDRESS'],['SOCCER   2 : 1','SECOND HALF'],['AIR PARADE','UNITED AMERICA'],['BASKETBALL','SPORTS'],['MONORAIL','TRANSIT'],['FIGURE SKATING','SPORTS'],['IN THE COCKPIT','AVIATION'],['LAUNCH','SPACE'],['MARKETS','FINANCE']];
 function program(f,times,order){
 bind(f.o,shift,down,.18);
 const ctx=f.c, W=ctx.canvas.width, narrow=f===side;
@@ -420,12 +420,12 @@ for(let n of order){
  frames.push(b)}
 let state={times,order,frame:-1};screens.push(state);
 function draw(i){
- let n=order[i],b=frames[i],c=b.getContext('2d'),src=n<4?pictures[0]:pictures[2],id=n<4?n:n-4,cols=n<4?2:3;
+ let n=order[i],b=frames[i],c=b.getContext('2d'),src=n<4?pictures[0]:pictures[1],id=n<4?n:n-4,cols=n<4?2:3;
  let w=src.width/cols,h=src.height/2,sw=narrow?w*.72:w-9;
  c.drawImage(src,(id%cols)*w+(w-sw)/2,Math.floor(id/cols)*h+4,sw,h-9,0,0,W,495);
  let g=c.createLinearGradient(0,342,0,508);g.addColorStop(0,'rgba(4,16,33,0)');g.addColorStop(.51,'rgba(4,19,37,.9)');g.addColorStop(1,'#071323');c.fillStyle=g;c.fillRect(0,342,W,170);
  c.fillStyle='#87cff5';c.fillRect(20,405,43,4);c.textAlign='left';c.fillStyle='#f8fbff';c.font='bold '+(narrow?30:37)+'px Arial';c.fillText(captions[n][0],18,450,W-36);c.font='bold 21px Arial';c.fillStyle='#9dcde8';c.fillText(captions[n][1],20,485,W-38);
- if(!narrow){c.fillStyle='#a4212f';c.fillRect(15,14,92,34);c.fillStyle='#fff';c.font='bold 21px Arial';c.fillText('ЭФИР',30,38)}
+ if(!narrow){c.fillStyle='#a4212f';c.fillRect(15,14,92,34);c.fillStyle='#fff';c.font='bold 21px Arial';c.fillText('LIVE',35,38)}
  c.fillStyle='rgba(0,15,34,.10)';for(let j=0;j<512;j+=5)c.fillRect(0,j,W,2);
  b.ready=true;return b
 }
@@ -468,10 +468,6 @@ rod(V(s*.05,.01,.09),V(s*.072,.01,-.43),.085,steel);
 box(s*.074,0,-.436,.046,.023,.014,0x68dfff)}
 rod(V(0,.034,.025),V(0,.047,.227),.089,0x2d6395);
 return detached()}
-box(0,-.96,4.145,1,.91,.16,dark);flush(0,-1.69);
-let medal=screen(.94,.94,0,-.512,4.30);
-medal.o.geometry=new T.CircleGeometry(.47,64);bind(medal.o,0,-1.69,0);
-pictures[1].decode().then(()=>{medal.c.drawImage(pictures[1],0,0,512,512);medal.tx.needsUpdate=true});
 for(let s of [-1,1]){
 let x=s*3.1;
 box(x,-.61,.27,1.65,.16,2.38,steel);box(x,-.449,.27,1.61,.027,2.32,dark);
@@ -489,7 +485,7 @@ let radar=detached();radar.userData.slot=6;moving.push((k,t)=>{radar.position.se
 label(6);
 for(let j of [-1,0,1]){
 let plane=jet();plane.scale.setScalar(.55);moving.push((k,t)=>{
-let a=.54*t-1.45-Math.abs(j)*.16,r=4.16+1.74*k+j*.32;
+let a=.54*t-1.45-Math.abs(j)*.16,r=3.82+1.66*k+j*.27;
 plane.position.set(r*S(a),5.58+1.92*k+.52*S(2*a)+j*.16,r*C(a));
 plane.rotation.set(-.12*C(2*a),a+pi/2,-.42,'YXZ')})}
 label(6);
@@ -605,9 +601,9 @@ glow(3.89*S(a),.18,3.89*C(a),.78,.67,0xffb358,.29,Math.sign(S(a))*(Math.abs(S(a)
 for(let j of [-1,0,1])for(let s of [-1,1]){
 let x=j*1.92,z=j?.59:.04;
 glow(x+s*.51,2.19,z+.16,.93,1.73,j<0?0x53beff:0xffae51,.29,j*shift,2.68,j?.18:-.14);
-glow(x+s*.31,j?5.64:8.06,z-.047,.73,1.68,j<0?0x4abaff:0xffb758,.34,j*shift,2.68,j?.18:-.14)}
+glow(x+s*.31,j?5.91:8.71,z-.047,.73,1.68,j<0?0x4abaff:0xffb758,.34,j*shift,2.68,j?.18:-.14)}
 for(let s of [-1,1])glow(-1.85+s*1.09,.921,2.55,.67,.67,0x9ccaff,.83,-shift,down,.18);
-glow(.02,9.685,-.61,.91,.96,0xffefbb,.52,0,2.68,-.14);
+glow(.02,10.34,-.61,.91,.96,0xffefbb,.52,0,2.68,-.14);
 
 label(6);
 // Stadium crowd, match and scrolling LED ring
@@ -632,7 +628,7 @@ let ball=new T.Mesh(new T.SphereGeometry(.014,7,5),new T.MeshBasicMaterial({colo
 const led=screen(1,1,x,.422,z,0,0,2048,64);
 led.o.geometry.dispose();led.o.geometry=new T.CylinderGeometry(1.245,1.245,.065,96,1,true);led.o.scale.z=.75;bind(led.o,-shift,down,.18);
 led.tx.wrapS=T.RepeatWrapping;led.c.fillStyle='#063877';led.c.fillRect(0,0,2048,64);led.c.fillStyle='#d5efff';led.c.font='bold 43px Arial';led.c.textAlign='center';
-for(let j=0;j<4;j++)led.c.fillText(j%2?'Э Л Е Н И С':'ЕДИНАЯ МЕДИАСЕТЬ',256+j*512,48);
+for(let j=0;j<4;j++)led.c.fillText(j%2?'E L E N I S':'UNITED MEDIA',256+j*512,48);
 const flashes=Array.from({length:6},(_,i)=>{let a=i*2.39;let o=new T.Sprite(new T.SpriteMaterial({map:lampTex,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));o.position.set(x+1.061*S(a),.602,z+.77*C(a));o.scale.setScalar(.23);pitch.add(o);return o});
 const fieldLight=new T.Mesh(new T.PlaneGeometry(1.4,.78),new T.MeshBasicMaterial({color:0x9deea7,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));
 fieldLight.rotation.x=-pi/2;fieldLight.position.set(x,.365,z);pitch.add(fieldLight);
@@ -666,12 +662,12 @@ label(5);
 // Glass elevators and illuminated skybridges
 for(let s of [-1,1]){
  let X=s*.342;
- for(let q of [-1,1])box(X+q*.087,2.14,.089,.017,5.51,.031,0x788591);
- box(X,2.12,.071,.165,5.52,.026,0x142334);flush(0,2.68,-.14);
+ for(let q of [-1,1])box(X+q*.087,2.14,.089,.017,5.99,.031,0x788591);
+ box(X,2.12,.071,.165,6,.026,0x142334);flush(0,2.68,-.14);
  box(0,0,0,.172,.31,.117,0x274c64,true);
  for(let h of [0,.28])box(0,h,0,.18,.027,.14,lit);
  for(let a of [-1,1])box(a*.078,0,.065,.016,.302,.017,gold);
- let lift=detached();moving.push((k,t)=>lift.position.set(X,2.34+2.68*k+4.92*(.5+.5*S(.47*t+s*1.56)),.169-.14*k));
+ let lift=detached();moving.push((k,t)=>lift.position.set(X,2.34+2.68*k+5.4*(.5+.5*S(.47*t+s*1.56)),.169-.14*k));
  for(let j=0;j<2;j++){
  let h=2.81+j*1.15;
  box(.98*s,h,-.26,1.36,.127,.258,0x39516c,true);
@@ -723,27 +719,32 @@ for(const o of [...world.children])trays[o.userData.slot??6].add(o);
 world.add(...trays);
 const layout=[
  [0,1.56,0,8.5,4.87,.28,-.35],
- [0,5.75,-.53,3.1,8.55,.14,-.38],
- [0,4.36,0,6.6,6.16,.22,-.32],
+ [0,6.07,-.53,5.9,9.16,.14,-.38],
+ [0,4.61,0,6.6,6.42,.22,-.32],
  [2.28,1.24,2.43,2.62,3.09,.24,-.43],
  [-1.85,.44,2.54,2.92,1.94,.54,-.27],
  [0,-1.32,0,8.98,5.29,.19,-.22]
 ];
 
 let vw,vh,topEdge,bottomEdge,rowHeight,leftCenter;
+const angles=layout.map(()=>({yaw:0,tilt:0})),gestures=new Map();
 function alignTrays(m,H){
+ const breadth=1+.042*(1-m);
+
  let unit=H/vh;
  for(let [i,tray] of trays.entries()){
- if(i===6){tray.visible=m<.82;tray.scale.setScalar(Math.max(.001,1-m/.82));continue}
+ if(i===6){tray.visible=m<.82;tray.scale.set(breadth,1,breadth).multiplyScalar(Math.max(.001,1-m/.82));continue}
  const [x,y,z,w,h,rx,ry]=layout[i];
- const size=unit*Math.min(leftCenter*1.72/w,rowHeight*.93/h);
+ const turn=angles[i],pitch=rx+turn.tilt;
+ const safeHeight=h+Math.max(0,Math.abs(S(pitch))-S(rx))*[7,2,6,2.4,2.5,8][i];
+ const size=unit*Math.min(leftCenter*1.72/w,rowHeight*.93/safeHeight);
  const dest=V(leftCenter-vw/2,vh/2-topEdge-(i+.5)*rowHeight,0).multiplyScalar(unit);
- const rot=new T.Quaternion().setFromEuler(new T.Euler(rx,ry,0,'XYZ'));
+ const rot=new T.Quaternion().setFromEuler(new T.Euler(pitch,ry+turn.yaw,0,'XYZ'));
  dest.sub(V(x,y,z).applyQuaternion(rot).multiplyScalar(size)).sub(world.position);
  const inv=world.quaternion.clone().invert();
  tray.position.copy(dest.applyQuaternion(inv)).multiplyScalar(m);
  tray.quaternion.identity().slerp(inv.multiply(rot),m);
- tray.scale.setScalar(1+(size-1)*m)
+ tray.scale.set(breadth,1,breadth).multiplyScalar(1+(size-1)*m)
  }
 }
 function resize(){
@@ -771,9 +772,9 @@ o.position.set(x*(1+.29*k)+.49*S(phase),y+1.63*k+.074*C(phase*1.42),z+.23*C(phas
 o.material.opacity=a*(.92+.08*S(phase))*(1-.36*k)}
 for(let f of tracks)f(k,dt);
 document.body.classList.toggle('detail',zoom>1.08);let ratio=vw/vh;
-let H=Math.max((13.89+4.78*k)*vh/(bottomEdge-topEdge),(9.42+3.26*k)/ratio)/zoom;
+let H=Math.max((14.10+4.68*k)*vh/(bottomEdge-topEdge),(9.42+4.6*k)/ratio)/zoom;
 world.position.x=0;
-world.position.y=-(3.26+.54*k)*C(tilt)+H*(.5-(topEdge+bottomEdge)*.5/vh);
+world.position.y=-(3.57+.54*k)*C(tilt)+H*(.5-(topEdge+bottomEdge)*.5/vh);
 alignTrays(m,H);
 camera.left=-H*ratio/2+panX;camera.right=H*ratio/2+panX;camera.top=H/2+panY;camera.bottom=-H/2+panY;camera.updateProjectionMatrix();shade(k+2*m);renderer.render(scene,camera)}
 function run(t){let dt=last?Math.min(.08,(t-last)/1000):0;last=t;if(!reading&&!document.hidden){
@@ -786,11 +787,40 @@ function run(t){let dt=last?Math.min(.08,(t-last)/1000):0;last=t;if(!reading&&!d
 function play(b){stop=b;pause.textContent=b?'▷':'Ⅱ';pause.setAttribute('aria-label',b?'Продолжить':'Пауза')}
 go.onclick=()=>{toggleMenu(false);zoom=1;panX=panY=0;goal=1-goal;autoDock=goal?.54:0;play(false);go.textContent=goal?'Собрать город':'Раскрыть город'};
 pause.onclick=()=>play(!stop);
-reset.onclick=()=>{toggleMenu(false);spin=true;yaw=-.065;tilt=.255;zoom=1;panX=panY=0;paint(0)};
+reset.onclick=()=>{angles.forEach(a=>a.yaw=a.tilt=0);gestures.clear();toggleMenu(false);spin=true;yaw=-.065;tilt=.255;zoom=1;panX=panY=0;paint(0)};
 let el=renderer.domElement,touches=new Map(),dist=()=>{let [a,b]=touches.values();return Math.hypot(a.x-b.x,a.y-b.y)},scale=(n,x=vw/2,y=vh/2)=>{let prev=zoom;zoom=Math.min(6,Math.max(1,n));let delta=(camera.top-camera.bottom)*(1-prev/zoom);panX+=(x-vw/2)*delta/vh;panY+=(vh/2-y)*delta/vh;if(zoom===1)panX=panY=0;else spin=false;paint(0)};
-el.onpointerdown=a=>{autoDock=0;if(menuOn&&dock>.95&&a.clientX<vw*.50){let i=Math.floor((a.clientY-topEdge)/rowHeight);if(i>=0&&i<6){chapter(i);return}}
-if(menuOn)toggleMenu(false);el.setPointerCapture(a.pointerId);touches.set(a.pointerId,a)};
-el.onpointermove=a=>{let b=touches.get(a.pointerId);if(!b)return;spin=false;let r=touches.size==2?dist():0;touches.set(a.pointerId,a);if(r){let [u,v]=touches.values();scale(zoom*dist()/r,(u.x+v.x)/2,(u.y+v.y)/2)}else if(zoom>1.01){let m=(camera.top-camera.bottom)/vh;panX-=(a.x-b.x)*m;panY+=(a.y-b.y)*m;paint(0)}else{yaw+=(a.x-b.x)*.008;tilt=Math.max(-.5,Math.min(.94,tilt+(a.y-b.y)*.005));paint(0)}};
-el.onpointerup=el.onpointercancel=a=>touches.delete(a.pointerId);el.onwheel=a=>{autoDock=0;if(menuOn)toggleMenu(false);scale(zoom*Math.exp(-a.deltaY*.001),a.clientX,a.clientY)};
-el.ondblclick=a=>{if(zoom>1){scale(1);return}let h=camera.top-camera.bottom;panX=(a.clientX-vw/2)*h/vh;panY=(vh/2-a.clientY)*h/vh;scale(3.1)};
+el.onpointerdown=a=>{
+ autoDock=0;
+ if(menuOn){
+  const i=Math.floor((a.clientY-topEdge)/rowHeight);
+  if(dock>.95&&a.clientX<vw*.50&&i>=0&&i<6){
+   el.setPointerCapture(a.pointerId);
+   gestures.set(a.pointerId,{i,x:a.clientX,y:a.clientY,drag:false,...angles[i]})
+  }
+  return
+ }
+ el.setPointerCapture(a.pointerId);touches.set(a.pointerId,a)
+};
+el.onpointermove=a=>{
+ const g=gestures.get(a.pointerId);
+ if(g){
+  let dx=a.clientX-g.x,dy=a.clientY-g.y;
+  if(!g.drag&&Math.hypot(dx,dy)<=5)return;
+  g.drag=true;
+  const u=angles[g.i];
+  u.yaw=g.yaw+dx*.016;
+  u.tilt=Math.max(-.51,Math.min(.48,g.tilt+dy*.006));
+  lastShadow=-1;
+  if(stop)paint(0);
+  return
+ }
+ let b=touches.get(a.pointerId);if(!b)return;spin=false;let r=touches.size==2?dist():0;touches.set(a.pointerId,a);if(r){let [u,v]=touches.values();scale(zoom*dist()/r,(u.x+v.x)/2,(u.y+v.y)/2)}else if(zoom>1.01){let m=(camera.top-camera.bottom)/vh;panX-=(a.x-b.x)*m;panY+=(a.y-b.y)*m;paint(0)}else{yaw+=(a.x-b.x)*.008;tilt=Math.max(-.5,Math.min(.94,tilt+(a.y-b.y)*.005));paint(0)}};
+el.onpointercancel=el.onlostpointercapture=a=>{touches.delete(a.pointerId);gestures.delete(a.pointerId)};
+el.onpointerup=a=>{
+ const g=gestures.get(a.pointerId);
+ gestures.delete(a.pointerId);touches.delete(a.pointerId);
+ if(g&&!g.drag&&menuOn&&!gestures.size&&Math.hypot(a.clientX-g.x,a.clientY-g.y)<=5)chapter(g.i)
+};
+el.onwheel=a=>{autoDock=0;if(menuOn)toggleMenu(false);scale(zoom*Math.exp(-a.deltaY*.001),a.clientX,a.clientY)};
+el.ondblclick=a=>{if(menuOn)return;if(zoom>1){scale(1);return}let h=camera.top-camera.bottom;panX=(a.clientX-vw/2)*h/vh;panY=(vh/2-a.clientY)*h/vh;scale(3.1)};
 Promise.all(pictures.map(p=>p.decode())).then(()=>{paint(0);window.cityReady=true;document.querySelector('#loading').hidden=true;requestAnimationFrame(run)}).catch(fallback);
