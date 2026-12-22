@@ -1,0 +1,30 @@
+<!doctype html><html lang="ru"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#030b17"><script>let admitted=false;try{const key='dwPreview:white-zone',t=Number(sessionStorage.getItem(key));sessionStorage.removeItem(key);admitted=t>0&&Date.now()-t>=0&&Date.now()-t<120000}catch{}if(!admitted)location.replace('../../?gate=white-zone#f6')</script><title>Белая зона · Разделённый мир</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e9e9dc;background:#061019;font:14px system-ui;overflow:hidden;user-select:none;-webkit-user-select:none}canvas,main{position:fixed;inset:0;touch-action:none}main{pointer-events:none;text-align:center;padding-top:max(22px,env(safe-area-inset-top))}button{pointer-events:auto;background:#08151dd9;border:1px solid #aebfc553;border-radius:32px;color:inherit;font:inherit;letter-spacing:1.5px;cursor:pointer;min-height:44px;padding:0 16px}button:hover{border-color:#e0bb81}small{font-size:10px;letter-spacing:3px;color:#c7ae83}h1{font:normal clamp(23px,3vw,38px) Georgia;letter-spacing:.16em;margin:10px 0}footer{position:absolute;bottom:max(23px,env(safe-area-inset-bottom));width:100%;display:flex;justify-content:center;align-items:center;gap:8px}#open{font-size:11px;text-transform:uppercase;min-width:166px}#note{position:absolute;bottom:max(88px,calc(env(safe-area-inset-bottom) + 60px));width:100%;font-size:12px;color:#becbcd;letter-spacing:.6px}#note strong{display:block;color:#ffdda8;font:23px Georgia;margin-bottom:6px}#flip,#pause{font-size:19px;width:47px;padding:0}#all{position:absolute;right:5%;top:5%;font-size:18px}#nav{position:absolute;bottom:23%;width:100%;display:flex;justify-content:space-between;padding:0 6%}#nav[hidden]{display:none}html,body{width:100%;height:100%;background-repeat:no-repeat}
+body{background-color:#071017;background-image:linear-gradient(#01061049,#03081322 50%,#01060c81),url(wide.webp?v=7);background-size:cover;background-position:center}
+@media (max-aspect-ratio:1/1){body{background-image:linear-gradient(#0106105c,#03081329 50%,#01060c8c),url(tall.webp?v=7)}}
+#list{position:absolute;inset:0;pointer-events:none}
+#list button{position:absolute;top:0;left:0;min-height:40px;padding:0 3px;white-space:nowrap;letter-spacing:.025em;font:clamp(12px,min(3.47vw,2.1vh),20px) Georgia,serif;color:#f8efd9;text-shadow:0 1px 3px #000,0 1px 6px #000,0 1px 13px #000;background:none;border:0}
+#list button:hover{color:#ffd27f}
+#list #island8{color:#ffda90;text-transform:uppercase;letter-spacing:.105em;font-size:clamp(14px,min(3.71vw,2.43vh),24px)}
+#list #island0{letter-spacing:.047em;color:#fcf8ef}
+#note{font-size:clamp(11px,3vw,13px)}
+#note strong{margin:0 auto 5px}
+@media(max-height:700px){main{padding-top:10px}footer{bottom:12px}#note{bottom:63px}}
+@media(max-height:550px){#list button{font-size:12px;min-height:26px}#list #island8{font-size:13px}small{display:none}h1{font-size:18px;margin:0}footer{bottom:3px}#nav{bottom:15%}}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;background:inherit;opacity:0;filter:blur(3px) brightness(.64) saturate(.8);transition:opacity .84s ease}
+body.spread::before{opacity:1}
+#list button{text-shadow:0 1px 3px #01070c,0 1px 6px #000,0 1px 11px #000}
+
+#return{position:fixed;z-index:3;top:max(7px,calc(env(safe-area-inset-top) - 13px));left:max(5px,env(safe-area-inset-left));padding:0 10px;display:flex;align-items:center;min-height:44px;text-decoration:none;color:#dae4ee;font-size:12px;gap:6px;text-shadow:0 1px 5px #000}
+#return span{font-size:21px}
+@media(max-height:700px){#return{top:max(0px,env(safe-area-inset-top))}}
+@media(max-width:420px){main small{letter-spacing:1.75px}}@media(max-width:376px),(max-height:550px){#return b{display:none}#return{width:30px}}
+#return b{font-weight:400}
+#load{position:fixed;top:44%;left:10%;width:80%;text-align:center;pointer-events:none;color:#dbd4c7;letter-spacing:1px}
+</style><a id="return" href="../../#f6" aria-label="К фракциям"><span>←</span><b>К фракциям</b></a><div id="load">Архипелаг собирается…</div>
+<main><small>АРХИПЕЛАГ　 /　2061</small><h1>БЕЛАЯ ЗОНА</h1><div id="list" hidden></div><div id="nav" hidden><button id="prev">‹</button><button id="next">›</button></div><div id="note"></div><footer><button id="flip" aria-label="Обратная сторона">↻</button><button id="open"></button><button id="pause" aria-label="Пауза">Ⅱ</button></footer></main>
+<script>
+function fail(){let e=document.getElementById("load");if(e){document.querySelector("main").hidden=true;e.textContent="Не удалось загрузить 3D. Обновите страницу или откройте её в браузере с поддержкой WebGL."}}
+addEventListener("error",fail)
+</script><script src="../tenebrion/three.min.js" onerror="fail()"></script><script src="archipelago.js?v=7" onerror="fail()"></script></html>
