@@ -22,9 +22,40 @@ body.spread::before{opacity:1}
 @media(max-width:420px){main small{letter-spacing:1.75px}}@media(max-width:376px),(max-height:550px){#return b{display:none}#return{width:30px}}
 #return b{font-weight:400}
 #load{position:fixed;top:44%;left:10%;width:80%;text-align:center;pointer-events:none;color:#dbd4c7;letter-spacing:1px}
+#gallery{position:fixed;inset:0;text-align:center;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;padding:max(22px,env(safe-area-inset-top)) 0 max(18px,env(safe-area-inset-bottom));background:#02101b44}
+#art{width:100%;height:100%;background:url(cover.webp) center/contain no-repeat}
+#art.single{align-self:center;justify-self:center;width:min(99vw,65vh);height:auto;max-height:100%;aspect-ratio:600/656;background:url(islands.webp) 0 0/400% 300% no-repeat}
+#stillCaption{margin:8px 0 14px;color:#e3d6c0}
+#strip{display:flex;justify-content:center;gap:7px}
+#strip button{font-size:20px}
+#strip select{max-width:65vw;padding:0 12px;color:#fff;background:#08151ded;border-radius:22px;border:1px solid #aebfc553;font:16px Georgia}
+@media(max-height:650px){#art.single{width:min(99vw,54vh)}#gallery{padding:9px 0}}
 </style><a id="return" href="../../#f6" aria-label="К фракциям"><span>←</span><b>К фракциям</b></a><div id="load">Архипелаг собирается…</div>
 <main><small>АРХИПЕЛАГ　 /　2061</small><h1>БЕЛАЯ ЗОНА</h1><div id="list" hidden></div><div id="nav" hidden><button id="prev">‹</button><button id="next">›</button></div><div id="note"></div><footer><button id="flip" aria-label="Обратная сторона">↻</button><button id="open"></button><button id="pause" aria-label="Пауза">Ⅱ</button></footer></main>
 <script>
-function fail(){let e=document.getElementById("load");if(e){document.querySelector("main").hidden=true;e.textContent="Не удалось загрузить 3D. Обновите страницу или откройте её в браузере с поддержкой WebGL."}}
+function fail(){
+ const e=document.getElementById("load")
+ if(!e)return
+ e.remove()
+ document.querySelectorAll("main,canvas").forEach(x=>x.hidden=true)
+ const panel=document.createElement("section")
+ panel.id='gallery'
+ panel.innerHTML='<header><small>АРХИПЕЛАГ　/　2061</small><h1>БЕЛАЯ ЗОНА</h1></header><div id="art"></div><div id="stillCaption" aria-live="polite"></div><div id="strip"><button aria-label="Предыдущий остров">‹</button><select aria-label="Выбрать остров"></select><button aria-label="Следующий остров">›</button></div>'
+ const names=['Весь архипелаг','Отражение Бездны','Титаны','Ковчег','Гарнизон','Пищевая цепь','Дно','Наёмники','История','Гексагон','Полиция','Независимые']
+ const desc=['Галерея · 3D недоступно','Сибирская тайга · круг у огня','Бронеколонна на плацу','Гуманитарный лагерь','Жилой двор за стеной','Лагерь рейдеров','Заведение Барона','Колонна на эстакаде','Затопленная колокольня','Шестиугольный комплекс','Участок и патрульные машины','Рынок у переправы']
+ document.body.append(panel)
+ let menu=panel.querySelector('select'),art=panel.querySelector('#art')
+ names.forEach((v,i)=>menu.add(new Option(v,i)))
+ function show(i){
+ menu.selectedIndex=i
+ let k=i-1
+ art.className=i?'single':''
+ art.style.backgroundPosition=i?(k%4*100/3)+'% '+(Math.floor(k/4)*50)+'%':'center'
+ panel.querySelector('#stillCaption').textContent=desc[i]
+ }
+ menu.onchange=()=>show(menu.selectedIndex)
+ panel.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>show((menu.selectedIndex+11+2*j)%12))
+ show(0)
+}
 addEventListener("error",fail)
 </script><script src="../tenebrion/three.min.js" onerror="fail()"></script><script src="archipelago.js?v=7" onerror="fail()"></script></html>
