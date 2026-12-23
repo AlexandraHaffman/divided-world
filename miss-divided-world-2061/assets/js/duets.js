@@ -49,7 +49,7 @@ function results(){
 const people=book.flatMap((p,i)=>p.names.map((n,j)=>({n,i,v:points(p,j),a:sum(p,j)}))).sort((a,b)=>b.v-a.v);
 const pairs=book.map((p,i)=>({n:p.names.map(short).join(' × '),i,v:points(p,0)+points(p,1),a:sum(p,2),b:sum(p,3)})).sort((a,b)=>b.v-a.v);
 const table=(r,duo)=>`<div class="numbers"><table><thead><tr><th>№</th><th>${duo?'Пара':'Участница'}</th>${duo?'<th>Дуэт</th><th>Серия</th>':'<th>Лично</th>'}<th>Итог</th></tr></thead><tbody>${r.map(x=>`<tr><td>${r.findIndex(y=>y.v===x.v)+1}</td><th><a href="#${x.i+1}-table">${x.n}</a></th><td>${fmt(x.a/70)}</td>${duo?`<td>${fmt(x.b/70)}</td>`:''}<td><b>${fmt(x.v/(duo?14000:7000))}</b></td></tr>`).join('')}</tbody></table></div>`;
-return `<header class="mast"><small>18 октября · Без выбывания</small><h1>Итоги <em>этапа</em></h1></header><section><h2>Десятка</h2><p class="dnfo">Личный балл каждой участницы даёт 60% итога. Взаимодействие в паре даёт 25%, художественная ценность серии — 15%. Округление после расчёта. Нажмите на имя, чтобы открыть протокол.</p>${table(people,false)}</section><section><h2>Пять дуэтов</h2><p class="dnfo">Итог пары — среднее двух результатов с учётом личных оценок.</p>${table(pairs,true)}</section><section class="read"><small>После объявления</small><h2>Опять она</h2>${lines(window.DuetEnd)}</section><div class="go"><a href="#index">К обложкам ↑</a><a href="../chronology.html">К хронике →</a></div>`
+return `<header class="mast"><small>18 октября · Без выбывания</small><h1>Итоги <em>этапа</em></h1></header><section><h2>Десятка</h2><p class="dnfo">Личный балл каждой участницы даёт 60% итога. Взаимодействие в паре даёт 25%, художественная ценность серии — 15%. Округление после расчёта. Нажмите на имя, чтобы открыть протокол.</p>${table(people,false)}</section><section><h2>Пять дуэтов</h2><p class="dnfo">Итог пары — среднее двух результатов с учётом личных оценок.</p>${table(pairs,true)}</section><section class="read"><small>После объявления</small><h2>Опять она</h2>${lines(window.DuetEnd)}</section><div class="go"><a href="#index">К обложкам ↑</a><a href="zodiac.html">Знаки зодиака →</a></div>`
 }
 let cur=null,idx=0;
 const dlg=document.createElement('dialog');dlg.id='duViewer';dlg.setAttribute('aria-label','Просмотр фотографий');
@@ -73,7 +73,7 @@ if(dlg.open)dlg.close();
 const m=location.hash.match(/^#([1-5]|scores|index)(?:-(talk|shoot|after|jury|table|j[1-7]|f[1-7]))?$/),k=m?.[1]||'index',sec=m?.[2],p=book[Number(k)-1];
 if(cur!==k){
 cur=k;el.style.setProperty('--ink',p?.color||'#ebcaa1');
-el.innerHTML=nav()+(p?story(p,+k):k==='scores'?results():home())+'<div class="back"><a href="top-10.html">← Десять имён</a></div>';
+el.innerHTML=nav()+(p?story(p,+k):k==='scores'?results():home())+'<div class="back"><a href="top-10.html">← Десять имён</a>　<a href="zodiac.html">Знаки зодиака →</a></div>';
 const s=el.querySelector('select');s.value=k;s.onchange=()=>location.hash=s.value;
 el.querySelectorAll('[data-pic]').forEach(b=>b.onclick=()=>show(+b.dataset.pic));
 const exp=el.querySelector('.expand');
