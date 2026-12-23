@@ -5,8 +5,8 @@ DWinit('chronology.html');
 const root=document.querySelector('#zodiac');
 if(!DWcheckRound(root))return;
 const book=window.ZodiacBook, judges=DWget().jury;
-const num=n=>String(n).padStart(2,'0'), fmt=(n,d=1)=>n.toFixed(d).replace('.',',');
-const sum=p=>p.marks.reduce((a,b)=>a+b,0), avg=p=>fmt(sum(p)/70,4);
+const num=n=>String(n).padStart(2,'0'), fmt=(n,d=2)=>n.toFixed(d).replace('.',',');
+const sum=p=>p.marks.reduce((a,b)=>a+b,0), avg=p=>fmt(sum(p)/judges.length);
 const url=id=>'../assets/media/zodiac/'+id+'.webp', short=p=>p.name.split(' ')[0];
 const prose=lines=>lines.map(l=>'<p>'+l+'</p>').join('');
 const stages=['I · Воплощение','II · Притяжение','III · Созвездие'];
@@ -27,22 +27,22 @@ function story(n){
  return `<header><small>Знаки зодиака　/　${num(n)}　·　${p.sign}</small><h1>${p.name}</h1><div class="jump">${link(n+'-jury','Жюри ↓')}${link(n+'-scene','За кулисами ↓')}</div></header>
  <div class="strip">${[0,1,2].map(shot).join('')}</div>
  ${extra?'<aside>'+shot(3)+'</aside>':''}
- <article id="jury"><small>Судейская ложа　 /　${p.sign}</small><h2>Семь голосов</h2>
+ <article id="jury"><small>Судейская ложа　 /　${p.sign}</small><h2>Семь голосов</h2><p class="credit">Каждый судья ставит до 100 баллов за серию.</p>
  ${n===10?prose(['Когда на экране появляется последняя фотография, Харпер оборачивается к судейскому столу.','— Господа, напоминаю, что после выставления оценок фотографии останутся в вашем распоряжении.','Сорель медленно поднимает голову.','— Благодарю. Это существенно упрощает задачу.']):''}
- ${judges.map((j,i)=>`<section class="voice"><h3>${j.name}<b>${fmt(p.marks[i]/10)}</b></h3>${prose(p.comments[i].split('|'))}</section>`).join('')}
- <div class="total"><span><small>Сумма из 70</small>${fmt(sum(p)/10)}</span><span><small>Средний балл</small>${avg(p)}</span></div></article>
+ ${judges.map((j,i)=>`<section class="voice"><h3>${j.name}<b>${p.marks[i]}</b></h3>${prose(p.comments[i].split('|'))}</section>`).join('')}
+ <div class="total"><span><small>Сумма из 700</small>${sum(p)}</span><span><small>Средний балл</small>${avg(p)}</span></div></article>
  ${n===10?'<div class="jump">'+link('results','Вся таблица →')+'</div>':''}
  <article id="scene"><small>За кулисами</small><h2>${p.title}</h2>${prose(p.scene)}</article>
  <div class="turn">${link(n===1?'all':n-1,'← '+(n===1?'Все знаки':book[n-2].sign))}${link(n===10?'results':n+1,(n===10?'Итоги':book[n].sign)+' →')}</div>`;
 }
 function results(){
  const rows=[...book].sort((a,b)=>sum(b)-sum(a)||a.name.localeCompare(b.name,'ru'));
- return `<header><small>Знаки зодиака　 /　Итоги</small><h1>Ольга Гончарова</h1><p>Победительница фотоконкурса · ${fmt(sum(rows[0])/10)} из 70</p></header>
+ return `<header><small>Знаки зодиака　 /　Итоги</small><h1>Ольга Гончарова</h1><p>Победительница фотоконкурса · ${sum(rows[0])} из 700</p></header>
  <div class="final"><a href="#10"><img src="${url(30)}" alt="Ольга · Ожерелье Козерога"></a><div>
- <table><thead><tr><th>№</th><th>Участница</th><th>Сумма</th><th>Средний</th></tr></thead><tbody>${rows.map(p=>`<tr><td>${1+rows.findIndex(x=>sum(x)===sum(p))}</td><th>${link((book.indexOf(p)+1)+'-jury',short(p)+' <em>'+p.sign+'</em>')}</th><td>${fmt(sum(p)/10)}</td><td>${avg(p)}</td></tr>`).join('')}</tbody></table>
+ <table><thead><tr><th>№</th><th>Участница</th><th>Сумма</th><th>Средний</th></tr></thead><tbody>${rows.map(p=>`<tr><td>${1+rows.findIndex(x=>sum(x)===sum(p))}</td><th>${link((book.indexOf(p)+1)+'-jury',short(p)+' <em>'+p.sign+'</em>')}</th><td>${sum(p)}</td><td>${avg(p)}</td></tr>`).join('')}</tbody></table>
  <p class="credit">Нажмите на имя, чтобы открыть оценки. При равной сумме участницы делят место. Все десять продолжают конкурс.</p></div></div>
  <article><small>После объявления итогов</small><h2>Партнёрша</h2>${prose(rows[0].scene)}
- <h2>На двоих</h2>${prose(['Чуть поодаль Кристина и Нанами рассматривают итоговую таблицу.','— Ну что, — вздыхает Кристина, — поздравляю нас.','— С чем?','— Мы с тобой оказались совершенно одинаково красивыми.','Нанами прыскает.','— По-моему, это довольно приятная компания для последнего места.','— Взаимно.'])}</article>
+ <h2>Уговор</h2>${prose(['Нанами всё ещё смотрела на таблицу, когда Кристина взяла её под руку.','— Пойдём, я тебе кое-что покажу.','— Крис, я и отсюда вижу. Последняя.','— Ага. А теперь нажми на моё имя. Сколько мне Уолш поставил?','— Восемьдесят два.','— А тебе?','— Девяносто семь.','— Вот. Завтра ты идёшь со мной к костюмеру.','Нанами наконец улыбнулась.','— А ты со мной к Грею. Пусть покажет, что у меня с плечом.','— С Греем осторожнее. Он покажет, а потом заставит повторить раз сорок.'])}</article>
  <div class="turn">${link(10,'← Козерог')}${link('all','Все знаки ↑')}</div>`;
 }
 const viewer=document.createElement('dialog');
