@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png">
+  <link rel="icon" href="../../favicon.ico?v=2" sizes="any">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0,viewport-fit=cover">
+<title>Королевы крика · Фотосессии · Мисс Разделённый мир 2061</title>
+<link rel="stylesheet" href="../assets/css/main.css">
+
+<link rel="stylesheet" href="../assets/css/zodiac.css?v=1">
+<style>
+#zodiac .plates span{position:static;display:block;padding:9px 0 18px;background:none}
+#zodiac .plates img{aspect-ratio:2/3;object-fit:contain;background:black}
+#zodiac .plates a:hover img{transform:none}
+#zodiac .strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 16px}
+#zodiac .strip button:first-child{grid-row:span 2;align-self:center}
+#zodiac .strip.five{grid-template-columns:repeat(3,minmax(0,1fr))}
+#zodiac .strip button img{width:100%;height:auto;max-height:68vh;object-fit:contain}
+#zodiac .strip button{align-self:center}
+#zodiac .strip:not(.five) button:last-child{grid-column:span 2;max-width:740px;margin:auto}
+@media(max-width:820px){
+#zodiac .strip,#zodiac .strip.five{display:flex;flex-direction:column}
+#zodiac .strip button{width:100%}
+#zodiac .strip button img{max-height:78svh}
+#zodiac .plates span{font-size:20px}
+}
+</style></head>
+<body>
+<div class="page"><div id="topbar"></div><main id="zodiac"></main><div id="foot"></div></div>
+<script src="../data/data.js?v=79"></script>
+<script src="../data/entrants.js?v=43d"></script>
+<script src="../data/selection.js?v=1"></script>
+<script>window.CB="../";</script>
+<script src="../assets/js/main.js?v=horror1"></script>
+<script src="../data/horror.js?v=1"></script>
+<script src="../assets/js/horror.js?v=1"></script>
+</body></html>
