@@ -11,8 +11,8 @@ footer{bottom:max(15px,env(safe-area-inset-bottom))}button{background:#12151ae6;
 #command button{font-size:10px;height:44px;padding:0 9px;border-width:0 0 1px;letter-spacing:.07em;color:#a49d92}#command .chosen{color:#ffdc95;border-color:#ffc56d}#command{margin-bottom:10px}
 
 body:not(.live) footer,body:not(.live) canvas,.live #backup{display:none}
-#backup{position:absolute;inset:0;text-align:center;background:#080b10}
-#backup img{position:absolute;inset:85px 0 124px;width:100%;height:calc(100% - 209px);object-fit:contain;mask-image:linear-gradient(transparent,black 2%,black 98%,transparent)}
+#backup{position:absolute;inset:0;text-align:center}
+#backup img{mix-blend-mode:lighten;position:absolute;inset:85px 0 124px;width:100%;height:calc(100% - 209px);object-fit:contain;mask-image:linear-gradient(transparent,black 2%,black 98%,transparent)}
 #backup label{position:absolute;bottom:max(50px,env(safe-area-inset-bottom));left:0;right:0;cursor:pointer;font:12px monospace;letter-spacing:.13em;text-transform:uppercase;color:#e3c18d;padding:12px}
 #backup input{position:absolute;opacity:0}
 #backup input:checked~.shut,#backup input:not(:checked)~.spread{display:none}
@@ -78,6 +78,8 @@ header img{border-radius:50%;filter:drop-shadow(0 1px 9px #ce793544)}
 @media(orientation:portrait){#sections button{font-size:clamp(14px,min(4.55vw,2.82dvh),23px)}}
 @media(max-height:550px) and (orientation:landscape){#sections button{font-size:min(3.9dvh,16px)}#sections{max-height:100%}#toggle{width:192px}}
 @media(prefers-reduced-motion:reduce){#sections.ready button{animation:none}}
+/* Keep the hangar sized to the viewport even while the fixed body is out of flow. */
+html{height:100%;background:#08090b}
 html,body{overflow:clip}body{position:fixed;inset:0}#sections{grid-template-columns:minmax(0,1fr)}#sections button{min-width:0;white-space:normal;overflow-wrap:anywhere}#sections:before{inset:-5% 0 -5% -5%}a[aria-label="К фракциям"]{display:inline-flex!important;align-items:center;width:auto!important;gap:6px;white-space:nowrap;text-decoration:none;font:12px Arial!important;letter-spacing:.03em}a[aria-label="К фракциям"] svg{flex:none;width:22px;height:22px}nav button{touch-action:pan-y}
 </style><body><a id="returnHome" href="../../#f11" aria-label="К фракциям"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg><span>К фракциям</span></a><button id="toc" aria-label="Разделы" aria-controls="sections" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
 <div id="backup"><input type=checkbox id="mode" aria-label="Разделы"><img class="shut" alt="Австралийский протекторат" src="view0.webp"><label for="mode" class="shut">Разделы</label><img class="spread" alt="Австралийский протекторат" src="view1.webp"><label for="mode" class="spread">Собрать шахту ↑</label><span>Предпросмотр · для вращения нужен WebGL</span></div><header><img src="../../assets/home/orbit13/australia.webp" alt="Медальон Протектората"><h1><span>Австралийский</span> протекторат</h1></header>
