@@ -381,7 +381,7 @@ const DOSSIER_PORTRAIT_EXTRAS = {
   "ульяна-спасская": ["ulyana-cinematic.webp"],
   "лилия-спасская": ["lilia-cinematic.webp"],
   "ольга-гончарова": ["olga-factory-cinematic.webp"],
-  "нимфея-эленис": ["nymphea-board-cinematic.webp", "nymphea-perfume-cinematic.webp"],
+  "нимфея-эленис": ["nymphea-board-cinematic.webp", "nymphea-perfume-cinematic.webp", "nymphea-second-place-cinematic.webp", "nymphea-private-archive-cinematic.webp"],
   "курт-вистнер": ["kurt-arvenna-cinematic.webp"],
   "амели-бертран": ["ameli-decay-cinematic.webp"],
   "маркус-кросс": ["marcus-fire-cinematic.webp", "marcus-family-cinematic.webp"],
@@ -395,7 +395,9 @@ const DOSSIER_PORTRAIT_EXTRAS = {
 function cinematicUrls(c) {
   const primary = c.avatar_web_full || c.avatar_web;
   const extras = DOSSIER_PORTRAIT_EXTRAS[c._slug] || [];
-  return primary ? [primary, ...extras.map(file => `../data/images/characters/${file}`)] : [];
+  const scenes = extras.map(file => `../data/images/characters/${file}`);
+  if (c._slug === "нимфея-эленис") return scenes;
+  return primary ? [primary, ...scenes] : [];
 }
 
 function openDossier(idx) {
