@@ -381,11 +381,11 @@ const DOSSIER_PORTRAIT_EXTRAS = {
   "ульяна-спасская": ["ulyana-cinematic.webp"],
   "лилия-спасская": ["lilia-cinematic.webp"],
   "ольга-гончарова": ["olga-factory-cinematic.webp"],
-  "нимфея-эленис": ["nymphea-board-cinematic.webp", "nymphea-perfume-cinematic.webp", "nymphea-second-place-cinematic.webp", "nymphea-private-archive-cinematic.webp"],
+  "нимфея-эленис": ["nymphea-board-cinematic.webp", "nymphea-perfume-cinematic.webp", "nymphea-second-place-cinematic.webp", "nymphea-private-archive-cinematic.webp", "nymphea-squash-cinematic.webp"],
   "курт-вистнер": ["kurt-arvenna-cinematic.webp"],
   "амели-бертран": ["ameli-decay-cinematic.webp"],
-  "маркус-кросс": ["marcus-fire-cinematic.webp", "marcus-family-cinematic.webp"],
-  "маро": ["maro-station-cinematic.webp", "maro-bianca-cinematic.webp", "maro-cinema-cinematic.webp"],
+  "маркус-кросс": ["marcus-broadcast-cinematic.webp", "marcus-fire-cinematic.webp", "marcus-family-cinematic.webp", "marcus-day-off-cinematic.webp", "marcus-warning-cinematic.webp"],
+  "маро": ["maro-station-cinematic.webp", "maro-bianca-cinematic.webp", "maro-cinema-cinematic.webp", "maro-carousel-cinematic.webp"],
   "артур-остерман": ["arthur-sons-cinematic.webp", "arthur-natalie-cinematic.webp"],
   "эмиль-грант": ["emil-mirror-cinematic.webp", "emil-ameli-cinematic.webp"],
   "элиас-дорн": ["dorn-meeting-cinematic.webp"],
@@ -396,7 +396,7 @@ function cinematicUrls(c) {
   const primary = c.avatar_web_full || c.avatar_web;
   const extras = DOSSIER_PORTRAIT_EXTRAS[c._slug] || [];
   const scenes = extras.map(file => `../data/images/characters/${file}`);
-  if (c._slug === "нимфея-эленис") return scenes;
+  if (c._slug === "нимфея-эленис" || c._slug === "маркус-кросс") return scenes;
   return primary ? [primary, ...scenes] : [];
 }
 
