@@ -824,7 +824,7 @@ window.META_TREE = {
    "status": "alive",
    "abilities": [
     "Мета-сенсорика",
-    "Пеленгация одарённых"
+    "Пеленгация мета-людей"
    ],
    "avatar": "",
    "aliases": [],

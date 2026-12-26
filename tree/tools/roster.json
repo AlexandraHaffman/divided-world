@@ -39,7 +39,7 @@
     { "slug": "марина-элеонора-геррера", "cls": "COG", "subclass": "абсолютное зрение","origin": "g", "fac": "TNB", "serial": "047", "lobe": "Провидение" },
     { "slug": null, "id": "чжао-линь", "name": "Чжао Линь", "meta_power": 6, "threat": 34, "status": "alive",
       "role": "Мета-сенсор Ракшасов",
-      "abilities": ["Мета-сенсорика", "Пеленгация одарённых"],
+      "abilities": ["Мета-сенсорика", "Пеленгация мета-людей"],
       "cls": "COG", "subclass": "мета-сенсорика", "origin": "s", "fac": "RKS", "serial": "026", "lobe": "Провидение" },
     { "slug": "эну",              "cls": "COG", "subclass": "квантовое моделирование", "origin": "s", "fac": "MSP", "serial": "004", "lobe": "Усиление" },
     { "slug": "нимфея-эленис",    "cls": "COG", "subclass": "ускоренный приём информации", "origin": "s", "fac": "UAM", "serial": "008", "lobe": "Усиление" },
