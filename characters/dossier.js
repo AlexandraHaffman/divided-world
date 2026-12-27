@@ -380,7 +380,7 @@ const DOSSIER_PORTRAIT_EXTRAS = {
   "валентина-блажек": ["valentina-cinematic.webp", "valentina-farm.webp"],
   "ульяна-спасская": ["ulyana-north.webp", "ulyana-quartet.webp"],
   "лилия-спасская": ["lilia-cinematic.webp", "lilia-dust.webp", "lilia-breath.webp"],
-  "ольга-гончарова": ["olga-factory-cinematic.webp"],
+  "ольга-гончарова": ["olga-factory-cinematic.webp", "olga-arrest.webp"],
   "нимфея-эленис": ["nymphea-board-cinematic.webp", "nymphea-perfume-cinematic.webp", "nymphea-second-place-cinematic.webp", "nymphea-private-archive-cinematic.webp", "nymphea-squash-cinematic.webp"],
   "курт-вистнер": ["kurt-arvenna-cinematic.webp"],
   "амели-бертран": ["ameli-decay-cinematic.webp"],
