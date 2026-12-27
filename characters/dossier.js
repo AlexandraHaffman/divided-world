@@ -386,7 +386,7 @@ const DOSSIER_PORTRAIT_EXTRAS = {
   "амели-бертран": ["ameli-decay-cinematic.webp"],
   "маркус-кросс": ["marcus-broadcast-cinematic.webp", "marcus-fire-cinematic.webp", "marcus-family-cinematic.webp", "marcus-day-off-cinematic.webp", "marcus-frozen-fleet-cinematic.webp"],
   "маро": ["maro-station-cinematic.webp", "maro-bianca-cinematic.webp", "maro-cinema-cinematic.webp", "maro-carousel-cinematic.webp"],
-  "артур-остерман": ["arthur-sons-cinematic.webp", "arthur-natalie-cinematic.webp"],
+  "артур-остерман": ["arthur-natalie-cinematic.webp", "arthur-live-cinematic.webp", "arthur-fall-line-cinematic.webp"],
   "эмиль-грант": ["emil-mirror-cinematic.webp", "emil-ameli-cinematic.webp"],
   "элиас-дорн": ["dorn-meeting-cinematic.webp"],
   "дариан-сорель": ["darian-candles-cinematic.webp", "darian-son-cinematic.webp"]
