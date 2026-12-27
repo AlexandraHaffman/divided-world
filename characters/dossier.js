@@ -378,7 +378,7 @@ function dossierExtrasHTML(c) {
 const DOSSIER_PORTRAIT_EXTRAS = {
   "тенебриа": ["tenebria-crystal-flower-cinematic.webp", "tenebria-flood-cinematic.webp", "tenebria-weightless-cinematic.webp", "tenebria-blackout-cinematic.webp", "tenebria-above-city-cinematic.webp"],
   "валентина-блажек": ["valentina-cinematic.webp"],
-  "ульяна-спасская": ["ulyana-ebb.webp", "ulyana-north.webp", "ulyana-quartet.webp"],
+  "ульяна-спасская": ["ulyana-north.webp", "ulyana-quartet.webp"],
   "лилия-спасская": ["lilia-cinematic.webp", "lilia-dust.webp", "lilia-breath.webp"],
   "ольга-гончарова": ["olga-factory-cinematic.webp"],
   "нимфея-эленис": ["nymphea-board-cinematic.webp", "nymphea-perfume-cinematic.webp", "nymphea-second-place-cinematic.webp", "nymphea-private-archive-cinematic.webp", "nymphea-squash-cinematic.webp"],
@@ -396,7 +396,7 @@ function cinematicUrls(c) {
   const primary = c.avatar_web_full || c.avatar_web;
   const extras = DOSSIER_PORTRAIT_EXTRAS[c._slug] || [];
   const scenes = extras.map(file => `../data/images/characters/${file}`);
-  if (c._slug === "нимфея-эленис" || c._slug === "маркус-кросс" || c._slug === "лилия-спасская" || c._slug === "ульяна-спасская") return scenes;
+  if (c._slug === "нимфея-эленис" || c._slug === "маркус-кросс" || c._slug === "лилия-спасская") return scenes;
   return primary ? [primary, ...scenes] : [];
 }
 
