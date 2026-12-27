@@ -550,12 +550,18 @@ body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(r
 
 /* Phone dossier: keep the complete cinematic visible while paging. */
 @media (orientation: portrait) and (max-width: 599.98px) {
-  .dossier-art { height: auto; }
+  .dossier-art {
+    height: auto;
+    background: linear-gradient(to bottom, transparent 100vw, rgba(var(--dr),.07) 125vw, transparent);
+  }
   .dossier-art-bg {
     position: relative;
     width: 100%;
     aspect-ratio: 4 / 5;
     overflow: hidden;
+    --portrait-fade: linear-gradient(to bottom, #000 79%, rgba(0,0,0,.94) 84%, rgba(0,0,0,.67) 90%, rgba(0,0,0,.18) 97%, transparent 100%);
+    -webkit-mask-image: var(--portrait-fade);
+    mask-image: var(--portrait-fade);
   }
   .dossier-art-bg img {
     position: absolute;
@@ -567,11 +573,10 @@ body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(r
     bottom: auto;
     width: 100%;
     aspect-ratio: 4 / 5;
-    background: linear-gradient(to bottom, rgba(5,8,15,.2), transparent 16%, transparent 94%, rgba(5,8,15,.35));
+    background: linear-gradient(to bottom, rgba(5,8,15,.2), transparent 16%);
   }
   .dossier-art-info {
     position: relative;
-    background: linear-gradient(to bottom, rgba(var(--dr),.07), transparent);
     padding-block: 16px 20px;
   }
 }
