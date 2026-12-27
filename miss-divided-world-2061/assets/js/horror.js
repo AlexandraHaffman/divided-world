@@ -67,7 +67,7 @@ function render(){
  const [,id,part]=location.hash.match(/^#(10|[1-9]|results)(?:-(jury|scene))?$/)||[];
  const k=Number(id)||id;
  root.style.setProperty('--ink',book[k-1]?'#'+book[k-1].color:'var(--gold)');
- root.innerHTML=top(k)+(k==='results'?results():k?story(k):intro())+'<div class="end"><a href="zodiac.html">← Знаки зодиака</a><a href="../chronology.html">Хроника конкурса</a></div>';
+ root.innerHTML=top(k)+(k==='results'?results():k?story(k):intro())+'<div class="end"><a href="zodiac.html">← Знаки зодиака</a><a href="../chronology.html">Хроника конкурса</a><a href="muses.html">Десять муз →</a></div>';
  const target=document.getElementById(part);
  if(target)target.scrollIntoView({block:'start'});else window.scrollTo(0,0);
 }
