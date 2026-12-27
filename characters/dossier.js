@@ -383,7 +383,7 @@ const DOSSIER_PORTRAIT_EXTRAS = {
   "ольга-гончарова": ["olga-factory-cinematic.webp", "olga-arrest.webp"],
   "нимфея-эленис": ["nymphea-board-cinematic.webp", "nymphea-perfume-cinematic.webp", "nymphea-second-place-cinematic.webp", "nymphea-private-archive-cinematic.webp", "nymphea-squash-cinematic.webp"],
   "курт-вистнер": ["kurt-arvenna-cinematic.webp"],
-  "амели-бертран": ["ameli-decay-cinematic.webp"],
+  "амели-бертран": ["ameli-decay-cinematic.webp", "ameli-cleanup.webp"],
   "маркус-кросс": ["marcus-broadcast-cinematic.webp", "marcus-fire-cinematic.webp", "marcus-family-cinematic.webp", "marcus-day-off-cinematic.webp", "marcus-frozen-fleet-cinematic.webp"],
   "маро": ["maro-station-cinematic.webp", "maro-bianca-cinematic.webp", "maro-cinema-cinematic.webp", "maro-carousel-cinematic.webp"],
   "артур-остерман": ["arthur-natalie-cinematic.webp", "arthur-live-cinematic.webp", "arthur-fall-line-cinematic.webp"],
