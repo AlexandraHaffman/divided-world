@@ -547,3 +547,31 @@ body::after{content:'';position:fixed;inset:0;background-image:linear-gradient(r
 .dossier-art-bg img.dossier-portrait-out{animation:cGlitchOut .45s forwards;}
 .dossier-art-bg img.dossier-portrait-in{animation:cGlitchIn .4s forwards;}
 @media (prefers-reduced-motion:reduce){.dossier-art-bg img.dossier-portrait-out,.dossier-art-bg img.dossier-portrait-in{animation:none}}
+
+/* Phone dossier: keep the complete cinematic visible while paging. */
+@media (orientation: portrait) and (max-width: 599.98px) {
+  .dossier-art { height: auto; }
+  .dossier-art-bg {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+  }
+  .dossier-art-bg img {
+    position: absolute;
+    inset: 0;
+    object-fit: contain;
+    object-position: center;
+  }
+  .dossier-art-gradient {
+    bottom: auto;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    background: linear-gradient(to bottom, rgba(5,8,15,.2), transparent 16%, transparent 94%, rgba(5,8,15,.35));
+  }
+  .dossier-art-info {
+    position: relative;
+    background: linear-gradient(to bottom, rgba(var(--dr),.07), transparent);
+    padding-block: 16px 20px;
+  }
+}

@@ -163,3 +163,30 @@
  .matrix-preview small{font-size:10px}
  .matrix-preview button{min-height:30px}
 }
+
+/* Equal three-line quote windows for phone gallery cards. */
+@media (max-width: 1023.98px) {
+  .grid[data-cols="2"] .card-quote-a {
+    flex: none;
+    height: calc(4.29em + 19px);
+    font-size: clamp(12px, 7.15cqw, 17px);
+    padding-block: 8px;
+    box-sizing: border-box;
+  }
+  .grid[data-cols="2"] .card-quote-a-text {
+    width: 100%;
+    font-size: inherit;
+    max-height: 4.29em;
+    overflow: hidden auto;
+    touch-action: pan-y pinch-zoom;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(var(--cr), .6) transparent;
+  }
+  .grid[data-cols="2"] .card-quote-a-text::-webkit-scrollbar {
+    display: block;
+    width: 3px;
+  }
+  .grid[data-cols="2"] .card-quote-a-text::-webkit-scrollbar-thumb {
+    background: rgba(var(--cr), .6);
+  }
+}
