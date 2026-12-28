@@ -376,6 +376,7 @@ function dossierExtrasHTML(c) {
 
 // Additional cinematic portraits; the original dossier portrait remains first.
 const DOSSIER_PORTRAIT_EXTRAS = {
+  "кайс-аль-нар": ["kais-nura-2049.webp"],
   "александра-вегас": ["vegas-american-dream.webp"],
   "чжао-линь": ["lin-valentina-terrace.webp"],
   "эва-найт": ["eva-station.webp"],
