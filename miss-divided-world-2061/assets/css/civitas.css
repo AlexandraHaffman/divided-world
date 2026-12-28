@@ -1,0 +1,50 @@
+#zodiac{--ink:#ebcaa1;max-width:1080px}
+#zodiac .zn{z-index:10;padding:4px 12px}
+#zodiac .zn button,#zview button,#zodiac .cvphoto{background:none;color:inherit;border:0;padding:0;cursor:pointer}
+#zodiac .zn button{min-height:44px;font:inherit}
+#zodiac .cvpart{scroll-margin:64px;padding:38px 0 64px}
+#zodiac .cvpart:first-of-type{padding-top:0;border:0}
+.cvindex{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.cvindex a{position:relative;overflow:hidden}
+.cvindex img{width:100%;height:auto;aspect-ratio:6/7;display:block;object-fit:cover;object-position:50% 20%}
+.cvindex span{background:linear-gradient(transparent,#070a0df5);position:absolute;inset:auto 0 0;padding:48px 10px 10px;font:clamp(16px,1.5vw,21px)/1.2 P,Georgia,serif}
+.cvtext,.cvheading,#zodiac details,.cvstat{max-width:665px;margin:32px auto;font:19px/1.6 Georgia,serif}
+#zodiac .cvtext p{margin:0 0 .58em}
+#zodiac .cvtext small{margin:28px 0 10px}
+#zodiac .cvtext h2{font-size:clamp(30px,4vw,43px);margin:38px 0 18px;text-wrap:balance}
+.cvheading{text-align:center}
+#zodiac .cvphoto{display:block;width:100%;cursor:zoom-in}
+.cvphoto img{display:block;width:100%;height:auto;object-fit:contain;max-height:86svh}
+.cvgallery{display:flex;gap:8px;align-items:center}
+#zodiac .cvgallery button{flex:var(--aspect,1);min-width:0}
+.cvgallery button:has(img[height="1024"]),.cvgallery button:has(img[height="941"]){--aspect:2.1}
+.cvpair{display:grid;grid-template-columns:40% 1fr;gap:5%;align-items:center;margin:36px 0}
+.cvpair.flip{grid-template-columns:1fr 40%}
+.cvpair.flip button{order:1}
+.cvpair .cvtext{margin:0}
+#zodiac .cvpair h2{margin-top:8px}
+#zodiac details{border-block:1px solid #ffffff25;scroll-margin-top:68px}
+#zodiac summary,.cvstat{color:var(--ink);font:16px/1.6 M,Arial,sans-serif}
+#zodiac summary{cursor:pointer;padding:15px 0}
+#zodiac details p{font-size:16px}
+#zodiac .cvscroll{overflow:auto;margin-top:24px}
+#zodiac .cvscroll :is(td,th){white-space:nowrap;padding:9px}
+#zodiac .cvscroll th[scope]{position:sticky;left:0;background:#0a1013;z-index:1}
+#zodiac .cvscroll .cut>*{border-bottom:2px solid var(--ink)}
+#zodiac .cvscroll td:nth-child(3){color:var(--ink)}
+#zodiac a[href="#report"]{text-decoration:underline}
+#zview footer{font:14px/1.3 M,sans-serif}
+@media(max-width:760px){
+.cvindex{grid-template-columns:1fr 1fr;gap:6px}
+#zodiac .cvpart{padding:16px 0 24px}
+#zodiac .cvtext{font-size:18px;padding:0 7px;margin:22px auto}
+#zodiac .cvpair{display:flex;flex-direction:column;gap:0;margin:20px auto}
+#zodiac .cvpair.flip button{order:0}
+.cvgallery{display:grid;grid-template-columns:1fr 1fr}
+.cvgallery button:has(img[height="1024"]),.cvgallery button:has(img[height="941"]){grid-column:span 2;order:1}
+#zodiac .cvscroll :is(td,th){padding:8px 6px;font-size:14px}
+#zodiac .cvscroll th[scope]{font-size:13px}
+#zodiac .zn select{max-width:52%;text-overflow:ellipsis}
+#zodiac .cvheading h2{font-size:32px}
+}
+.page #topbar.topbar{position:relative;top:auto}
