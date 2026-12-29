@@ -71,9 +71,10 @@ order.splice(order.indexOf(horrorId)+1,0,musesId);
 const extended=[
  ['civitas','Её правила','Десять государств FORGE. Полгода у власти и протокол семи судей.',10],
  ['five','Пять имён','Кто пройдёт в финал? Церемония, прощальные слова и общий зачёт второго полуфинала.',5],
- ['pool','До рассвета','Ужин пяти финалисток, гости из служебного лифта и четырнадцать снимков с террасы.',5]
+ ['pool','До рассвета','Ужин пяти финалисток, гости из служебного лифта и четырнадцать снимков с террасы.',5],
+ ['sport','VOGUE SPORT','Финал · Первый конкурс. Десять спортивных серий, разговоры за кулисами и протокол жюри.',5]
 ].map(([key,title,desc,remaining],k)=>{
- const date=k===2?'19 октября':'18 октября',idx=DW.timeline.length;
+ const date=k>=2?'19 октября':'18 октября',idx=DW.timeline.length;
  titles[idx]=[title,desc,date];
  DW.timeline.push({key,date,remaining,href:'chronology/'+key+'.html'});
  return idx;
@@ -121,7 +122,7 @@ window.DWcanRead=()=>DWspoilers()||(chapterID>=0?progress().seen.includes(chapte
 window.DWreveal=()=>{if(chapterID>=0)markChapter();else sessionStorage.setItem('opened:'+location.pathname,'yes');location.reload()};
 window.DWreadRound=r=>progress().seen.includes(({presentation:2,interview:3,swimwear:4,gown:5,costume:6,hidden:22,manifesto:9,improv:10,stage_question:12,talent:13,final_look:16,photo:17,final_question:18,last_word:20})[r]);
 window.DWcheckRound=el=>{
- if(chapterID===22||chapterID<9||DWcanRead()||(chapterID===extended[2]?[extended[1]]:[duetId,zodiacId,horrorId,musesId,...extended].includes(chapterID)?[8,11]:chapterID===liveId?[8]:[8,11,14,19]).filter(n=>n<chapterID).every(n=>progress().seen.includes(n))){markChapter();return true}
+ if(chapterID===22||chapterID<9||DWcanRead()||(extended.slice(2).includes(chapterID)?[extended[1]]:[duetId,zodiacId,horrorId,musesId,...extended].includes(chapterID)?[8,11]:chapterID===liveId?[8]:[8,11,14,19]).filter(n=>n<chapterID).every(n=>progress().seen.includes(n))){markChapter();return true}
  el.innerHTML='<div class="spoiler-shield"><h2>В этой главе видны результаты отбора</h2><button class="btn" onclick="DWreveal()">Открыть главу</button></div>'+DWchapnav(DW.timeline[chapterID].key);return false
 };
 if(!document.getElementById('app')){

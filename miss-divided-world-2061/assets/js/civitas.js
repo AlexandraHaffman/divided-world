@@ -4,7 +4,8 @@ if(!DWguard())return;
 DWinit('chronology.html');
 const page=document.currentScript.dataset.page, root=document.querySelector('#zodiac');
 if(!DWcheckRound(root))return;
-const {players,files,judges,jury,ceremony,bye,pool}=window.Civitas;
+const sport=page==="sport";
+const {players,files,judges,jury,ceremony,bye,pool}=sport?{players:[]}:window.Civitas;
 const add=a=>a.reduce((x,y)=>x+y,0),fmt=x=>(x/100).toFixed(2).replace('.',',');
 const rows=players.map((p,i)=>{
  const rule=add(p[8]),before=p[9][0]+100*add(p[9].slice(1));
@@ -12,9 +13,9 @@ const rows=players.map((p,i)=>{
 });
 const sorted=k=>[...rows].sort((a,b)=>b[k]-a[k]);
 const story=t=>t.trim().split('\n').map(l=>l[0]==='#'?'<h2>'+l.slice(1)+'</h2>':l[0]==='*'?'<small>'+l.slice(1)+'</small>':'<p>'+l+'</p>').join('');
-const src=n=>'../assets/media/civitas/'+n+'.webp';
+const src=n=>'../assets/media/'+(sport?'sport':'civitas')+'/'+n+'.webp';
 const pic=(n,cap)=>{
- const [w,h]=CivitasSizes[n];
+ const [w,h]=(sport?Sport.sizes:CivitasSizes)[n];
  return '<button class="cvphoto" data-id="'+n+'" aria-label="Увеличить · '+cap+'"><img loading="lazy" decoding="async" src="'+src(n)+'" width="'+w+'" height="'+h+'" alt="'+cap+'"></button>';
 };
 function table(head,body,cut=0){
@@ -87,8 +88,11 @@ if(page==='civitas'){
  part('start','Церемония',mast('18 октября  /  23:40  /  Нейтраль-Ат','Пять имён','Из десяти участниц в финал выйдут пятеро.')+prose(ceremony));
  part('bye','Последнее слово',mast('На сцене','Последнее слово','Пятеро покидают конкурс.')+prose(bye));
  part('results','Общий зачёт',mast('Второй полуфинал  /  10 → 5','Итоговая таблица','Каждый из пяти конкурсов даёт 20% результата. Первые пять участниц проходят в финал.')+totals()+'<p class="credit">Разрыв на границе финала — 2,20 балла. В «Пяти парах» 60% дают личные оценки, 25% — взаимодействие и 15% — серия. Баллы сохранены до сотых. Последняя колонка показывает место до «Её правил».</p><h2>Её правила · Семь оценок</h2>'+scores());
+}else if(sport){
+ prev=['pool.html','До рассвета'];next=['../chronology.html','Хроника'];
+ Sport.render({part,pic,prose,table,mast,add});
 }else{
- prev=['five.html','Пять имён'];next=['../chronology.html','Хроника'];
+ prev=['five.html','Пять имён'];next=['sport.html','VOGUE SPORT'];
  part('start','У бассейна',mast('19 октября 2061  /  Нейтраль-Ат','До рассвета','Судей нет. Харпер нет. Фотографу разрешили остаться, пока он не попросит кого-нибудь улыбнуться.'));
  pool.forEach(([id,time,title,copy],k)=>part('p'+id,title,'<div class="cvheading"><small>'+time+'  /  '+(k<4?'Ужин пяти финалисток':'После полуночи')+'</small><h2>'+title+'</h2></div>'+pic(id,title)+prose(copy)));
 }
