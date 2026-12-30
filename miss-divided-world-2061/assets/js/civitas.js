@@ -4,7 +4,7 @@ if(!DWguard())return;
 DWinit('chronology.html');
 const page=document.currentScript.dataset.page, root=document.querySelector('#zodiac');
 if(!DWcheckRound(root))return;
-const sport=page==="sport";
+const angels=page==="angels",sport=page==="sport"||angels;
 const {players,files,judges,jury,ceremony,bye,pool}=sport?{players:[]}:window.Civitas;
 const add=a=>a.reduce((x,y)=>x+y,0),fmt=x=>(x/100).toFixed(2).replace('.',',');
 const rows=players.map((p,i)=>{
@@ -13,9 +13,9 @@ const rows=players.map((p,i)=>{
 });
 const sorted=k=>[...rows].sort((a,b)=>b[k]-a[k]);
 const story=t=>t.trim().split('\n').map(l=>l[0]==='#'?'<h2>'+l.slice(1)+'</h2>':l[0]==='*'?'<small>'+l.slice(1)+'</small>':'<p>'+l+'</p>').join('');
-const src=n=>'../assets/media/'+(sport?'sport':'civitas')+'/'+n+'.webp';
+const src=n=>'../assets/media/'+(sport?page:'civitas')+'/'+n+'.webp';
 const pic=(n,cap)=>{
- const [w,h]=(sport?Sport.sizes:CivitasSizes)[n];
+ const [w,h]=(angels?Angels.sizes:sport?Sport.sizes:CivitasSizes)[n];
  return '<button class="cvphoto" data-id="'+n+'" aria-label="Увеличить · '+cap+'"><img loading="lazy" decoding="async" src="'+src(n)+'" width="'+w+'" height="'+h+'" alt="'+cap+'"></button>';
 };
 function table(head,body,cut=0){
@@ -88,8 +88,11 @@ if(page==='civitas'){
  part('start','Церемония',mast('18 октября  /  23:40  /  Нейтраль-Ат','Пять имён','Из десяти участниц в финал выйдут пятеро.')+prose(ceremony));
  part('bye','Последнее слово',mast('На сцене','Последнее слово','Пятеро покидают конкурс.')+prose(bye));
  part('results','Общий зачёт',mast('Второй полуфинал  /  10 → 5','Итоговая таблица','Каждый из пяти конкурсов даёт 20% результата. Первые пять участниц проходят в финал.')+totals()+'<p class="credit">Разрыв на границе финала — 2,20 балла. В «Пяти парах» 60% дают личные оценки, 25% — взаимодействие и 15% — серия. Баллы сохранены до сотых. Последняя колонка показывает место до «Её правил».</p><h2>Её правила · Семь оценок</h2>'+scores());
+}else if(angels){
+ prev=['sport.html','VOGUE SPORT'];next=['../chronology.html','Хроника'];
+ Angels.render({part,pic,prose,table,mast,add});
 }else if(sport){
- prev=['pool.html','До рассвета'];next=['../chronology.html','Хроника'];
+ prev=['pool.html','До рассвета'];next=['angels.html','FALLEN ANGELS'];
  Sport.render({part,pic,prose,table,mast,add});
 }else{
  prev=['five.html','Пять имён'];next=['sport.html','VOGUE SPORT'];
