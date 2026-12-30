@@ -37,16 +37,16 @@ for(const f of F){
 for(const e of E)e.people=portraits[e.id]||[];
 let factions=['independent','arcadia','america','tenebrion','rakshasy','whitezone','jamahiriya'].map(k=>F.find(f=>f.key===k));
 const events=E.filter(e=>!e.hidden&&!e.spoiler&&e.visible!==false);
-const belongs=(e,f)=>e.faction===f.name||e.partnerFaction===f.name;
+const belongs=(e,f)=>e.faction===f.name||e.partnerFaction===f.name||e.thirdFaction===f.name;
 function selectEventTracks(){
  for(const e of events){
   if(!e.partnerFaction)continue;
   const primary=F.find(f=>f.name===e.faction);
-  const partner=enabled.find(f=>f.name===e.partnerFaction);
+  const partner=enabled.find(f=>f.name===e.partnerFaction)||enabled.find(f=>f.name===e.thirdFaction);
   e.f=enabled.includes(primary)?primary:(partner||primary);
  }
 }
-const factionLabel=e=>[e.faction,e.partnerFaction].filter(Boolean).join(' · ');
+const factionLabel=e=>[e.faction,e.partnerFaction,e.thirdFaction].filter(Boolean).join(' · ');
 for(const e of events){
  const [d,m,y]=e.date.split('.').map(Number);
  e.day=Date.UTC(y,m-1,d)/86400000;e.f=F.find(f=>f.name===e.faction);e.where=e.loc.join(' · ')
