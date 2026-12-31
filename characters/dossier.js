@@ -376,6 +376,12 @@ function dossierExtrasHTML(c) {
 
 // Additional cinematic portraits; the original dossier portrait remains first.
 const DOSSIER_PORTRAIT_EXTRAS = {
+  "айла-аббас": ["ayla-holzer.webp"],
+  "арнольд-хольцер": ["holzer-cadiz.webp"],
+  "деймон-мур": ["moore-wing.webp"],
+  "захир-аль-нар": ["zahir-son.webp"],
+  "смотрящий-в-бездну": ["lorenz-taiga.webp"],
+  "сюй-лэй": ["lei-arena.webp"],
   "тева-мануа": ["teva-pit.webp"],
   "кристиан-фогель": ["vogel-naya-dhaka.webp"],
   "кайс-аль-нар": ["kais-nura-2049.webp"],
@@ -399,7 +405,7 @@ const DOSSIER_PORTRAIT_EXTRAS = {
   "амели-бертран": ["ameli-decay-cinematic.webp", "ameli-cleanup.webp"],
   "маркус-кросс": ["marcus-broadcast-cinematic.webp", "marcus-fire-cinematic.webp", "marcus-family-cinematic.webp", "marcus-day-off-cinematic.webp", "marcus-frozen-fleet-cinematic.webp"],
   "маро": ["maro-station-cinematic.webp", "maro-bianca-cinematic.webp", "maro-cinema-cinematic.webp", "maro-carousel-cinematic.webp"],
-  "артур-остерман": ["arthur-natalie-cinematic.webp", "arthur-live-cinematic.webp", "arthur-fall-line-cinematic.webp"],
+  "артур-остерман": ["arthur-natalie-cinematic.webp", "arthur-live-cinematic.webp", "arthur-fall-line-cinematic.webp", "arthur-sons.webp"],
   "эмиль-грант": ["emil-mirror-cinematic.webp", "emil-ameli-cinematic.webp"],
   "элиас-дорн": ["dorn-meeting-cinematic.webp", "dorn-raid.webp"],
   "дариан-сорель": ["darian-candles-cinematic.webp", "darian-son-cinematic.webp"]
@@ -548,6 +554,7 @@ function openDossier(idx) {
 
   const overlay = document.getElementById("dossier");
   overlay.dataset.tier = tier;
+  overlay.dataset.index = idx;
   overlay.classList.add("open");
   overlay.scrollTop = 0;
   document.body.style.overflow = "hidden";
@@ -590,6 +597,43 @@ async function shareDossier(c) {
     window.prompt("Скопируйте ссылку на досье:", link);
   }
 }
+
+// Horizontal gestures move within the visible archive. A tap still changes the picture.
+(function enableDossierSwipe() {
+  const panel = document.getElementById("dossier");
+  let start = null;
+  panel.addEventListener("touchstart", e => {
+    start = null;
+    if (e.touches.length !== 1 || e.target.closest("button,a,input,select,textarea,[contenteditable]")) return;
+    const t = e.touches[0];
+    if (t.clientX < 22 || t.clientX > innerWidth - 22 || window.visualViewport?.scale > 1) return;
+    start = { x: t.clientX, y: t.clientY, idx: panel.dataset.index };
+  }, { passive: true });
+  panel.addEventListener("touchmove", e => {
+    if (!start) return;
+    const t = e.touches[0];
+    const dy = Math.abs(t.clientY - start.y);
+    if (e.touches.length !== 1 || (dy > 12 && dy > Math.abs(t.clientX - start.x))) start = null;
+  }, { passive: true });
+  panel.addEventListener("touchcancel", () => { start = null; });
+  panel.addEventListener("touchend", e => {
+    const origin = start;
+    start = null;
+    if (!origin || e.touches.length || origin.idx !== panel.dataset.index || !panel.classList.contains("open")) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - origin.x;
+    if (Math.abs(dx) < 55 || Math.abs(dx) < 1.6 * Math.abs(t.clientY - origin.y)) return;
+    if (e.cancelable) e.preventDefault();
+    const current = allChars[Number(origin.idx)];
+    const matches = getSearchMatches();
+    const list = matches.includes(current) ? matches :
+      currentFiltered.includes(current) ? currentFiltered : sortChars(allChars);
+    if (list.length < 2) return;
+    const next = list[(list.indexOf(current) + (dx < 0 ? 1 : -1) + list.length) % list.length];
+    if (location.hash) history.replaceState(history.state, "", "#" + encodeURIComponent(next._slug));
+    openDossier(allChars.indexOf(next));
+  }, { passive: false });
+})();
 
 function closeDossier() {
   document.getElementById("dossier").classList.remove("open");
