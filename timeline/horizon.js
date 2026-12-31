@@ -29,6 +29,7 @@ async function readData(path) {
 }
 const [E,portraits]=await Promise.all([readData('data/events.json'),readData('atlas-portraits.json')]);
 const F=[...window.FACTIONS_INFO,{key:'independent',name:'Независимые',col:'#bccada'}];
+if(!F.some(f=>f.key==='japan'))F.push({key:'japan',name:'Япония',col:'#e2e4ec',img:'../assets/home/orbit13/japan.webp'});
 for(const f of F){
  if(['whitezone','america','tenebrion','arcadia','forge','quiet_harbor','rakshasy'].includes(f.key)){
   f.img='../assets/home/'+({whitezone:'white-zone',quiet_harbor:'quiet-harbor'}[f.key]||f.key)+'.webp';
@@ -53,6 +54,7 @@ for(const e of events){
 }
 factions=factions.filter(f=>events.some(e=>e.f===f));
 for(const e of events)if(e.f&&!factions.includes(e.f))factions.push(e.f);
+for(const f of F)if(!factions.includes(f)&&events.some(e=>belongs(e,f)))factions.push(f);
 events.sort((a,b)=>a.day-b.day)
 let z=0;events.forEach((e,i)=>{if(i){const days=e.day-events[i-1].day;z+=days?Math.min(1.52,.60+.31*Math.log(1+days/95)):0}e.z=z})
 let previousWidth=innerWidth;let current=events.find(e=>e.id==='DW-0002')||events[0],center=current.z,zoom=1,enabled=[...factions],start=0,anim=0,headKey='',bucket=[],cache='',drag=null;
