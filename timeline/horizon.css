@@ -280,3 +280,8 @@ dialog:has(#feature) .close{background:#020811c2}
 @media(max-width:850px){#coast div{width:255%}#panel:has(#coast) #rows{grid-template-columns:1fr}#ports{margin:0 -4%}}
 @media(prefers-reduced-motion:reduce){#coast div{animation:none}}
 dialog:has(#coast){margin:3dvh auto auto}
+
+#panel .veil{margin-top:20px;border:1px solid var(--wire);border-radius:12px;padding:0 14px;background:rgba(255,255,255,.035)}
+#panel .veil summary{cursor:pointer;color:var(--gold);font:15px/1.5 Arial,sans-serif;padding:13px 0}
+#panel .veil p{white-space:pre-line;margin:0 0 15px}
+#panel:has(.veil)>p{white-space:pre-line}
