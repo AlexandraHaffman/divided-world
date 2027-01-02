@@ -27,7 +27,11 @@ async function readData(path) {
  if(!r.ok)throw Error(path+' '+r.status);
  return r.json();
 }
-const [E,portraits]=await Promise.all([readData('data/events.json'),readData('atlas-portraits.json')]);
+const [E,portraits,registry]=await Promise.all([
+ readData('data/events.json'),
+ readData('atlas-portraits.json').catch(()=>({})),
+ readData('../data/portraits.json').catch(()=>({}))
+]);
 const F=[...window.FACTIONS_INFO,{key:'independent',name:'Независимые',col:'#bccada'}];
 if(!F.some(f=>f.key==='japan'))F.push({key:'japan',name:'Япония',col:'#e2e4ec',img:'../assets/home/orbit13/japan.webp'});
 for(const f of F){
@@ -35,7 +39,32 @@ for(const f of F){
   f.img='../assets/home/'+({whitezone:'white-zone',quiet_harbor:'quiet-harbor'}[f.key]||f.key)+'.webp';
  }
 }
-for(const e of E)e.people=portraits[e.id]||[];
+// Preserve editorial additions and period names. Resolve only known dossier IDs.
+const personKey=name=>name.trim().toLowerCase().replaceAll('ё','е').replace(/\s+/g,'-');
+const formerNames=new Map([
+ ['натали-рут','тенебриа'],['эмили-рут','эмили-грей'],
+ ['лоренц-вейр','смотрящий-в-бездну'],['йоханнес-вернер','эну']
+]);
+const ids=new Map(Object.keys(registry).filter(id=>!id.startsWith('_')).map(id=>[personKey(id),id]));
+function participants(event){
+ const entries=new Map();
+ for(const p of portraits[event.id]||[])entries.set(personKey(p.name),p);
+ for(const name of event.chars||[]){
+  const key=personKey(name);
+  if(!entries.has(key))entries.set(key,{name});
+ }
+ const result=[],seen=new Set();
+ for(const [key,p] of entries){
+  const id=ids.get(formerNames.get(key)||key);
+  const href=p.href||(id&&'../characters/#'+encodeURIComponent(id));
+  const img=p.img||(id&&registry[id]);
+  if(!href||!img||seen.has(href))continue;
+  seen.add(href);
+  result.push({name:p.name,href,img});
+ }
+ return result;
+}
+for(const e of E)e.people=participants(e);
 let factions=['independent','arcadia','america','tenebrion','rakshasy','whitezone','jamahiriya'].map(k=>F.find(f=>f.key===k));
 const events=E.filter(e=>!e.hidden&&!e.spoiler&&e.visible!==false);
 const belongs=(e,f)=>e.faction===f.name||e.partnerFaction===f.name||e.thirdFaction===f.name;
