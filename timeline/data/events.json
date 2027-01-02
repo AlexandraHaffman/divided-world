@@ -1927,8 +1927,8 @@
     "year": 2025,
     "date": "21.06.2025",
     "title": "Основание Тенебриона",
-    "type": "foundation",
-    "secondary": "politics",
+    "type": "politics",
+    "secondary": "foundation",
     "faction": "Тенебрион",
     "rank": 5,
     "chars": [
